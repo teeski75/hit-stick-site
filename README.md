@@ -3,4 +3,4 @@
 Football game, Build 1.11. The whole game is one file: `index.html`.
 Netlify serves it with no build step.
 
-Add `cover.jpg` in this folder for the cover image on the site.
+The home screen icon is made from the cover art: `apple-touch-icon.png`, `icon-192.png` and `icon-512.png`, with `manifest.json` for the web app settings.
