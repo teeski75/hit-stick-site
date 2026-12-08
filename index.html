@@ -70,8 +70,8 @@ footer{text-align:center;color:#7890a9;font-size:11px;padding:18px}
 .newDot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff2b2b;box-shadow:0 0 0 2px #071522,0 0 10px #ff2b2bcc;margin-left:8px;vertical-align:middle;animation:pulseDot 1.6s ease-in-out infinite}@keyframes pulseDot{50%{transform:scale(1.3)}}
 .tutPanel{text-align:center}.tutCard{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.tutIcon{font-size:56px;line-height:1}.tutCard h3{margin:4px 0;font-size:20px;color:var(--gold)}.tutList{text-align:left;margin:6px 0 0;padding-left:20px;line-height:1.45}.tutList li{margin:6px 0}.tutDots{display:flex;justify-content:center;gap:8px;margin:12px 0 4px;flex-wrap:wrap}.tutDot{width:12px;height:12px;min-height:0;padding:0;border-radius:50%;background:#ffffff33;border:0}.tutDot.on{background:var(--gold)}
 .staBar{position:absolute;left:12px;top:46px;z-index:3;display:flex;align-items:center;gap:7px;background:#071522cc;padding:4px 9px;border-radius:8px;font:900 10px system-ui;letter-spacing:.5px;color:#fff;pointer-events:none}.staTrack{width:110px;height:9px;border-radius:5px;background:#ffffff26;overflow:hidden}.staFill{height:100%;width:100%;background:#42e889;transition:width .15s}
-.truckBtn{position:absolute;right:112px;bottom:98px;width:66px;height:66px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff;background:#ffc857;color:#211600;font-size:10px;line-height:1.1;font-weight:900;box-shadow:0 6px 16px #000a;z-index:2;touch-action:manipulation}.hitBtn.cool,.truckBtn.cool{opacity:.5}
-.hitBtn{position:absolute;right:112px;bottom:12px;width:78px;height:78px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff;background:#ff6b3d;color:#fff;font-size:11px;line-height:1.1;font-weight:900;box-shadow:0 6px 16px #000a;z-index:2;touch-action:manipulation}
+.truckBtn{position:absolute;right:112px;bottom:98px;width:66px;height:66px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff;background:#ffc857;color:#211600;font-size:10px;line-height:1.1;font-weight:900;box-shadow:0 6px 16px #000a;z-index:5;touch-action:manipulation}.hitBtn.cool,.truckBtn.cool{opacity:.5}
+.hitBtn{position:absolute;right:112px;bottom:12px;width:78px;height:78px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff;background:#ff6b3d;color:#fff;font-size:11px;line-height:1.1;font-weight:900;box-shadow:0 6px 16px #000a;z-index:5;touch-action:manipulation}
 .repBtn{position:absolute;right:10px;top:46px;z-index:3;min-height:0;padding:6px 10px;font-size:12px;border-radius:10px;background:#071522dd;border:1px solid #7fd4ff;color:#fff}
 .pauseBtn{position:absolute;left:10px;top:8px;z-index:3;min-height:0;padding:7px 12px;font-size:13px;line-height:1;border-radius:10px;background:#071522dd;border:1px solid #ffffff73;color:#fff}
 #gameLog{white-space:pre-line}
@@ -88,13 +88,13 @@ footer{text-align:center;color:#7890a9;font-size:11px;padding:18px}
 .spinBtn,.hurdleBtn{position:absolute;right:12px;width:66px;height:66px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff;color:#fff;font-size:10px;line-height:1.1;font-weight:900;box-shadow:0 6px 16px #000a;z-index:2;touch-action:manipulation}.spinBtn{bottom:108px;background:#3aa0ff}.hurdleBtn{bottom:182px;background:#8a5cff}.spinBtn.cool,.hurdleBtn.cool{opacity:.5}
 </style></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.23</div></div><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.24</div></div><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">GRIDIRON FOOTBALL</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
 <details><summary>HIT STICK BUILD 1.20</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details open><summary>HIT STICK BUILD 1.23</summary><ul class="small"><li>Commentator starts by itself on the first tap and recovers on its own if the voice stalls. No more switching it off and on</li><li>The commentator reads only the important moments: scores, turnovers, sacks, first downs, big gains, penalties, the two-minute warning and the end of each half</li><li>Calmer, more professional delivery with short lines</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.24</summary><ul class="small"><li>Stiff arm: the carrier sticks his arm straight out at shoulder height, hand out, on the side the defender is on</li><li>Truck: the carrier drops his shoulder and drives into the defender, leaning hard forward with his legs driving</li><li>HIT STICK, TRUCK and TACKLE buttons now sit above the joystick, so they can be tapped on a phone</li></ul></details><details><summary>HIT STICK BUILD 1.23</summary><ul class="small"><li>Commentator starts by itself on the first tap and recovers on its own if the voice stalls. No more switching it off and on</li><li>The commentator reads only the important moments: scores, turnovers, sacks, first downs, big gains, penalties, the two-minute warning and the end of each half</li><li>Calmer, more professional delivery with short lines</li></ul></details>
 <details><summary>HIT STICK BUILD 1.22</summary><ul class="small"><li>Crowd: the voices are built from vowel-like tones now instead of hiss. Cheers rise and turnovers get a groan</li><li>Commentator: one steady voice for the whole game, a little faster and higher on big plays, with new lines</li><li>Voice style: a new setting cycles through the voices on your device and remembers the one you pick</li></ul></details>
 <details><summary>HIT STICK BUILD 1.21</summary><ul class="small"><li>The game clock runs a little faster</li><li>The play clock runs faster than the game clock, so the snap comes sooner</li><li>The top difficulty is now All-Madden (was Hall of Fame)</li></ul></details>
 <details><summary>HIT STICK BUILD 1.20</summary><ul class="small"><li>Offensive linemen get a three-point stance and defensive linemen a low two-hand crouch before the snap</li><li>Tackled players fall to the turf and stay down before getting up. The fall was frozen at the whistle before</li><li>Tackles share momentum: the carrier slides on the turf after a made tackle, a hit drives him back, and the tackler slows down</li><li>Kickoffs: the returner runs to where the ball will come down while it is in the air, blockers set up in front of him, and he catches it there</li></ul></details>
@@ -380,7 +380,7 @@ $("homeBtn").onclick=()=>show("home");
 function leaveTitle(e){const t=$("title");if(!t||!t.classList.contains("active"))return;if(e&&e.type==="keydown"&&(e.repeat||e.key==="Tab"))return;MUSIC_ARMED=true;ensureAudio();if(!tutDone())show("tutorial");else show("home")}
 document.addEventListener("keydown",leaveTitle);$("title").addEventListener("pointerdown",leaveTitle);
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.23";
+const BUILD_ID="1.24";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -1169,7 +1169,7 @@ function carrierHit(){const L=G.live,c=ball.carrier;if(L.cdH>0)return;
  diveForward()}
 
 // a stiff arm: the carrier swings an arm into the defender in front of him
-function stiffArm(t){const c=ball.carrier;c.arm=.6;c.stiffT=.45;
+function stiffArm(t){const c=ball.carrier;c.arm=.6;c.stiffT=.45;c.stiffSide=(t.x-c.x)*dirOf(c.team)>=0?1:-1;
  const p=clamp(.8-.05*massOf(t)+(c.role==="rb"?.05:0),.45,.9);
  if(Math.random()<p){t.stun=Math.max(t.stun||0,.9);t.flail=.7;impactFx(t.x,t.y,"#ffc857");nudge(t,t.x+(t.x-c.x),t.y+(t.y-c.y),1.4);showBanner("STIFF ARM!",pname(t)+" stumbles","#ffc857");log("STIFF ARM! "+pname(t)+" stumbles.")}
  else{showBanner("STIFF ARM MISSED","Not enough to shed him","#ff6b6b");log("Stiff arm missed.")}}
@@ -1613,7 +1613,7 @@ function figure(b,x,z,ang,pose,col){
  for(const [s,a] of [[-1,pose.armL||0],[1,pose.armR||0]]){      // arms
   const sh=mul(R,mtx(s*.58,1.8,0,a,0,1,1,1));
   bake(b,GCYL,mul(sh,mtx(0,-.6,0,0,0,.13,.6,.13)),jc);
-  const el=mul(sh,mtx(0,-.6,0,Math.max(0,a)*.5+.12,0,1,1,1));
+  const el=mul(sh,mtx(0,-.6,0,pose.straightArm===s?0:Math.max(0,a)*.5+.12,0,1,1,1));
   bake(b,GCYL,mul(el,mtx(0,-.5,0,0,0,.11,.5,.11)),sk);
  }
  bake(b,GSPHERE,mul(R,mtx(0,1.98,0,0,0,.19,.21,.19)),sk);       // head
@@ -1648,7 +1648,7 @@ function poseOf(p,dt,face){const g=p.gfx||(p.gfx={ph:rand(0,6.28),spd:0,ang:idle
  if(st===0){pose.armL=pose.armR=-2.5;pose.lean=-.05}          // arms up
  else if(st===1){pose.armR=-3;pose.armL=.3;pose.lean=-.02}     // point to the sky
  else{pose.armL=pose.armR=-1.7;pose.lean=-.22}}                 // spike
- if(p.truck>0&&!(p.down>0)){const tu=1-p.truck/.55;pose.lean=.25+.6*Math.min(1,tu*3);pose.armL=pose.armR=-.6;pose.legL=-.9;pose.legR=.5}
+ if(p.truck>0&&!(p.down>0)){const tu=1-p.truck/.55;const k=Math.min(1,tu*4);pose.lean=.3+.75*k;pose.armL=-1.05;pose.armR=-1.2;pose.legL=-1.05*k-.3;pose.legR=.2+.55*k}
  if(p.tk&&p.tk.t>0&&!(p.down>0)){if(p.tk.k==="dive"){pose.lean=1;pose.legL=-1.1;pose.legR=.4;pose.armL=pose.armR=-2.2}else if(p.tk.k==="wrap"||p.tk.k==="auto"){pose.lean=.45;pose.armL=pose.armR=-1.2}else{pose.lean=.25;pose.armL=pose.armR=-.6}}
  if(G.state==="presnap"){if(p.role==="ol"){if(p.stanceV===undefined)p.stanceV=rand(-.05,.05);   // offensive lineman: three-point stance, one hand down, the other on the knee
    pose.lean=.85+p.stanceV;pose.legL=-.85;pose.legR=.6;pose.armL=-1.2;pose.armR=-1.5}
@@ -1874,7 +1874,7 @@ function movePose(p,pose){
  if(p.moveT>0&&p.move==="bull"){pose.lean=.55;pose.armL=pose.armR=-1.1;pose.legL=-.5;pose.legR=.45}
  if(p.dive>0){pose.lift=.3;pose.fall=.9;pose.armL=pose.armR=-2.5}
  if(p.jump>0){const u=1-p.jump/.6;pose.lift=.45*Math.sin(Math.PI*Math.min(1,u));pose.armL=pose.armR=-2.3}
- if(p.stiffT>0){const u=1-p.stiffT/.45;pose.armR=-.4-1.55*Math.min(1,u*2.5);pose.armL=-.7;pose.lean=.1}
+ if(p.stiffT>0){const u=1-p.stiffT/.45;const r=Math.max(0,Math.min(1,u*4,(1-u)*4));const a=-.35-1.25*r;const s=p.stiffSide||1;pose.straightArm=s;if(s>0){pose.armR=a;pose.armL=-.7}else{pose.armL=a;pose.armR=-.7}pose.lean=.12}
  if(p.hurdleT>0){const s=Math.sin(Math.PI*Math.min(1,1-p.hurdleT/.7));pose.lift=.75*s;pose.legL=-1.3*s-.2;pose.legR=.9*s;pose.armL=pose.armR=-1.7;pose.lean=.25}
  if(p.spinT>0){pose.armL=-.9;pose.armR=.9;pose.lean=.05}
  if(p.blk>0){pose.armL=pose.armR=-1.25;pose.lean=.35;pose.legL=-.35;pose.legR=.35}
