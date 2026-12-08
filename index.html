@@ -88,13 +88,14 @@ footer{text-align:center;color:#7890a9;font-size:11px;padding:18px}
 .spinBtn,.hurdleBtn{position:absolute;right:12px;width:66px;height:66px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff;color:#fff;font-size:10px;line-height:1.1;font-weight:900;box-shadow:0 6px 16px #000a;z-index:2;touch-action:manipulation}.spinBtn{bottom:108px;background:#3aa0ff}.hurdleBtn{bottom:182px;background:#8a5cff}.spinBtn.cool,.hurdleBtn.cool{opacity:.5}
 </style></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.22</div></div><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.23</div></div><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">GRIDIRON FOOTBALL</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
 <details><summary>HIT STICK BUILD 1.20</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details open><summary>HIT STICK BUILD 1.22</summary><ul class="small"><li>Crowd: the voices are built from vowel-like tones now instead of hiss. Cheers rise and turnovers get a groan</li><li>Commentator: one steady voice for the whole game, a little faster and higher on big plays, with new lines</li><li>Voice style: a new setting cycles through the voices on your device and remembers the one you pick</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.23</summary><ul class="small"><li>Commentator starts by itself on the first tap and recovers on its own if the voice stalls. No more switching it off and on</li><li>The commentator reads only the important moments: scores, turnovers, sacks, first downs, big gains, penalties, the two-minute warning and the end of each half</li><li>Calmer, more professional delivery with short lines</li></ul></details>
+<details><summary>HIT STICK BUILD 1.22</summary><ul class="small"><li>Crowd: the voices are built from vowel-like tones now instead of hiss. Cheers rise and turnovers get a groan</li><li>Commentator: one steady voice for the whole game, a little faster and higher on big plays, with new lines</li><li>Voice style: a new setting cycles through the voices on your device and remembers the one you pick</li></ul></details>
 <details><summary>HIT STICK BUILD 1.21</summary><ul class="small"><li>The game clock runs a little faster</li><li>The play clock runs faster than the game clock, so the snap comes sooner</li><li>The top difficulty is now All-Madden (was Hall of Fame)</li></ul></details>
 <details><summary>HIT STICK BUILD 1.20</summary><ul class="small"><li>Offensive linemen get a three-point stance and defensive linemen a low two-hand crouch before the snap</li><li>Tackled players fall to the turf and stay down before getting up. The fall was frozen at the whistle before</li><li>Tackles share momentum: the carrier slides on the turf after a made tackle, a hit drives him back, and the tackler slows down</li><li>Kickoffs: the returner runs to where the ball will come down while it is in the air, blockers set up in front of him, and he catches it there</li></ul></details>
 <details><summary>HIT STICK BUILD 1.18</summary><ul class="small"><li>Running backs have their own stance before the snap: knees bent, hands near the knees, ready to go</li></ul></details>
@@ -379,7 +380,7 @@ $("homeBtn").onclick=()=>show("home");
 function leaveTitle(e){const t=$("title");if(!t||!t.classList.contains("active"))return;if(e&&e.type==="keydown"&&(e.repeat||e.key==="Tab"))return;MUSIC_ARMED=true;ensureAudio();if(!tutDone())show("tutorial");else show("home")}
 document.addEventListener("keydown",leaveTitle);$("title").addEventListener("pointerdown",leaveTitle);
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.22";
+const BUILD_ID="1.23";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -751,7 +752,7 @@ function resolvePass(){const L=G.live,r=pass.target,P=pass,spot={x:P.tx,y:P.ty},
 function interception(d,at){const team=d.team;recStat(other(team),"pa");recStat(other(team),"to");if(G.live&&G.live.passer)pStat(G.live.passer,"int");pStat(d,"ints");let spot=spotOf(team,at.y);G.running=false;
  if(spot<=0)spot=20;dead(`INTERCEPTED! ${tName(team)} ${pname(d)} picks it off.`,()=>newSeries(team,spot))}
 // ---------- end of a play ----------
-function dead(msg,next,delay=1.6){G.state="dead";G.wait=delay;autoReplay(msg);G.next=next;pass=null;moveTarget=null;held.clear();log(msg);speak(msg,false);ui()}
+function dead(msg,next,delay=1.6){G.state="dead";G.wait=delay;autoReplay(msg);G.next=next;pass=null;moveTarget=null;held.clear();log(msg);ui()}
 // penalties: flagged during the play, called when the play ends. A penalty is not a down: the same down is played again.
 function penaltyContact(a,b,L){
  // pass interference: a defender bumps the target while the ball is in the air
@@ -845,9 +846,9 @@ function tick(dt){if(!G||G.state==="over"||PAUSED)return;if(REP.on){replayTick(d
   else if(G.playClock<=0){const back=Math.min(5,G.spot-1);G.spot-=back;G.running=false;dead("DELAY OF GAME. 5-yard penalty.",setup)}}}
 function nextQuarter(){
  if(G.quarter>=4){G.state="over";G.running=false;players=[];const diff=G.score.home-G.score.cpu;log(`FINAL — ${tName("home")} ${G.score.home}, ${tName("cpu")} ${G.score.cpu}. ${diff>0?"YOU WIN!":diff<0?"CPU wins.":(G.franchise&&franchise&&franchise.week>17?"Tied. Overtime decides it.":"It's a tie.")}`);
-  commentary("🎙️ And that's the final. "+scoreLine());if(G.franchise&&!G.recorded){G.recorded=true;finishWeek({me:G.score.home,opp:G.score.cpu})}ui();showPostgame();return}
+  commentary("🎙️ That's the final. "+scoreLine(),true);if(G.franchise&&!G.recorded){G.recorded=true;finishWeek({me:G.score.home,opp:G.score.cpu})}ui();showPostgame();return}
  G.quarter++;G.secs=settings.minutes*60;G.running=false;G.playClock=25;
- if(G.quarter===3){G.to={home:3,cpu:3};setKickoff(other(G.firstKicker));log("Second half. Kickoff.");commentary("🎙️ That's the end of the first half. "+scoreLine());showHalftime()}else{log("Q"+G.quarter+" begins.");commentary("🎙️ "+(G.quarter===2?"End of the first quarter. ":"End of the third quarter. ")+scoreLine())}ui()}
+ if(G.quarter===3){G.to={home:3,cpu:3};setKickoff(other(G.firstKicker));log("Second half. Kickoff.");commentary("🎙️ That's the end of the first half. "+scoreLine(),true);showHalftime()}else{log("Q"+G.quarter+" begins.");commentary("🎙️ "+(G.quarter===2?"End of the first quarter. ":"End of the third quarter. ")+scoreLine())}ui()}
 // ---------- UI ----------
 function ui(){if(!G)return;const pre=G.state==="presnap",live=G.state==="live",mine=G.poss==="home",L=G.live;
  const vis=(id,v)=>$(id).style.display=v?"":"none";
@@ -1299,11 +1300,11 @@ function recPlayStat(o,d,how,gain){const L=G.live;if(how==="sack"){recStat(d,"sk
 
 // ---------- commentary: the play-by-play panel keeps the last three lines ----------
 const FEED=[];
-function commentary(s){if(!s)return;FEED.push(String(s));if(FEED.length>3)FEED.shift();const el=$("gameLog");if(el)el.textContent=FEED.join("\n");if(String(s).startsWith("🎙️"))speak(String(s),true)}
+function commentary(s,imp){if(!s)return;FEED.push(String(s));if(FEED.length>3)FEED.shift();const el=$("gameLog");if(el)el.textContent=FEED.join("\n");if(imp&&String(s).startsWith("🎙️"))speak(String(s),true)}
 
 // ---------- crowd sound (synthesized, no files). Starts after the first tap. ----------
 let AC=null,NOISE=null;
-function ensureAudio(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C()}if(AC.state==="suspended")AC.resume().then(()=>startCrowdBed()).catch(()=>{});else startCrowdBed()}catch(e){AC=null}}
+function ensureAudio(){warmSpeech();try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C()}if(AC.state==="suspended")AC.resume().then(()=>startCrowdBed()).catch(()=>{});else startCrowdBed()}catch(e){AC=null}}
 function noiseBuf(){if(NOISE)return NOISE;const n=Math.floor(AC.sampleRate*2.5),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return NOISE=b}
 // a crowd reaction: a chorus of voices rising (cheer) or falling (ooh) over a swell of breath. level 0..1, secs the length
 function crowdRoar(level=1,secs=2.6,contour="cheer"){if(!AC||AC.state!=="running")return;const t=AC.currentTime,dest=CROWD_BED?CROWD_BED.in:AC.destination;
@@ -1378,23 +1379,33 @@ function setCrowdLevel(v){if(!CROWD_BED||!AC)return;try{const t=AC.currentTime,o
 function duckCrowd(on){if(!CROWD_BED||!AC)return;try{CROWD_BED.duck.gain.setTargetAtTime(!settings.sound?0:on?.35:1,AC.currentTime,.12)}catch(e){}}
 
 // ---------- commentator voice: the device's built-in speech voice, read from a queue so lines never overlap ----------
-const VOICE={pick:null,q:[],busy:false,tok:0,timer:null};
+const VOICE={pick:null,q:[],busy:false,tok:0,timer:null,watch:null,warm:false};
 function pickVoice(){if(VOICE.pick||!("speechSynthesis" in window))return VOICE.pick;const vs=speechSynthesis.getVoices();if(!vs.length)return null;const pinned=VOICE_CHOICE&&vs.find(v=>v.name===VOICE_CHOICE);if(pinned){VOICE.pick=pinned;return pinned}
  VOICE.pick=vs.find(v=>/^en[-_]US/i.test(v.lang)&&/natural|neural|premium|enhanced/i.test(v.name))||vs.find(v=>/^en[-_]US/i.test(v.lang)&&/daniel|alex|david|guy|google us english|male/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang))||vs[0];return VOICE.pick}
 function cancelSpeech(){try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}VOICE.q=[];VOICE.busy=false;VOICE.tok++;clearTimeout(VOICE.timer);duckCrowd(false)}
 // play results read like a broadcast: "TACKLED by Monroe. Gain of 5." becomes "Monroe brings him down. Gain of 5 yards."
 function narrate(t){return String(t).replace(/TACKLED by (.+?)\./,"$1 brings him down.").replace(/Gain of (\d+)\./,"Gain of $1 yards.").replace(/Loss of (\d+)\./,"Loss of $1 yards.").replace(/No gain\./,"No gain.").replace(/INCOMPLETE\./,"Incomplete pass.").replace(/SACKED!/,"Sacked!").replace(/OUT OF BOUNDS\./,"Out of bounds.").replace(/FIRST DOWN!/,"First down!").replace(/TOUCHDOWN/,"Touchdown").replace(/TURNOVER ON DOWNS\./,"Turnover on downs.")}
 // commentator lines (🎙️) are priority: they can push out queued play results. The queue holds four lines at most.
-function speak(text,isCommentary){if(!settings.voice||!("speechSynthesis" in window)||!text)return;if(!isCommentary&&VOICE.q.length+(VOICE.busy?1:0)>=2)return;
- const clean=String(isCommentary?text:narrate(text)).replace(/🎙️|[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/\s+/g," ").trim();if(!clean)return;
- if(VOICE.q.length>=4){const i=VOICE.q.findIndex(x=>!x.prio);if(i<0&&!isCommentary)return;VOICE.q.splice(i>=0?i:0,1)}
- VOICE.q.push({t:clean,prio:!!isCommentary});nextLine()}
-// lines about big plays get a faster, higher delivery; everything else stays on the same steady pace
-const HOT_RE=/touchdown|intercept|picked off|fumble|big gain|what a|he's in|killer|changes everything|flips a drive|huge stop/i;
-function nextLine(){if(VOICE.busy||!VOICE.q.length)return;const it=VOICE.q.shift();VOICE.busy=true;const tok=++VOICE.tok;
- try{const u=new SpeechSynthesisUtterance(it.t);const v=pickVoice();if(v)u.voice=v;const hot=HOT_RE.test(it.t);u.lang="en-US";u.rate=hot?1.02:.96;u.pitch=hot?1.07:.97;u.volume=1;
-  const done=()=>{if(tok!==VOICE.tok||!VOICE.busy)return;clearTimeout(VOICE.timer);VOICE.busy=false;if(VOICE.q.length)nextLine();else duckCrowd(false)};
-  u.onend=done;u.onerror=done;VOICE.timer=setTimeout(done,it.t.length*95+1500);duckCrowd(true);speechSynthesis.speak(u)}catch(e){VOICE.busy=false}}
+// the first tap unlocks the speech engine and loads the voice list. It says nothing.
+function warmSpeech(){if(VOICE.warm||!("speechSynthesis" in window))return;VOICE.warm=true;try{speechSynthesis.getVoices();const u=new SpeechSynthesisUtterance("ready");u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+try{if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=()=>{VOICE.pick=null}}catch(e){}
+// the big moments get a slightly quicker, brighter delivery. Everything else is the same measured pace.
+const BIG_RE=/touchdown|intercept|picked off|fumble|big gain|he's in|huge stop/i;
+function speak(text,isCommentary){if(!settings.voice||!("speechSynthesis" in window)||!text)return;
+ const clean=String(text).replace(/🎙️|[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/\s+/g," ").trim();if(!clean)return;
+ if(VOICE.q.length>=3)VOICE.q.shift();   // a long backlog is stale: keep the newest lines
+ VOICE.q.push({t:clean,tries:0});nextLine()}
+function nextLine(){if(VOICE.busy||!VOICE.q.length||!settings.voice)return;const it=VOICE.q.shift();VOICE.busy=true;const tok=++VOICE.tok;let started=false,over=false;
+ // a line ends once: on its end event, on an error, or by the fallback timer (which also clears a stalled engine)
+ const finish=stalled=>{if(over||tok!==VOICE.tok)return;over=true;clearTimeout(VOICE.timer);clearTimeout(VOICE.watch);VOICE.busy=false;if(stalled){try{speechSynthesis.cancel()}catch(e){}}if(VOICE.q.length)nextLine();else duckCrowd(false)};
+ try{if(speechSynthesis.paused)speechSynthesis.resume();
+  const u=new SpeechSynthesisUtterance(it.t);const v=pickVoice();if(v)u.voice=v;u.lang="en-US";
+  const big=BIG_RE.test(it.t);u.rate=big?.98:.93;u.pitch=big?1.02:.97;u.volume=1;
+  u.onstart=()=>{started=true};u.onend=()=>finish(false);u.onerror=()=>finish(true);
+  // a line that never starts means the engine is stuck: clear it and say the line once more
+  VOICE.watch=setTimeout(()=>{if(started||over||tok!==VOICE.tok)return;over=true;try{speechSynthesis.cancel()}catch(e){}VOICE.busy=false;if(it.tries<1)VOICE.q.unshift({t:it.t,tries:it.tries+1});nextLine()},1800);
+  VOICE.timer=setTimeout(()=>finish(true),it.t.length*95+2000);
+  duckCrowd(true);speechSynthesis.speak(u)}catch(e){VOICE.busy=false}}
 
 // ---------- commentary: a snap call, a result, color, and the score and clock ----------
 const COMM={opened:false,twoMin:{}};
@@ -1405,22 +1416,22 @@ function downText(){const d=G.down||1,dn=["First","Second","Third","Fourth"][Mat
 function scoreLine(){return nick(G.home)+" "+G.score.home+", "+nick(G.cpu)+" "+G.score.cpu+"."}
 function fillLine(s){return String(s).replace(/\{team\}/g,nick(G[G.poss])).replace(/\{who\}/g,G.lastPlayer?pname(G.lastPlayer):"the ball carrier")}
 function snapCalls(){if(!G||!G.live)return;
- if(!COMM.opened&&G.quarter===1){COMM.opened=true;commentary("🎙️ Good afternoon, and welcome to HIT STICK football. The "+G.home.name+" take on the "+G.cpu.name+".")}
- if((G.quarter===2||G.quarter===4)&&G.secs<=120&&!COMM.twoMin[G.quarter]){COMM.twoMin[G.quarter]=true;commentary("🎙️ Two-minute warning. "+scoreLine())}
+ if(!COMM.opened&&G.quarter===1){COMM.opened=true;commentary("🎙️ Good afternoon, and welcome to HIT STICK football. The "+G.home.name+" take on the "+G.cpu.name+".",true)}
+ if((G.quarter===2||G.quarter===4)&&G.secs<=120&&!COMM.twoMin[G.quarter]){COMM.twoMin[G.quarter]=true;commentary("🎙️ Two-minute warning. "+scoreLine(),true)}
  const pass=isPass(G.live.play);
  const call=downText()+" at "+fieldText(G.spot)+".";
  const talk=pass?pick(["He drops back to pass.","Here's the snap, and he's looking downfield.","The quarterback sets up in the pocket.","Dropping back, and he's got time... for now."]):pick(["Handoff, and they're moving.","The back takes the handoff and looks for a lane.","They're going to the ground game here."]);
  commentary("🎙️ "+call+(Math.random()<.5?" "+talk:""))}
-const RESULT={td:["Touchdown, {team}! {who} crosses the goal line! Oh, what a play!","He's in! Touchdown, {team}! Look at that finish!"],
- int:["Intercepted! That's a killer turnover, and the defense jumps all over it.","Picked off! That changes everything for this drive."],
- fum:["Fumble! It's loose, and everybody's diving on it!"],
- sack:["Sacked! The pass rush got there, and he's going down.","Oof, sacked. The pocket just collapsed."],
- onDowns:["Turnover on downs! What a stop by the defense.","They came up short on fourth down. Huge stop!"],
- first:["First down! The chains move, and the drive stays alive.","That's a first down. They keep the ball."],
- big:["Big gain! {who} is through the hole and into open field!","What a run! That's the kind of play that flips a drive."],
+const RESULT={td:["Touchdown, {team}. {who} crosses the goal line.","{team} scores. Touchdown."],
+ int:["Intercepted. The defense takes the football away.","Picked off. That's a turnover."],
+ fum:["Fumble. The ball is loose."],
+ sack:["Sacked. The pass rush gets there.","Sacked for a loss."],
+ onDowns:["Turnover on downs. The defense holds the line."],
+ first:["First down.","That's a first down for {team}."],
+ big:["Big gain by {who}.","A big run by {who}."],
  short:["Short gain. They'll need more on the next down."],
- inc:["Incomplete. Nobody could come down with it.","That one falls incomplete. No catch."],
- pen:["Flag on the play. Let's see what the officials decide."]};
+ inc:["Incomplete."],
+ pen:["Flag on the play. The officials are reviewing it."]};
 const COLOR=["This crowd is loud today.","Good effort from the defense on that snap.","The offensive line needs to hold up here.","That's good hustle to get to the ball.","You can feel the tension in this building.","The fans in this stadium are on every snap.","Both coaches are watching this one closely.","The defense is staying disciplined.","Nice work by the offensive line to buy that time.","Every yard is a battle out there.","The quarterback is reading the coverage well.","The special teams unit has been solid today.","And the crowd is on its feet for this one.","Coach is up on the sideline, arms folded, watching every snap.","Both defensive lines are getting a push at the point of attack.","Protection is holding up, and that gives the quarterback time to work."];
 function onPlayEnd(msg){if(!G)return;
  const gm=msg.match(/Gain of (\d+)\./),gain=gm?+gm[1]:0;
@@ -1431,8 +1442,8 @@ function onPlayEnd(msg){if(!G)return;
  // the commentator speaks after the result is read, so the order is result, then reaction
  setTimeout(()=>{
   let key=td?"td":onDowns?"onDowns":int?"int":fum?"fum":sack?"sack":first?"first":gain>=15?"big":inc?"inc":pen?"pen":gain>0&&gain<=2?"short":null;
-  if(key&&VOICE.q.length<2)commentary("🎙️ "+fillLine(pick(RESULT[key])));else if(key)commentary("🎙️ "+fillLine(pick(RESULT[key])));
-  if(td)commentary("🎙️ "+scoreLine());
+  if(key)commentary("🎙️ "+fillLine(pick(RESULT[key])),!["short","inc"].includes(key));
+  if(td)commentary("🎙️ "+scoreLine(),true);
   const close=G.quarter>=4&&Math.abs(G.score.home-G.score.cpu)<=8;
   if(!key&&Math.random()<.4){let c=COLOR;if(close)c=["This game is close, and every snap counts now.",...COLOR];if(G.spot>=80)c=["They're knocking on the door now.",...COLOR];commentary("🎙️ "+pick(c))}
   if(G.down===4&&!td&&!onDowns&&Math.random()<.5)commentary("🎙️ Fourth down, and the coaches have a big decision to make.");
