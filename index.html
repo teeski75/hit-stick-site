@@ -88,12 +88,13 @@ footer{text-align:center;color:#7890a9;font-size:11px;padding:18px}
 .spinBtn,.hurdleBtn{position:absolute;right:12px;width:66px;height:66px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff;color:#fff;font-size:10px;line-height:1.1;font-weight:900;box-shadow:0 6px 16px #000a;z-index:2;touch-action:manipulation}.spinBtn{bottom:108px;background:#3aa0ff}.hurdleBtn{bottom:182px;background:#8a5cff}.spinBtn.cool,.hurdleBtn.cool{opacity:.5}
 </style></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.19</div></div><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.20</div></div><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">GRIDIRON FOOTBALL</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 1.19</summary><ul class="small"><li>Offensive linemen get a three-point stance and defensive linemen a low two-hand crouch before the snap</li><li>Tackled players fall to the turf and stay down before getting up. The fall was frozen at the whistle before</li><li>Tackles share momentum: the carrier slides on the turf after a made tackle, a hit drives him back, and the tackler slows down</li><li>Kickoffs: the returner runs to where the ball will come down while it is in the air, blockers set up in front of him, and he catches it there</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.20</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
+<details><summary>HIT STICK BUILD 1.19</summary><ul class="small"><li>Offensive linemen get a three-point stance and defensive linemen a low two-hand crouch before the snap</li><li>Tackled players fall to the turf and stay down before getting up. The fall was frozen at the whistle before</li><li>Tackles share momentum: the carrier slides on the turf after a made tackle, a hit drives him back, and the tackler slows down</li><li>Kickoffs: the returner runs to where the ball will come down while it is in the air, blockers set up in front of him, and he catches it there</li></ul></details>
 <details><summary>HIT STICK BUILD 1.18</summary><ul class="small"><li>Running backs have their own stance before the snap: knees bent, hands near the knees, ready to go</li></ul></details>
 <details><summary>HIT STICK BUILD 1.17</summary><ul class="small"><li>Players face the right way when standing still: the offense faces downfield and the defense faces the offense. Before, many were sideways</li><li>The QB has his own stance under center, with his hands out to take the snap</li></ul></details>
 <details><summary>HIT STICK BUILD 1.16</summary><ul class="small"><li>Players who have already played (any game started, or a franchise save) no longer get the tutorial prompt</li><li>Pass rush: blockers hold rushers for less time, and the CPU quarterback holds the ball longer when no receiver is open, so sacks happen more often. In CPU testing sacks are still below a realistic rate, so this is not finished</li></ul></details>
@@ -372,7 +373,7 @@ $("homeBtn").onclick=()=>show("home");
 function leaveTitle(e){const t=$("title");if(!t||!t.classList.contains("active"))return;if(e&&e.type==="keydown"&&(e.repeat||e.key==="Tab"))return;MUSIC_ARMED=true;ensureAudio();if(!tutDone())show("tutorial");else show("home")}
 document.addEventListener("keydown",leaveTitle);$("title").addEventListener("pointerdown",leaveTitle);
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.19";
+const BUILD_ID="1.20";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -799,9 +800,25 @@ const fgDistance=()=>100-G.spot+17;
 function fieldGoal(){if(!G||G.state!=="presnap"||fgDistance()>62)return;if(G.poss==="home"){startKick("fg");return}const o=G.poss,len=Math.round(fgDistance()),spot=G.spot;let chance=len<40?.94:len<50?.82:.62;if(o==="home"&&settings.difficulty===2)chance-=.05;G.running=false;
  if(Math.random()<chance){G.score[o]+=3;dead(`${len}-yard FIELD GOAL GOOD for ${tName(o)}!`,()=>setKickoff(o),2)}
  else dead(`${len}-yard field goal NO GOOD.`,()=>newSeries(other(o),Math.max(20,100-spot+7)),2)}
-function punt(){if(!G||G.state!=="presnap"||fgDistance()<=62)return;const o=G.poss,land=100-(G.spot+rand(36,50));G.running=false;
- if(land<=0)dead("PUNT sails into the end zone. Touchback.",()=>newSeries(other(o),20));else dead(`${tName(o)} punts it away.`,()=>startReturn(other(o),land,"PUNT RETURN"),1.2)}
-// ---------- tackle / juke / switch / timeout ----------
+function punt(){if(!G||G.state!=="presnap"||fgDistance()<=62)return;const o=G.poss,recv=other(o),dir=dirOf(o),LOS=yOf(o,G.spot);
+ const land=clamp(Math.round(100-(G.spot+rand(36,50))),-9,99),ey=yOf(recv,land),lat=rand(-4,4),ex=clamp(MID+lat,1,W-1);
+ G.running=false;G.live=null;pass=null;moveTarget=null;players=[];
+ puntLineup(o,LOS,ex,ey);
+ G.state="koflight";G.t=0;
+ G.ko={punt:true,kicker:o,msg:"PUNT.",sx:MID,sy:LOS-dir*13,snapY:LOS,snapT:.55,w:1.2,dur:3,peak:6,ex,ey,lat,tbSpot:20};
+ ball={x:MID,y:LOS,carrier:null,z:0};
+ log(tName(o)+" punts it away.");ui()}
+// the punt team lines up with the punter deep; the return team rushes, with the returner deep under the ball
+function puntLineup(o,LOS,ex,ey){const rec=other(o),dir=dirOf(o),dirR=dirOf(rec);
+ for(const dx of [-4,-2,0,2,4])add(o,"ol",MID+dx,LOS,"OL");
+ add(o,"k",MID,LOS-dir*13,"P");
+ for(const x of [2,8,14,40,46,52])add(o,"cover",x,LOS,"PC");
+ for(const dx of [-6,-3,0,3,6])add(rec,"dl",MID+dx,LOS+dir*1.2,"DL");
+ const xR=clamp(MID+(ex-MID)*.5,2,W-2),yR=clamp(ey-dirR*4,2,118);
+ add(rec,"ret",xR,yR,"RET");
+ for(let i=0;i<4;i++)add(rec,"block",xR+(i-1.5)*4,yR+dirR*3,"B"+(i+1));
+ const hm=players.find(p=>p.team==="home"&&p.role===(rec==="home"?"ret":"k"));user=hm||players.find(p=>p.team==="home")}
+
 function switchDefender(){if(!G||!user||G.poss==="home")return;const list=players.filter(p=>p.team==="home"&&p!==user&&p.block<=0).sort((a,b)=>dist(a,ball)-dist(b,ball));if(!list.length)return;
  if(G.state==="presnap"){const all=players.filter(p=>p.team==="home");user=all[(all.indexOf(user)+1)%all.length]}else user=list[0];moveTarget=null}
 function timeout(){if(!G||!["presnap","dead"].includes(G.state)){log("Call timeout between plays.");return}if(G.to.home<=0){log("No timeouts remaining!");return}if(!G.running){log("The clock is already stopped.");return}G.to.home--;G.running=false;G.playClock=25;if(G.poss==="cpu")G.cpuWait=rand(15,19);log("TIMEOUT! Clock stopped.");ui()}
@@ -840,7 +857,7 @@ function ui(){if(!G)return;const pre=G.state==="presnap",live=G.state==="live",m
 let hud="";
 function drawHud(){if(!G)return;const o=G.poss,toGo=Math.max(1,G.lineToGain-G.spot),s=Math.ceil(G.secs);
  const yard=G.spot===50?"50":G.spot<50?"own "+G.spot:"opp "+(100-G.spot);
- const down=G.state==="kickmeter"||G.state==="kickfly"||G.state==="koflight"||G.state==="kick"||(G.live&&G.live.type==="return")?"KICK":G.state==="xp"?"PAT":G.state==="over"?"FINAL":`${["1st","2nd","3rd","4th"][Math.min(3,G.down-1)]} & ${G.lineToGain>=100?"Goal":toGo} • ${tName(o)} ball, ${yard}`;
+ const down=G.state==="kickmeter"||G.state==="kickfly"||G.state==="koflight"||G.state==="kick"||(G.live&&G.live.type==="return")?(G.ko&&G.ko.punt?"PUNT":"KICK"):G.state==="xp"?"PAT":G.state==="over"?"FINAL":`${["1st","2nd","3rd","4th"][Math.min(3,G.down-1)]} & ${G.lineToGain>=100?"Goal":toGo} • ${tName(o)} ball, ${yard}`;
  const pc=G.state==="presnap"?":"+String(Math.max(0,Math.ceil(G.playClock))).padStart(2,"0"):"—";
  const key=[G.score.home,G.score.cpu,G.quarter,s,down,pc,G.to.home,o,G.state].join("|");if(key===hud)return;hud=key;
  $("homePts").textContent=G.score.home;$("cpuPts").textContent=G.score.cpu;$("clockLabel").textContent=`Q${G.quarter} ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
@@ -937,27 +954,30 @@ function cpuKickoff(){const kd=rand(58,72),lat=rand(-7,7)*G.wx.kick,tee=yOf("cpu
  koLaunch({msg:"CPU kicks it deep.",sx:MID,sy:tee,ex:clamp(MID+lat,1,W-1),ey:tee+dirOf("cpu")*kd,kd,lat,kicker:"cpu"})}
 // KICKOFF: while the ball is in the air the returner runs to the spot it will come down, his blockers set up in front
 // of him and the kick team runs downfield. He catches it where it lands, and the return starts with the team already moving.
-function koRunTick(dt,r){const recv=other(r.kicker),dirR=dirOf(recv),ret=players.find(p=>p.role==="ret"&&p.team===recv);
+function koRunTick(dt,r){const recv=other(r.kicker),dirR=dirOf(recv),ret=players.find(p=>p.role==="ret"&&p.team===recv),pre=!!r.punt&&G.t<r.w;
  players.forEach(p=>{p.block=Math.max(0,p.block-dt);p.free=Math.max(0,p.free-dt)});frameStart(dt);
  if(ret){const driven=ret===user&&driveUser(dt);if(!driven)move(ret,r.ex,r.ey,dt,1)}
  let bi=0;players.filter(p=>p.team===recv&&p.role==="block").forEach(b=>{const i=bi++;if(ret)move(b,ret.x+(i-4.5)*2.4,ret.y+dirR*(3+(i%3)*1.5),dt,.95)});
- let ci=0;players.filter(p=>p.team===r.kicker&&(p.role==="cover"||p.role==="k")).forEach(c=>{const i=ci++;move(c,clamp(r.ex+(i-5)*2.8,1,W-1),r.ey,dt,c.role==="k"?.7:1)})}
-function koFlyTick(dt){const r=G.ko;if(!r)return;G.t+=dt;const w=.6;
- if(!r.landed){const q=Math.min(1,Math.max(0,G.t-w)/1.4);
-  ball.x=r.sx+(r.ex-r.sx)*q;ball.y=r.sy+(r.ey-r.sy)*q;ball.z=G.t<w?0:Math.sin(q*Math.PI)*2.4;
+ if(pre){const pt=players.find(p=>p.role==="k"&&p.team===r.kicker);if(pt)players.filter(p=>p.team===recv&&p.role==="dl").forEach(d=>move(d,pt.x,pt.y,dt,.9))}
+ else{let ci=0;players.filter(p=>p.team===r.kicker&&(p.role==="cover"||(p.role==="k"&&!r.punt))).forEach(c=>{const i=ci++;move(c,clamp(r.ex+(i-5)*2.8,1,W-1),r.ey,dt,c.role==="k"?.7:1)})}
+ if(r.punt)collide()}
+function koFlyTick(dt){const r=G.ko;if(!r)return;G.t+=dt;const w=r.w||.6,dur=r.dur||1.4;
+ if(!r.landed){
+  if(r.punt&&G.t<r.snapT){const k=G.t/r.snapT;ball.x=MID;ball.y=r.snapY+(r.sy-r.snapY)*k;ball.z=0}   // the snap comes back to the punter
+  else if(G.t<w){ball.x=r.sx;ball.y=r.sy;ball.z=0}
+  else{const q=Math.min(1,(G.t-w)/dur);ball.x=r.sx+(r.ex-r.sx)*q;ball.y=r.sy+(r.ey-r.sy)*q;ball.z=Math.sin(q*Math.PI)*(r.peak||2.4)}
   koRunTick(dt,r);
-  if(q>=1){ball.z=0;r.landed=true;r.landT=0;if(Math.abs(r.lat)>24||(other(r.kicker)==="home"?r.ey>=110:r.ey<=10)){finishKo();return}}
+  if(G.t>=w+dur){ball.z=0;ball.x=r.ex;ball.y=r.ey;r.landed=true;r.landT=0;if(Math.abs(r.lat)>24||(other(r.kicker)==="home"?r.ey>=110:r.ey<=10)){finishKo();return}}
   return}
  r.landT+=dt;koRunTick(dt,r);
  const recv=other(r.kicker),ret=players.find(p=>p.role==="ret"&&p.team===recv);
  if(!ret){finishKo();return}
- if(dist(ret,ball)<2.2||r.landT>7){if(dist(ret,ball)>=2.2){ret.x=ball.x;ret.y=ball.y}   // a returner who never reaches it still makes the catch
-  beginKoReturn(r,ret)}}
+ if(dist(ret,ball)<2.2||r.landT>7){if(dist(ret,ball)>=2.2){ret.x=ball.x;ret.y=ball.y}beginKoReturn(r,ret)}}
 // out of bounds and touchbacks stop the play as before
 function finishKo(){const r=G.ko,recv=other(r.kicker);G.ko=null;
  if(Math.abs(r.lat)>24){dead("Kick goes out of bounds. "+tName(recv)+" takes over at the 40.",()=>newSeries(recv,40),2.2);return}
  const inEZ=recv==="home"?r.ey>=110:r.ey<=10;
- if(inEZ){dead(r.msg+" Touchback. "+tName(recv)+" takes over at the 25.",()=>newSeries(recv,25),2.2);return}
+ if(inEZ){dead(r.msg+" Touchback. "+tName(recv)+" takes over at "+(r.tbSpot||25)+".",()=>newSeries(recv,r.tbSpot||25),2.2);return}
  startReturn(recv,clamp(Math.round(spotOf(recv,r.ey)),1,99),"KICKOFF")}
 // the catch: the return starts with the players already on the field
 function beginKoReturn(r,ret){const recv=other(r.kicker),spot=clamp(Math.round(spotOf(recv,ret.y)),1,99);G.ko=null;
@@ -1572,6 +1592,12 @@ const teamCol=t=>({jer:G[t].color,hel:G[t].color,trim:G[t].trim});
 // walk/run cycle from the player's speed; kickers swing the leg while the ball is in the air
 // the way a player faces when he is not moving: offense toward its attack direction, defense toward the offense
 function idleAng(p){if(!G)return 0;const d=p.team===G.poss?dirOf(G.poss):-dirOf(G.poss);return d>0?0:Math.PI}
+// the punter: catches the snap with his hands out, drops the ball and steps into it, then the kicking leg swings through
+function puntPose(pose,u){
+ if(u<0){pose.lean=.25;pose.armL=-.9;pose.armR=-.9;pose.legL=-.25;pose.legR=.2}
+ else if(u<.4){const k=u/.4;pose.lean=.25+.08*k;pose.armL=-1.1;pose.armR=.3+.3*k;pose.legL=-.35;pose.legR=.2+.45*k}
+ else if(u<.72){const k=(u-.4)/.32;pose.lean=.33-.12*k;pose.armL=-1.4;pose.armR=.6-1.9*k;pose.legL=-.4;pose.legR=.65-2.1*k}
+ else{pose.lean=.2;pose.armL=-1.2;pose.armR=-1.3;pose.legL=-.4;pose.legR=-1.45}}
 function poseOf(p,dt,face){const g=p.gfx||(p.gfx={ph:rand(0,6.28),spd:0,ang:idleAng(p)});
  const sp=Math.min(10,Math.hypot(p.vx||0,p.vy||0));g.spd+=(sp-g.spd)*Math.min(1,dt*8);
  g.ph+=g.spd*dt*2.4;
@@ -1579,7 +1605,8 @@ function poseOf(p,dt,face){const g=p.gfx||(p.gfx={ph:rand(0,6.28),spd:0,ang:idle
  if(p.spinT>0)g.ang+=Math.PI*2*dt/.55;else if(g.spd>.5)g.ang+=angDiff(Math.atan2(p.vx||0,p.vy||0),g.ang)*Math.min(1,dt*8);
  else if(!(p.down>0))g.ang+=angDiff(idleAng(p),g.ang)*Math.min(1,dt*6);
  const pose={lean:Math.min(.2,g.spd*.022),legL:sw,legR:-sw,armL:-sw*.9,armR:sw*.9};
- if(p.role==="k"&&(G.state==="kickfly"||G.state==="koflight")){const q=Math.min(1,G.t/.55);pose.legL=0;pose.legR=-1.4*q;pose.lean=.12}
+ if(p.role==="k"&&G.state==="koflight"&&G.ko&&G.ko.punt){puntPose(pose,G.t-(G.ko.w-.6))}
+ else if(p.role==="k"&&(G.state==="kickfly"||G.state==="koflight")){const q=Math.min(1,G.t/.55);pose.legL=0;pose.legR=-1.4*q;pose.lean=.12}
  movePose(p,pose);
  if(p.celebrate>0){const st=p.celStyle||0;pose.lift=Math.abs(Math.sin(p.celebrate*6))*.5;
  if(st===0){pose.armL=pose.armR=-2.5;pose.lean=-.05}          // arms up
@@ -1704,9 +1731,12 @@ function renderScene(dt){
 // ---------- camera: behind the offense, looking downfield ----------
 function updateCamera(dt){
  const koView=G.state==="kick"||G.state==="koflight"||(G.state==="kickmeter"&&G.kick&&G.kick.kind==="ko");
+ const punting=G.state==="koflight"&&!!G.ko&&!!G.ko.punt;   // punts get the close camera that follows the ball
+
  const dir=koView?dirOf(G.kicker):dirOf(G.poss);
  let fx=MID,fy;
- if(koView)fy=(yOf(G.kicker,35)+(G.kicker==="home"?16:104))/2;
+ if(punting){fx=ball.x;fy=ball.y}
+ else if(koView)fy=(yOf(G.kicker,35)+(G.kicker==="home"?16:104))/2;
  else if(G.kick&&(G.state==="kickmeter"||G.state==="kickfly"))fy=G.kick.D/2;
  else if(!REP.on&&G.state==="presnap"&&players.length){const ys=players.map(p=>p.y);fy=(Math.min(...ys)+Math.max(...ys))/2}
  else if(players.length){fx=ball.x;fy=ball.y+(ball.carrier?dir*6:0)}
@@ -1715,7 +1745,7 @@ function updateCamera(dt){
  const aspect=cw/ch,fovy=aspect<.8?1.1:.9,tanY=Math.tan(fovy/2);
  // before the snap and on kicks, back far enough that the whole formation fits across the screen
  const needBack=((W+8)/2)/(tanY*aspect);
- const wide=!REP.on&&(koView||G.state==="presnap"||G.state==="kick"||G.state==="kickmeter"||G.state==="xp");
+ const wide=!REP.on&&!punting&&(koView||G.state==="presnap"||G.state==="kick"||G.state==="kickmeter"||G.state==="xp");
  const target=wide?needBack:ZOOM_BACK[zoom];
  const k=Math.min(1,dt*5);
  cam.back+=(target-cam.back)*Math.min(1,dt*3);
