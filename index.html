@@ -88,13 +88,14 @@ footer{text-align:center;color:#7890a9;font-size:11px;padding:18px}
 .spinBtn,.hurdleBtn{position:absolute;right:12px;width:66px;height:66px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff;color:#fff;font-size:10px;line-height:1.1;font-weight:900;box-shadow:0 6px 16px #000a;z-index:2;touch-action:manipulation}.spinBtn{bottom:108px;background:#3aa0ff}.hurdleBtn{bottom:182px;background:#8a5cff}.spinBtn.cool,.hurdleBtn.cool{opacity:.5}
 </style></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.21</div></div><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.22</div></div><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">GRIDIRON FOOTBALL</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
 <details><summary>HIT STICK BUILD 1.20</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details open><summary>HIT STICK BUILD 1.21</summary><ul class="small"><li>The game clock runs a little faster</li><li>The play clock runs faster than the game clock, so the snap comes sooner</li><li>The top difficulty is now All-Madden (was Hall of Fame)</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.22</summary><ul class="small"><li>Crowd: the voices are built from vowel-like tones now instead of hiss. Cheers rise and turnovers get a groan</li><li>Commentator: one steady voice for the whole game, a little faster and higher on big plays, with new lines</li><li>Voice style: a new setting cycles through the voices on your device and remembers the one you pick</li></ul></details>
+<details><summary>HIT STICK BUILD 1.21</summary><ul class="small"><li>The game clock runs a little faster</li><li>The play clock runs faster than the game clock, so the snap comes sooner</li><li>The top difficulty is now All-Madden (was Hall of Fame)</li></ul></details>
 <details><summary>HIT STICK BUILD 1.20</summary><ul class="small"><li>Offensive linemen get a three-point stance and defensive linemen a low two-hand crouch before the snap</li><li>Tackled players fall to the turf and stay down before getting up. The fall was frozen at the whistle before</li><li>Tackles share momentum: the carrier slides on the turf after a made tackle, a hit drives him back, and the tackler slows down</li><li>Kickoffs: the returner runs to where the ball will come down while it is in the air, blockers set up in front of him, and he catches it there</li></ul></details>
 <details><summary>HIT STICK BUILD 1.18</summary><ul class="small"><li>Running backs have their own stance before the snap: knees bent, hands near the knees, ready to go</li></ul></details>
 <details><summary>HIT STICK BUILD 1.17</summary><ul class="small"><li>Players face the right way when standing still: the offense faces downfield and the defense faces the offense. Before, many were sideways</li><li>The QB has his own stance under center, with his hands out to take the snap</li></ul></details>
@@ -113,7 +114,7 @@ footer{text-align:center;color:#7890a9;font-size:11px;padding:18px}
 <section id="settings" class="screen"><h2>⚙️ Settings</h2><div class="panel">
 <div class="setting"><div><strong>Game minutes</strong><span class="small muted">Length of each quarter</span></div><div class="stepper"><button id="minsBack">‹</button><span id="minsValue" class="stepval">5:00</span><button id="minsNext">›</button></div></div>
 <div class="setting"><div><strong>Game difficulty</strong><span class="small muted">CPU speed and coverage</span></div><div class="stepper"><button id="diffBack">‹</button><span id="diffValue" class="stepval">Rookie</span><button id="diffNext">›</button></div></div>
-<div class="setting"><div><strong>Crowd noise</strong><span class="small muted">Ambient crowd that swells in close games</span></div><div class="stepper"><button id="crowdToggle">ON</button></div></div><div class="setting"><div><strong>Commentator voice</strong><span class="small muted">Spoken play-by-play, using your device's built-in voice</span></div><div class="stepper"><button id="voiceToggle">ON</button></div></div><div class="setting"><div><strong>Menu music</strong><span class="small muted">Original hype beat on the title and menu screens. No lyrics. Stops when a game starts.</span></div><div class="stepper"><button id="musicToggle">ON</button></div></div><p class="small muted">Settings apply to new games.</p></div><button data-go="home">← BACK</button></section>
+<div class="setting"><div><strong>Crowd noise</strong><span class="small muted">Ambient crowd that swells in close games</span></div><div class="stepper"><button id="crowdToggle">ON</button></div></div><div class="setting"><div><strong>Commentator voice</strong><span class="small muted">Spoken play-by-play, using your device's built-in voice</span></div><div class="stepper"><button id="voiceToggle">ON</button></div></div><div class="setting"><div><strong>Voice style</strong><span class="small muted">Tap to try the voices on this device. AUTO picks the most natural one.</span></div><div class="stepper"><button id="voicePick">AUTO</button></div></div><div class="setting"><div><strong>Menu music</strong><span class="small muted">Original hype beat on the title and menu screens. No lyrics. Stops when a game starts.</span></div><div class="stepper"><button id="musicToggle">ON</button></div></div><p class="small muted">Settings apply to new games.</p></div><button data-go="home">← BACK</button></section>
 <section id="franchise" class="screen"><h2>🏆 Franchise</h2><p class="muted">Five local save slots.</p><div id="slots" class="slots"></div><div class="row"><button data-go="home">← BACK</button><button id="clearSaves">RESET SAVES</button></div></section>
 <section id="teamSelect" class="screen"><h2 id="selTitle">Choose your team</h2><p class="muted small" id="selHelp"></p><div class="row"><button id="selBack">← BACK</button><button id="selRandom" class="gold">🎲 RANDOM TEAM</button></div><div id="teams" class="team-grid"></div></section>
 <section id="teamPage" class="screen"><div id="teamInfo"></div><div class="row"><button id="pageBack">← BACK</button><button id="pageRandom" class="gold">🎲 RANDOM</button><button id="pageGo" class="primary"></button></div></section>
@@ -337,9 +338,13 @@ const okColor=(c,d)=>/^#[0-9a-f]{6}$/i.test(c)?c:d;
 function look(name,custom){const i=INFO[name],c=custom||{};return{team:name,name:c.name||name,abbr:(c.abbr||i.abbr).toUpperCase().slice(0,3),color:okColor(c.color,i.color),trim:okColor(c.trim,i.trim),ovr:i.ovr}}
 const badge=(l,big)=>`<span class="badge${big?" big":""}" style="--c:${l.color};--c2:${l.trim}">${esc(l.abbr)}</span>`;
 const store={get(i){try{const d=JSON.parse(localStorage.getItem("hitstick_slot_"+i));return d&&INFO[d.team]?d:null}catch(e){return null}},set(i,d){try{localStorage.setItem("hitstick_slot_"+i,JSON.stringify(d))}catch(e){}},del(i){try{localStorage.removeItem("hitstick_slot_"+i)}catch(e){}}};
-function refreshSettings(){$("minsValue").textContent=settings.minutes+":00";$("diffValue").textContent=difficulties[settings.difficulty];$("crowdToggle").textContent=settings.sound?"ON":"OFF";$("voiceToggle").textContent=settings.voice?"ON":"OFF";$("musicToggle").textContent=settings.music?"ON":"OFF"}
+function refreshSettings(){$("minsValue").textContent=settings.minutes+":00";$("diffValue").textContent=difficulties[settings.difficulty];$("crowdToggle").textContent=settings.sound?"ON":"OFF";$("voiceToggle").textContent=settings.voice?"ON":"OFF";$("voicePick").textContent=VOICE_CHOICE||"AUTO";$("musicToggle").textContent=settings.music?"ON":"OFF"}
 $("crowdToggle").onclick=()=>{settings.sound=!settings.sound;refreshSettings();if(settings.sound){ensureAudio();startCrowdBed();setCrowdLevel(crowdLevel())}else setCrowdLevel(0)};
 $("voiceToggle").onclick=()=>{settings.voice=!settings.voice;refreshSettings();if(!settings.voice)cancelSpeech()};
+// commentator voice: cycle through the English voices on this device. AUTO picks the most natural one. The choice is kept on this device.
+let VOICE_CHOICE=null;try{VOICE_CHOICE=localStorage.getItem("hitstick_voice")||null}catch(e){}
+function voiceChoices(){if(!("speechSynthesis" in window))return [];const nat=v=>/natural|neural|premium|enhanced/i.test(v.name)?1:0;return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>nat(b)-nat(a)||a.name.localeCompare(b.name))}
+$("voicePick").onclick=()=>{const list=voiceChoices();if(!list.length){$("voicePick").textContent="NO VOICES";return}const names=[null,...list.map(v=>v.name)];const i=names.indexOf(VOICE_CHOICE);VOICE_CHOICE=names[(i+1)%names.length];try{if(VOICE_CHOICE)localStorage.setItem("hitstick_voice",VOICE_CHOICE);else localStorage.removeItem("hitstick_voice")}catch(e){}VOICE.pick=null;$("voicePick").textContent=VOICE_CHOICE||"AUTO";speak("🎙️ Here is how the commentator sounds with this voice.",true)};
 $("musicToggle").onclick=()=>{settings.music=!settings.music;refreshSettings();if(settings.music)musicOnMenu();else stopMusic(.3)};
 $("minsBack").onclick=()=>{settings.minutes=5;refreshSettings()};$("minsNext").onclick=()=>{settings.minutes=10;refreshSettings()};
 $("diffBack").onclick=()=>{settings.difficulty=Math.max(0,settings.difficulty-1);refreshSettings()};$("diffNext").onclick=()=>{settings.difficulty=Math.min(2,settings.difficulty+1);refreshSettings()};
@@ -374,7 +379,7 @@ $("homeBtn").onclick=()=>show("home");
 function leaveTitle(e){const t=$("title");if(!t||!t.classList.contains("active"))return;if(e&&e.type==="keydown"&&(e.repeat||e.key==="Tab"))return;MUSIC_ARMED=true;ensureAudio();if(!tutDone())show("tutorial");else show("home")}
 document.addEventListener("keydown",leaveTitle);$("title").addEventListener("pointerdown",leaveTitle);
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.21";
+const BUILD_ID="1.22";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -1300,13 +1305,20 @@ function commentary(s){if(!s)return;FEED.push(String(s));if(FEED.length>3)FEED.s
 let AC=null,NOISE=null;
 function ensureAudio(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C()}if(AC.state==="suspended")AC.resume().then(()=>startCrowdBed()).catch(()=>{});else startCrowdBed()}catch(e){AC=null}}
 function noiseBuf(){if(NOISE)return NOISE;const n=Math.floor(AC.sampleRate*2.5),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return NOISE=b}
-function crowdRoar(level=1,secs=2.6){if(!AC||AC.state!=="running")return;const t=AC.currentTime,dest=CROWD_BED?CROWD_BED.in:AC.destination,src=AC.createBufferSource(),bp=AC.createBiquadFilter(),bp2=AC.createBiquadFilter(),g2=AC.createGain(),g=AC.createGain();
- src.buffer=pinkBuf();src.loop=true;
- bp.type="bandpass";bp.Q.value=.8;bp.frequency.setValueAtTime(420,t);bp.frequency.linearRampToValueAtTime(900,t+secs*.4);bp.frequency.linearRampToValueAtTime(600,t+secs);
- bp2.type="bandpass";bp2.frequency.value=1800;bp2.Q.value=1;g2.gain.value=.5;
- g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3*level,t+.35);g.gain.setValueAtTime(.3*level,t+secs*.6);g.gain.exponentialRampToValueAtTime(.0001,t+secs);
- src.connect(bp);bp.connect(g);src.connect(bp2);bp2.connect(g2);g2.connect(g);g.connect(dest);src.start(t,Math.random()*2);src.stop(t+secs+.05)}
-
+// a crowd reaction: a chorus of voices rising (cheer) or falling (ooh) over a swell of breath. level 0..1, secs the length
+function crowdRoar(level=1,secs=2.6,contour="cheer"){if(!AC||AC.state!=="running")return;const t=AC.currentTime,dest=CROWD_BED?CROWD_BED.in:AC.destination;
+ const ooh=contour==="ooh",n=Math.round(secs*(30+16*level));
+ // breath under the voices: pink noise through a band that moves with the contour
+ const src=AC.createBufferSource(),bp=AC.createBiquadFilter(),g=AC.createGain();
+ src.buffer=pinkBuf();src.loop=true;bp.type="bandpass";bp.Q.value=.7;
+ bp.frequency.setValueAtTime(ooh?520:820,t);bp.frequency.linearRampToValueAtTime(ooh?360:1150,t+secs*.6);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16*level,t+.4);g.gain.setValueAtTime(.16*level,t+secs*.6);g.gain.exponentialRampToValueAtTime(.0001,t+secs);
+ src.connect(bp);bp.connect(g);g.connect(dest);src.start(t,Math.random()*2);src.stop(t+secs+.05);
+ // the voices: each starts a little apart, swells in the middle of the roar and fades at the end
+ for(let i=0;i<n;i++){const u=i/n,st=t+.05+Math.random()*secs*.75,mid=Math.sin(Math.PI*Math.min(1,u*1.05)),amp=(.105+.105*level)*mid*(.7+.6*Math.random());
+  const base=ooh?170+Math.random()*60:140+Math.random()*70,pitch=ooh?base*(1-.1*u):base*(1+.16*Math.sin(Math.PI*u));
+  voiceGrain(st,amp,.35+Math.random()*.6,pitch,ooh?.76:1.28)}
+ if(level>=.9)for(let k=0;k<7;k++)crowdClap(t+.25+k*.14+(Math.random()-.5)*.03,.1*level)}
 // ---------- ambient crowd: a stadium bed built from layers. A pink-noise murmur that swells in waves, many small random voices, clapping in loud moments, and a stadium echo. Synthesized, no files. ----------
 let CROWD_BED=null,CROWD_SCHED=null,CROWD_NEXT=0,CROWD_CLAP_T=0,PINK=null,SWELL=null,IR=null;
 const CROWD_GAIN=2;
@@ -1339,8 +1351,18 @@ function crowdTick(){if(!CROWD_BED||!AC||AC.state!=="running")return;try{const n
  while(CROWD_NEXT<now+.25){crowdGrain(CROWD_NEXT,hot?1:.7);CROWD_NEXT+=-Math.log(1-Math.random())/rate}
  if(now>CROWD_CLAP_T&&Math.random()<(hot?.012:.005)){const n=6+Math.floor(Math.random()*9),iv=.12+Math.random()*.04;for(let k=0;k<n;k++)crowdClap(now+.05+k*iv+(Math.random()-.5)*.02,(.12+Math.random()*.1)*(1-k/(n*2)));CROWD_CLAP_T=now+n*iv+1.5}
  }catch(e){}}
+// one voice in the crowd: a buzzy vowel (a sawtooth through three formant filters, like an "ah") with a small pitch slide, panned in the stands
+function voiceGrain(t,amp,dur,pitch,slide){if(!CROWD_BED)return;
+ const o=AC.createOscillator(),env=AC.createGain(),mix=AC.createGain();
+ o.type="sawtooth";o.frequency.setValueAtTime(pitch,t);o.frequency.exponentialRampToValueAtTime(Math.max(60,pitch*slide),t+dur);
+ const fm=[[640+Math.random()*200,6,1],[1080+Math.random()*240,7,.55],[2450+Math.random()*350,8,.2]];   // the formants: each voice a little different
+ for(const [f,q,g] of fm){const b=AC.createBiquadFilter(),gg=AC.createGain();b.type="bandpass";b.frequency.value=f;b.Q.value=q;gg.gain.value=g;o.connect(b);b.connect(gg);gg.connect(mix)}
+ const A=Math.max(.0002,amp);env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(A,t+dur*.3);env.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ mix.connect(env);
+ if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=Math.random()*1.6-.8;env.connect(p);p.connect(CROWD_BED.in)}else env.connect(CROWD_BED.in);
+ o.start(t);o.stop(t+dur+.05)}
 // one voice-like grain: a short burst of pink noise through a narrow band, panned somewhere in the crowd
-function crowdGrain(t,amp){if(!CROWD_BED)return;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),dur=.07+Math.random()*.2,pk=(.1+Math.random()*.16)*amp;
+function crowdGrain(t,amp){if(!CROWD_BED)return;if(Math.random()<.7){const pt=Math.random()<.5?110+Math.random()*60:190+Math.random()*90;voiceGrain(t,(.042+Math.random()*.049)*amp,.09+Math.random()*.2,pt,.82+Math.random()*.36);return}const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),dur=.07+Math.random()*.2,pk=(.1+Math.random()*.16)*amp;
  s.buffer=pinkBuf();f.type="bandpass";f.frequency.value=300+Math.random()*1300;f.Q.value=2+Math.random()*4;
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+dur*.3);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
  s.connect(f);f.connect(g);
@@ -1357,7 +1379,7 @@ function duckCrowd(on){if(!CROWD_BED||!AC)return;try{CROWD_BED.duck.gain.setTarg
 
 // ---------- commentator voice: the device's built-in speech voice, read from a queue so lines never overlap ----------
 const VOICE={pick:null,q:[],busy:false,tok:0,timer:null};
-function pickVoice(){if(VOICE.pick||!("speechSynthesis" in window))return VOICE.pick;const vs=speechSynthesis.getVoices();if(!vs.length)return null;
+function pickVoice(){if(VOICE.pick||!("speechSynthesis" in window))return VOICE.pick;const vs=speechSynthesis.getVoices();if(!vs.length)return null;const pinned=VOICE_CHOICE&&vs.find(v=>v.name===VOICE_CHOICE);if(pinned){VOICE.pick=pinned;return pinned}
  VOICE.pick=vs.find(v=>/^en[-_]US/i.test(v.lang)&&/natural|neural|premium|enhanced/i.test(v.name))||vs.find(v=>/^en[-_]US/i.test(v.lang)&&/daniel|alex|david|guy|google us english|male/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang))||vs[0];return VOICE.pick}
 function cancelSpeech(){try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}VOICE.q=[];VOICE.busy=false;VOICE.tok++;clearTimeout(VOICE.timer);duckCrowd(false)}
 // play results read like a broadcast: "TACKLED by Monroe. Gain of 5." becomes "Monroe brings him down. Gain of 5 yards."
@@ -1367,8 +1389,10 @@ function speak(text,isCommentary){if(!settings.voice||!("speechSynthesis" in win
  const clean=String(isCommentary?text:narrate(text)).replace(/🎙️|[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/\s+/g," ").trim();if(!clean)return;
  if(VOICE.q.length>=4){const i=VOICE.q.findIndex(x=>!x.prio);if(i<0&&!isCommentary)return;VOICE.q.splice(i>=0?i:0,1)}
  VOICE.q.push({t:clean,prio:!!isCommentary});nextLine()}
+// lines about big plays get a faster, higher delivery; everything else stays on the same steady pace
+const HOT_RE=/touchdown|intercept|picked off|fumble|big gain|what a|he's in|killer|changes everything|flips a drive|huge stop/i;
 function nextLine(){if(VOICE.busy||!VOICE.q.length)return;const it=VOICE.q.shift();VOICE.busy=true;const tok=++VOICE.tok;
- try{const u=new SpeechSynthesisUtterance(it.t);const v=pickVoice();if(v)u.voice=v;u.lang="en-US";u.rate=.95+Math.random()*.05;u.pitch=.9+Math.random()*.12;u.volume=1;
+ try{const u=new SpeechSynthesisUtterance(it.t);const v=pickVoice();if(v)u.voice=v;const hot=HOT_RE.test(it.t);u.lang="en-US";u.rate=hot?1.02:.96;u.pitch=hot?1.07:.97;u.volume=1;
   const done=()=>{if(tok!==VOICE.tok||!VOICE.busy)return;clearTimeout(VOICE.timer);VOICE.busy=false;if(VOICE.q.length)nextLine();else duckCrowd(false)};
   u.onend=done;u.onerror=done;VOICE.timer=setTimeout(done,it.t.length*95+1500);duckCrowd(true);speechSynthesis.speak(u)}catch(e){VOICE.busy=false}}
 
@@ -1387,23 +1411,23 @@ function snapCalls(){if(!G||!G.live)return;
  const call=downText()+" at "+fieldText(G.spot)+".";
  const talk=pass?pick(["He drops back to pass.","Here's the snap, and he's looking downfield.","The quarterback sets up in the pocket.","Dropping back, and he's got time... for now."]):pick(["Handoff, and they're moving.","The back takes the handoff and looks for a lane.","They're going to the ground game here."]);
  commentary("🎙️ "+call+(Math.random()<.5?" "+talk:""))}
-const RESULT={td:["Touchdown, {team}! {who} crosses the goal line!","He's in! Touchdown, {team}!"],
- int:["Intercepted! That's a killer turnover.","Picked off! The defense gets the ball back."],
- fum:["Fumble! It's loose, and everybody wants it."],
- sack:["Sacked. The pocket collapsed, and he had nowhere to go."],
- onDowns:["Turnover on downs! What a stop.","They came up short on fourth down. Huge stop."],
- first:["First down! They keep the chains moving.","That's a first down, and the drive stays alive."],
- big:["Big gain! That's the kind of play that changes a drive.","What a run! {who} is through the hole."],
- short:["Short gain. They'll have to find more on the next down."],
- inc:["Incomplete. Nobody could come down with it.","Nothing there. Incomplete."],
+const RESULT={td:["Touchdown, {team}! {who} crosses the goal line! Oh, what a play!","He's in! Touchdown, {team}! Look at that finish!"],
+ int:["Intercepted! That's a killer turnover, and the defense jumps all over it.","Picked off! That changes everything for this drive."],
+ fum:["Fumble! It's loose, and everybody's diving on it!"],
+ sack:["Sacked! The pass rush got there, and he's going down.","Oof, sacked. The pocket just collapsed."],
+ onDowns:["Turnover on downs! What a stop by the defense.","They came up short on fourth down. Huge stop!"],
+ first:["First down! The chains move, and the drive stays alive.","That's a first down. They keep the ball."],
+ big:["Big gain! {who} is through the hole and into open field!","What a run! That's the kind of play that flips a drive."],
+ short:["Short gain. They'll need more on the next down."],
+ inc:["Incomplete. Nobody could come down with it.","That one falls incomplete. No catch."],
  pen:["Flag on the play. Let's see what the officials decide."]};
-const COLOR=["This crowd is loud today.","Good effort from the defense on that snap.","The offensive line needs to hold up here.","That's good hustle to get to the ball.","You can feel the tension in this building.","The fans in this stadium are on every snap.","Both coaches are watching this one closely.","The defense is staying disciplined.","Nice work by the offensive line to buy that time.","Every yard is a battle out there.","The quarterback is reading the coverage well.","The special teams unit has been solid today."];
+const COLOR=["This crowd is loud today.","Good effort from the defense on that snap.","The offensive line needs to hold up here.","That's good hustle to get to the ball.","You can feel the tension in this building.","The fans in this stadium are on every snap.","Both coaches are watching this one closely.","The defense is staying disciplined.","Nice work by the offensive line to buy that time.","Every yard is a battle out there.","The quarterback is reading the coverage well.","The special teams unit has been solid today.","And the crowd is on its feet for this one.","Coach is up on the sideline, arms folded, watching every snap.","Both defensive lines are getting a push at the point of attack.","Protection is holding up, and that gives the quarterback time to work."];
 function onPlayEnd(msg){if(!G)return;
  const gm=msg.match(/Gain of (\d+)\./),gain=gm?+gm[1]:0;
  const td=/TOUCHDOWN/.test(msg),onDowns=/TURNOVER ON DOWNS/.test(msg),int=/INTERCEPTED/.test(msg),fum=/FUMBLE/.test(msg),sack=/SACKED/.test(msg),inc=/INCOMPLETE/.test(msg),first=/FIRST DOWN/.test(msg),pen=/PENALTY|INTERFERENCE|ROUGHING|HOLDING|FALSE START/.test(msg),turn=int||fum;
  // camera: touchdowns from the side, turnovers from high, sacks from behind the line, big gains from the side
  REP.angle=td?1:turn?2:sack?0:gain>=15?1:0;
- if(td){crowdRoar(1,3.2);setTimeout(()=>crowdRoar(.8,2.2),1400)}else if(onDowns)crowdRoar(1,2.8);else if(turn)crowdRoar(.95,2.4);else if(sack||gain>=15)crowdRoar(.7,2);
+ if(td){crowdRoar(1,3.2);setTimeout(()=>crowdRoar(.8,2.2),1400)}else if(onDowns)crowdRoar(1,2.8,"ooh");else if(turn)crowdRoar(.95,2.4,"ooh");else if(sack||gain>=15)crowdRoar(.7,2);
  // the commentator speaks after the result is read, so the order is result, then reaction
  setTimeout(()=>{
   let key=td?"td":onDowns?"onDowns":int?"int":fum?"fum":sack?"sack":first?"first":gain>=15?"big":inc?"inc":pen?"pen":gain>0&&gain<=2?"short":null;
