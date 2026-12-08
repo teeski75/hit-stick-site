@@ -88,12 +88,13 @@ footer{text-align:center;color:#7890a9;font-size:11px;padding:18px}
 .spinBtn,.hurdleBtn{position:absolute;right:12px;width:66px;height:66px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff;color:#fff;font-size:10px;line-height:1.1;font-weight:900;box-shadow:0 6px 16px #000a;z-index:2;touch-action:manipulation}.spinBtn{bottom:108px;background:#3aa0ff}.hurdleBtn{bottom:182px;background:#8a5cff}.spinBtn.cool,.hurdleBtn.cool{opacity:.5}
 </style></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.17</div></div><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.18</div></div><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">GRIDIRON FOOTBALL</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 1.17</summary><ul class="small"><li>Players face the right way when standing still: the offense faces downfield and the defense faces the offense. Before, many were sideways</li><li>The QB has his own stance under center, with his hands out to take the snap</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.18</summary><ul class="small"><li>Running backs have their own stance before the snap: knees bent, hands near the knees, ready to go</li></ul></details>
+<details><summary>HIT STICK BUILD 1.17</summary><ul class="small"><li>Players face the right way when standing still: the offense faces downfield and the defense faces the offense. Before, many were sideways</li><li>The QB has his own stance under center, with his hands out to take the snap</li></ul></details>
 <details><summary>HIT STICK BUILD 1.16</summary><ul class="small"><li>Players who have already played (any game started, or a franchise save) no longer get the tutorial prompt</li><li>Pass rush: blockers hold rushers for less time, and the CPU quarterback holds the ball longer when no receiver is open, so sacks happen more often. In CPU testing sacks are still below a realistic rate, so this is not finished</li></ul></details>
 <details><summary>HIT STICK BUILD 1.15</summary><ul class="small"><li>Receivers and defensive backs have their own stances before the snap: receivers bent at the waist with one foot forward, defensive backs in a low, staggered crouch</li></ul></details>
 <details><summary>HIT STICK BUILD 1.14</summary><ul class="small"><li>Playbook: four new offensive plays (Power, Sweep, Post-Corner, Mesh) and two new defensive calls (Cover 2, Nickel)</li><li>Receivers plant and sharpen their breaks before they cut</li><li>Defensive backs turn with a receiver's break and read his next stop instead of trailing behind him</li><li>Contested catches are a tug of war: position and leaping decide who comes down with it, and a defender can pick off a jump ball</li><li>The QB's release lines up with the ball leaving his hand, with a longer windup and more lean on deep throws</li><li>Linemen pick up the rusher in front of them on passes, and the defender in their gap on runs</li><li>Linebackers read run plays faster, safeties a little later, and defensive backs stay with their man longer</li><li>Players brake and start a little more slowly, so cuts and stops take more time</li></ul></details>
@@ -370,7 +371,7 @@ $("homeBtn").onclick=()=>show("home");
 function leaveTitle(e){const t=$("title");if(!t||!t.classList.contains("active"))return;if(e&&e.type==="keydown"&&(e.repeat||e.key==="Tab"))return;MUSIC_ARMED=true;ensureAudio();if(!tutDone())show("tutorial");else show("home")}
 document.addEventListener("keydown",leaveTitle);$("title").addEventListener("pointerdown",leaveTitle);
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.17";
+const BUILD_ID="1.18";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -1559,6 +1560,7 @@ function poseOf(p,dt,face){const g=p.gfx||(p.gfx={ph:rand(0,6.28),spd:0,ang:idle
  if(p.tk&&p.tk.t>0&&!(p.down>0)){if(p.tk.k==="dive"){pose.lean=1;pose.legL=-1.1;pose.legR=.4;pose.armL=pose.armR=-2.2}else if(p.tk.k==="wrap"||p.tk.k==="auto"){pose.lean=.45;pose.armL=pose.armR=-1.2}else{pose.lean=.25;pose.armL=pose.armR=-.6}}
  if(G.state==="presnap"){if(["ol","dl","te"].includes(p.role)){pose.lean=.5;pose.legL=-.4;pose.legR=.45;pose.armL=-.9;pose.armR=-.9}else if(p.role==="wr"){if(p.stanceV===undefined)p.stanceV=rand(-.06,.06);   // receiver: bent at the waist, hands near the knees, one foot forward
    pose.lean=.5+p.stanceV;pose.legL=-.55;pose.legR=.4;pose.armL=-.25;pose.armR=-.2}
+ else if(p.role==="rb"){pose.lean=.5;pose.legL=-.5;pose.legR=.4;pose.armL=-.45;pose.armR=-.4}   // running back: knees bent, hands near the knees, ready to go
  else if(p.role==="qb"){pose.lean=.3;pose.legL=-.3;pose.legR=.25;pose.armL=-.75;pose.armR=-.75}   // under center: hands out to take the snap
  else if(p.role==="db"){if(p.stanceV===undefined)p.stanceV=rand(-.06,.06);   // defensive back: low staggered crouch, hands ready to slide
    pose.lean=.38+p.stanceV;pose.legL=-.4;pose.legR=.3;pose.armL=-.7;pose.armR=-.6}
