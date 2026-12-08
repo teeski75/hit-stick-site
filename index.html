@@ -88,13 +88,14 @@ footer{text-align:center;color:#7890a9;font-size:11px;padding:18px}
 .spinBtn,.hurdleBtn{position:absolute;right:12px;width:66px;height:66px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff;color:#fff;font-size:10px;line-height:1.1;font-weight:900;box-shadow:0 6px 16px #000a;z-index:2;touch-action:manipulation}.spinBtn{bottom:108px;background:#3aa0ff}.hurdleBtn{bottom:182px;background:#8a5cff}.spinBtn.cool,.hurdleBtn.cool{opacity:.5}
 </style></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.20</div></div><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.21</div></div><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">GRIDIRON FOOTBALL</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 1.20</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details><summary>HIT STICK BUILD 1.19</summary><ul class="small"><li>Offensive linemen get a three-point stance and defensive linemen a low two-hand crouch before the snap</li><li>Tackled players fall to the turf and stay down before getting up. The fall was frozen at the whistle before</li><li>Tackles share momentum: the carrier slides on the turf after a made tackle, a hit drives him back, and the tackler slows down</li><li>Kickoffs: the returner runs to where the ball will come down while it is in the air, blockers set up in front of him, and he catches it there</li></ul></details>
+<details><summary>HIT STICK BUILD 1.20</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.21</summary><ul class="small"><li>The game clock runs a little faster</li><li>The play clock runs faster than the game clock, so the snap comes sooner</li><li>The top difficulty is now All-Madden (was Hall of Fame)</li></ul></details>
+<details><summary>HIT STICK BUILD 1.20</summary><ul class="small"><li>Offensive linemen get a three-point stance and defensive linemen a low two-hand crouch before the snap</li><li>Tackled players fall to the turf and stay down before getting up. The fall was frozen at the whistle before</li><li>Tackles share momentum: the carrier slides on the turf after a made tackle, a hit drives him back, and the tackler slows down</li><li>Kickoffs: the returner runs to where the ball will come down while it is in the air, blockers set up in front of him, and he catches it there</li></ul></details>
 <details><summary>HIT STICK BUILD 1.18</summary><ul class="small"><li>Running backs have their own stance before the snap: knees bent, hands near the knees, ready to go</li></ul></details>
 <details><summary>HIT STICK BUILD 1.17</summary><ul class="small"><li>Players face the right way when standing still: the offense faces downfield and the defense faces the offense. Before, many were sideways</li><li>The QB has his own stance under center, with his hands out to take the snap</li></ul></details>
 <details><summary>HIT STICK BUILD 1.16</summary><ul class="small"><li>Players who have already played (any game started, or a franchise save) no longer get the tutorial prompt</li><li>Pass rush: blockers hold rushers for less time, and the CPU quarterback holds the ball longer when no receiver is open, so sacks happen more often. In CPU testing sacks are still below a realistic rate, so this is not finished</li></ul></details>
@@ -330,7 +331,7 @@ function startNewSeason(){const f=franchise;if(!f||f.week<=21)return;
 const weekShort=w=>w<=REG_WEEKS?String(w):w===18?"WC":w===19?"DIV":w===20?"CONF":w===21?"SB":"END";
 const weekLong=w=>w<=REG_WEEKS?"Week "+w:w<=21?PO_NAMES[w]:"Season over";
 let settings={minutes:5,difficulty:0,sound:true,voice:true,music:true},currentSlot=null,franchise=null,activeTab="overview";
-const difficulties=["Rookie","All-Pro","Hall of Fame"];
+const difficulties=["Rookie","All-Pro","All-Madden"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const okColor=(c,d)=>/^#[0-9a-f]{6}$/i.test(c)?c:d;
 function look(name,custom){const i=INFO[name],c=custom||{};return{team:name,name:c.name||name,abbr:(c.abbr||i.abbr).toUpperCase().slice(0,3),color:okColor(c.color,i.color),trim:okColor(c.trim,i.trim),ovr:i.ovr}}
@@ -373,7 +374,7 @@ $("homeBtn").onclick=()=>show("home");
 function leaveTitle(e){const t=$("title");if(!t||!t.classList.contains("active"))return;if(e&&e.type==="keydown"&&(e.repeat||e.key==="Tab"))return;MUSIC_ARMED=true;ensureAudio();if(!tutDone())show("tutorial");else show("home")}
 document.addEventListener("keydown",leaveTitle);$("title").addEventListener("pointerdown",leaveTitle);
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.20";
+const BUILD_ID="1.21";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -828,13 +829,13 @@ function cpuFourthDown(){const toGo=G.lineToGain-G.spot,behindLate=G.quarter===4
  if(fgDistance()<=52&&!(behindLate&&G.score.home-G.score.cpu>3)){fieldGoal();return true}
  if(!behindLate&&!(toGo<=1&&G.spot>55)){if(fgDistance()<=62)fieldGoal();else punt();return true}return false}
 function tick(dt){if(!G||G.state==="over"||PAUSED)return;if(REP.on){replayTick(dt);return}
- if(G.running){G.secs=Math.max(0,G.secs-dt*1.5)}
+ if(G.running){G.secs=Math.max(0,G.secs-dt*1.7)}
  if(G.secs<=0&&(G.state==="presnap"||G.state==="kick")){nextQuarter();return}
  if(G.state==="live"){recordFrame(dt);if(G.live.type==="return")updateReturn(dt);else updatePlay(dt)}
  else if(G.state==="dead"){frameStart(dt);G.wait-=dt;if(G.wait<=0){const n=G.next;G.next=null;n();ui()}}
  else if(G.state==="kick"){if(G.kicker==="cpu"){G.wait-=dt;if(G.wait<=0)kickoff()}}
  else if(G.state==="kickmeter")kickMeterTick(dt);else if(G.state==="kickfly")kickFlyTick(dt);else if(G.state==="koflight")koFlyTick(dt);
- else if(G.state==="presnap"){G.playClock-=dt;if(G.poss==="cpu"&&user&&user.team==="home")driveUser(dt);
+ else if(G.state==="presnap"){G.playClock-=dt*2;if(G.poss==="cpu"&&user&&user.team==="home")driveUser(dt);
   if(G.poss==="cpu"){if(G.playClock<=G.cpuWait){if(!(G.down===4&&cpuFourthDown()))snap()}}
   else if(G.playClock<=0){const back=Math.min(5,G.spot-1);G.spot-=back;G.running=false;dead("DELAY OF GAME. 5-yard penalty.",setup)}}}
 function nextQuarter(){
