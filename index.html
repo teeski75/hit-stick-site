@@ -86,15 +86,16 @@ footer{text-align:center;color:#7890a9;font-size:11px;padding:18px}
 .pressed{animation:pressPop .28s ease-out}
 @keyframes pressPop{0%{transform:scale(.86);filter:brightness(1.6)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
 .spinBtn,.hurdleBtn{position:absolute;right:12px;width:66px;height:66px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff;color:#fff;font-size:10px;line-height:1.1;font-weight:900;box-shadow:0 6px 16px #000a;z-index:2;touch-action:manipulation}.spinBtn{bottom:108px;background:#3aa0ff}.hurdleBtn{bottom:182px;background:#8a5cff}.spinBtn.cool,.hurdleBtn.cool{opacity:.5}
+.diagRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.diagCol{flex:1 1 260px;max-width:340px}.diagCv{display:block;max-width:100%;border-radius:10px;border:2px solid #78d99a;margin-top:4px}
 </style></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.24</div></div><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.26</div></div><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">GRIDIRON FOOTBALL</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
 <details><summary>HIT STICK BUILD 1.20</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details open><summary>HIT STICK BUILD 1.24</summary><ul class="small"><li>Stiff arm: the carrier sticks his arm straight out at shoulder height, hand out, on the side the defender is on</li><li>Truck: the carrier drops his shoulder and drives into the defender, leaning hard forward with his legs driving</li><li>HIT STICK, TRUCK and TACKLE buttons now sit above the joystick, so they can be tapped on a phone</li></ul></details><details><summary>HIT STICK BUILD 1.23</summary><ul class="small"><li>Commentator starts by itself on the first tap and recovers on its own if the voice stalls. No more switching it off and on</li><li>The commentator reads only the important moments: scores, turnovers, sacks, first downs, big gains, penalties, the two-minute warning and the end of each half</li><li>Calmer, more professional delivery with short lines</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.26</summary><ul class="small"><li>CPU quarterback looks to open receivers first. The running back is the checkdown when they are covered, not the first read every time</li><li>CPU never runs on third down. It passes</li></ul></details><details><summary>HIT STICK BUILD 1.25</summary><ul class="small"><li>Play diagrams: the playbook now shows the selected play's routes (gold), the runner's path (white), and the defense's man coverage (red dashed), zones (red shading) and rush (orange)</li></ul></details><details><summary>HIT STICK BUILD 1.24</summary><ul class="small"><li>Stiff arm: the carrier sticks his arm straight out at shoulder height, hand out, on the side the defender is on</li><li>Truck: the carrier drops his shoulder and drives into the defender, leaning hard forward with his legs driving</li><li>HIT STICK, TRUCK and TACKLE buttons now sit above the joystick, so they can be tapped on a phone</li></ul></details><details><summary>HIT STICK BUILD 1.23</summary><ul class="small"><li>Commentator starts by itself on the first tap and recovers on its own if the voice stalls. No more switching it off and on</li><li>The commentator reads only the important moments: scores, turnovers, sacks, first downs, big gains, penalties, the two-minute warning and the end of each half</li><li>Calmer, more professional delivery with short lines</li></ul></details>
 <details><summary>HIT STICK BUILD 1.22</summary><ul class="small"><li>Crowd: the voices are built from vowel-like tones now instead of hiss. Cheers rise and turnovers get a groan</li><li>Commentator: one steady voice for the whole game, a little faster and higher on big plays, with new lines</li><li>Voice style: a new setting cycles through the voices on your device and remembers the one you pick</li></ul></details>
 <details><summary>HIT STICK BUILD 1.21</summary><ul class="small"><li>The game clock runs a little faster</li><li>The play clock runs faster than the game clock, so the snap comes sooner</li><li>The top difficulty is now All-Madden (was Hall of Fame)</li></ul></details>
 <details><summary>HIT STICK BUILD 1.20</summary><ul class="small"><li>Offensive linemen get a three-point stance and defensive linemen a low two-hand crouch before the snap</li><li>Tackled players fall to the turf and stay down before getting up. The fall was frozen at the whistle before</li><li>Tackles share momentum: the carrier slides on the turf after a made tackle, a hit drives him back, and the tackler slows down</li><li>Kickoffs: the returner runs to where the ball will come down while it is in the air, blockers set up in front of him, and he catches it there</li></ul></details>
@@ -124,7 +125,7 @@ footer{text-align:center;color:#7890a9;font-size:11px;padding:18px}
 <div class="bug"><div class="side"><span id="homeBadge"></span><span id="homeName"></span><span class="pts" id="homePts">0</span></div><div class="mid"><div><span id="clockLabel"></span> · <span id="pclock"></span></div><div class="small muted" id="downLabel"></div><div class="small" id="wxLabel"></div></div><div class="side r"><span class="pts" id="cpuPts">0</span><span id="cpuName"></span><span id="cpuBadge"></span></div></div>
 <div class="game-layout"><div class="field-wrap"><canvas id="world" aria-hidden="true"></canvas><canvas id="field" aria-label="Football field gameplay"></canvas><button id="zoomBtn">🔍 NORMAL</button><button id="repAngle" class="repBtn repAngle" style="display:none">📷 BEHIND</button><button id="repBtn" class="repBtn" style="display:none">⏪ REPLAY</button><button id="pauseBtn" class="pauseBtn" aria-label="Pause game">⏸ PAUSE</button><div id="staBar" class="staBar"><span>STAMINA</span><div class="staTrack"><div class="staFill" id="staFill"></div></div></div><div id="banner" class="banner"><div class="bTitle" id="bTitle"></div><div class="bSub" id="bSub"></div></div><div id="joyZone" class="joyZone" aria-label="Movement joystick: touch and drag in this corner"></div><div id="joy" class="joy" aria-hidden="true"><div id="joyKnob" class="joyKnob"></div></div><div id="kickMeter" class="kickMeter"><div class="kmTitle" id="kmTitle">AIM</div><div class="kmBar"><div class="kmZone" id="kmZone"></div><div class="kmMark" id="kmMark"></div></div><div class="small muted" id="kmHelp"></div></div><button id="hitBtn" class="hitBtn">🎯 HIT STICK</button><button id="truckBtn" class="truckBtn" style="display:none">🚜 TRUCK</button><button id="spinBtn" class="spinBtn" style="display:none">🌀 SPIN<br>Q</button><button id="slideBtn" class="hurdleBtn" style="display:none;right:12px;bottom:256px">🛝 SLIDE</button><button id="hurdleBtn" class="hurdleBtn" style="display:none">🏃 HURDLE<br>J</button><button id="fieldAct" class="actBtn">TACKLE</button></div>
 <div><div class="panel" style="margin-top:0"><b id="phaseTitle"></b><div class="small muted" id="phaseHelp"></div>
-<div class="playbook" id="offBook"></div><div class="playbook" id="defBook"></div>
+<div class="playbook" id="offBook"></div><div class="playbook" id="defBook"></div><div class="panel" id="diagPanel"><b>PLAY DIAGRAMS</b><div class="diagRow"><div class="diagCol"><div class="small muted" id="offDiagTitle"></div><canvas class="diagCv" id="offDiag"></canvas></div><div class="diagCol"><div class="small muted" id="defDiagTitle"></div><canvas class="diagCv" id="defDiag"></canvas></div></div><div class="small muted">Gold: receiver routes. White: the runner's path. Red dashed: man coverage. Red shading: zones. Orange: the rush.</div></div>
 <div class="controls"><button id="snap" class="wide primary">🏈 SNAP</button><button id="switchMan" class="wide">🔄 SWITCH DEFENDER</button><button id="kickoff" class="wide primary">🏈 KICK OFF</button><button id="extraPoint" class="wide primary">➕ EXTRA POINT</button></div>
 
 <div class="controls"><button id="timeout">⏱️ TIMEOUT</button><button id="fieldGoal">🥅 FIELD GOAL</button><button id="punt">🦶 PUNT</button></div></div>
@@ -380,7 +381,7 @@ $("homeBtn").onclick=()=>show("home");
 function leaveTitle(e){const t=$("title");if(!t||!t.classList.contains("active"))return;if(e&&e.type==="keydown"&&(e.repeat||e.key==="Tab"))return;MUSIC_ARMED=true;ensureAudio();if(!tutDone())show("tutorial");else show("home")}
 document.addEventListener("keydown",leaveTitle);$("title").addEventListener("pointerdown",leaveTitle);
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.24";
+const BUILD_ID="1.26";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -536,10 +537,10 @@ function chooseCpuPlay(){const toGo=G.lineToGain-G.spot,late=(G.quarter===4&&G.s
  // late and behind: no runs, and a timeout to stop the clock (at most one every 40 seconds)
  if(late&&trailing&&toGo>2){if(G.to.cpu>0&&(G.cpuLastTO===undefined||G.cpuLastTO-G.secs>=40)){G.to.cpu--;G.cpuLastTO=G.secs;log("CPU calls a timeout to stop the clock.");ui()}
   return pick(["verts","curl","slants","verts","curl"])}
- if(toGo<=2)return pick(["inside","inside","outside","power","slants"]);if(toGo>=8)return pick(["verts","curl","slants","screen","curl","outside","post","mesh"]);return pick(["inside","outside","power","sweep","slants","curl","screen","verts","post","mesh"])}
+ if(G.down===3)return pick(["verts","curl","slants","post","mesh","curl","slants","verts"]);if(toGo<=2)return pick(["inside","inside","outside","power","slants"]);if(toGo>=8)return pick(["verts","curl","slants","curl","post","mesh","verts","outside"]);return pick(["inside","outside","power","sweep","slants","curl","screen","verts","post","mesh"])}
 function chooseCpuDef(){const toGo=G.lineToGain-G.spot;if(G.spot>=95)return"goalline";if(G.quarter>=4&&G.secs<60&&G.score.home<G.score.cpu)return"prevent";if(toGo<=2)return pick(["rund","goalline","man"]);if(toGo>=9)return pick(["zone","zone","man","blitz","prevent","cover2","nickel"]);return pick(["man","zone","man","blitz","rund","cover2","nickel"])}
-function setOff(p){offPlay=p;document.querySelectorAll("[data-off]").forEach(b=>b.classList.toggle("selected",b.dataset.off===p));$("playInfo").textContent=OFF_PLAYS[p][0]+" • "+OFF_PLAYS[p][1]}
-function setDef(p){defChoice=p;document.querySelectorAll("[data-def]").forEach(b=>b.classList.toggle("selected",b.dataset.def===p));$("playInfo").textContent=DEF_PLAYS[p][0]+" • "+DEF_PLAYS[p][1];if(G&&G.state==="presnap"&&G.poss==="cpu")lineDefense()}
+function setOff(p){offPlay=p;document.querySelectorAll("[data-off]").forEach(b=>b.classList.toggle("selected",b.dataset.off===p));$("playInfo").textContent=OFF_PLAYS[p][0]+" • "+OFF_PLAYS[p][1];drawPlayDiagrams()}
+function setDef(p){defChoice=p;document.querySelectorAll("[data-def]").forEach(b=>b.classList.toggle("selected",b.dataset.def===p));$("playInfo").textContent=DEF_PLAYS[p][0]+" • "+DEF_PLAYS[p][1];if(G&&G.state==="presnap"&&G.poss==="cpu")lineDefense();drawPlayDiagrams()}
 
 // ---------- snap ----------
 function routeFor(r,play,bd){const dir=dirOf(r.team);
@@ -631,12 +632,12 @@ function updatePlay(dt){const L=G.live,o=G.poss,dir=dirOf(o),off=offense(),def=d
  else{const reads=cpuReads(),pick=reads[0]||null,good=!!pick&&pick.sep>=1.8;if(pressure&&L.pressAt===undefined)L.pressAt=G.t;
   if(!L.qbRoll)L.qbRoll={bad:Math.random()<.06,scr:Math.random(),away:Math.random()};
   // read the defense in order: the first receiver with room, then a checkdown to a back or tight end
-  const clean=reads.find(x=>x.sep>=2.8&&x.lane>=1.8),cd=reads.find(x=>(x.r.role==="rb"||x.r.role==="te")&&x.sep>=1.8&&x.lane>=1.2);
+  const wrOk=reads.find(x=>x.r.role!=="rb"&&x.sep>=1.4&&x.lane>=1.0);const clean=reads.find(x=>x.sep>=2.2&&x.lane>=1.5&&(x.r.role!=="rb"||L.play==="screen")),cd=reads.find(x=>(x.r.role==="rb"||x.r.role==="te")&&x.sep>=(pressure?1.1:1.8)&&x.lane>=(pressure?.9:1.2));
   if(pick&&L.qbRoll.bad&&pick.sep<2.4&&G.t>1.0)throwTo(pick.r);   // a bad decision: forces the first read into coverage
-  else if(clean&&G.t>(clean===pick?1.8:1.2))throwTo(clean.r);
-  else if(cd&&G.t>1.8)throwTo(cd.r);
+  else if(clean&&G.t>(clean===pick?1.4:1.1))throwTo(clean.r);
+  else if(wrOk&&G.t>1.3)throwTo(wrOk.r);else if(cd&&G.t>(pressure?.6:2.2))throwTo(cd.r);
   else if(pressure&&pick&&pick.sep>=1.8&&pick.lane>=1.0&&G.t>.9)throwTo(pick.r);
-  else if(pressure&&pick&&pick.sep<2.2&&G.t<3.6&&!L.scrambled){if(!L.roll)L.roll={scr:L.qbRoll.scr,away:L.qbRoll.away};const lane=openLane(qb);if(lane&&L.roll.scr<.35){L.scrambled=true;L.scrambleDir=lane;log(pname(qb)+" scrambles!")}else if(G.t>.8&&pick.r&&L.roll.away<.5)throwAway(pick.r);else if(G.t-L.pressAt>2.2)throwTo(pick.r)}
+  else if(pressure&&pick&&pick.sep<2.2&&G.t<3.6&&!L.scrambled){if(!L.roll)L.roll={scr:L.qbRoll.scr,away:L.qbRoll.away};const lane=openLane(qb);if(lane&&L.roll.scr<.35){L.scrambled=true;L.scrambleDir=lane;log(pname(qb)+" scrambles!")}else if(G.t>.8&&pick.r&&L.roll.away<.5)throwAway(pick.r);else if(G.t-L.pressAt>1.4)throwTo(pick.r)}
   else if(!L.scrambled&&((G.t>L.throwAt&&(good||G.t>L.throwAt+(L.holdX||(L.holdX=rand(1.2,2.2)))))||(pressure&&L.pressAt!==undefined&&G.t-L.pressAt>2.2))){if(pick)throwTo(pick.r)}}}
  // defense
  def.forEach(d=>{if(driven&&d===user)return;if(d.block>0){if(c)move(d,c.x,c.y,dt,.1);return}
@@ -712,10 +713,10 @@ function segDist(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy||1e-6;const t
 function cpuReads(){const L=G.live,dir=dirOf(G.poss),qb=ball.carrier,def=defense().filter(d=>!isDown(d));const out=[];
  if(!qb||!L)return out;
  const cands=eligible().concat(offense().filter(p=>p.role==="rb"&&p!==qb&&!isDown(p)));
- for(const r of cands){if(isDown(r))continue;
+ const press=(L.pocket===undefined?1:L.pocket)<.7||def.some(d=>dist(d,qb)<2.2);for(const r of cands){if(isDown(r))continue;
   let sep=8;for(const d of def){const v=dist(d,r);if(v<sep)sep=v}
   let lane=9;for(const d of def){const v=segDist(d,qb,r);if(v<lane)lane=v}
-  const s=Math.min(8,sep)*2.2-(lane<1.6?3:0)+Math.min(15,(r.y-L.los)*dir)*.25-dist(r,qb)*.08-(r.role==="rb"?1.5:0)+rand(0,[3,2,1][settings.difficulty])*.5;
+  const s=Math.min(8,sep)*2.2-(lane<1.6?3:0)+Math.min(15,(r.y-L.los)*dir)*.25-dist(r,qb)*.08-(r.role==="rb"?(L.play==="screen"?1.5:press?1:4):0)+rand(0,[3,2,1][settings.difficulty])*.5;
   out.push({r,s,sep,lane})}
  return out.sort((a,b)=>b.s-a.s)}
 function cpuRead(){const a=cpuReads();return a.length?a[0]:null}
@@ -1954,4 +1955,92 @@ function slideUser(){const L=G&&G.live;if(!(G&&G.state==="live"&&L&&L.type==="sc
  knockDown(user,1,null);user.slideT=.7;showBanner("SLIDE!",pname(user)+" goes down with the ball","#ffd21f");endScrim("dive",null)}
 function uiSlide(){const b=$("slideBtn");if(!b||!G)return;const L=G.live;b.style.display=(G.state==="live"&&L&&L.type==="scrim"&&user&&ball.carrier===user&&user.role==="qb"&&!L.thrown)?"":"none"}
 $("slideBtn").onclick=()=>slideUser();
+// ---------- play diagrams ----------
+// Beside the playbook: the selected offensive play's routes (gold), the runner's path (white), and the
+// selected defense's man coverage (red dashed), zones (red shading) and rush (orange). Built from the same
+// routeFor() and FORMATIONS the snap uses. Players are drawn as figures, not dots.
+const DIAG_W=53.3,DIAG_MIN=-9;
+function diagFormation(key){
+ const los=80,dir=dirOf("home");               // home offense attacks toward y=0; depth = yards in front of the line
+ const P=(x,d)=>({x,d,y:los+dir*d}),toD=p=>({x:p.x,d:(p.y-los)*dir});
+ const F={ol:[-4,-2,0,2,4].map(dx=>P(MID+dx,-.8)),qb:{...P(MID,-5),label:"QB"},rb:{...P(MID+3,-6),label:"RB"},
+  recs:[{...P(5,-.8),role:"wr",label:"WR1",team:"home"},{...P(48,-.8),role:"wr",label:"WR2",team:"home"},
+        {...P(12,-2),role:"wr",label:"WR3",team:"home"},{...P(MID+6.5,-.8),role:"te",label:"TE",team:"home"}],
+  routes:[],runs:[],rbPath:null,qbDrop:null};
+ if(isPass(key)){
+  F.recs.forEach(r=>{const pts=routeFor({x:r.x,y:r.y,team:"home",role:r.role,label:r.label},key,null)||[];if(pts.length)F.routes.push([{x:r.x,d:r.d},...pts.map(toD)])});
+  if(key==="screen"){const rx=F.rb.x<MID?10:43,ex=F.rb.x<MID?7:46;F.rbPath=[{x:F.rb.x,d:F.rb.d},{x:rx,d:F.rb.d},{x:ex,d:2}]}
+  F.qbDrop=[{x:MID,d:-5},{x:MID,d:-7}];
+ }else{
+  const [hx,hd]={inside:[0,3],outside:[13,3],power:[4.5,2.5],sweep:[17,6]}[key]||[0,3];
+  (key==="inside"?[0]:[-1,1]).forEach(sd=>F.runs.push([{x:F.rb.x,d:F.rb.d},{x:MID+sd*hx,d:hd},{x:MID+sd*hx,d:hd+8}]));
+ }
+ return F;
+}
+function diagDefense(key,F){
+ const def=FORMATIONS[key].map(([role,x,d])=>({role,x,d,label:role.toUpperCase(),rush:role==="dl"||(role==="lb"&&(key==="blitz"||key==="goalline"))}));
+ const man=["man","blitz","goalline","rund"].includes(key);
+ if(man){const free=[...F.recs];def.filter(d=>d.role==="db").concat(def.filter(d=>d.role==="lb"&&!d.rush)).forEach(d=>{if(!free.length)return;free.sort((a,b)=>Math.abs(a.x-d.x)-Math.abs(b.x-d.x));d.man=free.shift()})}
+ return {def,man};
+}
+function diagSetup(cv,maxD){
+ const w=Math.max(260,Math.min(340,cv.clientWidth||340)),ppy=(w-16)/DIAG_W,h=Math.round((maxD-DIAG_MIN)*ppy+12);
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.width=w+"px";cv.style.height=h+"px";
+ const c=cv.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);
+ const ox=(w-DIAG_W*ppy)/2;
+ return{c,w,h,m:{ppy,X:x=>ox+x*ppy,Y:d=>6+(maxD-d)*ppy}};
+}
+function diagField(c,w,h,m,maxD){
+ const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,"#2f8f55");g.addColorStop(1,"#23744a");c.fillStyle=g;c.fillRect(0,0,w,h);
+ c.strokeStyle="rgba(255,255,255,.28)";c.lineWidth=1;
+ for(let d=-5;d<=maxD;d+=5){c.beginPath();c.moveTo(m.X(0),m.Y(d));c.lineTo(m.X(DIAG_W),m.Y(d));c.stroke()}
+ c.strokeStyle="rgba(255,255,255,.75)";c.lineWidth=2;c.beginPath();c.moveTo(m.X(0),0);c.lineTo(m.X(0),h);c.moveTo(m.X(DIAG_W),0);c.lineTo(m.X(DIAG_W),h);c.stroke();
+ c.strokeStyle="#5ab8ff";c.lineWidth=2.5;c.beginPath();c.moveTo(m.X(0),m.Y(0));c.lineTo(m.X(DIAG_W),m.Y(0));c.stroke();
+}
+function diagArrow(c,m,pts,col,dash,lw){
+ if(!pts||pts.length<2)return;
+ c.save();c.strokeStyle=col;c.fillStyle=col;c.lineWidth=lw;c.lineJoin="round";c.setLineDash(dash||[]);
+ c.beginPath();c.moveTo(m.X(pts[0].x),m.Y(pts[0].d));for(let i=1;i<pts.length;i++)c.lineTo(m.X(pts[i].x),m.Y(pts[i].d));c.stroke();
+ c.setLineDash([]);
+ const a=pts[pts.length-2],b=pts[pts.length-1],ax=m.X(a.x),ay=m.Y(a.d),bx=m.X(b.x),by=m.Y(b.d),ang=Math.atan2(by-ay,bx-ax),L=9;
+ c.beginPath();c.moveTo(bx,by);c.lineTo(bx-L*Math.cos(ang-.45),by-L*Math.sin(ang-.45));c.lineTo(bx-L*Math.cos(ang+.45),by-L*Math.sin(ang+.45));c.closePath();c.fill();
+ c.restore();
+}
+function diagLine(c,m,a,b,col,dash,lw){c.save();c.strokeStyle=col;c.lineWidth=lw;c.setLineDash(dash||[]);c.beginPath();c.moveTo(m.X(a.x),m.Y(a.d));c.lineTo(m.X(b.x),m.Y(b.d));c.stroke();c.restore()}
+function diagZone(c,m,p){c.save();c.fillStyle="rgba(255,107,107,.16)";c.strokeStyle="rgba(255,107,107,.6)";c.lineWidth=1.5;c.setLineDash([4,3]);
+ c.beginPath();c.ellipse(m.X(p.x),m.Y(p.d),4.5*m.ppy,(p.d>=12?4:2.5)*m.ppy,0,0,Math.PI*2);c.fill();c.stroke();c.restore()}
+function diagFig(c,m,p,col,lab){
+ const x=m.X(p.x),y=m.Y(p.d),h=Math.max(12,2.3*m.ppy);
+ c.save();c.fillStyle=col;c.strokeStyle="#0b1220";c.lineWidth=1;
+ c.beginPath();c.arc(x,y-h*.88,h*.11,0,Math.PI*2);c.fill();c.stroke();
+ c.fillRect(x-h*.19,y-h*.74,h*.38,h*.42);c.strokeRect(x-h*.19,y-h*.74,h*.38,h*.42);
+ c.strokeStyle=col;c.lineWidth=Math.max(2,h*.14);c.beginPath();c.moveTo(x-h*.09,y-h*.33);c.lineTo(x-h*.13,y);c.moveTo(x+h*.09,y-h*.33);c.lineTo(x+h*.13,y);c.stroke();
+ if(lab){c.font="bold 10px system-ui";c.lineWidth=3;c.strokeStyle="#0b1220";c.strokeText(lab,x+h*.3,y-h*.5);c.fillStyle="#fff";c.fillText(lab,x+h*.3,y-h*.5)}
+ c.restore();
+}
+function drawPlayDiagrams(){
+ const oc=$("offDiag"),dc=$("defDiag");if(!oc||!dc||!OFF_PLAYS[offPlay]||!DEF_PLAYS[defChoice])return;
+ const F=diagFormation(offPlay),{def}=diagDefense(defChoice,F);
+ // offense: routes, runner path, figures
+ let maxO=18;F.routes.forEach(r=>r.forEach(p=>{if(p.d+4>maxO)maxO=p.d+4}));
+ const so=diagSetup(oc,maxO),mo=so.m,c=so.c;
+ diagField(c,so.w,so.h,mo,maxO);
+ F.routes.forEach(r=>diagArrow(c,mo,r,"#ffd34d",[],3));
+ F.runs.forEach((r,i)=>diagArrow(c,mo,r,"#ffffff",i?[5,4]:[],3));
+ if(F.rbPath)diagArrow(c,mo,F.rbPath,"#ffffff",[],3);
+ if(F.qbDrop)diagArrow(c,mo,F.qbDrop,"rgba(255,255,255,.85)",[4,4],2);
+ F.ol.forEach(p=>diagFig(c,mo,p,"#f2efe6",""));
+ diagFig(c,mo,F.qb,"#f2efe6","QB");diagFig(c,mo,F.rb,"#f2efe6","RB");
+ F.recs.forEach(r=>diagFig(c,mo,r,"#f2efe6",r.label));
+ $("offDiagTitle").textContent=OFF_PLAYS[offPlay][0]+": "+OFF_PLAYS[offPlay][1];
+ // defense: zones, man lines, rush, figures
+ const sd=diagSetup(dc,18),md=sd.m,cd=sd.c;
+ diagField(cd,sd.w,sd.h,md,18);
+ def.forEach(p=>{if(!p.rush&&!p.man)diagZone(cd,md,p)});
+ def.forEach(p=>{if(p.man)diagLine(cd,md,p,p.man,"rgba(255,107,107,.95)",[6,4],2.5)});
+ def.forEach(p=>{if(p.rush)diagArrow(cd,md,[{x:p.x,d:p.d},{x:MID+(p.x-MID)*.2,d:-3.5}],"#ff9f43",[],2.5)});
+ def.forEach(p=>diagFig(cd,md,p,"#2d3440",""));
+ $("defDiagTitle").textContent=DEF_PLAYS[defChoice][0]+": "+DEF_PLAYS[defChoice][1];
+}
 </script></body></html>
