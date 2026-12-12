@@ -116,13 +116,14 @@ body.live-field{overflow:hidden}body.live-field .field-wrap{position:fixed;inset
 .depthRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.depthRow>b{min-width:34px}.depthChip{font-size:12px;padding:5px 8px;border-radius:8px;background:#1d2a3a;color:#fff;border:1px solid #3c5068;min-height:0}.depthChip.start{border-color:#78d99a}.depthChip.sel{outline:2px solid #ffd34d}.depthChip i{font-style:normal;font-size:9px;color:#ffb3b3}.depthChip small{opacity:.7}
 </style></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.43</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.44</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
 <details><summary>HIT STICK BUILD 1.20 · Dec 8, 2026</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details open><summary>HIT STICK BUILD 1.43 · Dec 12, 2026</summary><ul class="small"><li>The game clock runs on field goals, from the snap until the kick is decided, and on punts, through the kick and the return. It stops on any dead ball.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.44 · Dec 12, 2026</summary><ul class="small"><li><b>Dynamic game situations.</b> The CPU reads the game. Trailing late, it hurries and throws, and goes deep when it is down 8 or more. Leading late, it runs the ball to kill the clock. In the red zone it calls short passes and runs and avoids deep throws. On 4th and short across midfield it goes for it. Trailing in the fourth quarter it goes for it on fourth down inside 10 yards to go or past midfield, and it keeps the ball when it needs a touchdown. Its defense prevents deep throws when it leads late, stops the run when the offense is running out the clock, and holds the line in the red zone.</li><li>The field shows a tag next to the down when the situation matters: RED ZONE, GOAL LINE, 2-MIN DRILL, or COMEBACK.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.43 · Dec 12, 2026</summary><ul class="small"><li>The game clock runs on field goals, from the snap until the kick is decided, and on punts, through the kick and the return. It stops on any dead ball.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.42 · Dec 12, 2026</summary><ul class="small"><li>Practice mode, on the home screen. Pick your team and the opponent, then run plays with the clock stopped. A failed fourth down gives you a fresh set of downs, so you can rehearse plays and kicks without a turnover on downs.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.41 · Dec 12, 2026</summary><ul class="small"><li>No more long decimals. The down line, commentary, play results and drive totals show whole yards.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.40 · Dec 12, 2026</summary><ul class="small"><li>Run blocking: linemen take the hole side of their man and drive him out of the running lane and back, so the back has room to run. Inside and power runs gain much more. On the test run, inside runs went from about 1.3 to about 2.6 yards per carry, and power runs from about 0.2 to about 3.</li><li>Outside runs are still hard to get going. Edge defenders still stop most of them, and that is the next thing to fix.</li></ul></details>
@@ -430,7 +431,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.43";
+const BUILD_ID="1.44";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -582,12 +583,30 @@ function lineDefense(){const o=G.poss,d=other(o),dir=dirOf(o),los=yOf(o,G.spot);
  defPlay=d==="home"?defChoice:G.cpuDef;const n={};
  FORMATIONS[defPlay].forEach(([role,x,depth])=>{n[role]=(n[role]||0)+1;add(d,role,x,los+dir*depth,role.toUpperCase()+n[role])});
  if(d==="home")user=defaultDefender()}
-function chooseCpuPlay(){const toGo=G.lineToGain-G.spot,late=(G.quarter===4&&G.secs<=120)||(G.quarter===2&&G.secs<=60),trailing=G.score.cpu<G.score.home;
- // late and behind: no runs, and a timeout to stop the clock (at most one every 40 seconds)
- if(late&&trailing&&toGo>2){if(G.to.cpu>0&&(G.cpuLastTO===undefined||G.cpuLastTO-G.secs>=40)){G.to.cpu--;G.cpuLastTO=G.secs;log("CPU calls a timeout to stop the clock.");ui()}
-  return pick(["verts","curl","slants","verts","curl"])}
- if(G.down===3)return pick(["verts","curl","slants","post","mesh","curl","slants","verts"]);if(toGo<=2)return pick(["inside","inside","outside","power","slants"]);if(toGo>=8)return pick(["verts","curl","slants","curl","post","mesh","verts","outside"]);return pick(["inside","outside","power","sweep","slants","curl","screen","verts","post","mesh"])}
-function chooseCpuDef(){const toGo=G.lineToGain-G.spot;if(G.spot>=95)return"goalline";if(G.quarter>=4&&G.secs<60&&G.score.home<G.score.cpu)return"prevent";if(toGo<=2)return pick(["rund","goalline","man"]);if(toGo>=9)return pick(["zone","zone","man","blitz","prevent","cover2","nickel"]);return pick(["man","zone","man","blitz","rund","cover2","nickel"])}
+function chooseCpuPlay(){const S=gameSit("cpu"),toGo=G.lineToGain-G.spot;
+ // leading late: keep the ball between the tackles and run the clock down
+ if(S.twoMin&&S.leading&&!S.redZone)return pick(["inside","power","sweep","inside","power"]);
+ // trailing late: hurry and throw, going deep when the deficit is big. One timeout at a time to stop the clock
+ if(S.twoMin&&S.trailing&&toGo>2){if(G.to.cpu>0&&(G.cpuLastTO===undefined||G.cpuLastTO-G.secs>=40)){G.to.cpu--;G.cpuLastTO=G.secs;log("CPU calls a timeout to stop the clock.");ui()}
+  return S.bigDeficit?pick(["verts","post","mesh","verts","post"]):pick(["verts","curl","slants","verts","curl"])}
+ // red zone: no deep shots. Short passes and runs, and runs at the goal line
+ if(S.redZone){if(S.goalLine)return pick(["inside","power","inside"]);return G.down===3&&toGo>=5?pick(["slants","curl","mesh"]):pick(["inside","power","slants","curl","sweep"])}
+ // fourth and short: a power run to convert
+ if(S.fourth&&toGo<=2)return pick(["power","inside","power","sweep"]);
+ if(G.down===3)return pick(["verts","curl","slants","post","mesh","curl","slants","verts"]);
+ if(toGo<=2)return pick(["inside","inside","outside","power","slants"]);
+ if(toGo>=8)return pick(["verts","curl","slants","curl","post","mesh","verts","outside"]);
+ return pick(["inside","outside","power","sweep","slants","curl","screen","verts","post","mesh"])}
+function chooseCpuDef(){const S=gameSit("cpu"),toGo=G.lineToGain-G.spot;if(G.spot>=95)return"goalline";
+ // protect a late lead: deny the deep throw
+ if(S.endgame&&S.leading&&G.secs<60)return"prevent";
+ // the offense is ahead late and running out the clock: stop the run
+ if(S.twoMin&&S.trailing)return pick(["rund","man","nickel"]);
+ // red zone: hold the line and make them throw short
+ if(S.redZone&&toGo<=4)return pick(["goalline","man","rund"]);
+ if(toGo<=2)return pick(["rund","goalline","man"]);
+ if(toGo>=9)return pick(["zone","zone","man","blitz","prevent","cover2","nickel"]);
+ return pick(["man","zone","man","blitz","rund","cover2","nickel"])}
 function setOff(p){offPlay=p;userOff=p;document.querySelectorAll("[data-off]").forEach(b=>b.classList.toggle("selected",b.dataset.off===p));$("playInfo").textContent=OFF_PLAYS[p][0]+" • "+OFF_PLAYS[p][1];drawPlayDiagrams()}
 function setDef(p){defChoice=p;document.querySelectorAll("[data-def]").forEach(b=>b.classList.toggle("selected",b.dataset.def===p));$("playInfo").textContent=DEF_PLAYS[p][0]+" • "+DEF_PLAYS[p][1];if(G&&G.state==="presnap"&&G.poss==="cpu")lineDefense();drawPlayDiagrams()}
 
@@ -888,9 +907,18 @@ function switchDefender(){if(!G||!user||G.poss==="home")return;const list=player
 function timeout(){if(!G||!["presnap","dead"].includes(G.state)){log("Call timeout between plays.");return}if(G.to.home<=0){log("No timeouts remaining!");return}if(!G.running){log("The clock is already stopped.");return}G.to.home--;G.running=false;G.playClock=25;if(G.poss==="cpu")G.cpuWait=rand(15,19);log("TIMEOUT! Clock stopped.");ui()}
 
 // ---------- clocks ----------
-function cpuFourthDown(){const toGo=G.lineToGain-G.spot,behindLate=G.quarter===4&&G.secs<90&&G.score.cpu<G.score.home;
- if(fgDistance()<=52&&!(behindLate&&G.score.home-G.score.cpu>3)){fieldGoal();return true}
- if(!behindLate&&!(toGo<=1&&G.spot>55)){if(fgDistance()<=62)fieldGoal();else punt();return true}return false}
+function cpuFourthDown(){const S=gameSit("cpu"),toGo=G.lineToGain-G.spot,fg=fgDistance();
+ // the kick: a makeable field goal, unless the cpu needs a touchdown late
+ const needTD=S.endgame&&S.trailing&&-S.diff>3;
+ if(fg<=52&&!needTD){fieldGoal();return true}
+ // the cpu needs points: keep the ball
+ if(needTD)return false;
+ // trailing in the fourth quarter: go for it when the distance is short or the ball is across midfield
+ if(S.comeback&&(toGo<=10||G.spot>50))return false;
+ // fourth and short across midfield: go for it, unless the cpu is protecting a late lead
+ if(toGo<=2&&G.spot>50&&!(S.endgame&&S.leading))return false;
+ if(!(toGo<=1&&G.spot>55)){if(fg<=62)fieldGoal();else punt();return true}
+ return false}
 function tick(dt){if(!G||G.state==="over"||PAUSED)return;if(REP.on){replayTick(dt);return}
  if(G.running&&!G.practice){G.secs=Math.max(0,G.secs-dt*1.7)}
  if(G.state==="dead"||G.state==="presnap")twoMinuteCheck();
@@ -926,7 +954,7 @@ function drawHud(){if(!G)return;drawDrive();const o=G.poss,sp=Math.round(G.spot)
  const pc=G.state==="presnap"?":"+String(Math.max(0,Math.ceil(G.playClock))).padStart(2,"0"):"—";
  const key=[G.score.home,G.score.cpu,G.quarter,s,down,pc,G.to.home,o,G.state].join("|");if(key===hud)return;hud=key;
  $("homePts").textContent=G.score.home;$("cpuPts").textContent=G.score.cpu;$("clockLabel").textContent=G.practice?"PRACTICE":`Q${G.quarter} ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
- $("pclock").textContent=pc;$("pclock").className=G.state==="presnap"&&G.playClock<6?"low":"";$("downLabel").textContent=down;
+ $("pclock").textContent=pc;$("pclock").className=G.state==="presnap"&&G.playClock<6?"low":"";const sitT=(G.state==="presnap"||G.state==="live"||G.state==="dead")?situationTag():"";$("downLabel").textContent=sitT?down+" · "+sitT:down;
  $("homeName").className=o==="home"?"poss":"";$("cpuName").className=o==="cpu"?"poss":"";$("timeoutsLabel").textContent=`Timeouts — ${tName("home")}: ${G.to.home} • ${tName("cpu")}: ${G.to.cpu}`}
 
 // ---------- drawing + camera ----------
@@ -2369,4 +2397,15 @@ function attrsOf(who,p){const nm=who.name||"";let h=0;for(let i=0;i<nm.length;i+
  const style=p.role==="qb"?(t(5)>0?"scrambler":"pocket"):(p.role==="wr"||p.role==="te")?(t(5)>0?"deep":"possession"):null;
  return {ovr:who.ovr,spd:a(0,.35),acc:a(1,.35),agi:a(2,.35),arm:a(3,.35),hands:a(4,.35),style}}
 
+// DYNAMIC GAME SITUATIONS (build 1.44). One read of the score, clock, field and down. The CPU's calls use it, and the field shows the tag.
+// spot is yards from the offense's own goal line, so redZone means the offense is inside the opponent's 20.
+function gameSit(team){const opp=other(team),diff=G.score[team]-G.score[opp],sp=G.spot,toGo=G.lineToGain-G.spot;
+ return{diff,trailing:diff<0,leading:diff>0,bigDeficit:diff<=-8,
+  twoMin:(G.quarter===2||G.quarter===4)&&G.secs<=120,
+  endgame:G.quarter===4&&G.secs<=120,
+  comeback:diff<0&&G.quarter===4&&G.secs<=300,
+  redZone:sp>=80,goalLine:sp>=95,shortYds:toGo<=2,fourth:G.down===4,toGo}}
+// the tag shown next to the down: the offense's situation
+function situationTag(){if(!G||G.state==="over")return"";const S=gameSit(G.poss);
+ if(S.goalLine)return"GOAL LINE";if(S.redZone)return"RED ZONE";if(S.twoMin&&G.secs>0)return"2-MIN DRILL";if(S.comeback)return"COMEBACK";return""}
 </script></body></html>
