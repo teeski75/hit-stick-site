@@ -116,13 +116,14 @@ body.live-field{overflow:hidden}body.live-field .field-wrap{position:fixed;inset
 .depthRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.depthRow>b{min-width:34px}.depthChip{font-size:12px;padding:5px 8px;border-radius:8px;background:#1d2a3a;color:#fff;border:1px solid #3c5068;min-height:0}.depthChip.start{border-color:#78d99a}.depthChip.sel{outline:2px solid #ffd34d}.depthChip i{font-style:normal;font-size:9px;color:#ffb3b3}.depthChip small{opacity:.7}
 </style></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.42</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.43</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
 <details><summary>HIT STICK BUILD 1.20 · Dec 8, 2026</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details open><summary>HIT STICK BUILD 1.42 · Dec 12, 2026</summary><ul class="small"><li>Practice mode, on the home screen. Pick your team and the opponent, then run plays with the clock stopped. A failed fourth down gives you a fresh set of downs, so you can rehearse plays and kicks without a turnover on downs.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.43 · Dec 12, 2026</summary><ul class="small"><li>The game clock runs on field goals, from the snap until the kick is decided, and on punts, through the kick and the return. It stops on any dead ball.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.42 · Dec 12, 2026</summary><ul class="small"><li>Practice mode, on the home screen. Pick your team and the opponent, then run plays with the clock stopped. A failed fourth down gives you a fresh set of downs, so you can rehearse plays and kicks without a turnover on downs.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.41 · Dec 12, 2026</summary><ul class="small"><li>No more long decimals. The down line, commentary, play results and drive totals show whole yards.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.40 · Dec 12, 2026</summary><ul class="small"><li>Run blocking: linemen take the hole side of their man and drive him out of the running lane and back, so the back has room to run. Inside and power runs gain much more. On the test run, inside runs went from about 1.3 to about 2.6 yards per carry, and power runs from about 0.2 to about 3.</li><li>Outside runs are still hard to get going. Edge defenders still stop most of them, and that is the next thing to fix.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.39 · Dec 12, 2026</summary><ul class="small"><li>Post-game scorebug: the final screen opens with a scorebug. Each team has a color panel with the final score and the timeouts it has left, and a FINAL disc sits between them. It uses team abbreviations only, no team logos.</li><li>Down and distance show whole yards. The line no longer shows long decimals like 48.78.</li></ul></details>
@@ -429,7 +430,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.42";
+const BUILD_ID="1.43";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -865,7 +866,7 @@ const fgDistance=()=>100-G.spot+17;
 function fieldGoal(){if(!G||G.state!=="presnap"||fgDistance()>62)return;if(G.poss==="home"){startKick("fg");return}const o=G.poss,len=Math.round(fgDistance()),spot=G.spot;let chance=len<40?.94:len<50?.82:.62;if(o==="home"&&settings.difficulty===2)chance-=.05;G.running=false;cpuFieldKick("fg",Math.random()<chance,len,spot)}
 function punt(){if(!G||G.state!=="presnap"||fgDistance()<=62)return;const o=G.poss,recv=other(o),dir=dirOf(o),LOS=yOf(o,G.spot);
  const land=clamp(Math.round(100-(G.spot+rand(36,50))),-9,99),ey=yOf(recv,land),lat=rand(-4,4),ex=clamp(MID+lat,1,W-1);
- G.running=false;G.live=null;pass=null;moveTarget=null;players=[];
+ G.running=true;G.live=null;pass=null;moveTarget=null;players=[];
  puntLineup(o,LOS,ex,ey);
  G.state="koflight";G.t=0;
  G.ko={punt:true,kicker:o,msg:"PUNT.",sx:MID,sy:LOS-dir*13,snapY:LOS,snapT:.55,w:1.2,dur:3,peak:6,ex,ey,lat,tbSpot:20};
@@ -973,11 +974,11 @@ function launchKick(){if(G.kick.kind==="ko"){launchKo();return}const k=G.kick,kd
  if(diff<-4)msg="SHORT!";else if(diff>8)msg="Sails long!";else if(Math.abs(lat)>2.8)msg=lat<0?"WIDE LEFT!":"WIDE RIGHT!";
  else{good=true;msg=Math.abs(diff)<=1.5&&Math.abs(k.a)<.15&&Math.abs(k.aim)<.1?"PERFECT!":"GOOD!"}
  k.res={good,msg,sx:MID,sy:k.D,ex:clamp(MID+lat,1,W-1),ey:k.D-kd};
- G.state="kickfly";G.t=0;ball={x:MID,y:k.D,carrier:null,z:0};log("The kick is up...");ui()}
+ G.state="kickfly";G.t=0;G.running=k.kind==="fg";ball={x:MID,y:k.D,carrier:null,z:0};log("The kick is up...");ui()}
 function kickFlyTick(dt){const r=G.kick.res;G.t+=dt;const q=Math.min(1,Math.max(0,G.t-.55)/1);
  ball.x=r.sx+(r.ex-r.sx)*q;ball.y=r.sy+(r.ey-r.sy)*q;ball.z=Math.sin(q*Math.PI)*1.6;
  if(q>=1){ball.z=0;finishKick()}}
-function finishKick(){const k=G.kick,r=k.res,t=k.team||"home",o=other(t);G.kick=null;const m=r.msg?r.msg+" ":"";
+function finishKick(){const k=G.kick,r=k.res,t=k.team||"home",o=other(t);G.kick=null;G.running=false;const m=r.msg?r.msg+" ":"";
  if(k.kind==="xp"){if(r.good){G.score[t]++;dead(`${m}EXTRA POINT GOOD!`,()=>setKickoff(t),2)}else dead(`${m}EXTRA POINT NO GOOD.`,()=>setKickoff(t),2)}
  else if(r.good){G.score[t]+=3;dead(`${m}${k.len}-yard FIELD GOAL GOOD!`,()=>setKickoff(t),2)}
  else dead(`${m}${k.len}-yard field goal NO GOOD.`,()=>newSeries(o,Math.max(20,100-k.spot+7)),2)}
@@ -1040,7 +1041,7 @@ function koFlyTick(dt){const r=G.ko;if(!r)return;G.t+=dt;const w=r.w||.6,dur=r.d
  if(!ret){finishKo();return}
  if(dist(ret,ball)<2.2||r.landT>7){if(dist(ret,ball)>=2.2){ret.x=ball.x;ret.y=ball.y}beginKoReturn(r,ret)}}
 // out of bounds and touchbacks stop the play as before
-function finishKo(){const r=G.ko,recv=other(r.kicker);G.ko=null;
+function finishKo(){const r=G.ko,recv=other(r.kicker);G.ko=null;G.running=false;
  if(Math.abs(r.lat)>24){dead("Kick goes out of bounds. "+tName(recv)+" takes over at the 40.",()=>newSeries(recv,40),2.2);return}
  const inEZ=recv==="home"?r.ey>=110:r.ey<=10;
  if(inEZ){dead(r.msg+" Touchback. "+tName(recv)+" takes over at "+(r.tbSpot||35)+".",()=>newSeries(recv,r.tbSpot||35),2.2);return}
@@ -2278,7 +2279,7 @@ function specialPlay(kind){
  if(++G.down>4&&!G.practice){showBanner("TURNOVER ON DOWNS",tName(d)+" takes over","#ff6b6b");dead(msg+" TURNOVER ON DOWNS.",()=>newSeries(d,100-newSpot),2);return}
  dead(msg,setup,1.4)}
 // Fair catch on a punt: the receiver waves it off before the ball lands, and the ball is dead where it comes down.
-function finishFairCatch(r){const recv=other(r.kicker),spot=clamp(Math.round(spotOf(recv,r.ey)),1,99);G.ko=null;ball.z=0;
+function finishFairCatch(r){const recv=other(r.kicker),spot=clamp(Math.round(spotOf(recv,r.ey)),1,99);G.ko=null;G.running=false;ball.z=0;
  const who=recv==="home"?"You wave for the fair catch.":tName(recv)+" waves for a fair catch.";
  showBanner("FAIR CATCH",tName(recv)+" ball at "+ruleYard(spot),"#42e889");
  dead("FAIR CATCH at "+ruleYard(spot)+". "+who,()=>newSeries(recv,spot),2)}
@@ -2314,11 +2315,11 @@ if($("spikeBtn"))$("spikeBtn").onclick=()=>{pressFx($("spikeBtn"));specialPlay("
 if($("challBtn"))$("challBtn").onclick=()=>{pressFx($("challBtn"));coachChallenge()};
 
 // short kick (2025 and 2026 dynamic kickoff): a kick that lands short of the landing zone is dead at the receiving team's 40
-function finishShortKick(r){const recv=other(r.kicker);G.ko=null;ball.z=0;showBanner("SHORT KICK",tName(recv)+" ball at the 40","#ffc857");dead("Short kick. The ball is dead at the 40. "+tName(recv)+" takes over.",()=>newSeries(recv,40),2.2)}
+function finishShortKick(r){const recv=other(r.kicker);G.ko=null;G.running=false;ball.z=0;showBanner("SHORT KICK",tName(recv)+" ball at the 40","#ffc857");dead("Short kick. The ball is dead at the 40. "+tName(recv)+" takes over.",()=>newSeries(recv,40),2.2)}
 
 // KICK RUN-UP (build 1.32): the kicker runs in to the holder and kicks when he gets there. Used for your field goals and
 // extra points and for the CPU's field goals and extra points.
-function beginKickRun(){const k=G.kick;if(!k)return;if(k.kind==="ko"){launchKick();return}G.state="kickrun";G.kickRun=0;log("Snap is good. The kicker runs in...");ui()}
+function beginKickRun(){const k=G.kick;if(!k)return;if(k.kind==="ko"){launchKick();return}if(k.kind==="fg")G.running=true;G.state="kickrun";G.kickRun=0;log("Snap is good. The kicker runs in...");ui()}
 function kickRunTick(dt){const k=G.kick;if(!k)return;G.kickRun=(G.kickRun||0)+dt;
  const team=k.team||"home",dir=dirOf(team),kr=players.find(p=>p.role==="k"&&p.team===team),tx=MID+.6,ty=k.D-dir*1.4;
  frameStart(dt);players.forEach(p=>{p.block=Math.max(0,p.block-dt);p.free=Math.max(0,p.free-dt)});
@@ -2328,7 +2329,7 @@ function kickRunTick(dt){const k=G.kick;if(!k)return;G.kickRun=(G.kickRun||0)+dt
 function cpuFieldKick(kind,good,len,spot){const o="cpu",dir=dirOf(o),LOS=kind==="xp"?95:yOf(o,spot),D=LOS-dir*7,dist0=kind==="xp"?35:len;
  const lat=good?rand(-1,1):(Math.random()<.5?-1:1)*rand(3.2,4.5);
  G.kick={kind,team:o,D,len:dist0,spot,stage:"auto",res:{good,msg:"",sx:MID,sy:D,ex:clamp(MID+lat,1,W-1),ey:D+dir*(dist0-7)}};
- G.state="kickrun";G.running=false;G.kickRun=0;G.t=0;players=[];pass=null;moveTarget=null;
+ G.state="kickrun";G.running=kind==="fg";G.kickRun=0;G.t=0;players=[];pass=null;moveTarget=null;
  for(const dx of [-4,-2,0,2,4])add(o,"ol",MID+dx,LOS,"OL");
  add(o,"hold",MID,D,"H");add(o,"k",MID+.6,D-dir*7,"K");
  for(const dx of [-6,-3,0,3,6])add("home","dl",MID+dx,LOS+dir*1.2,"DL");
