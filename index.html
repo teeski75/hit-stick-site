@@ -95,7 +95,7 @@ footer{text-align:center;color:#7890a9;font-size:11px;padding:18px}
 .repAngle{top:84px}
 /* During a live play on a short landscape screen (phone sideways), pin the field to the whole screen so the
    HIT STICK / DIVE, TRUCK and joystick controls are always on screen instead of scrolled below it. */
-body.live-field{overflow:hidden}body.live-field .field-wrap{position:fixed;inset:4px;height:auto;min-height:0;width:auto;z-index:20;border-radius:12px}body.live-field .bug{position:fixed;top:4px;left:50%;transform:translateX(-50%);width:min(calc(100vw - 20px),460px);margin:0;padding:4px 10px;gap:4px;z-index:21;background:#050d18e6}body.live-field .bug .pts{font-size:20px}body.live-field .bug .mid{font-size:11px}body.live-field .bug .badge{width:26px;height:26px;font-size:8px}body.live-field .pauseBtn,body.live-field #zoomBtn{top:66px}body.live-field .staBar{top:110px}body.live-field main{visibility:hidden}body.live-field .field-wrap,body.live-field .bug{visibility:visible}
+body.live-field{overflow:hidden}body.live-field .field-wrap{position:fixed;inset:4px;height:auto;min-height:0;width:auto;z-index:20;border-radius:12px}body.live-field .bug{position:fixed;top:4px;left:50%;transform:translateX(-50%);width:min(calc(100vw - 20px),460px);margin:0;padding:4px 10px;gap:4px;z-index:21;background:#050d18e6}body.live-field .bug .pts{font-size:20px}body.live-field .bug .mid{font-size:11px}body.live-field .bug .badge{width:26px;height:26px;font-size:8px}body.live-field .pauseBtn,body.live-field #zoomBtn{top:66px}body.live-field .staBar{top:110px}body.live-field main{visibility:visible}body.live-field.live-play main{visibility:hidden}body.live-field .field-wrap,body.live-field .bug{visibility:visible}body.live-field .game-layout>div:not(.field-wrap){position:fixed;left:4px;right:4px;bottom:4px;height:40vh;overflow:auto;z-index:22;background:#071122f2;border:1px solid #ffffff22;border-radius:12px;padding:8px;box-sizing:border-box}body.live-field.live-play .game-layout>div:not(.field-wrap){display:none}body.live-field .field-wrap{bottom:calc(40vh + 12px)}body.live-field.live-play .field-wrap{bottom:4px}
 /* a quick flash on each action button so every press is visibly acknowledged */
 .pressed{animation:pressPop .28s ease-out}
 @keyframes pressPop{0%{transform:scale(.86);filter:brightness(1.6)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
@@ -104,13 +104,13 @@ body.live-field{overflow:hidden}body.live-field .field-wrap{position:fixed;inset
 .depthRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.depthRow>b{min-width:34px}.depthChip{font-size:12px;padding:5px 8px;border-radius:8px;background:#1d2a3a;color:#fff;border:1px solid #3c5068;min-height:0}.depthChip.start{border-color:#78d99a}.depthChip.sel{outline:2px solid #ffd34d}.depthChip i{font-style:normal;font-size:9px;color:#ffb3b3}.depthChip small{opacity:.7}
 </style></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.37</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.38</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
 <details><summary>HIT STICK BUILD 1.20 · Dec 8, 2026</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details open><summary>HIT STICK BUILD 1.37 · Dec 12, 2026</summary><ul class="small"><li>Stats: the line under the scoreboard shows the drive and the passer after every 3 plays, for you and the CPU. It clears after 5 seconds.</li><li>Offensive line: pass blocks hold longer and lose quickly less often, so sacks and pressure are down. Pancakes are much rarer. A double-teamed lineman drives the rusher back toward the line.</li><li>Receivers: man defenders trail a little looser, so receivers get open a bit more on the longer routes.</li><li>QB: he hands the ball off on run plays, and tucks it when he keeps it.</li></ul></details><details><summary>HIT STICK BUILD 1.36 · Dec 12, 2026</summary><ul class="small"><li>Touchdown card: a card in the scoring team's colours slides across the scoreboard, showing the scorer's last name and +6, then clears.</li><li>SNAP BALL: a round button sits on the field before each play, on your offense. It does the same as the SNAP button.</li></ul></details><details><summary>HIT STICK BUILD 1.35 · Dec 12, 2026</summary><ul class="small"><li>The line under the scoreboard now shows only the drive: after every 3 plays, the team with the ball and its plays and yards. The passer line was taken out. Works for you and the CPU.</li></ul></details><details><summary>HIT STICK BUILD 1.34 · Dec 12, 2026</summary><ul class="small"><li>Stats: after every 3 plays of a drive, a line under the scoreboard shows the team with the ball: drive plays and yards, then its passer&#39;s completions, attempts, passing yards and interceptions. Works for you and the CPU.</li></ul></details><details><summary>HIT STICK BUILD 1.33 · Dec 11, 2026</summary><ul class="small"><li>Defense: cornerbacks set up quicker on the snap and read the receiver&#39;s break faster. Coverage depth depends on the route: corners sit deep on verts and posts and tight on slants and curls. Linebackers and safeties read runs sooner.</li><li>Phones: the 3D view renders at 1.5x on narrow screens to cut drawing cost.</li></ul></details><details><summary>HIT STICK BUILD 1.32 · Dec 11, 2026</summary><ul class="small"><li>Field goals and extra points: the kicker runs in to the holder and kicks when he gets there, for yours and the CPU&#39;s.</li><li>Goal posts redrawn in the stadium style: yellow uprights and crossbar, a centre stem, and a dark padded base.</li><li>Receivers break sharper and get out of their breaks quicker. Man defenders react a little later, and deep safeties shade further off the receiver.</li></ul></details><details><summary>HIT STICK BUILD 1.31 · Dec 11, 2026</summary><ul class="small"><li>Play picker on the field: the plays are a row along the bottom of the field before the snap, and the route lines are drawn thicker so they show on a phone.</li><li>Full screen button: on iPhone it now explains how to add HIT STICK to the home screen, since iPhone Safari cannot make a web page full screen.</li><li>Rules and clock: two-minute warning stops the clock at 2:00 in the second and fourth quarters. Kneel (40 seconds off the clock, loss of 1) and spike (stops the clock, uses a down) before the snap. Intentional grounding and offensive pass interference cost 10 yards and a down. Fair catch on punts (button during the kick). Onside kick (button on the kickoff). Coach challenge on close first-down calls, two per team.</li><li>The game fills the whole screen during play, in portrait and landscape. The scoreboard floats at the top. The FULL SCREEN button (⛶) goes full screen on Android and computers. On iPhone, open the game from its Add to Home Screen icon to play full screen.</li><li>Christmas title screen with string lights and snow. The menu music is now a Christmas tune (an original arrangement of Jingle Bells).</li><li>Routes show on the field before each snap. On offense you see your play's routes and the runner's path. On defense you see your man lines, zone spots and rush. The CPU's play stays hidden while you defend.</li><li>Fixed: after the CPU had the ball, your next snap ran the CPU's last play instead of the one you picked.</li><li>Substitutions: on the pause screen, tap SUBSTITUTIONS to move backups into the lineup. In franchise, the Roster tab has a depth chart that carries into your next game</li><li>A backup who starts lowers the team rating</li><li>The CPU pulls its starters in a fourth-quarter blowout, and goes to its backup quarterback when its starter is struggling</li><li>Real 2026 player names for 16 teams so far (starters for featured spots are checked; other spots are filled from NFL.com rosters)</li></ul></details><details><summary>HIT STICK BUILD 1.26 · Dec 9, 2026</summary><ul class="small"><li>CPU quarterback looks to open receivers first. The running back is the checkdown when they are covered, not the first read every time</li><li>CPU never runs on third down. It passes</li></ul></details><details><summary>HIT STICK BUILD 1.25 · Dec 9, 2026</summary><ul class="small"><li>Play diagrams: the playbook now shows the selected play's routes (gold), the runner's path (white), and the defense's man coverage (red dashed), zones (red shading) and rush (orange)</li></ul></details><details><summary>HIT STICK BUILD 1.24 · Dec 8, 2026</summary><ul class="small"><li>Stiff arm: the carrier sticks his arm straight out at shoulder height, hand out, on the side the defender is on</li><li>Truck: the carrier drops his shoulder and drives into the defender, leaning hard forward with his legs driving</li><li>HIT STICK, TRUCK and TACKLE buttons now sit above the joystick, so they can be tapped on a phone</li></ul></details><details><summary>HIT STICK BUILD 1.23 · Dec 8, 2026</summary><ul class="small"><li>Commentator starts by itself on the first tap and recovers on its own if the voice stalls. No more switching it off and on</li><li>The commentator reads only the important moments: scores, turnovers, sacks, first downs, big gains, penalties, the two-minute warning and the end of each half</li><li>Calmer, more professional delivery with short lines</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.38 · Dec 12, 2026</summary><ul class="small"><li>Players feel different. Speed, acceleration, agility, throwing, hands and play style come from each player's rating, with a fixed trait for each name, so two players rated the same still differ.</li><li>Juke: the JUKE button shows a sidestep, with the arms out and the legs split. Agile ballcarriers shake off more tacklers.</li><li>Cuts: receivers and runners lean into the break and swing their arms across.</li><li>Catching: more over-the-shoulder catches on deep balls. Receivers go up for balls thrown just out of reach. Good hands drop fewer balls.</li><li>Full screen stays on for the whole game. Before the snap, the controls sit in a panel under the field.</li><li>Joystick: smaller dead zone, and full speed is reached at 90% of the ring.</li></ul></details><details><summary>HIT STICK BUILD 1.37 · Dec 12, 2026</summary><ul class="small"><li>Stats: the line under the scoreboard shows the drive and the passer after every 3 plays, for you and the CPU. It clears after 5 seconds.</li><li>Offensive line: pass blocks hold longer and lose quickly less often, so sacks and pressure are down. Pancakes are much rarer. A double-teamed lineman drives the rusher back toward the line.</li><li>Receivers: man defenders trail a little looser, so receivers get open a bit more on the longer routes.</li><li>QB: he hands the ball off on run plays, and tucks it when he keeps it.</li></ul></details><details><summary>HIT STICK BUILD 1.36 · Dec 12, 2026</summary><ul class="small"><li>Touchdown card: a card in the scoring team's colours slides across the scoreboard, showing the scorer's last name and +6, then clears.</li><li>SNAP BALL: a round button sits on the field before each play, on your offense. It does the same as the SNAP button.</li></ul></details><details><summary>HIT STICK BUILD 1.35 · Dec 12, 2026</summary><ul class="small"><li>The line under the scoreboard now shows only the drive: after every 3 plays, the team with the ball and its plays and yards. The passer line was taken out. Works for you and the CPU.</li></ul></details><details><summary>HIT STICK BUILD 1.34 · Dec 12, 2026</summary><ul class="small"><li>Stats: after every 3 plays of a drive, a line under the scoreboard shows the team with the ball: drive plays and yards, then its passer&#39;s completions, attempts, passing yards and interceptions. Works for you and the CPU.</li></ul></details><details><summary>HIT STICK BUILD 1.33 · Dec 11, 2026</summary><ul class="small"><li>Defense: cornerbacks set up quicker on the snap and read the receiver&#39;s break faster. Coverage depth depends on the route: corners sit deep on verts and posts and tight on slants and curls. Linebackers and safeties read runs sooner.</li><li>Phones: the 3D view renders at 1.5x on narrow screens to cut drawing cost.</li></ul></details><details><summary>HIT STICK BUILD 1.32 · Dec 11, 2026</summary><ul class="small"><li>Field goals and extra points: the kicker runs in to the holder and kicks when he gets there, for yours and the CPU&#39;s.</li><li>Goal posts redrawn in the stadium style: yellow uprights and crossbar, a centre stem, and a dark padded base.</li><li>Receivers break sharper and get out of their breaks quicker. Man defenders react a little later, and deep safeties shade further off the receiver.</li></ul></details><details><summary>HIT STICK BUILD 1.31 · Dec 11, 2026</summary><ul class="small"><li>Play picker on the field: the plays are a row along the bottom of the field before the snap, and the route lines are drawn thicker so they show on a phone.</li><li>Full screen button: on iPhone it now explains how to add HIT STICK to the home screen, since iPhone Safari cannot make a web page full screen.</li><li>Rules and clock: two-minute warning stops the clock at 2:00 in the second and fourth quarters. Kneel (40 seconds off the clock, loss of 1) and spike (stops the clock, uses a down) before the snap. Intentional grounding and offensive pass interference cost 10 yards and a down. Fair catch on punts (button during the kick). Onside kick (button on the kickoff). Coach challenge on close first-down calls, two per team.</li><li>The game fills the whole screen during play, in portrait and landscape. The scoreboard floats at the top. The FULL SCREEN button (⛶) goes full screen on Android and computers. On iPhone, open the game from its Add to Home Screen icon to play full screen.</li><li>Christmas title screen with string lights and snow. The menu music is now a Christmas tune (an original arrangement of Jingle Bells).</li><li>Routes show on the field before each snap. On offense you see your play's routes and the runner's path. On defense you see your man lines, zone spots and rush. The CPU's play stays hidden while you defend.</li><li>Fixed: after the CPU had the ball, your next snap ran the CPU's last play instead of the one you picked.</li><li>Substitutions: on the pause screen, tap SUBSTITUTIONS to move backups into the lineup. In franchise, the Roster tab has a depth chart that carries into your next game</li><li>A backup who starts lowers the team rating</li><li>The CPU pulls its starters in a fourth-quarter blowout, and goes to its backup quarterback when its starter is struggling</li><li>Real 2026 player names for 16 teams so far (starters for featured spots are checked; other spots are filled from NFL.com rosters)</li></ul></details><details><summary>HIT STICK BUILD 1.26 · Dec 9, 2026</summary><ul class="small"><li>CPU quarterback looks to open receivers first. The running back is the checkdown when they are covered, not the first read every time</li><li>CPU never runs on third down. It passes</li></ul></details><details><summary>HIT STICK BUILD 1.25 · Dec 9, 2026</summary><ul class="small"><li>Play diagrams: the playbook now shows the selected play's routes (gold), the runner's path (white), and the defense's man coverage (red dashed), zones (red shading) and rush (orange)</li></ul></details><details><summary>HIT STICK BUILD 1.24 · Dec 8, 2026</summary><ul class="small"><li>Stiff arm: the carrier sticks his arm straight out at shoulder height, hand out, on the side the defender is on</li><li>Truck: the carrier drops his shoulder and drives into the defender, leaning hard forward with his legs driving</li><li>HIT STICK, TRUCK and TACKLE buttons now sit above the joystick, so they can be tapped on a phone</li></ul></details><details><summary>HIT STICK BUILD 1.23 · Dec 8, 2026</summary><ul class="small"><li>Commentator starts by itself on the first tap and recovers on its own if the voice stalls. No more switching it off and on</li><li>The commentator reads only the important moments: scores, turnovers, sacks, first downs, big gains, penalties, the two-minute warning and the end of each half</li><li>Calmer, more professional delivery with short lines</li></ul></details>
 <details><summary>HIT STICK BUILD 1.22 · Dec 8, 2026</summary><ul class="small"><li>Crowd: the voices are built from vowel-like tones now instead of hiss. Cheers rise and turnovers get a groan</li><li>Commentator: one steady voice for the whole game, a little faster and higher on big plays, with new lines</li><li>Voice style: a new setting cycles through the voices on your device and remembers the one you pick</li></ul></details>
 <details><summary>HIT STICK BUILD 1.21 · Dec 8, 2026</summary><ul class="small"><li>The game clock runs a little faster</li><li>The play clock runs faster than the game clock, so the snap comes sooner</li><li>The top difficulty is now All-Madden (was Hall of Fame)</li></ul></details>
 <details><summary>HIT STICK BUILD 1.19 · Dec 8, 2026</summary><ul class="small"><li>Offensive linemen get a three-point stance and defensive linemen a low two-hand crouch before the snap</li><li>Tackled players fall to the turf and stay down before getting up. The fall was frozen at the whistle before</li><li>Tackles share momentum: the carrier slides on the turf after a made tackle, a hit drives him back, and the tackler slows down</li><li>Kickoffs: the returner runs to where the ball will come down while it is in the air, blockers set up in front of him, and he catches it there</li></ul></details>
@@ -268,7 +268,7 @@ function rosterHtml(team){const ros=fullRoster(team);let h="";
 // on-field starters get roster names. Play labels (QB, WR3, C6 ...) still drive the plays.
 const FIELD_POS={qb:"QB",rb:"RB",wr:"WR",te:"TE",ol:"OL",dl:"DL",lb:"LB",db:"CB",cb:"CB",s:"S",k:"K",p:"P",ret:"WR",block:"TE",cover:"CB",hold:"DL"};
 function nameOnField(side){const tn=(side==="home"?G.home:G.cpu).name,by={},seen={};ROSTER_SLOTS.forEach(([pos])=>{by[pos]=depthOrder(side,pos)});
- players.forEach(p=>{if(p.team!==side)return;const pos=FIELD_POS[p.role]||"WR";seen[pos]=(seen[pos]||0)+1;const who=(by[pos]||[])[seen[pos]-1];if(who)p.name=who.name})}
+ players.forEach(p=>{if(p.team!==side)return;const pos=FIELD_POS[p.role]||"WR";seen[pos]=(seen[pos]||0)+1;const who=(by[pos]||[])[seen[pos]-1];if(who){p.name=who.name;p.attr=attrsOf(who,p)}})}
 // the short name used in play-by-play text: the last name, or the play label if no name is set
 function pname(p){return p&&p.name?p.name.split(" ").pop():(p?p.label:"")}
 // ---------- league: 17-week season, standings, 4-round playoffs ----------
@@ -413,7 +413,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.37";
+const BUILD_ID="1.38";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -540,7 +540,7 @@ function log(s){commentary(s)}
 function formFor(team,label){if(!G)return 0;G.form=G.form||{};const k=team+"|"+label;if(G.form[k]===undefined)G.form[k]=rand(-.7,.7);return G.form[k]}
 function add(team,role,x,y,label){const p={team,role,x:clamp(x,1,W-1),y:clamp(y,.8,119.2),ox:x,oy:y,label,vx:0,vy:0,block:0,shed:0,free:0,man:null,zone:null,route:null,wp:0,rush:false,form:formFor(team,label)};players.push(p);return p}
 const edgeOf=team=>clamp((G[team].ovr-G[other(team)].ovr)/100,-.25,.25); // team rating edge for the team in possession
-function speedOf(p){let s=SPEED[p.role]||6;if(p.team==="cpu")s*=[.9,.97,1.04][settings.difficulty];return s}
+function speedOf(p){let s=SPEED[p.role]||6;if(p.team==="cpu")s*=[.9,.97,1.04][settings.difficulty];if(p.attr)s*=1+.07*p.attr.spd;return s}
 const offense=()=>players.filter(p=>p.team===G.poss),defense=()=>players.filter(p=>p.team!==G.poss);
 
 function startGame(home,cpu,isFranchise){markTut();stopMusic();PAUSED=false;$("pauseModal").classList.remove("show");
@@ -617,7 +617,7 @@ function updatePlay(dt){const L=G.live,o=G.poss,dir=dirOf(o),off=offense(),def=d
  let c=ball.carrier;const running=c&&(c!==qb||!isPass(L.play)||!!L.scrambled)&&(!isPass(L.play)||L.caught||!!L.scrambled);
  const driven=driveUser(dt);
  // receivers and RB routes
- off.forEach(r=>{if(r===c||(driven&&r===user)||!r.route||L.caught)return;if(pass&&r===pass.target){move(r,pass.tx,pass.ty,dt);return}const w=r.route[r.wp];const burst=(G.t<.9||(r.cut!==undefined&&G.t-r.cut<.8))?1.25:1;if(w){const dw=dist(r,w),brk=r.wp<r.route.length-1&&dw<2.4?clamp(dw/2.4,.75,1):1; // slow into the break, then explode out of it
+ off.forEach(r=>{if(r===c||(driven&&r===user)||!r.route||L.caught)return;if(pass&&r===pass.target){move(r,pass.tx,pass.ty,dt);return}const w=r.route[r.wp];const burst=((G.t<.9||(r.cut!==undefined&&G.t-r.cut<.8))?1.25:1)*(r.attr?1+.12*r.attr.agi:1);if(w){const dw=dist(r,w),brk=r.wp<r.route.length-1&&dw<2.4?clamp(dw/2.4,.75,1):1; // slow into the break, then explode out of it
   if(r.plantT>0){r.plantT-=dt;move(r,r.x,r.y,dt,.2)}else move(r,w.x,w.y,dt,burst*brk);
   if(dw<.6&&r.wp<r.route.length-1){r.wp++;r.cut=G.t;r.plantT=rand(.04,.1)}}});
  // blocking
@@ -669,7 +669,7 @@ function updatePlay(dt){const L=G.live,o=G.poss,dir=dirOf(o),off=offense(),def=d
   else if(clean&&G.t>(clean===pick?1.4:1.1))throwTo(clean.r);
   else if(wrOk&&G.t>1.3)throwTo(wrOk.r);else if(cd&&G.t>(pressure?.6:2.2))throwTo(cd.r);
   else if(pressure&&pick&&pick.sep>=1.8&&pick.lane>=1.0&&G.t>.9)throwTo(pick.r);
-  else if(pressure&&pick&&pick.sep<2.2&&G.t<3.6&&!L.scrambled){if(!L.roll)L.roll={scr:L.qbRoll.scr,away:L.qbRoll.away};const lane=openLane(qb);if(lane&&L.roll.scr<.35){L.scrambled=true;L.scrambleDir=lane;log(pname(qb)+" scrambles!")}else if(G.t>.8&&pick.r&&L.roll.away<.5)throwAway(pick.r);else if(G.t-L.pressAt>1.4)throwTo(pick.r)}
+  else if(pressure&&pick&&pick.sep<2.2&&G.t<3.6&&!L.scrambled){if(!L.roll)L.roll={scr:L.qbRoll.scr,away:L.qbRoll.away};const lane=openLane(qb);if(lane&&L.roll.scr<(qb.attr&&qb.attr.style==="scrambler"?.5:qb.attr&&qb.attr.style==="pocket"?.25:.35)){L.scrambled=true;L.scrambleDir=lane;log(pname(qb)+" scrambles!")}else if(G.t>.8&&pick.r&&L.roll.away<.5)throwAway(pick.r);else if(G.t-L.pressAt>1.4)throwTo(pick.r)}
   else if(!L.scrambled&&((G.t>L.throwAt&&(good||G.t>L.throwAt+(L.holdX||(L.holdX=rand(1.2,2.2)))))||(pressure&&L.pressAt!==undefined&&G.t-L.pressAt>2.2))){if(pick)throwTo(pick.r)}}}
  // defense
  def.forEach(d=>{if(driven&&d===user)return;if(d.block>0){if(c)move(d,c.x,c.y,dt,.1);return}
@@ -678,7 +678,7 @@ function updatePlay(dt){const L=G.live,o=G.poss,dir=dirOf(o),off=offense(),def=d
   if(c&&(d.rush||runRead||(running&&isPass(L.play))||(c===qb&&(c.y-L.los)*dir>0))){const ip=intercept(d,c);let tx=ip.x,ty=ip.y;if(!d.rush){const rk=def.filter(x=>!isDown(x)&&!x.rush&&x.block<=0).sort((a,z)=>dist(a,c)-dist(z,c)).indexOf(d);if(rk>1){tx+=(d.x<c.x?-1:1)*Math.min(6,rk*1.5);ty+=dir*2}}move(d,tx,ty,dt);return}
   if(d.man){const r=d.man,cushion={verts:2.5,post:2.5,mesh:2,curl:1.2,slants:1.2,screen:1.2}[L.play]||2;
   // a receiver breaks: the defender plants and turns with him, then reads his next stop
-  if(r.cut!==undefined&&d.cutSeen!==r.cut&&G.t-r.cut<.5){d.cutSeen=r.cut;d.turnT=d.role==="db"?rand(.2,.34):rand(.32,.5)}
+  if(r.cut!==undefined&&d.cutSeen!==r.cut&&G.t-r.cut<.5){d.cutSeen=r.cut;d.turnT=(d.role==="db"?rand(.2,.34):rand(.32,.5))*(d.attr?1-.12*d.attr.agi:1)}
   if(d.turnT>0){d.turnT-=dt;move(d,d.x,d.y,dt,.25);return}
   const nw=r.route&&r.route[r.wp],lead=nw?.35:0;
   const tx=r.x+r.vx*.3+(nw?(nw.x-r.x)*lead:0),ty=r.y+r.vy*.3+(nw?(nw.y-r.y)*lead:0)-dir*cushion;
@@ -754,9 +754,9 @@ function cpuReads(){const L=G.live,dir=dirOf(G.poss),qb=ball.carrier,def=defense
 function cpuRead(){const a=cpuReads();return a.length?a[0]:null}
 function throwTo(target){const L=G.live;if(!target||G.state!=="live"||!L||L.type!=="scrim"||!isPass(L.play)||L.thrown||!ball.carrier||ball.carrier.role!=="qb")return;
  const qb=ball.carrier;if((qb.y-L.los)*dirOf(G.poss)>0){log("You're past the line of scrimmage — keep running!");return}
- const len=dist(qb,target),air=len/32,sc=G.wx.scatter||0,err=Math.max(0,len-16)*.05*(1-.1*(qb.form||0));
+ const len=dist(qb,target),air=len/32,sc=G.wx.scatter||0,err=Math.max(0,len-16)*.05*(1-.1*(qb.form||0))*(qb.attr?clamp(1-.2*qb.attr.arm,.6,1.3):1);
  const tx=clamp(target.x+target.vx*air*.8+rand(-1,1)*sc+rand(-1,1)*err,1,W-1),ty=clamp(target.y+target.vy*air*.8+rand(-1,1)*sc*.6+rand(-1,1)*err*.6,1,119);
- const wind=len>25?.62:len<10?.4:.5;pass={sx:qb.x,sy:qb.y,tx,ty,t:0,dur:clamp(.5+len*.024,.5,1.25),delay:.225,peak:1,target,passer:qb};L.thrown=true;L.passer=qb;pStat(qb,"att");qb.throwT=wind;qb.throwD=wind;qb.throwRel=clamp(.225/wind,.28,.62);
+ const wind=(len>25?.62:len<10?.4:.5)*(qb.attr?clamp(1-.08*qb.attr.arm,.85,1.15):1);pass={sx:qb.x,sy:qb.y,tx,ty,t:0,dur:clamp(.5+len*.024,.5,1.25),delay:.225,peak:1,target,passer:qb};L.thrown=true;L.passer=qb;pStat(qb,"att");qb.throwT=wind;qb.throwD=wind;qb.throwRel=clamp(.225/wind,.28,.62);
  if(G.poss==="home")user=target;moveTarget=null;log("Ball in the air to "+pname(target)+"!");ui()}
 function resolvePass(){const L=G.live,r=pass.target,P=pass,spot={x:P.tx,y:P.ty},len=Math.hypot(P.tx-P.sx,P.ty-P.sy);const mid={x:(P.sx+P.tx)/2,y:(P.sy+P.ty)/2};pass=null;ball.z=0;
  if(P.throwaway){recStat(G.poss,"pa");if(!P.pressured){log("Intentional grounding!");endScrim("grounding");return}log("Thrown away. Incomplete.");endScrim("incomplete");return}
@@ -778,7 +778,7 @@ function resolvePass(){const L=G.live,r=pass.target,P=pass,spot={x:P.tx,y:P.ty},
  if(complete&&sideD<0){recStat(G.poss,"pa");log("Thrown out of bounds.");endScrim("incomplete");return}
  if(complete&&sideD<1.2&&Math.random()<(sideD<.8?.55:.35)*(r.catchStyle==="toe"?.6:1)){recStat(G.poss,"pa");showBanner("OUT OF BOUNDS!",pname(r)+" can't get both feet in","#ff6b6b");log("Both feet not in bounds.");startBounce(spot,P);return}
  // drops: a clean catch can still come off the hands, more often with a defender close and in rain or snow
- if(complete&&Math.random()<clamp(.05+(dd<2?.07:0)+G.wx.pass*.5,.03,.2)*(1-.3*(r.form||0))){recStat(G.poss,"pa");r.dropT=.7;showBanner("DROPPED!",pname(r)+" can't hold on","#ff6b6b");log("DROPPED pass by "+r.label+".");startBounce(spot,P);return}
+ if(complete&&Math.random()<clamp(.05+(dd<2?.07:0)+G.wx.pass*.5,.03,.2)*(1-.3*(r.form||0))*(r.attr?clamp(1-.2*r.attr.hands,.6,1.3):1)){recStat(G.poss,"pa");r.dropT=.7;showBanner("DROPPED!",pname(r)+" can't hold on","#ff6b6b");log("DROPPED pass by "+r.label+".");startBounce(spot,P);return}
  if(complete){recStat(G.poss,"pa");recStat(G.poss,"pc");pStat(L.passer,"cmp");pStat(r,"rec");L.caught=true;L.passed=true;r.x=clamp(spot.x,.5,W-.5);r.y=spot.y;ball.carrier=r;L.immune=.25;if(G.poss==="home")user=r;
   if((G.poss==="home"&&r.y<=0)||(G.poss==="cpu"&&r.y>=120)){endScrim("incomplete");return}
   if(P.contested)showBanner("CONTESTED CATCH!",pname(r)+" comes down with it","#42e889");
@@ -919,9 +919,9 @@ function loop(now){const dt=last===null?.016:Math.min(.05,(now-last)/1000);last=
 // ---------- joystick ----------
 // Floating stick: touch anywhere in the joystick corner and the ring appears under your thumb.
 // A dead zone ignores small wobbles, and the push curves so small nudges give slow, precise steps.
-const JOY_DZ=.12,JOY_CURVE=1.35;
-const joy={id:null,x:0,y:0,ox:0,oy:0,R:52};const joyZone=$("joyZone"),joyEl=$("joy"),joyKnob=$("joyKnob");
-function joyVec(){const m=Math.hypot(joy.x,joy.y);if(m<=JOY_DZ)return{x:0,y:0};const mm=Math.min(1,(m-JOY_DZ)/(1-JOY_DZ)),out=Math.pow(mm,JOY_CURVE);return{x:joy.x/m*out,y:joy.y/m*out}}
+const JOY_DZ=.07,JOY_CURVE=1.2;
+const joy={id:null,x:0,y:0,ox:0,oy:0,R:56};const joyZone=$("joyZone"),joyEl=$("joy"),joyKnob=$("joyKnob");
+function joyVec(){const m=Math.hypot(joy.x,joy.y);if(m<=JOY_DZ)return{x:0,y:0};const mm=Math.min(1,(m-JOY_DZ)/(.9-JOY_DZ)),out=Math.pow(mm,JOY_CURVE);return{x:joy.x/m*out,y:joy.y/m*out}}
 function joyMove(e){if(e.pointerId!==joy.id)return;let dx=e.clientX-joy.ox,dy=e.clientY-joy.oy;const l=Math.hypot(dx,dy),k=l>joy.R?joy.R/l:1;dx*=k;dy*=k;joy.x=dx/joy.R;joy.y=dy/joy.R;joyKnob.style.transform=`translate(${dx}px,${dy}px)`}
 function joyEnd(e){if(e.pointerId!==joy.id)return;joy.id=null;joy.x=joy.y=0;joyKnob.style.transform="translate(0,0)";joyEl.style.left="";joyEl.style.top="";joyEl.style.bottom=""}
 joyZone.addEventListener("pointerdown",e=>{e.preventDefault();if(joy.id!==null)return;const w=joyZone.parentElement.getBoundingClientRect(),hw=joyEl.offsetWidth,hh=joyEl.offsetHeight;
@@ -1056,7 +1056,7 @@ const ROLE_MASS={ol:1.3,dl:1.25,te:1.12,lb:1.05,rb:.95,qb:.95,wr:.85,db:.85,s:.9
 const TACK={lb:.78,dl:.8,db:.62,s:.7,cover:.6,ret:.5,rb:.5,te:.5,wr:.42,qb:.4,ol:.4,block:.42,k:.3,hold:.3};
 const ELUDE={rb:.62,ret:.6,wr:.5,db:.45,s:.45,cover:.45,te:.38,qb:.36,lb:.4,dl:.3,ol:.25,block:.25,k:.3,hold:.3};
 const massOf=p=>ROLE_MASS[p.role]||1;
-const accOf=p=>ROLE_ACC[p.role]||10;
+const accOf=p=>(ROLE_ACC[p.role]||10)*(p.attr?1+.1*p.attr.acc:1);
 const radOf=p=>(p.role==="ol"||p.role==="dl"||p.role==="block")?.5:.4;
 const isDown=p=>p.down>0;
 const staOf=p=>(p.sta===undefined||p.sta>=40)?1:.65+.35*Math.max(0,p.sta)/40;
@@ -1187,7 +1187,7 @@ function nudge(p,x,y,yds){const dx=x-p.x,dy=y-p.y,l=Math.hypot(dx,dy)||1;p.x+=dx
 // TACKLE button (main): juke when you carry, tackle or dive when you defend
 function action(){if(G&&G.state==="kickmeter"){kickPress();return}if(!G||G.state!=="live"||!user)return;const L=G.live,c=ball.carrier;if(!c||L.cool>0||isDown(user))return;
  if(user===c){L.cool=1.4;L.immune=.45;c.x=clamp(c.x+(Math.random()<.5?-1.6:1.6),.6,W-.6);c.vx*=.4;
-  players.forEach(p=>{if(p.team!==c.team&&dist(p,c)<2.4)p.stun=Math.max(p.stun||0,.45)});c.arm=.3;log("JUKE!");return}
+  players.forEach(p=>{if(p.team!==c.team&&dist(p,c)<2.4*(c.attr?1+.1*c.attr.agi:1))p.stun=Math.max(p.stun||0,.45)});c.arm=.3;c.jukeT=.4;c.jukeSide=Math.random()<.5?-1:1;log("JUKE!");return}
  if(user.team===c.team)return;
  L.cool=.7;if(user.block>0){log("You're being blocked!");return}
  const d=dist(user,c);
@@ -1276,8 +1276,8 @@ function uiIntercept(){const b=$("interceptBtn");if(!b)return;const ok=intercept
 function uiHit(){uiSlide();uiIntercept();uiRules();const b=$("hitBtn"),tb=$("truckBtn");if(!b||!G)return;const L=G.live;
  const live=G.state==="live"&&!!L&&!!user&&(L.type==="scrim"||L.type==="return")&&!!ball.carrier;
  const carry=live&&ball.carrier===user;
- if(live&&!document.body.classList.contains("live-field"))window.scrollTo(0,0);
- document.body.classList.toggle("live-field",live);
+ const inGame=!!G&&G.state!=="over"&&G.state!=="toss"&&!!$("quick")&&$("quick").classList.contains("active");if(inGame&&!document.body.classList.contains("live-field"))window.scrollTo(0,0);
+ document.body.classList.toggle("live-field",inGame);document.body.classList.toggle("live-play",live);
  b.style.display=live?"":"none";if(tb)tb.style.display=carry?"":"none";const mv=carry&&L.type==="scrim"&&(!isPass(L.play)||L.caught);const sp=$("spinBtn"),hu=$("hurdleBtn");if(sp){sp.style.display=mv?"":"none";sp.classList.toggle("cool",!!user&&(user.spinCd||0)>0)}if(hu){hu.style.display=mv?"":"none";hu.classList.toggle("cool",!!user&&(user.hurdleCd||0)>0)}
  if(!live)return;const c=ball.carrier;
  if(c===user){const near=defense().some(d=>!isDown(d)&&dist(d,c)<2.3);setTxt(b,L.cdH>0?"…":near?"🤜 STIFF ARM":"🤸 DIVE")}
@@ -1963,7 +1963,7 @@ GLOK=initGL();
 // ================= BUILD 1.4: MOVES, CATCHING, BLOCKING, THROWING, BALL FLIGHT =================
 // Helpers for the engine (game.js, sim09.js) and the drawing (render3d.js). Each move sets a timer
 // ("time left") on the player; movePose() turns those timers into arm, leg and body positions.
-const MOVE_TIMERS=["handT","throwT","catchT","dive","jump","stiffT","hurdleT","spinT","blk","pancake","flail","spinCd","hurdleCd","dropT","fight","moveT","slideT"];
+const MOVE_TIMERS=["jukeT","handT","throwT","catchT","dive","jump","stiffT","hurdleT","spinT","blk","pancake","flail","spinCd","hurdleCd","dropT","fight","moveT","slideT"];
 function tickMoves(p,dt){for(const k of MOVE_TIMERS)if(p[k]>0)p[k]=Math.max(0,p[k]-dt)}
 
 // which way a player falls: forward (+1) if the push comes from behind him, back (-1) if it comes from the front
@@ -1978,6 +1978,7 @@ function movePose(p,pose){
  if(p.catchT>0){const u=1-p.catchT/.42;pose.armL=pose.armR=-.5-2.3*Math.min(1,u*2.5);pose.lean=-.05}
  if(p.catchT>0&&p.catchStyle==="one"){pose.armL=-.2;pose.armR=-2.6}
  if(p.catchT>0&&p.catchStyle==="toe"){pose.lean=.2;pose.legL=-.55;pose.legR=.25;pose.armL=-.3;pose.armR=-2.3}
+ if(p.catchT>0&&p.catchStyle==="shoulder"){const u=1-p.catchT/.42;pose.armR=-2.9+.5*u;pose.armL=-1.6;pose.lean=-.14-.08*u;pose.legL=-.35;pose.legR=.3}  // over the shoulder: hands up and back to the ball, the body leans back into it
  if(p.fight>0){pose.lean=.3;pose.armL=pose.armR=-1.15;pose.legL=-.45;pose.legR=.35}
  if(p.dropT>0){const u=1-p.dropT/.7;pose.armL=pose.armR=u<.4?-2.7:.2;pose.lean=u<.4?-.05:.4;pose.legL=-.1;pose.legR=.1}
  if(p.moveT>0&&p.move==="swim"){const w=Math.sin(performance.now()/70);pose.armR=-2.2+.9*w;pose.armL=-2.2-.9*w;pose.lean=.3}
@@ -1991,6 +1992,8 @@ function movePose(p,pose){
  if(p.pancake>0){pose.armL=pose.armR=-1.6;pose.lean=.7}
  if(p.role==="qb"&&p.handT>0){const u=1-p.handT/.5;pose.armR=-1.5+.4*Math.min(1,u*2);pose.armL=-1.2;pose.lean=.12}  // handoff: the QB reaches the ball out to the back
  if(p.role==="qb"&&ball.carrier===p&&!(p.throwT>0)&&!(p.handT>0)){pose.armR=-1.15;pose.armL=-.95;pose.lean=.16}  // tuck: the ball cradled against his body when he keeps it
+  if(p.jukeT>0){const u=1-p.jukeT/.4,sw=Math.sin(Math.PI*Math.min(1,u)),s=p.jukeSide||1;pose.lean=.1+.25*sw;pose.armL=s>0?-.4:-1.8;pose.armR=s>0?-1.8:-.4;pose.legL=-.6*sw;pose.legR=.5*sw}  // juke: the arms go out and the legs split as he sidesteps
+ if(p.route&&p.cut!==undefined&&G.t>=p.cut&&G.t-p.cut<.28&&!(p.catchT>0)){const k=1-(G.t-p.cut)/.28;pose.lean=-.2*k+.1;pose.armL=-.5*k-.2;pose.armR=.9*k}  // a cut: the body leans into the break and the arms swing across
  if(p.flail>0){const w=Math.sin(performance.now()/55);pose.armL=-.9+.8*w;pose.armR=-.9-.8*w;pose.lean=-.22}}
 
 // the ball with its spin: a prolate body that turns about its long axis, with a white lace stripe on top
@@ -2017,11 +2020,11 @@ function bounceTick(dt){const L=G.live,B=L.bounce;if(!B)return;B.t+=dt;B.vz-=16*
 
 // the receiver reaches up as the ball comes in; a defender close to the spot jumps with him (a jump ball);
 // a receiver who has to travel a long way may dive for it
-function preCatch(P){const r=P.target,spot={x:P.tx,y:P.ty};P.pre=true;r.catchT=.42;
+function preCatch(P){const r=P.target,spot={x:P.tx,y:P.ty};P.pre=true;r.catchT=.42*(r.attr?clamp(1-.08*r.attr.hands,.85,1.15):1);
  const d=defense().filter(x=>!isDown(x)&&x.block<=0&&dist(x,spot)<1.9).sort((a,b)=>dist(a,spot)-dist(b,spot))[0];
  if(d){P.contested=d;d.jump=.6;r.jump=.6;d.catchT=.42;r.fight=.5;d.fight=.5}
  else if(dist(r,spot)>=3.2&&Math.random()<.5){P.diving=true;r.dive=.5}
- r.catchStyle=Math.min(spot.x,W-spot.x)<1.4?"toe":dist(r,spot)>2.4?"one":"both";if(!d&&defense().some(x=>!isDown(x)&&dist(x,r)<1.6))r.fight=.5}
+ const far=Math.hypot(P.tx-P.sx,P.ty-P.sy)>16,ahead=dist(r,spot)>1.2;r.catchStyle=Math.min(spot.x,W-spot.x)<1.4?"toe":(!d&&far&&ahead)?"shoulder":dist(r,spot)>2.4?"one":"both";if(!d&&dist(r,spot)>1.8&&dist(r,spot)<3.4&&Math.random()<.4)r.jump=.5;if(!d&&defense().some(x=>!isDown(x)&&dist(x,r)<1.6))r.fight=.5}
 
 // a blocker who wins drives the defender into the turf
 function pancake(b,d){knockDown(d,1.5,b);b.pancake=.9;impactFx(d.x,d.y,"#ffd21f");
@@ -2333,5 +2336,13 @@ function showTdCover(team,c){const el=$("tdCover");if(!el||!G||!G[team])return;c
 $("snapBall").onclick=()=>snap();
 
 // QB handoff cue (build 1.37): on a run play the QB reaches the ball out to the back for a moment at the snap
-function qbHandoffCue(){const q=players.find(p=>p.team===G.poss&&p.role==="qb");if(q&&!isPass(offPlay))q.handT=.5}
+function qbHandoffCue(){players.forEach(p=>{p.cut=undefined});const q=players.find(p=>p.team===G.poss&&p.role==="qb");if(q&&!isPass(offPlay))q.handT=.5}
+
+// PLAYER ATTRIBUTES (build 1.38): each on-field player takes speed, acceleration, agility, arm, hands and play style from his rating, plus a fixed trait for his name
+function attrsOf(who,p){const nm=who.name||"";let h=0;for(let i=0;i<nm.length;i++)h=(h*31+nm.charCodeAt(i))>>>0;
+ const t=k=>(((h>>>(k*5))&31)/31)*2-1;
+ const base=clamp((who.ovr-70)/25,-1.2,1.2);
+ const a=(k,w)=>clamp(base*.8+t(k)*w,-1.5,1.5);
+ const style=p.role==="qb"?(t(5)>0?"scrambler":"pocket"):(p.role==="wr"||p.role==="te")?(t(5)>0?"deep":"possession"):null;
+ return {ovr:who.ovr,spd:a(0,.35),acc:a(1,.35),agi:a(2,.35),arm:a(3,.35),hands:a(4,.35),style}}
 </script></body></html>
