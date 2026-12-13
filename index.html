@@ -116,13 +116,13 @@ body.live-field{overflow:hidden}body.live-field .field-wrap{position:fixed;inset
 .depthRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.depthRow>b{min-width:34px}.depthChip{font-size:12px;padding:5px 8px;border-radius:8px;background:#1d2a3a;color:#fff;border:1px solid #3c5068;min-height:0}.depthChip.start{border-color:#78d99a}.depthChip.sel{outline:2px solid #ffd34d}.depthChip i{font-style:normal;font-size:9px;color:#ffb3b3}.depthChip small{opacity:.7}
 </style></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.51</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.52</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
 <details><summary>HIT STICK BUILD 1.20 · Dec 8, 2026</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details open><summary>HIT STICK BUILD 1.51 · Dec 12, 2026</summary><ul class="small"><li><b>Names on the field.</b> Every player shows a last-name tag during the play. Tags use their team colors, and crowded linemen skip their tag so the receivers and the ball carrier stay readable.</li><li><b>Box score matches the leaders.</b> After the game, team totals are added up from each player's line, so the box score and the passing, rushing and receiving leaders now show the same numbers.</li><li><b>Passing and rushing TDs.</b> Passing TDs go to the QB and the receiver. Rushing TDs go to the runner. Both show in the box score and the leaders.</li><li>Fumbles are credited to the player who fumbled. QB scrambles count as rushing yards and attempts.</li></ul></details><details><summary>HIT STICK BUILD 1.50 · Dec 12, 2026</summary><ul class="small"><li><b>Easier to see on your phone.</b> The 3D field renders at full phone resolution, so it looks sharp instead of soft.</li><li>In fullscreen the scoreboard text is bigger: team names, score, the game clock and the play clock, and the down and distance line.</li><li>Pinch to zoom works again. Before, the page locked zoom.</li><li>PAUSE and NORMAL sit a little lower so they stay clear of the bigger scoreboard.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.52 · Dec 13, 2026</summary><ul class="small"><li><b>Pass protection is decided by the players in contact.</b> Each pass rusher pushes against the blocker in front of him. Size, speed and stamina decide who gives ground, so a rusher can win or lose the matchup without a set timer deciding it.</li><li><b>Rushers go around blockers.</b> A rusher with a blocker in front of him runs around the outside edge instead of straight into him, and the blocker shadows him.</li><li><b>Sacks happen again.</b> Rushers now get to the QB, and a blocker who wins a matchup hard can pancake his man.</li><li>A block that stalls for more than about two seconds breaks loose, so a QB is never held forever.</li></ul></details><details><summary>HIT STICK BUILD 1.51 · Dec 12, 2026</summary><ul class="small"><li><b>Names on the field.</b> Every player shows a last-name tag during the play. Tags use their team colors, and crowded linemen skip their tag so the receivers and the ball carrier stay readable.</li><li><b>Box score matches the leaders.</b> After the game, team totals are added up from each player's line, so the box score and the passing, rushing and receiving leaders now show the same numbers.</li><li><b>Passing and rushing TDs.</b> Passing TDs go to the QB and the receiver. Rushing TDs go to the runner. Both show in the box score and the leaders.</li><li>Fumbles are credited to the player who fumbled. QB scrambles count as rushing yards and attempts.</li></ul></details><details><summary>HIT STICK BUILD 1.50 · Dec 12, 2026</summary><ul class="small"><li><b>Easier to see on your phone.</b> The 3D field renders at full phone resolution, so it looks sharp instead of soft.</li><li>In fullscreen the scoreboard text is bigger: team names, score, the game clock and the play clock, and the down and distance line.</li><li>Pinch to zoom works again. Before, the page locked zoom.</li><li>PAUSE and NORMAL sit a little lower so they stay clear of the bigger scoreboard.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.49 · Dec 12, 2026</summary><ul class="small"><li><b>Pause menu.</b> TIMEOUT moved here from the bottom controls, and the menu shows how many timeouts each team has left. Between plays you can call a timeout from it.</li><li><b>Quit.</b> QUIT on the pause menu asks "Are you sure?" with YES and NO. YES goes back to the menu (or your franchise), and the game is not saved or counted.</li><li><b>Substitutions can be closed and scrolled.</b> The depth chart scrolls on phones, so the DONE button is always reachable. Before, it could be cut off with no way out.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.48 · Dec 12, 2026</summary><ul class="small"><li><b>Scoreboard fixes.</b> Each team's name on the scoreboard is its nickname (Cardinals, Falcons) beside the abbreviation badge, instead of repeating the abbreviation.</li><li>The PAUSE button is no longer hidden under the scoreboard. It sits just below it on the left, next to NORMAL on the right.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.47 · Dec 12, 2026</summary><ul class="small"><li><b>Quarterbacks look like they throw.</b> After the snap the QB holds the ball at his chest with both hands until he throws or hands it off. Each QB has his own throwing motion (a high cocked overhand, a quick compact release, a low sidearm, or a long windup), and it stays the same every game.</li><li>The ball rides in the carrier's hands instead of inside his body.</li><li>Pass plays: the camera pulls back and centers between the ball and the receivers, so you can see them run their routes.</li><li>Running backs run routes now. On slants, curls, verts, posts and mesh the back releases into a flat route instead of staying in to block.</li><li>A QB holding the ball faces downfield during his drop instead of backpedaling.</li><li>The SNAP button at the bottom is gone. Use the SNAP BALL button on the field.</li></ul></details>
@@ -439,7 +439,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.51";
+const BUILD_ID="1.52";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -684,7 +684,9 @@ function updatePlay(dt){const L=G.live,o=G.poss,dir=dirOf(o),off=offense(),def=d
   const lat=passPlay&&d.pbN>1?(b.x<d.x?-.8:.8):0;
   const rs=passPlay?0:(Math.sign(d.x-(L.hole?L.hole.x:MID))||Math.sign(d.x-b.x)||1);
   if(passPlay)move(b,d.x+(protect.x-d.x)*k+lat,d.y+(protect.y-d.y)*k,dt);else move(b,d.x-rs*.9,d.y-dir*.4,dt);
-  if(dist(b,d)<1.7){b.blk=.25;const doubled=passPlay?d.pbN>1:taken.get(d)>1;
+  // pass sets are decided by rushContests() from the bodies in contact
+ if(passPlay){if(dist(b,d)<1.7)b.blk=.25;return}
+ if(dist(b,d)<1.7){b.blk=.25;const doubled=taken.get(d)>1;
    if(passPlay&&!d.shed&&Math.random()<.02)L.hold=true;
    if(!d.shed){d.shed=G.t+(passPlay?(Math.random()<(doubled?.03:.07)?rand(.6,1.2):doubled?rand(2.2,3.6):rand(1.8,3.1)):rand(.7,2.4)*(doubled?1.8:1));d.pkRoll=Math.random()<(isPass(L.play)?.006:.01)*(doubled?1.5:1);
     d.move=null;if(d.rush&&isPass(L.play)&&!L.caught&&!doubled){const mv=Math.random();if(mv<.08){d.move="swim";d.moveT=.6;d.shed=G.t+rand(.6,1.2)}else if(mv<.2){d.move="bull";d.moveT=.6}else if(mv<.24){d.move="spin";d.moveT=.55;d.spinT=.55;d.shed=G.t+rand(.8,1.6)}}}
@@ -694,6 +696,7 @@ function updatePlay(dt){const L=G.live,o=G.poss,dir=dirOf(o),off=offense(),def=d
    else if(d.pkRoll){d.pkRoll=false;pancake(b,d)}
    else{d.free=1.6;d.shed=0}}
  });
+rushContests(L,def,off,qb,dt,dir,passPlay&&!pass&&!!qb);
 // ball carrier AI
  if(c&&!(driven&&c===user)){
   if(!isPass(L.play)&&!L.passed){if(L.hole&&(L.hole.y-c.y)*dir>0.5)move(c,L.hole.x,L.hole.y,dt,o==="home"?.8:1);else runUpfield(c,def,dt,o==="home"?.75:1)}
@@ -702,9 +705,9 @@ function updatePlay(dt){const L=G.live,o=G.poss,dir=dirOf(o),off=offense(),def=d
   else if(c===qb){let tx=c.ox,ty=L.los-dir*7;if((L.pocket===undefined?1:L.pocket)<.75){const near=defense().filter(d=>d.rush&&!isDown(d)&&dist(d,c)<4).sort((a,b)=>dist(a,c)-dist(b,c))[0];ty=L.los-dir*5.5;if(near)tx=c.x-Math.sign(near.x-c.x)*1.2}move(c,tx,ty,dt,.5)}
  }
   // pocket: unblocked rushers close to the QB collapse it gradually; it recovers when nobody is near
- if(isPass(L.play)&&!L.caught&&qb){const th=def.reduce((s,d)=>{if(!d.rush||isDown(d))return s;const w=d.block>0?.3:1,r=dist(d,qb);return s+(r<4?w*(4-r)/4:0)},0);L.pocket=clamp((L.pocket===undefined?1:L.pocket)-dt*.45*th+(th?0:dt*.2),0,1)}
+ if(isPass(L.play)&&!L.caught&&qb){const th=def.reduce((s,d)=>{if(!d.rush||isDown(d))return s;const w=d.eng>0?(d.engMult>.9?.8:.4):(d.block>0?.3:1),r=dist(d,qb);return s+(r<4?w*(4-r)/4:0)},0);L.pocket=clamp((L.pocket===undefined?1:L.pocket)-dt*.45*th+(th?0:dt*.2),0,1)}
 // CPU quarterback
- if(o==="cpu"&&isPass(L.play)&&c===qb&&!pass){const pressure=(L.pocket===undefined?1:L.pocket)<.7||def.some(d=>d.block<=0&&!isDown(d)&&dist(d,qb)<2);
+ if(o==="cpu"&&isPass(L.play)&&c===qb&&!pass){const pressure=(L.pocket===undefined?1:L.pocket)<.7||def.some(d=>d.block<=0&&!(d.eng>0)&&!isDown(d)&&dist(d,qb)<2);
  if(L.play==="screen"){if(G.t>1)throwTo(bestTarget())}
  else{const reads=cpuReads(),pick=reads[0]||null,good=!!pick&&pick.sep>=1.8;if(pressure&&L.pressAt===undefined)L.pressAt=G.t;
   if(!L.qbRoll)L.qbRoll={bad:Math.random()<.06,scr:Math.random(),away:Math.random()};
@@ -720,7 +723,7 @@ function updatePlay(dt){const L=G.live,o=G.poss,dir=dirOf(o),off=offense(),def=d
  def.forEach(d=>{if(driven&&d===user)return;if(d.block>0){if(c)move(d,c.x,c.y,dt,.1);return}
   if(pass){if(!d.rush&&Math.hypot(d.x-pass.tx,d.y-pass.ty)<14)move(d,pass.tx,pass.ty,dt,.95);else if(!d.rush)move(d,d.x,d.y,dt);return}
   const runRead=!isPass(L.play)&&G.t>(["rund","goalline","blitz"].includes(defPlay)?.15:d.role==="lb"?.15:d.role==="s"?.5:d.role==="db"?.55:.4);
-  if(c&&(d.rush||runRead||(running&&isPass(L.play))||(c===qb&&(c.y-L.los)*dir>0))){const ip=intercept(d,c);let tx=ip.x,ty=ip.y;if(!d.rush){const rk=def.filter(x=>!isDown(x)&&!x.rush&&x.block<=0).sort((a,z)=>dist(a,c)-dist(z,c)).indexOf(d);if(rk>1){tx+=(d.x<c.x?-1:1)*Math.min(6,rk*1.5);ty+=dir*2}}move(d,tx,ty,dt);return}
+  if(c&&(d.rush||runRead||(running&&isPass(L.play))||(c===qb&&(c.y-L.los)*dir>0))){const ip=intercept(d,c);let tx=ip.x,ty=ip.y;const rb=d.rush&&d.eng>0?rushAround(d,off,L,qb):null;if(rb){tx=rb.x;ty=rb.y}if(!d.rush){const rk=def.filter(x=>!isDown(x)&&!x.rush&&x.block<=0).sort((a,z)=>dist(a,c)-dist(z,c)).indexOf(d);if(rk>1){tx+=(d.x<c.x?-1:1)*Math.min(6,rk*1.5);ty+=dir*2}}move(d,tx,ty,dt,d.rush&&d.eng>0?(d.engMult||.7):1);return}
   if(d.man){const r=d.man,cushion={verts:2.5,post:2.5,mesh:2,curl:1.2,slants:1.2,screen:1.2}[L.play]||2;
   // a receiver breaks: the defender plants and turns with him, then reads his next stop
   if(r.cut!==undefined&&d.cutSeen!==r.cut&&G.t-r.cut<.5){d.cutSeen=r.cut;d.turnT=(d.role==="db"?rand(.2,.34):rand(.32,.5))*(d.attr?1-.12*d.attr.agi:1)}
@@ -775,6 +778,47 @@ function passAssign(L,def,qb,blockers){
  if(blitz)log(pname(blitz[0])+" picks up the blitz");
  L.pb=pb;
 }
+// pass protection decided by bodies. A rusher in contact with a blocker is slowed by him: mass, acceleration and stamina
+// set the strength on each side, a rush move adds to the rusher, and a small bias per matchup keeps every rep different.
+// The rusher's speed toward the QB is set from that balance (engMult), a blocker who wins drives him back, and a rusher who
+// gets past the blocker is freed for the QB. A blocker who drives him hard into the turf makes a pancake.
+function rushContests(L,def,off,qb,dt,dir,active){
+ for(const d of def){
+  if(!active||!d.rush||isDown(d)||d.free>0){d.eng=0;d.engMult=1;continue}
+  const bl=off.filter(b=>L.pb&&L.pb.get(b)===d&&!isDown(b)&&dist(b,d)<1.8);
+  if(!bl.length){d.eng=0;d.engMult=1;d.move=null;continue}
+  if(!(d.eng>0)){ // a new engagement: roll the rusher's move and whether this matchup can draw a hold
+   d.bias=rand(-.2,.2);d.holdRoll=Math.random()<.03;d.holdDone=false;
+   const mv=Math.random();d.move=mv<.1?"swim":mv<.22?"bull":mv<.26?"spin":null}
+  d.eng+=dt;
+  const R=massOf(d)*(1+.1*(d.attr?d.attr.acc:0))*staOf(d)*(d.move==="bull"?1.25:1)*(d.move==="swim"?1.05:1);
+  const B=bl.reduce((t,b)=>t+massOf(b)*(1+.1*(b.attr?b.attr.acc:0))*staOf(b),0);
+  const adv=clamp((R-B)/(R+B)+d.bias+(d.move==="spin"?.15:0),-1,1);
+  d.engMult=clamp(.9+.35*adv,.1,1.15);   // engaged rushers run at this share of their speed toward the QB
+  // unit vector from the QB out to the rusher
+  const px=d.x-qb.x,py=d.y-qb.y,pl=Math.hypot(px,py)||1,ux=px/pl,uy=py/pl;
+  if(adv<0){const s=-adv*dt*1.8;d.x+=ux*s;d.y+=uy*s;bl.forEach(b=>{b.x+=ux*s*.5;b.y+=uy*s*.5})}   // driven back
+  else{const w=adv*dt*1.2;bl.forEach(b=>{b.x-=ux*w;b.y-=uy*w})}                                  // blocker gives ground
+  // holding: a blocker who gets his hands on a rusher he is beating can be flagged
+  if(d.holdRoll&&!d.holdDone&&adv<-.3&&d.eng>.4){d.holdDone=true;L.hold=true}
+  if(d.eng>2.2){d.free=1.6;d.eng=0;d.engMult=1;d.move=null;bl.forEach(b=>{b.block=0});continue}
+  const bq=Math.min(...bl.map(b=>dist(b,qb)));
+  if(adv>.12&&d.eng>.25&&dist(d,qb)<bq-.9){ // beat the block: the rusher is past the blocker and the blocker lets go
+   d.free=1.6;d.eng=0;d.engMult=1;d.move=null;continue}
+  if(adv<-.4&&d.eng>.6&&!isDown(d)&&Math.random()<dt*.15){d.eng=0;d.engMult=1;d.move=null;pancake(bl[0],d)}
+ }
+}
+
+// an engaged rusher with a blocker in front of him runs around the blocker's outside edge, not straight into him.
+// The blocker shadows him (passAssign), so the matchup plays out as a rip or a bull, and the contest sets the speed.
+function rushAround(d,off,L,qb){
+ const qx=qb.x-d.x,qy=qb.y-d.y,ql=Math.hypot(qx,qy)||1,ux=qx/ql,uy=qy/ql;   // unit vector from the rusher toward the QB
+ const bl=off.find(b=>L.pb&&L.pb.get(b)===d&&!isDown(b)&&dist(b,d)<2.2&&((b.x-d.x)*ux+(b.y-d.y)*uy)>.2);
+ if(!bl)return null;
+ // step around the blocker's outside edge (perpendicular to the QB line, on the side the rusher is already on), then past his depth
+ const px=-uy,py=ux,side=((d.x-bl.x)*px+(d.y-bl.y)*py)>=0?1:-1;
+ return{x:bl.x+px*side*1.9+ux*1,y:bl.y+py*side*1.9+uy*1}}
+
 // a lane to scramble into: a side is open when no defender is within 4 yd of the QB on that side and the QB has room to move there
 function openLane(qb){const near=defense().filter(d=>!isDown(d)&&Math.abs(d.y-qb.y)<4);
  const cnt=s=>near.filter(d=>{const k=(d.x-qb.x)*s;return k>=-.5&&k<4}).length;
