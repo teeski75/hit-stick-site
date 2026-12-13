@@ -116,13 +116,13 @@ body.live-field{overflow:hidden}body.live-field .field-wrap{position:fixed;inset
 .depthRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.depthRow>b{min-width:34px}.depthChip{font-size:12px;padding:5px 8px;border-radius:8px;background:#1d2a3a;color:#fff;border:1px solid #3c5068;min-height:0}.depthChip.start{border-color:#78d99a}.depthChip.sel{outline:2px solid #ffd34d}.depthChip i{font-style:normal;font-size:9px;color:#ffb3b3}.depthChip small{opacity:.7}
 </style></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.50</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.51</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
 <details><summary>HIT STICK BUILD 1.20 · Dec 8, 2026</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details open><summary>HIT STICK BUILD 1.50 · Dec 12, 2026</summary><ul class="small"><li><b>Easier to see on your phone.</b> The 3D field renders at full phone resolution, so it looks sharp instead of soft.</li><li>In fullscreen the scoreboard text is bigger: team names, score, the game clock and the play clock, and the down and distance line.</li><li>Pinch to zoom works again. Before, the page locked zoom.</li><li>PAUSE and NORMAL sit a little lower so they stay clear of the bigger scoreboard.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.51 · Dec 12, 2026</summary><ul class="small"><li><b>Names on the field.</b> Every player shows a last-name tag during the play. Tags use their team colors, and crowded linemen skip their tag so the receivers and the ball carrier stay readable.</li><li><b>Box score matches the leaders.</b> After the game, team totals are added up from each player's line, so the box score and the passing, rushing and receiving leaders now show the same numbers.</li><li><b>Passing and rushing TDs.</b> Passing TDs go to the QB and the receiver. Rushing TDs go to the runner. Both show in the box score and the leaders.</li><li>Fumbles are credited to the player who fumbled. QB scrambles count as rushing yards and attempts.</li></ul></details><details><summary>HIT STICK BUILD 1.50 · Dec 12, 2026</summary><ul class="small"><li><b>Easier to see on your phone.</b> The 3D field renders at full phone resolution, so it looks sharp instead of soft.</li><li>In fullscreen the scoreboard text is bigger: team names, score, the game clock and the play clock, and the down and distance line.</li><li>Pinch to zoom works again. Before, the page locked zoom.</li><li>PAUSE and NORMAL sit a little lower so they stay clear of the bigger scoreboard.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.49 · Dec 12, 2026</summary><ul class="small"><li><b>Pause menu.</b> TIMEOUT moved here from the bottom controls, and the menu shows how many timeouts each team has left. Between plays you can call a timeout from it.</li><li><b>Quit.</b> QUIT on the pause menu asks "Are you sure?" with YES and NO. YES goes back to the menu (or your franchise), and the game is not saved or counted.</li><li><b>Substitutions can be closed and scrolled.</b> The depth chart scrolls on phones, so the DONE button is always reachable. Before, it could be cut off with no way out.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.48 · Dec 12, 2026</summary><ul class="small"><li><b>Scoreboard fixes.</b> Each team's name on the scoreboard is its nickname (Cardinals, Falcons) beside the abbreviation badge, instead of repeating the abbreviation.</li><li>The PAUSE button is no longer hidden under the scoreboard. It sits just below it on the left, next to NORMAL on the right.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.47 · Dec 12, 2026</summary><ul class="small"><li><b>Quarterbacks look like they throw.</b> After the snap the QB holds the ball at his chest with both hands until he throws or hands it off. Each QB has his own throwing motion (a high cocked overhand, a quick compact release, a low sidearm, or a long windup), and it stays the same every game.</li><li>The ball rides in the carrier's hands instead of inside his body.</li><li>Pass plays: the camera pulls back and centers between the ball and the receivers, so you can see them run their routes.</li><li>Running backs run routes now. On slants, curls, verts, posts and mesh the back releases into a flat route instead of staying in to block.</li><li>A QB holding the ball faces downfield during his drop instead of backpedaling.</li><li>The SNAP button at the bottom is gone. Use the SNAP BALL button on the field.</li></ul></details>
@@ -439,7 +439,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.50";
+const BUILD_ID="1.51";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -585,7 +585,7 @@ function setup(){cpuSubCheck();if(G.practice&&G.down>4){G.down=1;G.lineToGain=Ma
  add(o,"wr",5,at(-.8),"WR1");add(o,"wr",48,at(-.8),"WR2");add(o,"wr",12,at(-2),"WR3");add(o,"te",MID+6.5,at(-.8),"TE");
  if(o==="home")G.cpuWait=null,G.cpuDef=chooseCpuDef(),offPlay=userOff;else{offPlay=chooseCpuPlay();G.cpuWait=rand(15,19)}
  lineDefense();
- ball={x:MID,y:at(-.8),carrier:null};user=o==="home"?players.find(p=>p.role==="qb"):defaultDefender()}
+ nameOnField("home");nameOnField("cpu");ball={x:MID,y:at(-.8),carrier:null};user=o==="home"?players.find(p=>p.role==="qb"):defaultDefender()}
 function defaultDefender(){const c=players.filter(p=>p.team==="home"&&p.role==="lb");return c[Math.floor(c.length/2)]||players.find(p=>p.team==="home")}
 function lineDefense(){const o=G.poss,d=other(o),dir=dirOf(o),los=yOf(o,G.spot);players=players.filter(p=>p.team===o);
  defPlay=d==="home"?defChoice:G.cpuDef;const n={};
@@ -866,7 +866,7 @@ function endScrim(how,tackler){if(G.live&&G.live.type==="scrim"&&G.drive&&G.driv
  if(newSpot>=G.lineToGain){G.down=1;G.lineToGain=Math.min(100,newSpot+10);msg+=" FIRST DOWN!"}
  else if(++G.down>4&&!G.practice){G.running=false;showBanner("TURNOVER ON DOWNS",tName(d)+" takes over","#ff6b6b");dead(msg+" TURNOVER ON DOWNS.",()=>newSeries(d,100-newSpot),2);return}
  dead(msg,setup)}
-function touchdown(team){G.running=false;if(ball.carrier){celebrateTD(team);if(G.live&&G.live.type==="scrim")pStat(ball.carrier,"td")}if(G.live&&G.live.type==="scrim")recPlayStat(team,other(team),"td",100-G.spot);G.score[team]+=6;showBanner("TOUCHDOWN!",tName(team)+" scores 6","#ffc857");showTdCover(team,ball.carrier);spawnConfetti(clamp(ball.y,3,117));
+function touchdown(team){G.running=false;if(ball.carrier){celebrateTD(team);if(G.live&&G.live.type==="scrim"){tdCredit();playerStats("td",100-G.spot,null)}}if(G.live&&G.live.type==="scrim")recPlayStat(team,other(team),"td",100-G.spot);G.score[team]+=6;showBanner("TOUCHDOWN!",tName(team)+" scores 6","#ffc857");showTdCover(team,ball.carrier);spawnConfetti(clamp(ball.y,3,117));
  if(team==="home")dead(`TOUCHDOWN ${tName(team)}! Kick the extra point.`,()=>{G.state="xp";players=[];ui()},1.8);
  else{const good=Math.random()<.94;dead(`TOUCHDOWN ${tName(team)}! Extra point coming.`,()=>cpuFieldKick("xp",good,0,0),2.2)}}
 function extraPoint(){if(!G||G.state!=="xp")return;startKick("xp")}
@@ -1293,7 +1293,7 @@ function truckAction(){if(!G||G.state!=="live"||!user||!ball.carrier)return;cons
  else{near.stun=Math.max(near.stun||0,.55);c.vy*=.3;showBanner("TRUCK STOPPED",pname(near)+" holds his ground","#ff6b6b");log("Truck stopped by "+pname(near)+".")}}
 
 // ---------- fumbles and loose balls ----------
-function startLoose(c){const L=G.live;if(!L)return;ball.carrier=null;
+function startLoose(c){const L=G.live;if(!L)return;if(L.type==="scrim")pStat(c,"fum");ball.carrier=null;
  L.loose={t:0,vz:2.8,vx:c.vx*.35+rand(-1.4,1.4),vy:c.vy*.35+rand(-1.4,1.4),bounces:0};
  ball.x=c.x;ball.y=c.y;ball.z=.7;
  showBanner("FUMBLE!","Loose ball!","#ff6b6b");log("FUMBLE! The ball is loose!");ui()}
@@ -1617,7 +1617,7 @@ function finalBugHtml(){const side=(key,t,cls)=>{const n=G.to[key];return `<div 
 // ---------- post-game: final score and team stats ----------
 function showPostgame(){const m=$("postgameModal"),box=$("postgameBody");if(!m||!G||!G.stats)return;const s=G.stats,H=G.home,C=G.cpu,hw=G.score.home>G.score.cpu;
  $("pgTitle").textContent=`${H.abbr} ${G.score.home} — ${C.abbr} ${G.score.cpu}`;
- const rows=[["Passing yards",s.home.py,s.cpu.py],["Completions",`${s.home.pc}/${s.home.pa}`,`${s.cpu.pc}/${s.cpu.pa}`],["Rushing yards",s.home.ry,s.cpu.ry],["Rushing attempts",s.home.ra,s.cpu.ra],["Turnovers",s.home.to,s.cpu.to],["Sacks",s.home.sk,s.cpu.sk],["Big plays (20+)",s.home.big,s.cpu.big]];
+ const A=teamTot("home"),B=teamTot("cpu");const rows=[["Passing yards",A.py,B.py],["Completions",`${A.pc}/${A.pa}`,`${B.pc}/${B.pa}`],["Passing TDs",A.ptd,B.ptd],["Rushing yards",A.ry,B.ry],["Rushing attempts",A.ra,B.ra],["Rushing TDs",A.rtd,B.rtd],["Turnovers",A.to,B.to],["Sacks",A.sk,B.sk],["Big plays (20+)",A.big,B.big]];
  box.innerHTML=finalBugHtml()+`<p class="muted">${G.score.home===G.score.cpu?"A tie game.":hw?"You win!":"CPU wins."}</p><div class="stats"><div class="srow hd"><span>${esc(H.abbr)}</span><span>STAT</span><span>${esc(C.abbr)}</span></div>${rows.map(r=>`<div class="srow"><span>${r[1]}</span><span class="sl">${r[0]}</span><span>${r[2]}</span></div>`).join("")}</div>`;
  box.innerHTML+=leadersHtml();$("pgClose").textContent="CONTINUE";$("pgWinRow").style.display=G.score.home>G.score.cpu?"":"none";$("pgFranchise").textContent=G.franchise?"BACK TO FRANCHISE":"BACK TO MENU";$("pgClose").onclick=()=>m.classList.remove("show");
  m.classList.add("show")}
@@ -1651,14 +1651,20 @@ function pStat(p,key,n=1){if(!G||!p)return;if(!G.pst)G.pst=new Map();const id=p.
 function playerStats(how,gain,tackler){const L=G.live,c=ball.carrier;if(!L)return;
  if(how==="sack"){pStat(tackler,"sacks");pStat(tackler,"tkl");return}
  if(tackler)pStat(tackler,"tkl");
- if(L.passed&&c){pStat(L.passer,"yds",gain);pStat(c,"recYds",gain)}
+ if(L.passed&&L.passer){pStat(L.passer,"yds",gain);if(c&&c!==L.passer)pStat(c,"recYds",gain)}
  else if(!L.thrown&&c){pStat(c,"car");pStat(c,"rushYds",gain)}}
 // the top player in each category for each side
+// a touchdown is credited once: the scorer, plus the passer on a pass TD (or the rusher on a run)
+function tdCredit(){const L=G.live,c=ball.carrier;if(!L||L.type!=="scrim"||!c)return;pStat(c,"td");
+ if(L.passed&&L.passer&&c!==L.passer){pStat(L.passer,"ptd");pStat(c,"rectd")}else pStat(c,"rtd")}
+// the box score is summed from the same player lines the leaders use, so the two always agree
+function teamTot(side){const rows=G&&G.pst?[...G.pst.values()].filter(r=>r.team===side):[];const sum=k=>rows.reduce((a,r)=>a+(r[k]||0),0);
+ return{py:sum("yds"),pc:sum("cmp"),pa:sum("att"),ptd:sum("ptd"),ry:sum("rushYds"),ra:sum("car"),rtd:sum("rtd"),to:sum("int")+sum("fum"),sk:sum("sacks"),big:(G.stats&&G.stats[side]?G.stats[side].big:0)}}
 function leadersHtml(){if(!G||!G.pst)return"";const rows=[...G.pst.values()];
  const top=(side,key,fmt)=>{const b=rows.filter(r=>r.team===side&&r[key]!==undefined).sort((x,y)=>y[key]-x[key])[0];return b?esc(b.name)+" "+fmt(b):"—"};
- const cats=[["PASSING",s=>top(s,"yds",r=>(r.cmp||0)+"/"+(r.att||0)+", "+(r.yds||0)+" yds")],
-  ["RUSHING",s=>top(s,"rushYds",r=>(r.car||0)+" car, "+(r.rushYds||0)+" yds")],
-  ["RECEIVING",s=>top(s,"recYds",r=>(r.rec||0)+" rec, "+(r.recYds||0)+" yds")],
+ const cats=[["PASSING",s=>top(s,"yds",r=>(r.cmp||0)+"/"+(r.att||0)+", "+(r.yds||0)+" yds, "+(r.ptd||0)+" TD")],
+  ["RUSHING",s=>top(s,"rushYds",r=>(r.car||0)+" car, "+(r.rushYds||0)+" yds, "+(r.rtd||0)+" TD")],
+  ["RECEIVING",s=>top(s,"recYds",r=>(r.rec||0)+" rec, "+(r.recYds||0)+" yds, "+(r.rectd||0)+" TD")],
   ["DEFENSE",s=>top(s,"tkl",r=>(r.tkl||0)+" tkl, "+(r.sacks||0)+" sk, "+(r.ints||0)+" int")]];
  return '<div class="stats leaders"><div class="srow hd"><span>'+esc(G.home.abbr)+'</span><span>LEADERS</span><span>'+esc(G.cpu.abbr)+'</span></div>'+
   cats.map(([label,f])=>'<div class="srow"><span class="small">'+f("home")+'</span><span class="sl small">'+label+'</span><span class="small">'+f("cpu")+'</span></div>').join("")+'</div>'}
@@ -1951,8 +1957,16 @@ function seg(x1,y1,x2,y2,color,w,dash){const a=proj(x1,.03,y1),b=proj(x2,.03,y2)
  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.setLineDash(dash?[6,5]:[]);ctx.stroke();ctx.setLineDash([])}
 function ring(x,y,r,color,dash){const q=proj(x,.05,y);if(!q)return;const rad=r*VIEW.focal/q.d;ctx.beginPath();ctx.arc(q.x,q.y,rad,0,Math.PI*2);
  ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash(dash?[5,4]:[]);ctx.stroke();ctx.setLineDash([])}
-function label(p){const q=proj(p.x,2.9,p.y);if(!q)return;ctx.font="900 12px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
- ctx.fillStyle="rgba(0,0,0,.55)";const tw=ctx.measureText(p.label).width+10;ctx.fillRect(q.x-tw/2,q.y-9,tw,18);ctx.fillStyle=p.team==="home"?"#fff":"#ffd1d1";ctx.fillText(p.label,q.x,q.y)}
+// names on the field: last name over every player's head (receivers and your player are bigger)
+let nameRects=[];
+function nameTag(p,big){const q=proj(p.x,2.9,p.y);if(!q)return;const t=pname(p)||p.label||"";if(!t)return;
+ ctx.font=(big?"900 12px":"800 10px")+" system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
+ const tw=ctx.measureText(t).width+(big?10:8),h=big?18:14,x0=q.x-tw/2,y0=q.y-h/2,x1=x0+tw,y1=y0+h;
+ // a small tag is skipped when it would sit on a tag already drawn, so crowded players stay readable
+ if(!big&&nameRects.some(r=>x0<r.x1&&x1>r.x0&&y0<r.y1&&y1>r.y0))return;nameRects.push({x0,y0,x1,y1});
+ ctx.fillStyle=p.team==="home"?"rgba(8,26,52,.78)":"rgba(64,8,8,.78)";ctx.fillRect(x0,y0,tw,h);
+ ctx.fillStyle=p.team==="home"?"#fff":"#ffd1d1";ctx.fillText(t,q.x,q.y)}
+function label(p){nameTag(p,true)}
 // ---------- the chosen play, drawn on the field before the snap ----------
 // You have the ball: your play's routes (gold) and the runner's path (white).
 // You are defending: your call's man lines (red dashed), zone spots (red rings) and the rush (orange).
@@ -1985,13 +1999,14 @@ function fieldPlayCall(){
   else ring(d.x,d.y,3.5,"rgba(255,107,107,.9)",true);
  });
 }
-function overlay(dt){if(!G||!VIEW)return;
+function overlay(dt){if(!G||!VIEW)return;nameRects=[];
  if(G.state==="presnap"&&players.length)fieldPlayCall();
  const o=G.poss,live=G.live,scrim=G.state==="presnap"||G.state==="dead"||(live&&live.type==="scrim"&&G.state==="live");
  if(scrim&&players.length&&!(live&&live.type==="return")){const los=G.state==="live"&&live?live.los:yOf(o,G.spot),first=yOf(o,G.lineToGain);
   seg(0,los,W,los,"#4cb8ff",2.4);seg(0,first,W,first,"#ffe23a",2.6)}
  const throwing=G.state==="live"&&live&&live.type==="scrim"&&G.poss==="home"&&isPass(live.play)&&!live.thrown;
  if(throwing)eligible().forEach(r=>{ring(r.x,r.y,1.8,Math.min(...defense().map(d=>dist(d,r)))>4.5?"#42e889":"#ff6b6b",true);label(r)});
+ players.forEach(p=>{if(p===user||isDown(p)||(throwing&&eligible().includes(p))||(G.state==="presnap"&&p.team!==G.poss))return;nameTag(p,false)});
  if(user){ring(user.x,user.y,1.2,"#ffffff",false);label(user)}
  if(moveTarget)ring(moveTarget.x,moveTarget.y,.9,"#ffffffb0",false);
  if(G.state==="kickmeter"&&G.kick){const k=G.kick,lat=(k.stage==="aim"||k.stage==="power")?k.aim*4:k.aim*4+k.a*5;
