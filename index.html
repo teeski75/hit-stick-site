@@ -203,15 +203,21 @@ body.live-field .bug .gInfo .small,body.live-field .bug[data-bug] .gInfo .small{
 body.live-field .bug .gTO i,body.live-field .bug[data-bug] .gTO i{width:7px;height:3px}
 
 body.live-field .field-wrap{top:var(--bugB,4px)}
+
+/* field callouts: coverage calls and team chants (build 1.59) */
+.callout{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:7;pointer-events:none;max-width:70%;background:#0b1d33d9;color:#fff;font:800 12px system-ui,sans-serif;letter-spacing:.05em;padding:5px 10px;border-radius:999px;opacity:0;transition:opacity .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.callout.show{opacity:1}
+.callout.chant{color:#ffe23a;border:1px solid #ffe23a88}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet"></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.58</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.59</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
 <details><summary>HIT STICK BUILD 1.20 · Dec 8, 2026</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details open><summary>HIT STICK BUILD 1.58 · Dec 13, 2026</summary><ul class="small"><li><b>Quarter length steps one minute at a time.</b> The left arrow takes 5:00 down to 4:00, and the right arrow goes up one minute at a time, from 1:00 to 15:00.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.59 · Dec 13, 2026</summary><ul class="small"><li><b>Team chants.</b> Each home crowd has its own chant, shown on the field after the home team scores, gains big, or takes the ball away.</li><li><b>Coverage callouts.</b> When you set your defense, or the CPU sets its defense before your offense snaps, the call shows on the field, such as MAN, ZONE or COVER 2.</li><li><b>The crowd reacts to the home team.</b> The home crowd cheers when the home team scores, gains big, or takes the ball away, and groans when it doesn’t. The same play can cheer one side and groan the other.</li><li><b>Big-play celebrations.</b> The defender who makes a sack or interception celebrates with nearby teammates, and so does the ball carrier on a 20-yard gain.</li><li><b>First-down line tagged.</b> A 1ST tag marks the first-down line at the left edge of the field.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.58 · Dec 13, 2026</summary><ul class="small"><li><b>Quarter length steps one minute at a time.</b> The left arrow takes 5:00 down to 4:00, and the right arrow goes up one minute at a time, from 1:00 to 15:00.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.57 · Dec 13, 2026</summary><ul class="small"><li><b>Difficulty name back to All-Madden.</b> The third difficulty is labeled All-Madden again, as you asked.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.56 · Dec 13, 2026</summary><ul class="small"><li><b>Real rosters for all 32 teams.</b> Every team uses 2026 player names from its NFL.com roster page, and each player is listed on one team only. Twenty-five teams have a full set of players at every position. Seven teams still have one or two spots at a position filled with generated names.</li><li><b>Interceptions come from the throwing lane.</b> A defender can only pick off a pass when he is between the quarterback and the receiver and close to the ball, and his hands decide how often he holds on. A defender who is just standing near the spot no longer gets a random pick.</li><li><b>Difficulty renamed.</b> "All-Madden" is now "Hall of Fame."</li></ul></details>
 <details><summary>HIT STICK BUILD 1.55 · Dec 13, 2026</summary><ul class="small"><li><b>Smaller scorebug on phones.</b> Every scorebug design is about 50 pixels tall on a phone now (Band is about 37), down from about 70, and the field starts just below it, so the scorebug no longer covers the play.</li></ul></details>
@@ -255,7 +261,7 @@ body.live-field .field-wrap{top:var(--bugB,4px)}
 <section id="dashboard" class="screen"><div class="row"><div class="team-head"><span id="dashBadge"></span><div><div class="tag">FRANCHISE HQ</div><h2 id="dashTeam">Team</h2></div></div></div><div class="statgrid"><div class="stat"><b id="record">0-0</b><span class="small muted">RECORD</span></div><div class="stat"><b id="week">1</b><span class="small muted">WEEK</span></div><div class="stat"><b id="rating">75</b><span class="small muted">TEAM OVR</span></div></div><div class="tabs"><button class="active" data-tab="overview">Overview</button><button data-tab="roster">Roster</button><button data-tab="schedule">Schedule</button><button data-tab="standings">Standings</button><button data-tab="playoffs">Playoffs</button><button data-tab="trade">Trade Center</button></div><div id="tabContent" class="panel"></div><div class="row"><button data-go="franchise">SAVE SLOTS</button><button id="playFranchise" class="primary">PLAY NEXT GAME</button></div><div class="row"><button id="delFranchise" class="danger">🗑️ DELETE FRANCHISE</button></div></section>
 <section id="quick" class="screen">
 <div class="bug"><div class="tdCover" id="tdCover" aria-hidden="true"></div><div class="gTeam l" id="homeSide"><span class="gName"><span id="homeBadge"></span><span id="homeName"></span></span><span class="gPts" id="homePts">0</span><span class="gTO" id="homeTO" aria-hidden="true"></span></div><div class="gDisc"><div id="clockLabel"></div><div id="pclock"></div></div><div class="gTeam r" id="cpuSide"><span class="gName"><span id="cpuName"></span><span id="cpuBadge"></span></span><span class="gPts" id="cpuPts">0</span><span class="gTO" id="cpuTO" aria-hidden="true"></span></div><div class="gInfo"><div class="small" id="downLabel"></div><div class="small" id="wxLabel"></div><div class="small driveLine" id="driveBar"></div><span class="pkgTag" id="pkgTag"></span></div></div>
-<div class="game-layout"><div class="field-wrap"><canvas id="world" aria-hidden="true"></canvas><canvas id="field" aria-label="Football field gameplay"></canvas><button id="zoomBtn">🔍 NORMAL</button><div class="playbook" id="offBook"></div><div class="playbook" id="defBook"></div><button id="repAngle" class="repBtn repAngle" style="display:none">📷 BEHIND</button><button id="repBtn" class="repBtn" style="display:none">⏪ REPLAY</button><button id="pauseBtn" class="pauseBtn" aria-label="Pause game">⏸ PAUSE</button><div id="staBar" class="staBar"><span>STAMINA</span><div class="staTrack"><div class="staFill" id="staFill"></div></div></div><div id="banner" class="banner"><div class="bTitle" id="bTitle"></div><div class="bSub" id="bSub"></div></div><div id="joyZone" class="joyZone" aria-label="Movement joystick: touch and drag in this corner"></div><div id="joy" class="joy" aria-hidden="true"><div id="joyKnob" class="joyKnob"></div></div><div id="kickMeter" class="kickMeter"><div class="kmTitle" id="kmTitle">AIM</div><div class="kmBar"><div class="kmZone" id="kmZone"></div><div class="kmMark" id="kmMark"></div></div><div class="small muted" id="kmHelp"></div></div><button id="hitBtn" class="hitBtn">🎯 HIT STICK</button><button id="truckBtn" class="truckBtn" style="display:none">🚜 TRUCK</button><button id="interceptBtn" class="interceptBtn" style="display:none">🙌 INTERCEPT</button><button id="fcBtn" class="interceptBtn" style="display:none">🙌 FAIR CATCH</button><button id="onsideBtn" class="interceptBtn" style="display:none">ONSIDE</button><button id="spinBtn" class="spinBtn" style="display:none">🌀 SPIN<br>Q</button><button id="slideBtn" class="hurdleBtn" style="display:none;right:12px;bottom:256px">🛝 SLIDE</button><button id="hurdleBtn" class="hurdleBtn" style="display:none">🏃 HURDLE<br>J</button><button id="fieldAct" class="actBtn">TACKLE</button><button id="snapBall" class="snapBall" aria-label="Snap the ball" style="display:none"><svg viewBox="0 0 40 24" aria-hidden="true"><ellipse cx="20" cy="12" rx="18" ry="10" fill="#9a5424" stroke="#4a2410" stroke-width="1.5"/><path d="M11 12h18M14.5 9.2l2 5.6M18.5 9.2l2 5.6M22.5 9.2l2 5.6" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg><span>SNAP<br>BALL</span></button></div>
+<div class="game-layout"><div class="field-wrap"><canvas id="world" aria-hidden="true"></canvas><canvas id="field" aria-label="Football field gameplay"></canvas><div id="callout" class="callout" aria-live="polite"></div><button id="zoomBtn">🔍 NORMAL</button><div class="playbook" id="offBook"></div><div class="playbook" id="defBook"></div><button id="repAngle" class="repBtn repAngle" style="display:none">📷 BEHIND</button><button id="repBtn" class="repBtn" style="display:none">⏪ REPLAY</button><button id="pauseBtn" class="pauseBtn" aria-label="Pause game">⏸ PAUSE</button><div id="staBar" class="staBar"><span>STAMINA</span><div class="staTrack"><div class="staFill" id="staFill"></div></div></div><div id="banner" class="banner"><div class="bTitle" id="bTitle"></div><div class="bSub" id="bSub"></div></div><div id="joyZone" class="joyZone" aria-label="Movement joystick: touch and drag in this corner"></div><div id="joy" class="joy" aria-hidden="true"><div id="joyKnob" class="joyKnob"></div></div><div id="kickMeter" class="kickMeter"><div class="kmTitle" id="kmTitle">AIM</div><div class="kmBar"><div class="kmZone" id="kmZone"></div><div class="kmMark" id="kmMark"></div></div><div class="small muted" id="kmHelp"></div></div><button id="hitBtn" class="hitBtn">🎯 HIT STICK</button><button id="truckBtn" class="truckBtn" style="display:none">🚜 TRUCK</button><button id="interceptBtn" class="interceptBtn" style="display:none">🙌 INTERCEPT</button><button id="fcBtn" class="interceptBtn" style="display:none">🙌 FAIR CATCH</button><button id="onsideBtn" class="interceptBtn" style="display:none">ONSIDE</button><button id="spinBtn" class="spinBtn" style="display:none">🌀 SPIN<br>Q</button><button id="slideBtn" class="hurdleBtn" style="display:none;right:12px;bottom:256px">🛝 SLIDE</button><button id="hurdleBtn" class="hurdleBtn" style="display:none">🏃 HURDLE<br>J</button><button id="fieldAct" class="actBtn">TACKLE</button><button id="snapBall" class="snapBall" aria-label="Snap the ball" style="display:none"><svg viewBox="0 0 40 24" aria-hidden="true"><ellipse cx="20" cy="12" rx="18" ry="10" fill="#9a5424" stroke="#4a2410" stroke-width="1.5"/><path d="M11 12h18M14.5 9.2l2 5.6M18.5 9.2l2 5.6M22.5 9.2l2 5.6" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg><span>SNAP<br>BALL</span></button></div>
 <div><div class="panel" style="margin-top:0"><b id="phaseTitle"></b><div class="small muted" id="phaseHelp"></div>
 <div class="panel" id="diagPanel"><b>PLAY DIAGRAMS</b><div class="diagRow"><div class="diagCol"><div class="small muted" id="offDiagTitle"></div><canvas class="diagCv" id="offDiag"></canvas></div><div class="diagCol"><div class="small muted" id="defDiagTitle"></div><canvas class="diagCv" id="defDiag"></canvas></div></div><div class="small muted">Gold: receiver routes. White: the runner's path. Red dashed: man coverage. Red shading: zones. Orange: the rush.</div></div>
 <div class="controls"><div class="row" style="margin-top:6px"><button id="kneelBtn" style="display:none">🧎 KNEEL</button><button id="spikeBtn" style="display:none">⏱ SPIKE</button><button id="challBtn" style="display:none">🚩 CHALLENGE <span id="chalCount"></span></button></div><button id="switchMan" class="wide">🔄 SWITCH DEFENDER</button><button id="kickoff" class="wide primary">🏈 KICK OFF</button><button id="extraPoint" class="wide primary">➕ EXTRA POINT</button></div>
@@ -532,7 +538,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.58";
+const BUILD_ID="1.59";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -2706,4 +2712,87 @@ const _deadBase=dead;dead=function(m,n,d){bugFx(m);return _deadBase.apply(this,a
 // Settings: the scoreboard button cycles RANDOM and the eight designs, and remembers the choice on this device
 $("bugPick").textContent=bugLabel(bugPref());
 $("bugPick").onclick=()=>{const v=BUG_OPTIONS[(BUG_OPTIONS.indexOf(bugPref())+1)%BUG_OPTIONS.length];settings.bug=v;bugSet("hitstick_bug",v);$("bugPick").textContent=bugLabel(v);if(G){G.bugDesign=null;applyBugForGame();bugOffset()}};
+// ================= PRESENTATION + STADIUM (build 1.59) =================
+// Loaded after every other part, so these definitions replace the older play-end handler and add:
+//   - coverage callouts: the defense's call shows on the field when it is set (yours, or the CPU's before your offense snaps)
+//   - team chants: each home crowd has its own chant, shown on the field when the home crowd roars
+//   - crowd reactions: the home crowd cheers or groans depending on what happened to the home team
+//   - big-play celebrations: the defender who makes a sack or pick, and the carrier on a long gain, celebrate with teammates nearby
+//   - a first-down label on the yellow line
+
+// one chant per team, keyed by nickname (original lines, no team logos or slogans from anywhere else)
+const TEAM_CHANT={
+ Cardinals:"RED HOT! CARDINALS, GET IT GOING!", Falcons:"RISE UP, FALCONS! RISE UP!", Ravens:"CAW! CAW! FLY HIGH, RAVENS!",
+ Bills:"BILLS! BILLS! BILLS! MAKE SOME NOISE!", Panthers:"PANTHERS PROWL! STAND UP AND HOWL!", Bears:"BEARS! BEARS! GROWL AND ROAR!",
+ Bengals:"BENGALS, BITE THEM! BITE THEM!", Browns:"BROWNS! BROWNS! BROWN AND PROUD!", Cowboys:"COWBOYS! SADDLE UP AND SHOUT!",
+ Broncos:"BRONCOS! RIDE THEM HARD!", Lions:"LIONS! ROAR LOUD, LIONS!", Packers:"GREEN AND GOLD! GO, GO, GO!",
+ Texans:"TEXANS! LONE STAR NOISE!", Colts:"COLTS! RUN THEM DOWN!", Jaguars:"JAGUARS! POUNCE ON THEM!",
+ Chiefs:"CHIEFS! CHIEFS! FIRE IT UP!", Raiders:"RAIDERS! RAIDERS! RAID THE END ZONE!", Chargers:"CHARGE! CHARGE! CHARGE!",
+ Rams:"RAMS! RAMS! HIT THEM HARD!", Dolphins:"DOLPHINS! SPLASH IT UP!", Vikings:"VIKINGS! HORNS UP, MINNESOTA!",
+ Patriots:"PATRIOTS! STAND UP, NEW ENGLAND!", Saints:"SAINTS! GO MARCHING IN!", Giants:"GIANTS! GIANTS! BIG BLUE ROAR!",
+ Jets:"JETS! JETS! TAKE OFF!", Eagles:"EAGLES! FLY HIGH, EAGLES!", Steelers:"STEEL CITY! HIT 'EM HARD!",
+ "49ers":"49ERS! GOLD RUSH! GO, GO, GO!", Seahawks:"SEAHAWKS! TWELFTH MAN, STAND UP!", Buccaneers:"BUCS! BUCS! SWASHBUCKLE!",
+ Titans:"TITANS! TITANS! SHAKE THE GROUND!", Commanders:"COMMANDERS! TAKE THE FIELD!"
+};
+function chantFor(side){const n=String((G&&G[side]&&G[side].name)||"").split(" ").pop();return TEAM_CHANT[n]||("LET'S GO "+n.toUpperCase()+"!")}
+
+// a short line on the field, bottom left. kind "chant" uses the gold style.
+let calloutTimer=0;
+function callout(text,ms,kind){const el=$("callout");if(!el)return;el.textContent=text;el.className="callout show"+(kind?" "+kind:"");
+ clearTimeout(calloutTimer);calloutTimer=setTimeout(()=>{el.className="callout"},ms||2200)}
+
+// coverage callouts: the defense's call when it is set (your defense), and the CPU's call before your offense snaps
+const _setDef=setDef;
+setDef=function(p){_setDef(p);if(G&&G.state==="presnap"&&DEF_PLAYS[p])callout("DEFENSE: "+DEF_PLAYS[p][0],2000)};
+const _lineDefense=lineDefense;
+lineDefense=function(){_lineDefense();if(G&&G.state==="presnap"&&G.poss==="home"&&DEF_PLAYS[defPlay])callout("CPU DEFENSE: "+DEF_PLAYS[defPlay][0],2000)};
+
+// celebrations: the player at the center celebrates, and teammates within a few yards join in
+function celebrateGroup(c,team,t){if(!c)return;const st=Math.floor(Math.random()*3);
+ players.forEach(p=>{if(p.team!==team)return;if(p===c){p.celebrate=t;p.celStyle=st}else if(dist(p,c)<7){p.celebrate=t*.8;p.celStyle=Math.floor(Math.random()*3)}})}
+function nearestOn(team){return players.filter(p=>p.team===team&&!isDown(p)).sort((a,b)=>dist(a,ball)-dist(b,ball))[0]}
+
+// the play result: the same play can cheer one crowd and groan the other
+function onPlayEnd(msg){if(!G)return;
+ const gm=msg.match(/Gain of (\d+)\./),gain=gm?+gm[1]:0;
+ const td=/TOUCHDOWN/.test(msg),onDowns=/TURNOVER ON DOWNS/.test(msg),int=/INTERCEPTED/.test(msg),fum=/FUMBLE/.test(msg),sack=/SACKED/.test(msg),inc=/INCOMPLETE/.test(msg),first=/FIRST DOWN/.test(msg),pen=/PENALTY|INTERFERENCE|ROUGHING|HOLDING|FALSE START/.test(msg),turn=int||fum;
+ const off=G.poss,defTeam=other(off),homeOff=off==="home",turnOrSack=turn||sack;
+ // the home crowd cheers when the home team gains, scores or takes the ball away, and groans when it doesn't
+ const homeGood=homeOff?((td||first||gain>=15)&&!turn):(turnOrSack||onDowns);
+ const cheer=homeGood?"cheer":"ooh";
+ // camera: touchdowns from the side, turnovers from high, sacks from behind the line, big gains from the side
+ REP.angle=td?1:turn?2:sack?0:gain>=15?1:0;
+ if(td){if(homeGood){crowdRoar(1,3.2);setTimeout(()=>crowdRoar(.8,2.2),1400)}else crowdRoar(.9,2.6,"ooh")}
+ else if(onDowns)crowdRoar(1,2.8,cheer);
+ else if(turn)crowdRoar(.95,2.4,cheer);
+ else if(sack||gain>=15)crowdRoar(.7,2,cheer);
+ // celebrations for big plays that are not touchdowns (touchdowns celebrate in celebrateTD)
+ if(!td){
+  if(sack){celebrateGroup(nearestOn(defTeam),defTeam,1.8)}
+  else if(int){celebrateGroup(nearestOn(defTeam),defTeam,2)}
+  else if(gain>=20&&!turn)celebrateGroup(ball.carrier,off,1.8);
+ }
+ // the home crowd chant on the big moments it cheers for
+ if(homeGood&&(td||turn||sack||gain>=20))callout("“"+chantFor("home")+"”",3200,"chant");
+ // the commentator speaks after the result is read, so the order is result, then reaction
+ setTimeout(()=>{
+  let key=td?"td":onDowns?"onDowns":int?"int":fum?"fum":sack?"sack":first?"first":gain>=15?"big":inc?"inc":pen?"pen":gain>0&&gain<=2?"short":null;
+  if(key)commentary("🎙️ "+fillLine(pick(RESULT[key])),!["short","inc"].includes(key));
+  if(td)commentary("🎙️ "+scoreLine(),true);
+  const close=G.quarter>=4&&Math.abs(G.score.home-G.score.cpu)<=8;
+  if(!key&&Math.random()<.4){let c=COLOR;if(close)c=["This game is close, and every snap counts now.",...COLOR];if(G.spot>=80)c=["They're knocking on the door now.",...COLOR];commentary("🎙️ "+pick(c))}
+  if(G.down===4&&!td&&!onDowns&&Math.random()<.5)commentary("🎙️ Fourth down, and the coaches have a big decision to make.");
+ },0)}
+
+// first-down marker: a yellow tag on the first-down line, at the sideline
+const _overlay=overlay;
+overlay=function(dt){_overlay(dt);firstLabel()};
+function firstLabel(){
+ if(!G||!VIEW||!ctx||(G.state!=="live"&&G.state!=="presnap")||!(G.lineToGain>0&&G.lineToGain<=100))return;
+ const y=yOf(G.poss,G.lineToGain);if(y<0||y>120)return;
+ const q=proj(MID,.3,y);if(!q||q.y<12||q.y>VIEW.h-12)return; // the line runs past the screen edges, so the tag sits at the left edge on the line
+ ctx.save();ctx.font="800 11px system-ui,sans-serif";ctx.textAlign="left";ctx.textBaseline="middle";
+ const txt="1ST",w=ctx.measureText(txt).width+10,x=6;
+ ctx.fillStyle="#000a";ctx.fillRect(x,q.y-8,w,16);
+ ctx.fillStyle="#ffe23a";ctx.fillText(txt,x+5,q.y);ctx.restore()}
 </script></body></html>
