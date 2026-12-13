@@ -116,13 +116,14 @@ body.live-field{overflow:hidden}body.live-field .field-wrap{position:fixed;inset
 .depthRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.depthRow>b{min-width:34px}.depthChip{font-size:12px;padding:5px 8px;border-radius:8px;background:#1d2a3a;color:#fff;border:1px solid #3c5068;min-height:0}.depthChip.start{border-color:#78d99a}.depthChip.sel{outline:2px solid #ffd34d}.depthChip i{font-style:normal;font-size:9px;color:#ffb3b3}.depthChip small{opacity:.7}
 </style></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.46</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.47</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
 <details><summary>HIT STICK BUILD 1.20 · Dec 8, 2026</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details open><summary>HIT STICK BUILD 1.46 · Dec 12, 2026</summary><ul class="small"><li>The in-game scorebug is smaller. The team panels, scores, timeouts, and the clock disc are all reduced, and the down and distance sit on one line under the bar, so it covers less of the field.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.47 · Dec 12, 2026</summary><ul class="small"><li><b>Quarterbacks look like they throw.</b> After the snap the QB holds the ball at his chest with both hands until he throws or hands it off. Each QB has his own throwing motion (a high cocked overhand, a quick compact release, a low sidearm, or a long windup), and it stays the same every game.</li><li>The ball rides in the carrier's hands instead of inside his body.</li><li>Pass plays: the camera pulls back and centers between the ball and the receivers, so you can see them run their routes.</li><li>Running backs run routes now. On slants, curls, verts, posts and mesh the back releases into a flat route instead of staying in to block.</li><li>A QB holding the ball faces downfield during his drop instead of backpedaling.</li><li>The SNAP button at the bottom is gone. Use the SNAP BALL button on the field.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.46 · Dec 12, 2026</summary><ul class="small"><li>The in-game scorebug is smaller. The team panels, scores, timeouts, and the clock disc are all reduced, and the down and distance sit on one line under the bar, so it covers less of the field.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.45 · Dec 12, 2026</summary><ul class="small"><li><b>Post-game ceremony.</b> After the final whistle, the winning team celebrates at midfield and the losing team walks over to shake hands. The scoreboard says FINAL until the handshake, then it goes away. On a win, the post-game screen offers VIEW HIGHLIGHTS and BACK TO FRANCHISE (BACK TO MENU in a quick game).</li><li><b>Highlights.</b> The game keeps its touchdowns, interceptions, fumbles, sacks, good field goals, and gains of 20 yards or more, with the quarter, clock, and score.</li><li><b>Score bug.</b> The in-game scoreboard now matches the post-game one: team color panels, big scores, timeouts left, and the clock in a center disc. It reads FINAL when the game ends.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.44 · Dec 12, 2026</summary><ul class="small"><li><b>Dynamic game situations.</b> The CPU reads the game. Trailing late, it hurries and throws, and goes deep when it is down 8 or more. Leading late, it runs the ball to kill the clock. In the red zone it calls short passes and runs and avoids deep throws. On 4th and short across midfield it goes for it. Trailing in the fourth quarter it goes for it on fourth down inside 10 yards to go or past midfield, and it keeps the ball when it needs a touchdown. Its defense prevents deep throws when it leads late, stops the run when the offense is running out the clock, and holds the line in the red zone.</li><li>The field shows a tag next to the down when the situation matters: RED ZONE, GOAL LINE, 2-MIN DRILL, or COMEBACK.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.43 · Dec 12, 2026</summary><ul class="small"><li>The game clock runs on field goals, from the snap until the kick is decided, and on punts, through the kick and the return. It stops on any dead ball.</li></ul></details>
@@ -161,7 +162,7 @@ body.live-field{overflow:hidden}body.live-field .field-wrap{position:fixed;inset
 <div class="game-layout"><div class="field-wrap"><canvas id="world" aria-hidden="true"></canvas><canvas id="field" aria-label="Football field gameplay"></canvas><button id="zoomBtn">🔍 NORMAL</button><div class="playbook" id="offBook"></div><div class="playbook" id="defBook"></div><button id="repAngle" class="repBtn repAngle" style="display:none">📷 BEHIND</button><button id="repBtn" class="repBtn" style="display:none">⏪ REPLAY</button><button id="pauseBtn" class="pauseBtn" aria-label="Pause game">⏸ PAUSE</button><div id="staBar" class="staBar"><span>STAMINA</span><div class="staTrack"><div class="staFill" id="staFill"></div></div></div><div id="banner" class="banner"><div class="bTitle" id="bTitle"></div><div class="bSub" id="bSub"></div></div><div id="joyZone" class="joyZone" aria-label="Movement joystick: touch and drag in this corner"></div><div id="joy" class="joy" aria-hidden="true"><div id="joyKnob" class="joyKnob"></div></div><div id="kickMeter" class="kickMeter"><div class="kmTitle" id="kmTitle">AIM</div><div class="kmBar"><div class="kmZone" id="kmZone"></div><div class="kmMark" id="kmMark"></div></div><div class="small muted" id="kmHelp"></div></div><button id="hitBtn" class="hitBtn">🎯 HIT STICK</button><button id="truckBtn" class="truckBtn" style="display:none">🚜 TRUCK</button><button id="interceptBtn" class="interceptBtn" style="display:none">🙌 INTERCEPT</button><button id="fcBtn" class="interceptBtn" style="display:none">🙌 FAIR CATCH</button><button id="onsideBtn" class="interceptBtn" style="display:none">ONSIDE</button><button id="spinBtn" class="spinBtn" style="display:none">🌀 SPIN<br>Q</button><button id="slideBtn" class="hurdleBtn" style="display:none;right:12px;bottom:256px">🛝 SLIDE</button><button id="hurdleBtn" class="hurdleBtn" style="display:none">🏃 HURDLE<br>J</button><button id="fieldAct" class="actBtn">TACKLE</button><button id="snapBall" class="snapBall" aria-label="Snap the ball" style="display:none"><svg viewBox="0 0 40 24" aria-hidden="true"><ellipse cx="20" cy="12" rx="18" ry="10" fill="#9a5424" stroke="#4a2410" stroke-width="1.5"/><path d="M11 12h18M14.5 9.2l2 5.6M18.5 9.2l2 5.6M22.5 9.2l2 5.6" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg><span>SNAP<br>BALL</span></button></div>
 <div><div class="panel" style="margin-top:0"><b id="phaseTitle"></b><div class="small muted" id="phaseHelp"></div>
 <div class="panel" id="diagPanel"><b>PLAY DIAGRAMS</b><div class="diagRow"><div class="diagCol"><div class="small muted" id="offDiagTitle"></div><canvas class="diagCv" id="offDiag"></canvas></div><div class="diagCol"><div class="small muted" id="defDiagTitle"></div><canvas class="diagCv" id="defDiag"></canvas></div></div><div class="small muted">Gold: receiver routes. White: the runner's path. Red dashed: man coverage. Red shading: zones. Orange: the rush.</div></div>
-<div class="controls"><button id="snap" class="wide primary">🏈 SNAP</button><div class="row" style="margin-top:6px"><button id="kneelBtn" style="display:none">🧎 KNEEL</button><button id="spikeBtn" style="display:none">⏱ SPIKE</button><button id="challBtn" style="display:none">🚩 CHALLENGE <span id="chalCount"></span></button></div><button id="switchMan" class="wide">🔄 SWITCH DEFENDER</button><button id="kickoff" class="wide primary">🏈 KICK OFF</button><button id="extraPoint" class="wide primary">➕ EXTRA POINT</button></div>
+<div class="controls"><div class="row" style="margin-top:6px"><button id="kneelBtn" style="display:none">🧎 KNEEL</button><button id="spikeBtn" style="display:none">⏱ SPIKE</button><button id="challBtn" style="display:none">🚩 CHALLENGE <span id="chalCount"></span></button></div><button id="switchMan" class="wide">🔄 SWITCH DEFENDER</button><button id="kickoff" class="wide primary">🏈 KICK OFF</button><button id="extraPoint" class="wide primary">➕ EXTRA POINT</button></div>
 
 <div class="controls"><button id="timeout">⏱️ TIMEOUT</button><button id="fieldGoal">🥅 FIELD GOAL</button><button id="punt">🦶 PUNT</button></div></div>
 <div class="panel"><b>PLAY-BY-PLAY</b><div id="gameLog" class="log"></div><div class="small muted" id="timeoutsLabel"></div><div class="small muted" id="playInfo"></div></div>
@@ -433,7 +434,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.46";
+const BUILD_ID="1.47";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -613,7 +614,7 @@ function setOff(p){offPlay=p;userOff=p;document.querySelectorAll("[data-off]").f
 function setDef(p){defChoice=p;document.querySelectorAll("[data-def]").forEach(b=>b.classList.toggle("selected",b.dataset.def===p));$("playInfo").textContent=DEF_PLAYS[p][0]+" • "+DEF_PLAYS[p][1];if(G&&G.state==="presnap"&&G.poss==="cpu")lineDefense();drawPlayDiagrams()}
 
 // ---------- snap ----------
-function routeFor(r,play,bd){const dir=dirOf(r.team);
+function routeFor(r,play,bd){const dir=dirOf(r.team);if(r.role==="rb"){if(!["slants","curl","verts","post","mesh"].includes(play))return null;const side=r.x<MID?-1:1;return[{x:clamp(r.x+side*7,2,W-2),y:clamp(r.y+dir*2.5,2,118)}]}
  const at=(dx,d)=>({x:clamp(r.x+dx,2,W-2),y:clamp(r.y+dir*d,2,118)});
  const inward=r.x<MID?1:-1,cut=bd||inward; // cut = the way this receiver breaks, away from his defender
  if(play==="slants")return[at(0,3),at(cut*12,13),at(cut*20,21)];
@@ -629,7 +630,7 @@ function snap(){if(G){ensureAudio();startCrowdBed();setCrowdLevel(crowdLevel())}
  const o=G.poss,off=offense(),def=defense(),qb=off.find(p=>p.role==="qb"),rb=off.find(p=>p.role==="rb");snapCalls();
  const recs=off.filter(p=>p.role==="wr"||p.role==="te");
  
- if(isPass(offPlay)){ball.carrier=qb;rb.route=offPlay==="screen"?[{x:rb.x<MID?10:43,y:rb.y-dirOf(o)*0},{x:rb.x<MID?7:46,y:G.live.los+dirOf(o)*2}]:null}
+ if(isPass(offPlay)){ball.carrier=qb;rb.route=offPlay==="screen"?[{x:rb.x<MID?10:43,y:rb.y-dirOf(o)*0},{x:rb.x<MID?7:46,y:G.live.los+dirOf(o)*2}]:routeFor(rb,offPlay,null)}
  else{ball.carrier=rb;const side=Math.random()<.5?-1:1;const h=offPlay==="inside"?{x:MID+rand(-1.5,1.5),d:3}:offPlay==="power"?{x:MID+side*4.5+rand(-.8,.8),d:2.5}:offPlay==="sweep"?{x:MID+side*17,d:6}:{x:MID+side*13,d:3};G.live.hole={x:h.x,y:G.live.los+dirOf(o)*h.d}}
  // coverage jobs
  const free=[...recs];def.forEach(d=>{d.react=(d.role==="db"?rand(.35,.6):rand(.45,.8))+(d.team==="cpu"&&settings.difficulty===0?.1:0);d.zone={x:d.x,y:d.y};d.rush=d.role==="dl"||(defPlay==="blitz"&&d.role==="lb")||(defPlay==="goalline"&&d.role==="lb")});
@@ -660,8 +661,8 @@ function updatePlay(dt){const L=G.live,o=G.poss,dir=dirOf(o),off=offense(),def=d
   if(dw<.6&&r.wp<r.route.length-1){r.wp++;r.cut=G.t;r.plantT=rand(.04,.1)}}});
  // blocking
  const taken=new Map();const passPlay=isPass(L.play)&&!L.caught;
- if(passPlay&&!L.pb)passAssign(L,def,qb,off.filter(b=>b!==c&&!(driven&&b===user)&&(b.role==="ol"||(b.role==="rb"&&L.play!=="screen"))));
- off.filter(b=>b!==c&&!(driven&&b===user)&&(b.role==="ol"||(!isPass(L.play)&&["wr","te","qb"].includes(b.role))||(L.caught&&b.role!=="qb")||(isPass(L.play)&&b.role==="rb"&&L.play!=="screen"))).forEach(b=>{
+ if(passPlay&&!L.pb)passAssign(L,def,qb,off.filter(b=>b!==c&&!(driven&&b===user)&&(b.role==="ol"||(b.role==="rb"&&L.play!=="screen"&&!b.route))));
+ off.filter(b=>b!==c&&!(driven&&b===user)&&(b.role==="ol"||(!isPass(L.play)&&["wr","te","qb"].includes(b.role))||(L.caught&&b.role!=="qb")||(isPass(L.play)&&b.role==="rb"&&L.play!=="screen"&&!b.route))).forEach(b=>{
   const protect=c||qb;let d=null;
   if(passPlay){d=L.pb.get(b)||null;if(d&&(isDown(d)||d.free>0))d=null;if(!d){move(b,b.ox,L.los-dir*2.5,dt,.7);return}}
   else{
@@ -942,7 +943,7 @@ function ui(){if(!G)return;const pre=G.state==="presnap",live=G.state==="live",m
  const vis=(id,v)=>$(id).style.display=v?"":"none";
  vis("offBook",mine&&pre);vis("defBook",!mine&&pre);
  document.querySelectorAll(".playbook button").forEach(b=>b.disabled=!pre);
- vis("snap",pre&&mine);vis("snapBall",pre&&mine);const canPass=live&&mine&&L.type==="scrim"&&isPass(L.play)&&!L.thrown;
+ vis("snapBall",pre&&mine);const canPass=live&&mine&&L.type==="scrim"&&isPass(L.play)&&!L.thrown;
  const kickM=G.state==="kickmeter";const carrying=live&&user&&ball.carrier===user;vis("joy",live||kickM);vis("joyZone",live||kickM);vis("fieldAct",live||kickM);vis("kickMeter",kickM);$("fieldAct").textContent=kickM?"🥅 KICK":canPass?"🏈 PASS":carrying?"💨 JUKE":"💥 TACKLE";$("fieldAct").classList.toggle("pass",!!canPass||kickM);uiHit();uiRep();
  vis("switchMan",!mine&&(pre||live));vis("kickoff",G.state==="kick"&&G.kicker==="home");vis("extraPoint",G.state==="xp");
  vis("fieldGoal",pre&&mine&&fgDistance()<=62);vis("punt",pre&&mine&&fgDistance()>62);
@@ -1086,7 +1087,7 @@ function beginKoReturn(r,ret){const recv=other(r.kicker),spot=clamp(Math.round(s
 // ---------- controls ----------
 Object.entries(OFF_PLAYS).forEach(([k,v])=>{const b=document.createElement("button");b.dataset.off=k;b.textContent=v[0];b.onclick=()=>setOff(k);$("offBook").appendChild(b)});
 Object.entries(DEF_PLAYS).forEach(([k,v])=>{const b=document.createElement("button");b.dataset.def=k;b.textContent=v[0];b.onclick=()=>setDef(k);$("defBook").appendChild(b)});
-$("snap").onclick=snap;$("fieldAct").onclick=()=>{if(G&&G.state==="kickmeter"){kickPress();return}if(G&&G.state==="live"&&G.live&&G.live.type==="scrim"&&G.poss==="home"&&isPass(G.live.play)&&!G.live.thrown)throwTo(bestTarget());else action()};$("switchMan").onclick=switchDefender;
+$("fieldAct").onclick=()=>{if(G&&G.state==="kickmeter"){kickPress();return}if(G&&G.state==="live"&&G.live&&G.live.type==="scrim"&&G.poss==="home"&&isPass(G.live.play)&&!G.live.thrown)throwTo(bestTarget());else action()};$("switchMan").onclick=switchDefender;
 $("kickoff").onclick=kickoff;$("extraPoint").onclick=extraPoint;$("fieldGoal").onclick=fieldGoal;$("punt").onclick=punt;$("timeout").onclick=timeout;
 $("newGame").onclick=()=>{if(G)startGame(G.home,G.cpu,false)};
 $("leaveGame").onclick=()=>{if(!G)return;const quit=()=>{const f=G.franchise;G=null;if(f){renderDash();show("dashboard")}else openSelect("quick")};if(G.state==="over")return quit();setPaused(true);askConfirm("Quit this game? Progress in it is lost.",()=>{setPaused(false);quit()},()=>setPaused(false))};
@@ -1740,7 +1741,7 @@ function figure(b,x,z,ang,pose,col){
  for(const [s,a] of [[-1,pose.armL||0],[1,pose.armR||0]]){      // arms
   const sh=mul(R,mtx(s*.58,1.8,0,a,0,1,1,1));
   bake(b,GCYL,mul(sh,mtx(0,-.6,0,0,0,.13,.6,.13)),jc);
-  const el=mul(sh,mtx(0,-.6,0,pose.straightArm===s?0:Math.max(0,a)*.5+.12,0,1,1,1));
+  const abs=s<0?pose.foreL:pose.foreR;const el=mul(sh,mtx(0,-.6,0,abs!==undefined?abs-a:(pose.straightArm===s?0:Math.max(0,a)*.5+.12),0,1,1,1));
   bake(b,GCYL,mul(el,mtx(0,-.5,0,0,0,.11,.5,.11)),sk);
  }
  bake(b,GSPHERE,mul(R,mtx(0,1.98,0,0,0,.19,.21,.19)),sk);       // head
@@ -1765,7 +1766,7 @@ function poseOf(p,dt,face){const g=p.gfx||(p.gfx={ph:rand(0,6.28),spd:0,ang:idle
  const sp=Math.min(10,Math.hypot(p.vx||0,p.vy||0));g.spd+=(sp-g.spd)*Math.min(1,dt*8);
  g.ph+=g.spd*dt*2.4;
  const sm=p.style==="power"?.8:p.style==="elusive"?1.2:1,amp=g.spd>.35?Math.min(.7,g.spd*.09)*sm:0,sw=Math.sin(g.ph)*amp;
- if(p.spinT>0)g.ang+=Math.PI*2*dt/.55;else if(g.spd>.5)g.ang+=angDiff(Math.atan2(p.vx||0,p.vy||0),g.ang)*Math.min(1,dt*8);
+ if(p.spinT>0)g.ang+=Math.PI*2*dt/.55;else if(g.spd>.5&&!(p.role==="qb"&&ball.carrier===p&&!(G.live&&G.live.scrambled)))g.ang+=angDiff(Math.atan2(p.vx||0,p.vy||0),g.ang)*Math.min(1,dt*8);
  else if(!(p.down>0))g.ang+=angDiff(idleAng(p),g.ang)*Math.min(1,dt*6);
  const pose={lean:Math.min(.2,g.spd*.022),legL:sw,legR:-sw,armL:-sw*.9,armR:sw*.9};
  if(p.role==="k"&&G.state==="koflight"&&G.ko&&G.ko.punt){puntPose(pose,G.t-(G.ko.w-.6))}
@@ -1792,7 +1793,7 @@ function poseOf(p,dt,face){const g=p.gfx||(p.gfx={ph:rand(0,6.28),spd:0,ang:idle
  if(p.stun>0)pose.lean+=.14*Math.sin(performance.now()/55);
  if(p.arm>0&&!(p.stiffT>0))pose.armR=-1.5;
  if(p.down>0){const el=(p.downMax||1.2)-p.down,ft=Math.min(1,el/.4),gu=Math.min(1,p.down/.45);pose.fall=(p.fallFwd||1)*1.45*Math.min(ft,gu);pose.lift=.12;pose.armL=pose.armR=el<.4?-.9:.3}
- return{ang:g.ang,pose}}
+ g.lastPose=pose;return{ang:g.ang,pose}}
 
 // ---------- textures ----------
 function fieldCanvas(){const c=document.createElement("canvas");c.width=Math.round(W*12);c.height=1440;const g=c.getContext("2d");g.scale(12,12);
@@ -1875,10 +1876,10 @@ function uploadDraw(b,vb,ib,t){if(!b.ni)return;gl.bindBuffer(gl.ARRAY_BUFFER,vb)
 function buildDynamic(dt){DYNB.nv=0;DYNB.ni=0;SHB.nv=0;SHB.ni=0;const face=dirOf(G.poss);
  players.forEach(p=>{const q=poseOf(p,dt,face);figure(DYNB,p.x,p.y,q.ang,q.pose,teamCol(p.team));shadow(SHB,p.x,p.y,1.1)});
  officials.forEach(r=>{const q=poseOf(r,dt,face);figure(DYNB,r.x,r.y,q.ang,q.pose,REF);shadow(SHB,r.x,r.y,1)});
- const z=ball.z||0,bx=ball.x,bz=ball.y;
+ const z=ball.z||0;let bx=ball.x,bz=ball.y;
  if(lastB){const vx=bx-lastB.x,vy=bz-lastB.y;if(Math.hypot(vx,vy)>1e-3)bAng=Math.atan2(vx,vy)}
  lastB={x:bx,y:bz};
- const bh=ball.carrier?1.05:.16+z*6;const flying=!!pass||!!(G.live&&G.live.bounce);if(flying)bSpin+=dt*(pass?18:5);
+ let bh=ball.carrier?1.05:.16+z*6;const hp=ball.carrier&&!pass?handsOf(ball.carrier):null;if(hp){bx=hp[0];bh=hp[1];bz=hp[2]}const flying=!!pass||!!(G.live&&G.live.bounce);if(flying)bSpin+=dt*(pass?18:5);
  ballMeshSpin(DYNB,bx,bh,bz,bAng,z>.02?-.4:0,flying?bSpin:0);shadow(SHB,bx,bz,z>.02?.35:.25)}
 function renderScene(dt){
  const key=G.home.name+"|"+G.cpu.name+"|"+G.home.color+G.cpu.color+G.home.trim+G.cpu.trim;
@@ -1900,11 +1901,12 @@ function updateCamera(dt){
  const punting=G.state==="koflight"&&!!G.ko&&!!G.ko.punt;   // punts get the close camera that follows the ball
 
  const dir=koView?dirOf(G.kicker):dirOf(G.poss);
- let fx=MID,fy;
+ const passLook=!REP.on&&G.state==="live"&&!!G.live&&isPass(G.live.play)&&!G.live.thrown&&!G.live.caught;let fx=MID,fy;
  if(punting){fx=ball.x;fy=ball.y}
  else if(koView)fy=(yOf(G.kicker,35)+(G.kicker==="home"?16:104))/2;
  else if(G.kick&&(G.state==="kickmeter"||G.state==="kickrun"||G.state==="kickfly"))fy=G.kick.D/2;
  else if(!REP.on&&G.state==="presnap"&&players.length){const ys=players.map(p=>p.y);fy=(Math.min(...ys)+Math.max(...ys))/2}
+ else if(passLook&&players.length){const rs=offense().filter(p=>p.role==="wr"||p.role==="te"||p.role==="rb");const ax=rs.reduce((s,p)=>s+p.x,0)/Math.max(1,rs.length),ay=rs.reduce((s,p)=>s+p.y,0)/Math.max(1,rs.length);fx=(ball.x+ax)/2;fy=(ball.y+ay)/2}
  else if(players.length){fx=ball.x;fy=ball.y+(ball.carrier?dir*6:0)}
  else fy=yOf(G.poss,G.state==="xp"?97:35);
  fx=clamp(fx,-6,W+6);fy=clamp(fy,-3,123);
@@ -1912,7 +1914,7 @@ function updateCamera(dt){
  // before the snap and on kicks, back far enough that the whole formation fits across the screen
  const needBack=((W+8)/2)/(tanY*aspect);
  const wide=!REP.on&&!punting&&(koView||G.state==="presnap"||G.state==="kick"||G.state==="kickmeter"||G.state==="xp");
- const target=wide?needBack:ZOOM_BACK[zoom];
+ const target=wide?needBack:passLook?ZOOM_BACK[zoom]*1.35:ZOOM_BACK[zoom];
  const k=Math.min(1,dt*5);
  cam.back+=(target-cam.back)*Math.min(1,dt*3);
  if(cam.y===null){cam.x=fx;cam.y=fy}else{cam.x+=(fx-cam.x)*k;cam.y+=(fy-cam.y)*k}
@@ -2023,12 +2025,37 @@ function tickMoves(p,dt){for(const k of MOVE_TIMERS)if(p[k]>0)p[k]=Math.max(0,p[
 function fallFrom(p,hx,hy){const a=p.gfx?p.gfx.ang:0,fx=Math.sin(a),fy=Math.cos(a),dx=p.x-hx,dy=p.y-hy;return(fx*dx+fy*dy)>=0?1:-1}
 
 // the body for each move
+// throw styles: each QB gets one from a hash of his name, so the same QB always throws the same way
+const THROW_STYLES=[
+ {W:{armR:2.4,foreR:2.7,armL:-.25,lean:-.12},R:{armR:-1.5,foreR:-1.6,armL:-.5,lean:.28},F:{armR:-2.6,foreR:-2.4,armL:-.9,lean:.22},rel:.5},   // high cocked overhand
+ {W:{armR:.9,foreR:.5,armL:-.2,lean:-.02},R:{armR:-1.5,foreR:-1.4,armL:-.5,lean:.14},F:{armR:-2.3,foreR:-2.2,armL:-.8,lean:.12},rel:.55},      // quick compact release
+ {W:{armR:.35,foreR:1.5,armL:0,lean:-.22},R:{armR:-.9,foreR:-.9,armL:-.4,lean:.34},F:{armR:-1.9,foreR:-2,armL:-.9,lean:.28},rel:.5},          // low sidearm
+ {W:{armR:2.9,foreR:3.3,armL:.2,lean:-.2},R:{armR:-2.4,foreR:-2.6,armL:-.6,lean:.3},F:{armR:-2.8,foreR:-2.8,armL:-1,lean:.22},rel:.45}]; // long windup
+function throwStyle(p){let h=0;const s=String(p.name||p.label||"QB");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;
+ const base=THROW_STYLES[Math.abs(h)%THROW_STYLES.length];   // the archetype, then a small name-based variation so no two QBs throw alike
+ const j=k=>((Math.imul(h^(k*7919),2654435761)>>>0)%1000)/1000-.5;
+ const V=(P,k,w)=>({armR:P.armR+j(k)*w,foreR:P.foreR+j(k+1)*w,armL:P.armL+j(k+2)*w*.6,lean:P.lean+j(k+3)*.08});
+ return{W:V(base.W,1,.45),R:V(base.R,5,.45),F:V(base.F,9,.45),rel:base.rel+j(13)*.08}}
+function throwPose(p,pose){const st=throwStyle(p),D=p.throwD||.5,u=1-p.throwT/D,rel=p.throwRel||st.rel;
+ const READY={armR:0,foreR:-1.57,armL:-.75,lean:.12};
+ const lerp=(A,B,k)=>({armR:A.armR+(B.armR-A.armR)*k,foreR:A.foreR+(B.foreR-A.foreR)*k,armL:A.armL+(B.armL-A.armL)*k,lean:A.lean+(B.lean-A.lean)*k});
+ let q;
+ if(u<rel)q=lerp(READY,st.W,Math.min(1,u/rel));
+ else if(u<rel+.22)q=lerp(st.W,st.R,Math.min(1,(u-rel)/.22));
+ else q=lerp(st.R,st.F,Math.min(1,(u-rel-.22)/Math.max(.05,1-rel-.22)));
+ pose.armR=q.armR;pose.foreR=q.foreR;pose.armL=q.armL;pose.foreL=undefined;pose.lean=q.lean;pose.legL=-.4;pose.legR=.3}
+// where a hand is in the world, from the last drawn pose (the same arm math as figure())
+function handPt(p,s){const g=p.gfx;if(!g||!g.lastPose)return null;const pz=g.lastPose;
+ const a=s<0?(pz.armL||0):(pz.armR||0),abs=s<0?pz.foreL:pz.foreR;
+ const th=abs!==undefined?abs:a+(pz.straightArm===s?0:Math.max(0,a)*.5+.12);
+ const lx=s*.58,ly=1.8-.6*Math.cos(a)-Math.cos(th),lz=-.6*Math.sin(a)-Math.sin(th);
+ const M=mtx(p.x,pz.lift||0,p.y,pz.fall||0,g.ang,.92,.92,.92);
+ return[M[0]*lx+M[4]*ly+M[8]*lz+M[12],M[1]*lx+M[5]*ly+M[9]*lz+M[13],M[2]*lx+M[6]*ly+M[10]*lz+M[14]]}
+// the ball rides in both hands; while the QB is winding up it rides in the throwing hand
+function handsOf(p){if(p.throwT>0)return handPt(p,1);const a=handPt(p,-1),b=handPt(p,1);if(!a||!b)return null;return[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2]}
 function movePose(p,pose){
- if(p.throwT>0){const u=1-p.throwT/(p.throwD||.5),rel=p.throwRel||.45,deep=(p.throwD||.5)>.55?1:0;  // windup, release when the ball leaves, follow-through
-  if(u<rel){const k=u/rel;pose.armR=.25+.9*k;pose.armL=-.15-.6*k;pose.lean=-.1*k-.06*deep*k;pose.legL=.2*k;pose.legR=-.2*k}
-  else if(u<rel+.22){const k=(u-rel)/.22;pose.armR=1.15-3.85*k;pose.armL=-.75-.2*k;pose.lean=-.1-.06*deep+.32*(1+.2*deep)*k;pose.legL=-.7*k;pose.legR=.5*k}
-  else{const k=Math.min(1,(u-rel-.22)/(1-rel-.22));pose.armR=-2.7+1.6*k;pose.armL=-.95+.35*k;pose.lean=.22*(1+.2*deep)*(1-k);pose.legL=-.7+.7*k;pose.legR=.5-.5*k}}
- if(p.catchT>0){const u=1-p.catchT/.42;pose.armL=pose.armR=-.5-2.3*Math.min(1,u*2.5);pose.lean=-.05}
+ if(p.throwT>0){throwPose(p,pose)}
+  if(p.catchT>0){const u=1-p.catchT/.42;pose.armL=pose.armR=-.5-2.3*Math.min(1,u*2.5);pose.lean=-.05}
  if(p.catchT>0&&p.catchStyle==="one"){pose.armL=-.2;pose.armR=-2.6}
  if(p.catchT>0&&p.catchStyle==="toe"){pose.lean=.2;pose.legL=-.55;pose.legR=.25;pose.armL=-.3;pose.armR=-2.3}
  if(p.catchT>0&&p.catchStyle==="shoulder"){const u=1-p.catchT/.42;pose.armR=-2.9+.5*u;pose.armL=-1.6;pose.lean=-.14-.08*u;pose.legL=-.35;pose.legR=.3}  // over the shoulder: hands up and back to the ball, the body leans back into it
@@ -2045,7 +2072,7 @@ function movePose(p,pose){
  if(p.pancake>0){pose.armL=pose.armR=-1.6;pose.lean=.7}
  if(p.shakeT>0){pose.armR=-1.5;pose.lean=.1}
  if(p.role==="qb"&&p.handT>0){const u=1-p.handT/.5;pose.armR=-1.5+.4*Math.min(1,u*2);pose.armL=-1.2;pose.lean=.12}  // handoff: the QB reaches the ball out to the back
- if(p.role==="qb"&&ball.carrier===p&&!(p.throwT>0)&&!(p.handT>0)){pose.armR=-1.15;pose.armL=-.95;pose.lean=.16}  // tuck: the ball cradled against his body when he keeps it
+ if(p.role==="qb"&&ball.carrier===p&&!(p.throwT>0)&&!(p.handT>0)){pose.armR=pose.armL=.7;pose.foreR=pose.foreL=-1.57;pose.lean=.12}  // tuck: the ball cradled against his body when he keeps it
   if(p.jukeT>0){const u=1-p.jukeT/.4,sw=Math.sin(Math.PI*Math.min(1,u)),s=p.jukeSide||1;pose.lean=.1+.25*sw;pose.armL=s>0?-.4:-1.8;pose.armR=s>0?-1.8:-.4;pose.legL=-.6*sw;pose.legR=.5*sw}  // juke: the arms go out and the legs split as he sidesteps
  if(p.route&&p.cut!==undefined&&G.t>=p.cut&&G.t-p.cut<.28&&!(p.catchT>0)){const k=1-(G.t-p.cut)/.28;pose.lean=-.2*k+.1;pose.armL=-.5*k-.2;pose.armR=.9*k}  // a cut: the body leans into the break and the arms swing across
  if(p.flail>0){const w=Math.sin(performance.now()/55);pose.armL=-.9+.8*w;pose.armR=-.9-.8*w;pose.lean=-.22}}
