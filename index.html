@@ -210,13 +210,14 @@ body.live-field .field-wrap{top:var(--bugB,4px)}
 .callout.chant{color:#ffe23a;border:1px solid #ffe23a88}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet"></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.64</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.65</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
 <details><summary>HIT STICK BUILD 1.20 · Dec 8, 2026</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details open><summary>HIT STICK BUILD 1.64 · Dec 14, 2026</summary><ul class="small"><li><b>Gloves and cleats on the field.</b> Gloves now show on the hands, and cleats show their color. Pick each one in Settings. Your choice is saved in this browser.</li><li><b>Two new celebrations.</b> The flex (fists up, elbows bent) and the bow (bent forward at the waist) join the arms-up, sky-point and spike celebrations.</li><li><b>More commentary.</b> Touchdowns, turnovers, sacks, first downs, big gains, short gains, fumbles and incompletions each have more lines, so the broadcast repeats less.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.65 · Dec 14, 2026</summary><ul class="small"><li><b>Blitzes on passing downs.</b> On 3rd or 4th and 7 or more, the CPU sometimes brings pressure. If you have been throwing quick passes, it sits back in coverage instead.</li><li><b>Linemen pick up loose rushers.</b> When a rusher gets within 3 yards of the QB, the nearest free lineman moves to him at normal speed.</li><li><b>Helmets and sleeves.</b> Pick your helmet color and a sleeve band in Settings. The CPU keeps its own colors.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.64 · Dec 14, 2026</summary><ul class="small"><li><b>Gloves and cleats on the field.</b> Gloves now show on the hands, and cleats show their color. Pick each one in Settings. Your choice is saved in this browser.</li><li><b>Two new celebrations.</b> The flex (fists up, elbows bent) and the bow (bent forward at the waist) join the arms-up, sky-point and spike celebrations.</li><li><b>More commentary.</b> Touchdowns, turnovers, sacks, first downs, big gains, short gains, fumbles and incompletions each have more lines, so the broadcast repeats less.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.63 · Dec 14, 2026</summary><ul class="small"><li><b>Running backs read the hole.</b> If the hole fills up before the back gets there, he cuts to the nearby gap with the most room. He still runs there at his normal speed. A high-IQ back switches sooner.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.62 · Dec 14, 2026</summary><ul class="small"><li><b>Player IQ.</b> Every player now has an IQ that comes from his overall, plus a fixed trait for his name. It changes three things, each by a small amount: defenders with a high IQ react quicker, receivers with a high IQ adjust their routes almost every time, and QBs with a high IQ make the bad first-read throw less often.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.61 · Dec 13, 2026</summary><ul class="small"><li><b>Receivers adjust their routes.</b> When a defender is in a receiver’s way, he works his next route point away from that defender. Man coverage is his own defender, and zone coverage is whoever is right on him. He changes only the point he is running to, so the break is a smooth cut at his normal speed.</li></ul></details>
@@ -259,7 +260,7 @@ body.live-field .field-wrap{top:var(--bugB,4px)}
 <section id="settings" class="screen"><h2>⚙️ Settings</h2><div class="panel">
 <div class="setting"><div><strong>Game minutes</strong><span class="small muted">Length of each quarter</span></div><div class="stepper"><button id="minsBack">‹</button><span id="minsValue" class="stepval">5:00</span><button id="minsNext">›</button></div></div>
 <div class="setting"><div><strong>Game difficulty</strong><span class="small muted">CPU speed and coverage</span></div><div class="stepper"><button id="diffBack">‹</button><span id="diffValue" class="stepval">Rookie</span><button id="diffNext">›</button></div></div>
-<div class="setting"><div><strong>Scoreboard</strong><span class="small muted">Broadcast look for the in-game scorebug. RANDOM picks a different one each game.</span></div><div class="stepper"><button id="bugPick">RANDOM</button></div></div><div class="setting"><div><strong>Gloves</strong><span class="small muted">Color of the gloves on the field.</span></div><div class="stepper"><button id="glovePick">WHITE</button></div></div><div class="setting"><div><strong>Cleats</strong><span class="small muted">Color of the cleats on the field.</span></div><div class="stepper"><button id="cleatPick">BLACK</button></div></div><div class="setting"><div><strong>Crowd noise</strong><span class="small muted">Ambient crowd that swells in close games</span></div><div class="stepper"><button id="crowdToggle">ON</button></div></div><div class="setting"><div><strong>Commentator voice</strong><span class="small muted">Spoken play-by-play, using your device's built-in voice</span></div><div class="stepper"><button id="voiceToggle">ON</button></div></div><div class="setting"><div><strong>Voice style</strong><span class="small muted">Tap to try the voices on this device. AUTO picks the most natural one.</span></div><div class="stepper"><button id="voicePick">AUTO</button></div></div><div class="setting"><div><strong>Menu music</strong><span class="small muted">Original hype beat on the title and menu screens. No lyrics. Stops when a game starts.</span></div><div class="stepper"><button id="musicToggle">ON</button></div></div><p class="small muted">Settings apply to new games.</p></div><button data-go="home">← BACK</button></section>
+<div class="setting"><div><strong>Scoreboard</strong><span class="small muted">Broadcast look for the in-game scorebug. RANDOM picks a different one each game.</span></div><div class="stepper"><button id="bugPick">RANDOM</button></div></div><div class="setting"><div><strong>Helmets</strong><span class="small muted">Your helmet color. TEAM keeps the team color.</span></div><div class="stepper"><button id="helmetPick">TEAM</button></div></div><div class="setting"><div><strong>Sleeves</strong><span class="small muted">A band on your sleeves.</span></div><div class="stepper"><button id="sleevePick">NONE</button></div></div><div class="setting"><div><strong>Gloves</strong><span class="small muted">Color of the gloves on the field.</span></div><div class="stepper"><button id="glovePick">WHITE</button></div></div><div class="setting"><div><strong>Cleats</strong><span class="small muted">Color of the cleats on the field.</span></div><div class="stepper"><button id="cleatPick">BLACK</button></div></div><div class="setting"><div><strong>Crowd noise</strong><span class="small muted">Ambient crowd that swells in close games</span></div><div class="stepper"><button id="crowdToggle">ON</button></div></div><div class="setting"><div><strong>Commentator voice</strong><span class="small muted">Spoken play-by-play, using your device's built-in voice</span></div><div class="stepper"><button id="voiceToggle">ON</button></div></div><div class="setting"><div><strong>Voice style</strong><span class="small muted">Tap to try the voices on this device. AUTO picks the most natural one.</span></div><div class="stepper"><button id="voicePick">AUTO</button></div></div><div class="setting"><div><strong>Menu music</strong><span class="small muted">Original hype beat on the title and menu screens. No lyrics. Stops when a game starts.</span></div><div class="stepper"><button id="musicToggle">ON</button></div></div><p class="small muted">Settings apply to new games.</p></div><button data-go="home">← BACK</button></section>
 <section id="franchise" class="screen"><h2>🏆 Franchise</h2><p class="muted">Five local save slots.</p><div id="slots" class="slots"></div><div class="row"><button data-go="home">← BACK</button><button id="clearSaves">RESET SAVES</button></div></section>
 <section id="teamSelect" class="screen"><h2 id="selTitle">Choose your team</h2><p class="muted small" id="selHelp"></p><div class="row"><button id="selBack">← BACK</button><button id="selRandom" class="gold">🎲 RANDOM TEAM</button></div><div id="teams" class="team-grid"></div></section>
 <section id="teamPage" class="screen"><div id="teamInfo"></div><div class="row"><button id="pageBack">← BACK</button><button id="pageRandom" class="gold">🎲 RANDOM</button><button id="pageGo" class="primary"></button></div></section>
@@ -543,7 +544,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.64";
+const BUILD_ID="1.65";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -785,6 +786,7 @@ function updatePlay(dt){const L=G.live,o=G.poss,dir=dirOf(o),off=offense(),def=d
   if(dw<.6&&r.wp<r.route.length-1){r.wp++;r.cut=G.t;r.plantT=rand(.04,.1)}}});
  // blocking
  const taken=new Map();const passPlay=isPass(L.play)&&!L.caught;
+ if(passPlay&&L.pb)reAssignLoose(L,def,qb,off);
  if(passPlay&&!L.pb)passAssign(L,def,qb,off.filter(b=>b!==c&&!(driven&&b===user)&&(b.role==="ol"||(b.role==="rb"&&L.play!=="screen"&&!b.route))));
  off.filter(b=>b!==c&&!(driven&&b===user)&&(b.role==="ol"||(!isPass(L.play)&&["wr","te","qb"].includes(b.role))||(L.caught&&b.role!=="qb")||(isPass(L.play)&&b.role==="rb"&&L.play!=="screen"&&!b.route))).forEach(b=>{
   const protect=c||qb;let d=null;
@@ -1940,6 +1942,7 @@ function figure(b,x,z,ang,pose,col){
  for(const [s,a] of [[-1,pose.armL||0],[1,pose.armR||0]]){      // arms
   const sh=mul(R,mtx(s*(.58-(pose.tuck||0)*.3),1.8,0,a,0,1,1,1));
   bake(b,GCYL,mul(sh,mtx(0,-.6,0,0,0,.13,.6,.13)),jc);
+  if(col.sleeve)bake(b,GCYL,mul(sh,mtx(0,-.22,0,0,0,.145,.2,.145)),rgb(col.sleeve));   // sleeve band
   const abs=s<0?pose.foreL:pose.foreR;const el=mul(sh,mtx(0,-.6,0,abs!==undefined?abs-a:(pose.straightArm===s?0:Math.max(0,a)*.5+.12),0,1,1,1));
   bake(b,GCYL,mul(el,mtx(0,-.5,0,0,0,.11,.5,.11)),sk);
   bake(b,GSPHERE,mul(el,mtx(0,-1,0,0,0,.13,.13,.13)),rgb(equipGloves()));   // glove on the hand
@@ -2077,7 +2080,7 @@ function uploadDraw(b,vb,ib,t){if(!b.ni)return;gl.bindBuffer(gl.ARRAY_BUFFER,vb)
 
 // ---------- per-frame: people, ball, shadows ----------
 function buildDynamic(dt){DYNB.nv=0;DYNB.ni=0;SHB.nv=0;SHB.ni=0;const face=dirOf(G.poss);
- players.forEach(p=>{const q=poseOf(p,dt,face);figure(DYNB,p.x,p.y,q.ang,q.pose,teamCol(p.team));shadow(SHB,p.x,p.y,1.1)});
+ players.forEach(p=>{const q=poseOf(p,dt,face);figure(DYNB,p.x,p.y,q.ang,q.pose,kitFor(p));shadow(SHB,p.x,p.y,1.1)});
  officials.forEach(r=>{const q=poseOf(r,dt,face);figure(DYNB,r.x,r.y,q.ang,q.pose,REF);shadow(SHB,r.x,r.y,1)});
  const z=ball.z||0;let bx=ball.x,bz=ball.y;
  if(lastB){const vx=bx-lastB.x,vy=bz-lastB.y;if(Math.hypot(vx,vy)>1e-3)bAng=Math.atan2(vx,vy)}
@@ -2876,4 +2879,50 @@ function rbRead(c,def,L,dir){
  L.rbReadDone=true;
  if(best!==null&&bestR-cur>1.5-.6*iqOf(c))L.hole={x:best,y:L.hole.y};
 }
+// BLITZ ADJUSTMENTS (build 1.65). On an obvious passing down (3rd or 4th and 7+), the CPU brings pressure.
+// If you have been throwing quick passes, it sits back in coverage instead. The base choice is unchanged otherwise.
+const _chooseCpuDef40=chooseCpuDef;
+chooseCpuDef=function(){
+ const S=gameSit("cpu"),toGo=G.lineToGain-G.spot;
+ if(G.spot<95&&!S.endgame&&toGo>=7&&G.down>=3){
+  const quick=tendShare("off",["slants","screen","curl","mesh"])>.4;
+  return quick?pick(["zone","cover2","man"]):pick(["blitz","nickel","zone","man"]);
+ }
+ return _chooseCpuDef40();
+};
+
+// OL RE-PICK (build 1.65). Pass protection is set at the snap, so a rusher who comes free (a stunt or a loop) is picked up
+// by the nearest lineman who is not busy. The lineman moves to him at his normal speed. Checked every 0.9 s, only for a rusher within 2.8 yards of the QB.
+function reAssignLoose(L,def,qb,off){
+ if(!L.pb||!qb||L.caught||G.t<(L.reNext||0))return;
+ L.reNext=G.t+.9;
+ const taken=new Set(L.pb.values());
+ const loose=def.filter(d=>d.rush&&!isDown(d)&&!taken.has(d)&&dist(d,qb)<2.8).sort((a,b)=>dist(a,qb)-dist(b,qb));
+ for(const d of loose){
+  let best=null,bd=5;
+  for(const b of off){
+   if(b.role!=="ol"||isDown(b))continue;
+   const cur=L.pb.get(b);
+   if(cur&&!isDown(cur)&&dist(b,cur)<=4.5)continue;      // still busy with his own man
+   const dd=dist(b,d);if(dd<bd){bd=dd;best=b}
+  }
+  if(best){L.pb.set(best,d);break}                       // one fix per check
+ }
+}
+
+// HELMETS AND SLEEVES (build 1.65). Your team's helmets and sleeves take the colors you pick in Settings. The CPU keeps its own.
+const HELMET_COLORS={black:"#141414",white:"#f2f2f2",gold:"#f2c230"};
+equipState.helmet="team";equipState.sleeves="none";
+try{const h=localStorage.getItem("hitstick_helmet"),s=localStorage.getItem("hitstick_sleeves");
+ if(h==="team"||HELMET_COLORS[h])equipState.helmet=h;
+ if(s==="none"||HELMET_COLORS[s])equipState.sleeves=s}catch(e){}
+function kitFor(p){const base=teamCol(p.team);if(p.team!=="home")return base;
+ const k=Object.assign({},base);
+ if(equipState.helmet!=="team")k.hel=HELMET_COLORS[equipState.helmet];
+ if(equipState.sleeves!=="none")k.sleeve=HELMET_COLORS[equipState.sleeves];
+ return k}
+$("helmetPick").textContent=equipState.helmet.toUpperCase();
+$("sleevePick").textContent=equipState.sleeves.toUpperCase();
+$("helmetPick").onclick=()=>setEquip("helmet",["team","black","white","gold"],"helmetPick");
+$("sleevePick").onclick=()=>setEquip("sleeves",["none","black","white","gold"],"sleevePick");
 </script></body></html>
