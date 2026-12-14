@@ -210,13 +210,14 @@ body.live-field .field-wrap{top:var(--bugB,4px)}
 .callout.chant{color:#ffe23a;border:1px solid #ffe23a88}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet"></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.61</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.62</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
 <details><summary>HIT STICK BUILD 1.20 · Dec 8, 2026</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details open><summary>HIT STICK BUILD 1.61 · Dec 13, 2026</summary><ul class="small"><li><b>Receivers adjust their routes.</b> When a defender is in a receiver’s way, he works his next route point away from that defender. Man coverage is his own defender, and zone coverage is whoever is right on him. He changes only the point he is running to, so the break is a smooth cut at his normal speed.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.62 · Dec 14, 2026</summary><ul class="small"><li><b>Player IQ.</b> Every player now has an IQ that comes from his overall, plus a fixed trait for his name. It changes three things, each by a small amount: defenders with a high IQ react quicker, receivers with a high IQ adjust their routes almost every time, and QBs with a high IQ make the bad first-read throw less often.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.61 · Dec 13, 2026</summary><ul class="small"><li><b>Receivers adjust their routes.</b> When a defender is in a receiver’s way, he works his next route point away from that defender. Man coverage is his own defender, and zone coverage is whoever is right on him. He changes only the point he is running to, so the break is a smooth cut at his normal speed.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.60 · Dec 13, 2026</summary><ul class="small"><li><b>Ball carrier fix.</b> The ball is now held at the belly between both arms while a runner carries it. Before, it sat at the leg. The hands follow the arm pose, so the ball stays with them as he runs.</li><li><b>No CPU defense callout.</b> Your own defense call still shows on the field when you pick it. The CPU’s defense is never shown while you have the ball.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.59 · Dec 13, 2026</summary><ul class="small"><li><b>Team chants.</b> Each home crowd has its own chant, shown on the field after the home team scores, gains big, or takes the ball away.</li><li><b>Coverage callouts.</b> When you set your defense, or the CPU sets its defense before your offense snaps, the call shows on the field, such as MAN, ZONE or COVER 2.</li><li><b>The crowd reacts to the home team.</b> The home crowd cheers when the home team scores, gains big, or takes the ball away, and groans when it doesn’t. The same play can cheer one side and groan the other.</li><li><b>Big-play celebrations.</b> The defender who makes a sack or interception celebrates with nearby teammates, and so does the ball carrier on a 20-yard gain.</li><li><b>First-down line tagged.</b> A 1ST tag marks the first-down line at the left edge of the field.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.58 · Dec 13, 2026</summary><ul class="small"><li><b>Quarter length steps one minute at a time.</b> The left arrow takes 5:00 down to 4:00, and the right arrow goes up one minute at a time, from 1:00 to 15:00.</li></ul></details>
@@ -540,7 +541,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.61";
+const BUILD_ID="1.62";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -742,7 +743,7 @@ function adjustRoute(r){
  if(!md)return;
  const close=dist(r,md);if(close>2.8)return;
  if((md.y-r.y)*dirOf(r.team)<-.5)return;                    // he has already beaten the defender
- r.adjFor=r.wp;
+ r.adjFor=r.wp;if(Math.random()>adjustChance(r))return;   // a low-IQ receiver sometimes misses the adjustment
  const away=Math.sign(r.x-md.x)||(r.x<MID?-1:1),shift=close<1.6?2.2:1.2;
  r.route[r.wp]={x:clamp(w.x+away*shift,2,W-2),y:w.y}}
 function snap(){if(G){ensureAudio();startCrowdBed();setCrowdLevel(crowdLevel())}if(G&&G.falseStart){G.falseStart=false;G.spot=Math.max(1,G.spot-5);showBanner("FALSE START","CPU offense, 5 yards","#ffc857");log("False start on CPU. Five yards back.");setup();ui();return}
@@ -754,7 +755,7 @@ function snap(){if(G){ensureAudio();startCrowdBed();setCrowdLevel(crowdLevel())}
  if(isPass(offPlay)){ball.carrier=qb;rb.route=offPlay==="screen"?[{x:rb.x<MID?10:43,y:rb.y-dirOf(o)*0},{x:rb.x<MID?7:46,y:G.live.los+dirOf(o)*2}]:routeFor(rb,offPlay,null)}
  else{ball.carrier=rb;const side=Math.random()<.5?-1:1;const h=offPlay==="inside"?{x:MID+rand(-1.5,1.5),d:3}:offPlay==="power"?{x:MID+side*4.5+rand(-.8,.8),d:2.5}:offPlay==="sweep"?{x:MID+side*17,d:6}:{x:MID+side*13,d:3};G.live.hole={x:h.x,y:G.live.los+dirOf(o)*h.d}}
  // coverage jobs
- const free=[...recs];def.forEach(d=>{d.react=(d.role==="db"?rand(.35,.6):rand(.45,.8))+(d.team==="cpu"&&settings.difficulty===0?.1:0);d.zone={x:d.x,y:d.y};d.rush=d.role==="dl"||(defPlay==="blitz"&&d.role==="lb")||(defPlay==="goalline"&&d.role==="lb")});
+ const free=[...recs];def.forEach(d=>{d.react=((d.role==="db"?rand(.35,.6):rand(.45,.8))+(d.team==="cpu"&&settings.difficulty===0?.1:0))*reactIQ(d);d.zone={x:d.x,y:d.y};d.rush=d.role==="dl"||(defPlay==="blitz"&&d.role==="lb")||(defPlay==="goalline"&&d.role==="lb")});
  if(["man","blitz","goalline","rund"].includes(defPlay)){def.filter(d=>d.role==="db").concat(def.filter(d=>d.role==="lb"&&!d.rush)).forEach(d=>{if(!free.length)return;free.sort((a,b)=>Math.abs(a.x-d.x)-Math.abs(b.x-d.x));d.man=free.shift()})}
  recs.forEach(r=>{const md=def.find(d=>d.man===r);const bd=md?(Math.sign(r.x-md.x)||null):null;r.route=routeFor(r,offPlay,bd);r.wp=0});
  if(o==="home")user=ball.carrier;
@@ -826,7 +827,7 @@ rushContests(L,def,off,qb,dt,dir,passPlay&&!pass&&!!qb);
  if(o==="cpu"&&isPass(L.play)&&c===qb&&!pass){const pressure=(L.pocket===undefined?1:L.pocket)<.7||def.some(d=>d.block<=0&&!(d.eng>0)&&!isDown(d)&&dist(d,qb)<2);
  if(L.play==="screen"){if(G.t>1)throwTo(bestTarget())}
  else{const reads=cpuReads(),pick=reads[0]||null,good=!!pick&&pick.sep>=1.8;if(pressure&&L.pressAt===undefined)L.pressAt=G.t;
-  if(!L.qbRoll)L.qbRoll={bad:Math.random()<[.1,.06,.03][settings.difficulty],scr:Math.random(),away:Math.random()};
+  if(!L.qbRoll)L.qbRoll={bad:Math.random()<badReadChance(qb,[.1,.06,.03][settings.difficulty]),scr:Math.random(),away:Math.random()};
   // read the defense in order: the first receiver with room, then a checkdown to a back or tight end
   const wrOk=reads.find(x=>x.r.role!=="rb"&&x.sep>=1.4&&x.lane>=1.0);const clean=reads.find(x=>x.sep>=2.2&&x.lane>=1.5&&(x.r.role!=="rb"||L.play==="screen")),cd=reads.find(x=>(x.r.role==="rb"||x.r.role==="te")&&x.sep>=(pressure?1.1:1.8)&&x.lane>=(pressure?.9:1.2));
   if(pick&&L.qbRoll.bad&&pick.sep<2.4&&G.t>1.0)throwTo(pick.r);   // a bad decision: forces the first read into coverage
@@ -2638,7 +2639,7 @@ function attrsOf(who,p){const nm=who.name||"";let h=0;for(let i=0;i<nm.length;i+
  const base=clamp((who.ovr-70)/25,-1.2,1.2);
  const a=(k,w)=>clamp(base*.8+t(k)*w,-1.5,1.5);
  const style=p.role==="qb"?(t(5)>0?"scrambler":"pocket"):(p.role==="wr"||p.role==="te")?(t(5)>0?"deep":"possession"):null;
- return {ovr:who.ovr,spd:a(0,.35),acc:a(1,.35),agi:a(2,.35),arm:a(3,.35),hands:a(4,.35),style}}
+ return {ovr:who.ovr,spd:a(0,.35),acc:a(1,.35),agi:a(2,.35),arm:a(3,.35),hands:a(4,.35),iq:clamp(base*.7+nameTrait(nm,7)*.3,-1.5,1.5),style}}
 
 // DYNAMIC GAME SITUATIONS (build 1.44). One read of the score, clock, field and down. The CPU's calls use it, and the field shows the tag.
 // spot is yards from the offense's own goal line, so redZone means the offense is inside the opponent's 20.
@@ -2819,4 +2820,21 @@ function firstLabel(){
  const txt="1ST",w=ctx.measureText(txt).width+10,x=6;
  ctx.fillStyle="#000a";ctx.fillRect(x,q.y-8,w,16);
  ctx.fillStyle="#ffe23a";ctx.fillText(txt,x+5,q.y);ctx.restore()}
+// PLAYER IQ (build 1.62). How well a player reads the play: -1 (slow to read, misreads) to +1 (quick, reads well).
+// Each on-field player gets his IQ from his overall plus a fixed trait for his name, like his other attributes (rules31.js).
+// IQ changes three things, each within a small range so nothing is scripted:
+//   - a defender's reaction: a high-IQ defender reacts up to 12% quicker, a low one up to 12% slower
+//   - a receiver's route adjustment: a high-IQ receiver adjusts almost every time; a low one sometimes misses it
+//   - the QB's first read: a high-IQ QB makes the bad-decision throw about half as often as the base rate
+
+// a fixed -1..1 trait from a player's name, so the same name always gets the same trait
+function nameTrait(nm,salt){let h=salt;for(let i=0;i<nm.length;i++)h=(h*31+nm.charCodeAt(i))>>>0;return((h>>>11)&1023)/1023*2-1}
+// IQ on a -1..1 scale (players with no attributes are average)
+function iqOf(p){return p&&p.attr&&typeof p.attr.iq==="number"?clamp(p.attr.iq/1.5,-1,1):0}
+// multiplies a defender's reaction time: under 1 is quicker
+function reactIQ(d){return 1-.12*iqOf(d)}
+// the chance a receiver adjusts his route when a defender is in his way
+function adjustChance(r){return clamp(.7+.2*iqOf(r),.45,.95)}
+// the chance a QB makes the bad first-read throw, from the base rate for the difficulty
+function badReadChance(q,base){return base*(1-.5*iqOf(q))}
 </script></body></html>
