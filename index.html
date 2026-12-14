@@ -210,13 +210,14 @@ body.live-field .field-wrap{top:var(--bugB,4px)}
 .callout.chant{color:#ffe23a;border:1px solid #ffe23a88}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet"></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.59</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.60</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
 <details><summary>HIT STICK BUILD 1.20 · Dec 8, 2026</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details open><summary>HIT STICK BUILD 1.59 · Dec 13, 2026</summary><ul class="small"><li><b>Team chants.</b> Each home crowd has its own chant, shown on the field after the home team scores, gains big, or takes the ball away.</li><li><b>Coverage callouts.</b> When you set your defense, or the CPU sets its defense before your offense snaps, the call shows on the field, such as MAN, ZONE or COVER 2.</li><li><b>The crowd reacts to the home team.</b> The home crowd cheers when the home team scores, gains big, or takes the ball away, and groans when it doesn’t. The same play can cheer one side and groan the other.</li><li><b>Big-play celebrations.</b> The defender who makes a sack or interception celebrates with nearby teammates, and so does the ball carrier on a 20-yard gain.</li><li><b>First-down line tagged.</b> A 1ST tag marks the first-down line at the left edge of the field.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.60 · Dec 13, 2026</summary><ul class="small"><li><b>Ball carrier fix.</b> The ball is now held at the belly between both arms while a runner carries it. Before, it sat at the leg. The hands follow the arm pose, so the ball stays with them as he runs.</li><li><b>No CPU defense callout.</b> Your own defense call still shows on the field when you pick it. The CPU’s defense is never shown while you have the ball.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.59 · Dec 13, 2026</summary><ul class="small"><li><b>Team chants.</b> Each home crowd has its own chant, shown on the field after the home team scores, gains big, or takes the ball away.</li><li><b>Coverage callouts.</b> When you set your defense, or the CPU sets its defense before your offense snaps, the call shows on the field, such as MAN, ZONE or COVER 2.</li><li><b>The crowd reacts to the home team.</b> The home crowd cheers when the home team scores, gains big, or takes the ball away, and groans when it doesn’t. The same play can cheer one side and groan the other.</li><li><b>Big-play celebrations.</b> The defender who makes a sack or interception celebrates with nearby teammates, and so does the ball carrier on a 20-yard gain.</li><li><b>First-down line tagged.</b> A 1ST tag marks the first-down line at the left edge of the field.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.58 · Dec 13, 2026</summary><ul class="small"><li><b>Quarter length steps one minute at a time.</b> The left arrow takes 5:00 down to 4:00, and the right arrow goes up one minute at a time, from 1:00 to 15:00.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.57 · Dec 13, 2026</summary><ul class="small"><li><b>Difficulty name back to All-Madden.</b> The third difficulty is labeled All-Madden again, as you asked.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.56 · Dec 13, 2026</summary><ul class="small"><li><b>Real rosters for all 32 teams.</b> Every team uses 2026 player names from its NFL.com roster page, and each player is listed on one team only. Twenty-five teams have a full set of players at every position. Seven teams still have one or two spots at a position filled with generated names.</li><li><b>Interceptions come from the throwing lane.</b> A defender can only pick off a pass when he is between the quarterback and the receiver and close to the ball, and his hands decide how often he holds on. A defender who is just standing near the spot no longer gets a random pick.</li><li><b>Difficulty renamed.</b> "All-Madden" is now "Hall of Fame."</li></ul></details>
@@ -538,7 +539,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.59";
+const BUILD_ID="1.60";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -1918,7 +1919,7 @@ function figure(b,x,z,ang,pose,col){
   bake(b,GCUBE,mul(kn,mtx(0,-.62,.08,0,0,.2,.12,.36)),rgb(SHOE));
  }
  for(const [s,a] of [[-1,pose.armL||0],[1,pose.armR||0]]){      // arms
-  const sh=mul(R,mtx(s*.58,1.8,0,a,0,1,1,1));
+  const sh=mul(R,mtx(s*(.58-(pose.tuck||0)*.3),1.8,0,a,0,1,1,1));
   bake(b,GCYL,mul(sh,mtx(0,-.6,0,0,0,.13,.6,.13)),jc);
   const abs=s<0?pose.foreL:pose.foreR;const el=mul(sh,mtx(0,-.6,0,abs!==undefined?abs-a:(pose.straightArm===s?0:Math.max(0,a)*.5+.12),0,1,1,1));
   bake(b,GCYL,mul(el,mtx(0,-.5,0,0,0,.11,.5,.11)),sk);
@@ -1972,6 +1973,7 @@ function poseOf(p,dt,face){const g=p.gfx||(p.gfx={ph:rand(0,6.28),spd:0,ang:idle
  if(p.stun>0)pose.lean+=.14*Math.sin(performance.now()/55);
  if(p.arm>0&&!(p.stiffT>0))pose.armR=-1.5;
  if(p.down>0){const el=(p.downMax||1.2)-p.down,ft=Math.min(1,el/.4),gu=Math.min(1,p.down/.45);pose.fall=(p.fallFwd||1)*1.45*Math.min(ft,gu);pose.lift=.12;pose.armL=pose.armR=el<.4?-.9:.3}
+ if(carrying(p))carryPose(pose,g.ph,g.spd);
  g.lastPose=pose;return{ang:g.ang,pose}}
 
 // ---------- textures ----------
@@ -2236,11 +2238,18 @@ function throwPose(p,pose){const st=throwStyle(p),D=p.throwD||.5,u=1-p.throwT/D,
 function handPt(p,s){const g=p.gfx;if(!g||!g.lastPose)return null;const pz=g.lastPose;
  const a=s<0?(pz.armL||0):(pz.armR||0),abs=s<0?pz.foreL:pz.foreR;
  const th=abs!==undefined?abs:a+(pz.straightArm===s?0:Math.max(0,a)*.5+.12);
- const lx=s*.58,ly=1.8-.6*Math.cos(a)-Math.cos(th),lz=-.6*Math.sin(a)-Math.sin(th);
+ const lx=s*(.58-(pz.tuck||0)*.3),ly=1.8-.6*Math.cos(a)-Math.cos(th),lz=-.6*Math.sin(a)-Math.sin(th);
  const M=mtx(p.x,pz.lift||0,p.y,pz.fall||0,g.ang,.92,.92,.92);
  return[M[0]*lx+M[4]*ly+M[8]*lz+M[12],M[1]*lx+M[5]*ly+M[9]*lz+M[13],M[2]*lx+M[6]*ly+M[10]*lz+M[14]]}
 // the ball rides in both hands; while the QB is winding up it rides in the throwing hand
 function handsOf(p){if(p.throwT>0)return handPt(p,1);const a=handPt(p,-1),b=handPt(p,1);if(!a||!b)return null;return[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2]}
+// the ball carrier cradles the ball at belly height: elbows in, forearms out in front, hands together under the ball.
+// Only while the play is live or dead, and not during a special move (catch, throw, tackle, celebration, etc.)
+function carrying(p){if(ball.carrier!==p||!G||(G.state!=="live"&&G.state!=="dead"))return false;
+ const busy=p.throwT>0||p.catchT>0||p.handT>0||p.down>0||p.stiffT>0||p.jukeT>0||p.spinT>0||p.hurdleT>0||p.dive>0||p.jump>0||p.arm>0||p.truck>0||p.celebrate>0||p.shakeT>0||p.fight>0||p.moveT>0||p.blk>0||p.pancake>0||p.flail>0||!!(p.tk&&p.tk.t>0);
+ return!busy}
+function carryPose(pose,ph,spd){const bob=Math.sin(ph*2)*Math.min(.07,spd*.01);
+ pose.tuck=1;pose.armL=pose.armR=.35;pose.foreL=pose.foreR=-1.57+bob}
 function movePose(p,pose){
  if(p.throwT>0){throwPose(p,pose)}
   if(p.catchT>0){const u=1-p.catchT/.42;pose.armL=pose.armR=-.5-2.3*Math.min(1,u*2.5);pose.lean=-.05}
@@ -2714,7 +2723,7 @@ $("bugPick").textContent=bugLabel(bugPref());
 $("bugPick").onclick=()=>{const v=BUG_OPTIONS[(BUG_OPTIONS.indexOf(bugPref())+1)%BUG_OPTIONS.length];settings.bug=v;bugSet("hitstick_bug",v);$("bugPick").textContent=bugLabel(v);if(G){G.bugDesign=null;applyBugForGame();bugOffset()}};
 // ================= PRESENTATION + STADIUM (build 1.59) =================
 // Loaded after every other part, so these definitions replace the older play-end handler and add:
-//   - coverage callouts: the defense's call shows on the field when it is set (yours, or the CPU's before your offense snaps)
+//   - coverage callouts: your defense's call shows on the field when you pick it (the CPU's call is never shown)
 //   - team chants: each home crowd has its own chant, shown on the field when the home crowd roars
 //   - crowd reactions: the home crowd cheers or groans depending on what happened to the home team
 //   - big-play celebrations: the defender who makes a sack or pick, and the carrier on a long gain, celebrate with teammates nearby
@@ -2741,11 +2750,10 @@ let calloutTimer=0;
 function callout(text,ms,kind){const el=$("callout");if(!el)return;el.textContent=text;el.className="callout show"+(kind?" "+kind:"");
  clearTimeout(calloutTimer);calloutTimer=setTimeout(()=>{el.className="callout"},ms||2200)}
 
-// coverage callouts: the defense's call when it is set (your defense), and the CPU's call before your offense snaps
+// your own defense call shows on the field when you pick it (only while you are on defense).
+// The CPU's defense is never shown to you.
 const _setDef=setDef;
-setDef=function(p){_setDef(p);if(G&&G.state==="presnap"&&DEF_PLAYS[p])callout("DEFENSE: "+DEF_PLAYS[p][0],2000)};
-const _lineDefense=lineDefense;
-lineDefense=function(){_lineDefense();if(G&&G.state==="presnap"&&G.poss==="home"&&DEF_PLAYS[defPlay])callout("CPU DEFENSE: "+DEF_PLAYS[defPlay][0],2000)};
+setDef=function(p){_setDef(p);if(G&&G.state==="presnap"&&G.poss==="cpu"&&DEF_PLAYS[p])callout("DEFENSE: "+DEF_PLAYS[p][0],2000)};
 
 // celebrations: the player at the center celebrates, and teammates within a few yards join in
 function celebrateGroup(c,team,t){if(!c)return;const st=Math.floor(Math.random()*3);
