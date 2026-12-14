@@ -210,13 +210,14 @@ body.live-field .field-wrap{top:var(--bugB,4px)}
 .callout.chant{color:#ffe23a;border:1px solid #ffe23a88}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet"></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.62</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.63</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
 <details><summary>HIT STICK BUILD 1.20 · Dec 8, 2026</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details open><summary>HIT STICK BUILD 1.62 · Dec 14, 2026</summary><ul class="small"><li><b>Player IQ.</b> Every player now has an IQ that comes from his overall, plus a fixed trait for his name. It changes three things, each by a small amount: defenders with a high IQ react quicker, receivers with a high IQ adjust their routes almost every time, and QBs with a high IQ make the bad first-read throw less often.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.63 · Dec 14, 2026</summary><ul class="small"><li><b>Running backs read the hole.</b> If the hole fills up before the back gets there, he cuts to the nearby gap with the most room. He still runs there at his normal speed. A high-IQ back switches sooner.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.62 · Dec 14, 2026</summary><ul class="small"><li><b>Player IQ.</b> Every player now has an IQ that comes from his overall, plus a fixed trait for his name. It changes three things, each by a small amount: defenders with a high IQ react quicker, receivers with a high IQ adjust their routes almost every time, and QBs with a high IQ make the bad first-read throw less often.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.61 · Dec 13, 2026</summary><ul class="small"><li><b>Receivers adjust their routes.</b> When a defender is in a receiver’s way, he works his next route point away from that defender. Man coverage is his own defender, and zone coverage is whoever is right on him. He changes only the point he is running to, so the break is a smooth cut at his normal speed.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.60 · Dec 13, 2026</summary><ul class="small"><li><b>Ball carrier fix.</b> The ball is now held at the belly between both arms while a runner carries it. Before, it sat at the leg. The hands follow the arm pose, so the ball stays with them as he runs.</li><li><b>No CPU defense callout.</b> Your own defense call still shows on the field when you pick it. The CPU’s defense is never shown while you have the ball.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.59 · Dec 13, 2026</summary><ul class="small"><li><b>Team chants.</b> Each home crowd has its own chant, shown on the field after the home team scores, gains big, or takes the ball away.</li><li><b>Coverage callouts.</b> When you set your defense, or the CPU sets its defense before your offense snaps, the call shows on the field, such as MAN, ZONE or COVER 2.</li><li><b>The crowd reacts to the home team.</b> The home crowd cheers when the home team scores, gains big, or takes the ball away, and groans when it doesn’t. The same play can cheer one side and groan the other.</li><li><b>Big-play celebrations.</b> The defender who makes a sack or interception celebrates with nearby teammates, and so does the ball carrier on a 20-yard gain.</li><li><b>First-down line tagged.</b> A 1ST tag marks the first-down line at the left edge of the field.</li></ul></details>
@@ -541,7 +542,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.62";
+const BUILD_ID="1.63";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -816,7 +817,7 @@ function updatePlay(dt){const L=G.live,o=G.poss,dir=dirOf(o),off=offense(),def=d
 rushContests(L,def,off,qb,dt,dir,passPlay&&!pass&&!!qb);
 // ball carrier AI
  if(c&&!(driven&&c===user)){
-  if(!isPass(L.play)&&!L.passed){if(L.hole&&(L.hole.y-c.y)*dir>0.5)move(c,L.hole.x,L.hole.y,dt,o==="home"?.8:1);else runUpfield(c,def,dt,o==="home"?.75:1)}
+  if(!isPass(L.play)&&!L.passed){if(c.role==="rb")rbRead(c,def,L,dir);if(L.hole&&(L.hole.y-c.y)*dir>0.5)move(c,L.hole.x,L.hole.y,dt,o==="home"?.8:1);else runUpfield(c,def,dt,o==="home"?.75:1)}
   else if(L.caught)runUpfield(c,def,dt,o==="home"?.75:1);
   else if(L.scrambled&&c===qb){move(c,c.x+(L.scrambleDir||0)*6,c.y+dir*4,dt,.95)}
   else if(c===qb){let tx=c.ox,ty=L.los-dir*7;if((L.pocket===undefined?1:L.pocket)<.75){const near=defense().filter(d=>d.rush&&!isDown(d)&&dist(d,c)<4).sort((a,b)=>dist(a,c)-dist(b,c))[0];ty=L.los-dir*5.5;if(near)tx=c.x-Math.sign(near.x-c.x)*1.2}move(c,tx,ty,dt,.5)}
@@ -2837,4 +2838,26 @@ function reactIQ(d){return 1-.12*iqOf(d)}
 function adjustChance(r){return clamp(.7+.2*iqOf(r),.45,.95)}
 // the chance a QB makes the bad first-read throw, from the base rate for the difficulty
 function badReadChance(q,base){return base*(1-.5*iqOf(q))}
+// RUNNING BACK READS (build 1.63). A back runs to his hole. If the hole fills up before he gets there, he reads the gaps
+// close to it and cuts to the one with the most room. The cut only moves his target hole, so he still runs there at his
+// normal speed: no snapping sideways. A high-IQ back switches sooner; a low-IQ back sticks with the hole longer.
+// Each run is read once, so he doesn't flip back and forth.
+function rbRead(c,def,L,dir){
+ if(!L.hole||L.rbReadDone)return;
+ const dy=(L.hole.y-c.y)*dir;               // how far he still has to go to the hole line
+ if(dy<=0||dy>4.5)return;                   // only in the last few yards before the hole
+ // how much room a lane has: the distance to the nearest defender ahead of it in that lane (99 when it is clear)
+ const room=x=>{let m=99;def.forEach(d=>{if(isDown(d))return;const ahead=(d.y-c.y)*dir;if(ahead<-.5||ahead>6)return;if(Math.abs(d.x-x)<2.2)m=Math.min(m,ahead)});return m};
+ const cur=room(L.hole.x);
+ if(cur>=4)return;                          // the hole is open enough
+ let best=null,bestR=cur;
+ for(const off of [-4,4,-8,8]){
+  const x=clamp(L.hole.x+off,2,W-2);
+  if(Math.abs(x-c.x)>7)continue;            // only gaps he can still reach before the line
+  const r=room(x);
+  if(r>bestR){bestR=r;best=x}
+ }
+ L.rbReadDone=true;
+ if(best!==null&&bestR-cur>1.5-.6*iqOf(c))L.hole={x:best,y:L.hole.y};
+}
 </script></body></html>
