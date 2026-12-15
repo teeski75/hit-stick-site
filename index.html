@@ -41,6 +41,13 @@ details{border-bottom:1px solid #29415a;padding:8px 0}summary{cursor:pointer;fon
 .game-layout{display:grid;gap:8px}.field-wrap{position:relative;height:60vh;min-height:360px;border:2px solid #78d99a;border-radius:14px;overflow:hidden;background:#12482d}#world{position:absolute;left:0;top:0;width:100%;height:100%;display:block;background:#0d1a2b}#field{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}#zoomBtn{position:absolute;right:8px;top:8px;min-height:36px;padding:6px 10px;font-size:12px;opacity:.9}
 .controls{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.controls .wide{grid-column:span 3}.controls button{padding:8px 4px}#pad button{min-height:50px;touch-action:none}
 .playbook{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.playbook button{font-size:12px;padding:8px 3px}
+.csRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.csLbl{font-size:11px;letter-spacing:.08em;color:#9fb3c8;min-width:70px}
+.chip{font-size:12px;padding:6px 9px;border-radius:999px}.chip.on{background:var(--green);color:#062014;border-color:var(--green)}
+.callSheet{margin:6px 0 2px}.pbGrid{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.htPlan{margin-top:12px;padding-top:10px;border-top:1px solid #23344a}
+.scoutBox{margin:10px 0;padding:10px;border:1px solid #2b4a6a;border-radius:12px;background:rgba(10,30,50,.5)}
+.scRow{display:flex;align-items:center;gap:8px;font-size:12px;margin:4px 0}.scRow span{min-width:84px}.scRow b{min-width:40px;text-align:right}
+.scTrack{flex:1;height:8px;background:#14263a;border-radius:4px;overflow:hidden}.scTrack i{display:block;height:100%;background:var(--green)}
 .field-wrap .playbook{position:absolute;left:6px;right:6px;bottom:6px;z-index:9;display:flex;gap:6px;overflow-x:auto;padding:6px;margin:0;background:rgba(5,13,24,.88);border-radius:12px;-webkit-overflow-scrolling:touch}
 .field-wrap .playbook button{flex:0 0 auto;font-size:12px;padding:8px 10px;white-space:nowrap}
 .driveLine{font-size:11px;line-height:1.35;color:#cfe3ff;margin-top:2px;white-space:pre-line}.driveLine:empty{display:none}
@@ -210,13 +217,13 @@ body.live-field .field-wrap{top:var(--bugB,4px)}
 .callout.chant{color:#ffe23a;border:1px solid #ffe23a88}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet"></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.68</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.69</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
-<div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
+<div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button data-go="playbook">📋 PLAYBOOK</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
 <details><summary>HIT STICK BUILD 1.20 · Dec 8, 2026</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details open><summary>HIT STICK BUILD 1.68 · Dec 14, 2026</summary><ul class="small"><li><b>Every stadium is different.</b> Each home team has its own original stadium: open, partly covered, domed or retractable roof, deeper or steeper stands, light towers or masts, a run-out tunnel, a skyline behind the end, seats in team colors, its own mowing pattern and end-zone style. None of them uses a real venue, sign or logo.</li><li><b>Crowds move.</b> The seats bob and ripple, and the big plays start a wave around the bowl. A touchdown brings a flash, a chant from the stadium and a louder roar.</li><li><b>Day, dusk, night and indoor games.</b> Night games have lamp glow and light on the grass. Domes are indoors.</li><li><b>Weather and field.</b> Rain darkens the sky, wets the grass and now and then lights the sky with lightning. Snow covers the field. The middle of the field wears down as the game goes on.</li><li><b>Sideline.</b> A head coach paces each sideline, and players stand on the line and rise when the crowd rises.</li><li><b>Super Bowl.</b> The title game opens with a gold banner and a gold flash.</li><li><b>CPU coaches.</b> The CPU now uses formations (trips, bunch, empty, ace), audibles that answer your defense, hot routes when the box is loaded, and coaching styles. New passing plays (hitch, out, dig, flood, fade) and run plays (counter, draw, trap) are in the library.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.69 · Dec 14, 2026</summary><ul class="small"><li><b>Your coaching, not just the CPU's.</b> A call sheet sits under the field before each snap. On offense pick one of seven formations (under center, shotgun, I-form, trips, bunch, empty, ace), then a depth for passes (quick, standard, deep) or a hole for runs (middle, tight, wide). On defense pick a shell: base, walk-up safety, overload, crash or spread. The shell stays until you change it.</li><li><b>Audibles and a coach's call.</b> One audible per snap, offered from the defense you are lined up against, with a short reason for each play. COACH'S CALL suggests a play for the down and distance, from your playbook.</li><li><b>Playbook screen</b> (menu → PLAYBOOK). Choose which offense and defense plays appear on your strips, with FULL, CLASSIC, GROUND and AIR presets. Turn hot routes on and pick the route for WR1, WR2 and TE. Everything saves automatically.</li><li><b>Halftime plans.</b> Pick a second-half plan: run focus (wide holes), air it out (deep routes), beat the blitz (hot routes on), or stop the run (overload shell). The CPU coach also adjusts to what it saw in the first half, and the halftime screen says how.</li><li><b>Scouting report</b> before kickoff: the opponent coach's style and its run, deep and blitz leans.</li><li><b>Settings save automatically.</b> Every change is saved as you make it, and it comes back after a reload.</li><li><b>Domed and retractable stadiums.</b> The roof no longer hides the field.</li><li><b>Field edges.</b> Players no longer drift far past the sidelines or the back line of the end zone.</li></ul></details><details><summary>HIT STICK BUILD 1.68 · Dec 14, 2026</summary><ul class="small"><li><b>Every stadium is different.</b> Each home team has its own original stadium: open, partly covered, domed or retractable roof, deeper or steeper stands, light towers or masts, a run-out tunnel, a skyline behind the end, seats in team colors, its own mowing pattern and end-zone style. None of them uses a real venue, sign or logo.</li><li><b>Crowds move.</b> The seats bob and ripple, and the big plays start a wave around the bowl. A touchdown brings a flash, a chant from the stadium and a louder roar.</li><li><b>Day, dusk, night and indoor games.</b> Night games have lamp glow and light on the grass. Domes are indoors.</li><li><b>Weather and field.</b> Rain darkens the sky, wets the grass and now and then lights the sky with lightning. Snow covers the field. The middle of the field wears down as the game goes on.</li><li><b>Sideline.</b> A head coach paces each sideline, and players stand on the line and rise when the crowd rises.</li><li><b>Super Bowl.</b> The title game opens with a gold banner and a gold flash.</li><li><b>CPU coaches.</b> The CPU now uses formations (trips, bunch, empty, ace), audibles that answer your defense, hot routes when the box is loaded, and coaching styles. New passing plays (hitch, out, dig, flood, fade) and run plays (counter, draw, trap) are in the library.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.66 · Dec 14, 2026</summary><ul class="small"><li><b>Players move with momentum, not jumps.</b> Stiff arms, juke moves, spin moves, dives, trucks and whiffs now push or slide the player instead of moving him instantly. Bodies no longer snap apart after a collision.</li><li><b>Catches and kick returns.</b> A receiver slides to the ball on a catch instead of snapping to it. The kick returner runs to the ball on his own.</li><li><b>Settings stay saved.</b> Quarter length, difficulty, sound, voice and music, plus your helmet, sleeve, glove and cleat choices, are kept after you reload.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.65 · Dec 14, 2026</summary><ul class="small"><li><b>Blitzes on passing downs.</b> On 3rd or 4th and 7 or more, the CPU sometimes brings pressure. If you have been throwing quick passes, it sits back in coverage instead.</li><li><b>Linemen pick up loose rushers.</b> When a rusher gets within 3 yards of the QB, the nearest free lineman moves to him at normal speed.</li><li><b>Helmets and sleeves.</b> Pick your helmet color and a sleeve band in Settings. The CPU keeps its own colors.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.64 · Dec 14, 2026</summary><ul class="small"><li><b>Gloves and cleats on the field.</b> Gloves now show on the hands, and cleats show their color. Pick each one in Settings. Your choice is saved in this browser.</li><li><b>Two new celebrations.</b> The flex (fists up, elbows bent) and the bow (bent forward at the waist) join the arms-up, sky-point and spike celebrations.</li><li><b>More commentary.</b> Touchdowns, turnovers, sacks, first downs, big gains, short gains, fumbles and incompletions each have more lines, so the broadcast repeats less.</li></ul></details>
@@ -259,10 +266,11 @@ body.live-field .field-wrap{top:var(--bugB,4px)}
 <details open><summary>WHAT'S GOING ON — KNOWN ISSUES</summary><ul class="small"><li>Voice and crowd: the commentator uses whatever voice your device has. On a device with no speech voices it stays silent. The commentary is play-by-play, not team-specific</li><li>Not built yet: the timing catch meter, catching physics (jump for high balls, dives for low balls, contested catches), animation upgrades (running styles, route acceleration, DB hip turns, stumbles, get-ups), linebacker run reads, cornerback reactions to route breaks, in-game injuries and substitutions</li><li>Franchise, not built yet: actual NFL player ratings (no verified source yet, so the current ratings are still prototypes), Trade Center logic, draft, free agency, contracts and salary cap, player progression, season awards, career statistics, injury recovery</li><li>Sacks are now too rare. In our CPU-vs-CPU test about 1 in 100 pass plays ended in a sack, below a realistic 3 to 8 in 100. The QB usually gets rid of the ball before the pocket collapses. Scrambles and throwaways are also rare for the same reason.</li><li>Scoring was rebalanced. In testing, each team averaged about 20 points a game. Real games will vary.</li><li>Receivers are more open than before, but still only about 3.5 yards from the nearest defender when the ball is thrown.</li><li>Team ratings (overall, offense, defense) are prototype numbers, not from a verified source. Players have no individual ratings yet.</li><li>Featured starters were checked against late-November 2026 depth charts. Slots that could not be confirmed are left as they were. Depth players have made-up names.</li><li>Franchise: a 17-week regular season, then a 4-round playoff (Wild Card, Divisional, Conference Final, Super Bowl). Seed 1 has a first-round bye, and playoff games go to overtime.</li><li>Not built yet: draft, free agency, contracts, salary cap, injuries and recovery, player progression, season awards and career stats. The Trade Center is a placeholder button.</li><li>Phone layouts were tested in a browser at phone sizes, not on real phones yet.</li></ul></details>
 <details><summary>BUILD 0.5 — Game Clock + Timeout Update</summary><p class="small">Animated routes, man coverage, pursuit, blocking, passing, tackles, punts, field goals, kickoffs and game settings.</p></details>
 </div><button data-go="home">← BACK</button></section>
-<section id="settings" class="screen"><h2>⚙️ Settings</h2><div class="panel">
+<section id="settings" class="screen"><h2>⚙️ Settings</h2><p id="saveNote" class="small muted" aria-live="polite">Settings save automatically in this browser.</p><div class="panel">
 <div class="setting"><div><strong>Game minutes</strong><span class="small muted">Length of each quarter</span></div><div class="stepper"><button id="minsBack">‹</button><span id="minsValue" class="stepval">5:00</span><button id="minsNext">›</button></div></div>
 <div class="setting"><div><strong>Game difficulty</strong><span class="small muted">CPU speed and coverage</span></div><div class="stepper"><button id="diffBack">‹</button><span id="diffValue" class="stepval">Rookie</span><button id="diffNext">›</button></div></div>
 <div class="setting"><div><strong>Scoreboard</strong><span class="small muted">Broadcast look for the in-game scorebug. RANDOM picks a different one each game.</span></div><div class="stepper"><button id="bugPick">RANDOM</button></div></div><div class="setting"><div><strong>Helmets</strong><span class="small muted">Your helmet color. TEAM keeps the team color.</span></div><div class="stepper"><button id="helmetPick">TEAM</button></div></div><div class="setting"><div><strong>Sleeves</strong><span class="small muted">A band on your sleeves.</span></div><div class="stepper"><button id="sleevePick">NONE</button></div></div><div class="setting"><div><strong>Gloves</strong><span class="small muted">Color of the gloves on the field.</span></div><div class="stepper"><button id="glovePick">WHITE</button></div></div><div class="setting"><div><strong>Cleats</strong><span class="small muted">Color of the cleats on the field.</span></div><div class="stepper"><button id="cleatPick">BLACK</button></div></div><div class="setting"><div><strong>Crowd noise</strong><span class="small muted">Ambient crowd that swells in close games</span></div><div class="stepper"><button id="crowdToggle">ON</button></div></div><div class="setting"><div><strong>Commentator voice</strong><span class="small muted">Spoken play-by-play, using your device's built-in voice</span></div><div class="stepper"><button id="voiceToggle">ON</button></div></div><div class="setting"><div><strong>Voice style</strong><span class="small muted">Tap to try the voices on this device. AUTO picks the most natural one.</span></div><div class="stepper"><button id="voicePick">AUTO</button></div></div><div class="setting"><div><strong>Menu music</strong><span class="small muted">Original hype beat on the title and menu screens. No lyrics. Stops when a game starts.</span></div><div class="stepper"><button id="musicToggle">ON</button></div></div><p class="small muted">Settings apply to new games.</p></div><button data-go="home">← BACK</button></section>
+<section id="playbook" class="screen"><h2>📋 Playbook</h2><p class="muted small">Your offense and defense playbooks, hot routes, and the formations and shells you can call. Changes save automatically.</p><div id="playbookBody"></div><div class="row"><button data-go="home">← BACK</button></div></section>
 <section id="franchise" class="screen"><h2>🏆 Franchise</h2><p class="muted">Five local save slots.</p><div id="slots" class="slots"></div><div class="row"><button data-go="home">← BACK</button><button id="clearSaves">RESET SAVES</button></div></section>
 <section id="teamSelect" class="screen"><h2 id="selTitle">Choose your team</h2><p class="muted small" id="selHelp"></p><div class="row"><button id="selBack">← BACK</button><button id="selRandom" class="gold">🎲 RANDOM TEAM</button></div><div id="teams" class="team-grid"></div></section>
 <section id="teamPage" class="screen"><div id="teamInfo"></div><div class="row"><button id="pageBack">← BACK</button><button id="pageRandom" class="gold">🎲 RANDOM</button><button id="pageGo" class="primary"></button></div></section>
@@ -270,7 +278,7 @@ body.live-field .field-wrap{top:var(--bugB,4px)}
 <section id="quick" class="screen">
 <div class="bug"><div class="tdCover" id="tdCover" aria-hidden="true"></div><div class="gTeam l" id="homeSide"><span class="gName"><span id="homeBadge"></span><span id="homeName"></span></span><span class="gPts" id="homePts">0</span><span class="gTO" id="homeTO" aria-hidden="true"></span></div><div class="gDisc"><div id="clockLabel"></div><div id="pclock"></div></div><div class="gTeam r" id="cpuSide"><span class="gName"><span id="cpuName"></span><span id="cpuBadge"></span></span><span class="gPts" id="cpuPts">0</span><span class="gTO" id="cpuTO" aria-hidden="true"></span></div><div class="gInfo"><div class="small" id="downLabel"></div><div class="small" id="wxLabel"></div><div class="small driveLine" id="driveBar"></div><span class="pkgTag" id="pkgTag"></span></div></div>
 <div class="game-layout"><div class="field-wrap"><canvas id="world" aria-hidden="true"></canvas><canvas id="field" aria-label="Football field gameplay"></canvas><div id="callout" class="callout" aria-live="polite"></div><button id="zoomBtn">🔍 NORMAL</button><div class="playbook" id="offBook"></div><div class="playbook" id="defBook"></div><button id="repAngle" class="repBtn repAngle" style="display:none">📷 BEHIND</button><button id="repBtn" class="repBtn" style="display:none">⏪ REPLAY</button><button id="pauseBtn" class="pauseBtn" aria-label="Pause game">⏸ PAUSE</button><div id="staBar" class="staBar"><span>STAMINA</span><div class="staTrack"><div class="staFill" id="staFill"></div></div></div><div id="banner" class="banner"><div class="bTitle" id="bTitle"></div><div class="bSub" id="bSub"></div></div><div id="joyZone" class="joyZone" aria-label="Movement joystick: touch and drag in this corner"></div><div id="joy" class="joy" aria-hidden="true"><div id="joyKnob" class="joyKnob"></div></div><div id="kickMeter" class="kickMeter"><div class="kmTitle" id="kmTitle">AIM</div><div class="kmBar"><div class="kmZone" id="kmZone"></div><div class="kmMark" id="kmMark"></div></div><div class="small muted" id="kmHelp"></div></div><button id="hitBtn" class="hitBtn">🎯 HIT STICK</button><button id="truckBtn" class="truckBtn" style="display:none">🚜 TRUCK</button><button id="interceptBtn" class="interceptBtn" style="display:none">🙌 INTERCEPT</button><button id="fcBtn" class="interceptBtn" style="display:none">🙌 FAIR CATCH</button><button id="onsideBtn" class="interceptBtn" style="display:none">ONSIDE</button><button id="spinBtn" class="spinBtn" style="display:none">🌀 SPIN<br>Q</button><button id="slideBtn" class="hurdleBtn" style="display:none;right:12px;bottom:256px">🛝 SLIDE</button><button id="hurdleBtn" class="hurdleBtn" style="display:none">🏃 HURDLE<br>J</button><button id="fieldAct" class="actBtn">TACKLE</button><button id="snapBall" class="snapBall" aria-label="Snap the ball" style="display:none"><svg viewBox="0 0 40 24" aria-hidden="true"><ellipse cx="20" cy="12" rx="18" ry="10" fill="#9a5424" stroke="#4a2410" stroke-width="1.5"/><path d="M11 12h18M14.5 9.2l2 5.6M18.5 9.2l2 5.6M22.5 9.2l2 5.6" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg><span>SNAP<br>BALL</span></button></div>
-<div><div class="panel" style="margin-top:0"><b id="phaseTitle"></b><div class="small muted" id="phaseHelp"></div>
+<div><div class="panel" style="margin-top:0"><b id="phaseTitle"></b><div class="small muted" id="phaseHelp"></div><div id="callSheet" class="callSheet" style="display:none"></div>
 <div class="panel" id="diagPanel"><b>PLAY DIAGRAMS</b><div class="diagRow"><div class="diagCol"><div class="small muted" id="offDiagTitle"></div><canvas class="diagCv" id="offDiag"></canvas></div><div class="diagCol"><div class="small muted" id="defDiagTitle"></div><canvas class="diagCv" id="defDiag"></canvas></div></div><div class="small muted">Gold: receiver routes. White: the runner's path. Red dashed: man coverage. Red shading: zones. Orange: the rush.</div></div>
 <div class="controls"><div class="row" style="margin-top:6px"><button id="kneelBtn" style="display:none">🧎 KNEEL</button><button id="spikeBtn" style="display:none">⏱ SPIKE</button><button id="challBtn" style="display:none">🚩 CHALLENGE <span id="chalCount"></span></button></div><button id="switchMan" class="wide">🔄 SWITCH DEFENDER</button><button id="kickoff" class="wide primary">🏈 KICK OFF</button><button id="extraPoint" class="wide primary">➕ EXTRA POINT</button></div>
 
@@ -480,10 +488,13 @@ function startNewSeason(){const f=franchise;if(!f||f.week<=21)return;
 const weekShort=w=>w<=REG_WEEKS?String(w):w===18?"WC":w===19?"DIV":w===20?"CONF":w===21?"SB":"END";
 const weekLong=w=>w<=REG_WEEKS?"Week "+w:w<=21?PO_NAMES[w]:"Season over";
 // SETTINGS (build 1.66): saved in this browser, so they survive a reload. Only known keys with the right type are read back.
-const SETTINGS_DEFAULT={minutes:5,difficulty:0,sound:true,voice:true,music:true};
-function loadSettings(){try{const d=JSON.parse(localStorage.getItem("hitstick_settings")||"null");if(d&&typeof d==="object"){const o=Object.assign({},SETTINGS_DEFAULT);for(const k in SETTINGS_DEFAULT){if(typeof d[k]===typeof SETTINGS_DEFAULT[k])o[k]=d[k]}o.minutes=Math.min(15,Math.max(1,o.minutes));o.difficulty=Math.min(2,Math.max(0,o.difficulty));return o}}catch(e){}return Object.assign({},SETTINGS_DEFAULT)}
-function saveSettings(){try{const o={};for(const k in SETTINGS_DEFAULT)o[k]=settings[k];localStorage.setItem("hitstick_settings",JSON.stringify(o))}catch(e){}}
+const SETTINGS_DEFAULT={minutes:5,difficulty:0,sound:true,voice:true,music:true,bug:"random",voiceName:"",helmet:"team",sleeves:"none",gloves:"white",cleats:"black",offPlay:["slants","verts","curl","screen","post","mesh","hitch","out","dig","flood","fade","inside","outside","power","sweep","counter","draw","trap"],defPlay:["man","zone","blitz","prevent","goalline","rund","cover2","nickel"],hot:{on:false,WR1:"slant",WR2:"out",TE:"hitch"}};
+function loadSettings(){const LEGACY={bug:"hitstick_bug",voiceName:"hitstick_voice",helmet:"hitstick_helmet",sleeves:"hitstick_sleeves",gloves:"hitstick_gloves",cleats:"hitstick_cleats"};try{let d=null;try{d=JSON.parse(localStorage.getItem("hitstick_settings")||"null")}catch(e){}const o=Object.assign({},SETTINGS_DEFAULT);for(const k in SETTINGS_DEFAULT){if(d&&typeof d[k]===typeof SETTINGS_DEFAULT[k])o[k]=d[k];else if(LEGACY[k]){try{const v=localStorage.getItem(LEGACY[k]);if(v)o[k]=v}catch(e){}}}o.minutes=Math.min(15,Math.max(1,o.minutes));o.difficulty=Math.min(2,Math.max(0,o.difficulty));return o}catch(e){return Object.assign({},SETTINGS_DEFAULT)}}
+function saveSettings(){const o={};for(const k in SETTINGS_DEFAULT)o[k]=settings[k];let ok=true;try{localStorage.setItem("hitstick_settings",JSON.stringify(o))}catch(e){ok=false}flashSaved(ok);return ok}
+function flashSaved(ok){const n=document.getElementById("saveNote");if(!n)return;n.textContent=ok?"✓ Saved automatically in this browser":"Can't save in this browser. Settings last until you close the page.";n.style.color=ok?"":"#ffb3b3"}
 let settings=loadSettings(),currentSlot=null,franchise=null,activeTab="overview";
+// the settings are also written when the page is hidden or closed, so nothing is lost on the way out
+addEventListener("pagehide",()=>saveSettings());document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveSettings()});
 const difficulties=["Rookie","All-Pro","All-Madden"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const okColor=(c,d)=>/^#[0-9a-f]{6}$/i.test(c)?c:d;
@@ -496,9 +507,9 @@ function refreshSettings(){saveSettings();$("minsValue").textContent=settings.mi
 $("crowdToggle").onclick=()=>{settings.sound=!settings.sound;refreshSettings();if(settings.sound){ensureAudio();startCrowdBed();setCrowdLevel(crowdLevel())}else setCrowdLevel(0)};
 $("voiceToggle").onclick=()=>{settings.voice=!settings.voice;refreshSettings();if(!settings.voice)cancelSpeech()};
 // commentator voice: cycle through the English voices on this device. AUTO picks the most natural one. The choice is kept on this device.
-let VOICE_CHOICE=null;try{VOICE_CHOICE=localStorage.getItem("hitstick_voice")||null}catch(e){}
+let VOICE_CHOICE=settings.voiceName||null;
 function voiceChoices(){if(!("speechSynthesis" in window))return [];const nat=v=>/natural|neural|premium|enhanced/i.test(v.name)?1:0;return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>nat(b)-nat(a)||a.name.localeCompare(b.name))}
-$("voicePick").onclick=()=>{const list=voiceChoices();if(!list.length){$("voicePick").textContent="NO VOICES";return}const names=[null,...list.map(v=>v.name)];const i=names.indexOf(VOICE_CHOICE);VOICE_CHOICE=names[(i+1)%names.length];try{if(VOICE_CHOICE)localStorage.setItem("hitstick_voice",VOICE_CHOICE);else localStorage.removeItem("hitstick_voice")}catch(e){}VOICE.pick=null;$("voicePick").textContent=VOICE_CHOICE||"AUTO";speak("🎙️ Here is how the commentator sounds with this voice.",true)};
+$("voicePick").onclick=()=>{const list=voiceChoices();if(!list.length){$("voicePick").textContent="NO VOICES";return}const names=[null,...list.map(v=>v.name)];const i=names.indexOf(VOICE_CHOICE);VOICE_CHOICE=names[(i+1)%names.length];settings.voiceName=VOICE_CHOICE||"";saveSettings();VOICE.pick=null;$("voicePick").textContent=VOICE_CHOICE||"AUTO";speak("🎙️ Here is how the commentator sounds with this voice.",true)};
 $("musicToggle").onclick=()=>{settings.music=!settings.music;refreshSettings();if(settings.music)musicOnMenu();else stopMusic(.3)};
 $("minsBack").onclick=()=>{settings.minutes=Math.max(1,settings.minutes-1);refreshSettings()};$("minsNext").onclick=()=>{settings.minutes=Math.min(15,settings.minutes+1);refreshSettings()};
 $("diffBack").onclick=()=>{settings.difficulty=Math.max(0,settings.difficulty-1);refreshSettings()};$("diffNext").onclick=()=>{settings.difficulty=Math.min(2,settings.difficulty+1);refreshSettings()};
@@ -550,7 +561,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.68";
+const BUILD_ID="1.69";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -1334,6 +1345,10 @@ function move(p,x,y,dt,mult=1){if(isDown(p))return;
 // once per frame: velocity decays for anyone not steered, falls and stumbles count down, stamina moves
 function frameStart(dt){if(G&&G.weather==="Snow")G.snowDepth=Math.min(1,(G.snowDepth||0)+dt*.012);
  players.forEach(p=>{if(!p.mv){const f=Math.max(0,1-7*dt);p.vx*=f;p.vy*=f}p.mv=false;if(p.down>0){p.x+=p.vx*dt;p.y+=p.vy*dt}
+  // sideline containment: a standing player who drifts past about a yard outside the sideline eases back in, and his outward speed is cut
+  if(!(p.down>0)){const lo=-1.2,hi=W+1.2;if(p.x<lo){p.x+=(lo-p.x)*Math.min(1,dt*14);if(p.vx<0)p.vx*=.4}else if(p.x>hi){p.x+=(hi-p.x)*Math.min(1,dt*14);if(p.vx>0)p.vx*=.4}}
+  // end-line containment for everyone, downed players included: a sacked or knocked-down player slides back to about two yards past the back line
+  {const yl=-2,yh=122;if(p.y<yl){p.y+=(yl-p.y)*Math.min(1,dt*14);if(p.vy<0)p.vy*=.4}else if(p.y>yh){p.y+=(yh-p.y)*Math.min(1,dt*14);if(p.vy>0)p.vy*=.4}}
   if(p.down>0)p.down=Math.max(0,p.down-dt);
   if(p.stun>0)p.stun=Math.max(0,p.stun-dt);
   if(p.impact>0)p.impact=Math.max(0,p.impact-dt);
@@ -2703,7 +2718,7 @@ const BUG_OPTIONS=["random",...BUG_DESIGNS.map(d=>d[0])];
 let bugLast=null;
 function bugStored(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function bugSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function bugPref(){if(!settings.bug)settings.bug=bugStored("hitstick_bug")||"random";return settings.bug}
+function bugPref(){if(!settings.bug)settings.bug="random";return settings.bug}
 function bugLabel(v){const d=BUG_DESIGNS.find(x=>x[0]===v);return d?d[1].toUpperCase():"RANDOM"}
 // the broadcast package for the game in progress. Super Bowl = the last two teams alive in the playoffs.
 function bugPackageFor(){if(!G||!G.franchise||!franchise||franchise.week<=REG_WEEKS)return"season";
@@ -2735,7 +2750,7 @@ const _showBannerBase=showBanner;showBanner=function(t,s,c){bugFx(t);return _sho
 const _deadBase=dead;dead=function(m,n,d){bugFx(m);return _deadBase.apply(this,arguments)};
 // Settings: the scoreboard button cycles RANDOM and the eight designs, and remembers the choice on this device
 $("bugPick").textContent=bugLabel(bugPref());
-$("bugPick").onclick=()=>{const v=BUG_OPTIONS[(BUG_OPTIONS.indexOf(bugPref())+1)%BUG_OPTIONS.length];settings.bug=v;bugSet("hitstick_bug",v);$("bugPick").textContent=bugLabel(v);if(G){G.bugDesign=null;applyBugForGame();bugOffset()}};
+$("bugPick").onclick=()=>{const v=BUG_OPTIONS[(BUG_OPTIONS.indexOf(bugPref())+1)%BUG_OPTIONS.length];settings.bug=v;saveSettings();$("bugPick").textContent=bugLabel(v);if(G){G.bugDesign=null;applyBugForGame();bugOffset()}};
 // ================= PRESENTATION + STADIUM (build 1.59) =================
 // Loaded after every other part, so these definitions replace the older play-end handler and add:
 //   - coverage callouts: your defense's call shows on the field when you pick it (the CPU's call is never shown)
@@ -2822,10 +2837,10 @@ function firstLabel(){
 // EQUIPMENT (build 1.64): gloves and cleats show on the field in the color you pick in Settings. Saved per browser.
 const EQUIP_GLOVES={white:"#f2f2f2",black:"#141414",gold:"#f2c230"},EQUIP_CLEATS={black:"#1b1f25",white:"#e9e9e9",gold:"#f2c230"};
 const equipState={gloves:"white",cleats:"black"};
-try{const g=localStorage.getItem("hitstick_gloves"),c=localStorage.getItem("hitstick_cleats");if(g&&EQUIP_GLOVES[g])equipState.gloves=g;if(c&&EQUIP_CLEATS[c])equipState.cleats=c}catch(e){}
+if(EQUIP_GLOVES[settings.gloves])equipState.gloves=settings.gloves;if(EQUIP_CLEATS[settings.cleats])equipState.cleats=settings.cleats;
 function equipGloves(){return EQUIP_GLOVES[equipState.gloves]||EQUIP_GLOVES.white}
 function equipCleats(){return EQUIP_CLEATS[equipState.cleats]||EQUIP_CLEATS.black}
-function setEquip(key,list,btnId){const i=list.indexOf(equipState[key]);const n=list[(i+1)%list.length];equipState[key]=n;try{localStorage.setItem("hitstick_"+key,n)}catch(e){}$(btnId).textContent=n.toUpperCase()}
+function setEquip(key,list,btnId){const i=list.indexOf(equipState[key]);const n=list[(i+1)%list.length];equipState[key]=n;settings[key]=n;saveSettings();$(btnId).textContent=n.toUpperCase()}
 $("glovePick").textContent=equipState.gloves.toUpperCase();
 $("cleatPick").textContent=equipState.cleats.toUpperCase();
 $("glovePick").onclick=()=>setEquip("gloves",["white","black","gold"],"glovePick");
@@ -2903,7 +2918,7 @@ function reAssignLoose(L,def,qb,off){
 // HELMETS AND SLEEVES (build 1.65). Your team's helmets and sleeves take the colors you pick in Settings. The CPU keeps its own.
 const HELMET_COLORS={black:"#141414",white:"#f2f2f2",gold:"#f2c230"};
 equipState.helmet="team";equipState.sleeves="none";
-try{const h=localStorage.getItem("hitstick_helmet"),s=localStorage.getItem("hitstick_sleeves");
+try{const h=settings.helmet,s=settings.sleeves;
  if(h==="team"||HELMET_COLORS[h])equipState.helmet=h;
  if(s==="none"||HELMET_COLORS[s])equipState.sleeves=s}catch(e){}
 function kitFor(p){const base=teamCol(p.team);if(p.team!=="home")return base;
@@ -3010,33 +3025,33 @@ function defFormation(fam,tweak){const base=FORMATIONS[fam].map(e=>e.slice());
  return base}
 
 // ---- selection: the user's calls and the CPU's calls ----
-function markOffSel(key){document.querySelectorAll("[data-off]").forEach(b=>b.classList.toggle("selected",b.dataset.off===key))}
-// the user's offense call: a variant key, or a family name (which means its classic formation)
-setOff=function(p){const key=OFF_VARIANTS[p]?p:defaultOffKey(p),v=OFF_VARIANTS[key];if(!v)return;
+// the user's call is three choices the call sheet can change one at a time: a family, a formation and a tweak
+let userCall={fam:"inside",align:"UC",tw:"M"};
+function markOffSel(key){const fam=(OFF_VARIANTS[key]||{}).fam||key;document.querySelectorAll("[data-off]").forEach(b=>b.classList.toggle("selected",b.dataset.off===fam))}
+// the tweak that applies to a family: the one chosen when it fits the family, else the second-half plan's or the standard one
+function tweakFor(fam,tw){const pass=isPassFam(fam),ok=pass?PASS_TWEAKS[tw]:RUN_TWEAKS[tw];if(ok)return tw;const pl=(G&&G.plan)||{};return pass?(pl.passTweak||"S"):(pl.runTweak||"M")}
+function callKey(){return userCall.fam+"."+userCall.align+"."+tweakFor(userCall.fam,userCall.tw)}
+// puts the user's call on the field: the variant, the strip selection, the play info and the formation before the snap
+function commitCall(){const key=callKey(),v=OFF_VARIANTS[key];if(!v)return;
+ userCall.tw=tweakFor(userCall.fam,userCall.tw);
  curVar.home=key;offPlay=v.fam;userOff=v.fam;markOffSel(key);
  $("playInfo").textContent=v.name+" • "+v.desc;
  if(G&&G.state==="presnap"&&G.poss==="home")relayOffense();
- drawPlayDiagrams()};
-// the user's defense call: a family, or a family with a shell ("man.W")
+ drawPlayDiagrams();
+ if(typeof syncCallSheet==="function")syncCallSheet()}
+// the user's offense call: a family (keeps the formation, and the tweak where it fits) or a full variant key
+setOff=function(p){if(OFF_VARIANTS[p]){const v=OFF_VARIANTS[p];userCall={fam:v.fam,align:v.align,tw:v.tweak}}else if(OFF_PLAYS[p]){userCall.fam=p}else return;commitCall()};
+function setAlign(a){if(ALIGNS[a]){userCall.align=a;commitCall()}}
+function setTweak(t){userCall.tw=t;commitCall()}
+// the user's defense call: a family, or a family with a shell ("man.W"). A family alone keeps the shell already chosen.
 const _setDef42=setDef;
-setDef=function(p){const parts=String(p).split("."),fam=parts[0];userDefTweak=parts[1]||"B";_setDef42(fam)};
+setDef=function(p){const parts=String(p).split("."),fam=parts[0];if(parts[1]&&DEF_TWEAKS[parts[1]])userDefTweak=parts[1];_setDef42(fam)};
 // the offense moves to a new formation before the snap (a pre-snap choice, not a movement during the play)
 function relayOffense(){const o=G.poss,dir=dirOf(o),los=yOf(o,G.spot),at=n=>los+dir*n;
  players=players.filter(p=>p.team!==o);layOffense(o,at);nameOnField(o);
  if(o==="home")user=players.find(p=>p.team==="home"&&p.role==="qb");
  ball={x:MID,y:at(-.8),carrier:null}}
-// the CPU's formation for its play, from the down, the distance and the game situation
-function cpuVariant(fam){const toGo=G.lineToGain-G.spot,S=gameSit("cpu");let a,tw;
- if(isPassFam(fam)){
-  a=toGo>=8?pick(["SG","EM","TR","SG","BU"]):toGo>=4?pick(["SG","TR","BU","AC","UC"]):pick(["UC","SG","AC","BU"]);
-  tw=(toGo>=8||(S.twoMin&&S.trailing))?pick(["D","S","D"]):pick(["Q","S","S"]);
- }else{
-  a=S.goalLine||toGo<=2?pick(["UC","IF","AC"]):pick(["UC","IF","SG","AC"]);
-  tw=pick(["M","M","T","W"]);
- }
- const k=fam+"."+a+"."+tw;return OFF_VARIANTS[k]?k:defaultOffKey(fam)}
 const _ccp42=chooseCpuPlay;
-chooseCpuPlay=function(){const fam=_ccp42();curVar.cpu=cpuVariant(fam);return fam};
 // the CPU's shell: crowd the box against the run, drop into coverage against the pass
 function cpuTweak(fam){const toGo=G.lineToGain-G.spot;
  if(["blitz","goalline","rund"].includes(fam))return pick(["B","C","O","B"]);
@@ -3044,7 +3059,7 @@ function cpuTweak(fam){const toGo=G.lineToGain-G.spot;
  if(toGo>=8)return pick(["B","S","S","W"]);
  return pick(["B","B","W","O","C"])}
 const _ccd42=chooseCpuDef;
-chooseCpuDef=function(){const fam=_ccd42();cpuDefTweak=cpuTweak(fam);return fam};
+chooseCpuDef=function(){let fam=_ccd42();if(!["goalline","prevent","rund"].includes(fam)&&Math.random()<coachNum("cpu","blitz")*.25)fam="blitz";cpuDefTweak=cpuTweak(fam);return fam};
 
 // ---- CPU coaching styles: each team's coach leans a certain way. Derived from the team, fixed for the game. ----
 const STYLES={
@@ -3084,23 +3099,215 @@ function cpuAudible(){if(!G||G.poss!=="cpu"||!curVar.cpu)return;const fam=offPla
  curVar.cpu=k;offPlay=nf;log("CPU audibles to "+OFF_VARIANTS[k].name+".")}
 
 // ---- hot routes: a receiver's route changes at the line when the defense loads the box or shows a blitz ----
-function hotCfg(){try{const v=JSON.parse(localStorage.getItem("hitstick_hot")||"null");if(v&&typeof v==="object")return Object.assign({on:false,WR1:"slant",WR2:"out",TE:"hitch"},v)}catch(e){}
- return{on:false,WR1:"slant",WR2:"out",TE:"hitch"}}
-function saveHot(c){try{localStorage.setItem("hitstick_hot",JSON.stringify(c))}catch(e){}}
+// hot routes live in settings (auto-saved). Older builds kept them in hitstick_hot, which coach44.js moves over once.
+const HOT_KINDS={slant:"Slant",hitch:"Hitch",out:"Out",go:"Go (deep)"};
+function hotCfg(){const h=(settings&&settings.hot)||{};return{on:!!h.on,WR1:HOT_KINDS[h.WR1]?h.WR1:"slant",WR2:HOT_KINDS[h.WR2]?h.WR2:"out",TE:HOT_KINDS[h.TE]?h.TE:"hitch"}}
+function saveHot(c){settings.hot=Object.assign({},c);saveSettings()}
 function hotRoute(r,kind){const dir=dirOf(r.team),cut=r.x<MID?1:-1;const at=(dx,d)=>({x:clamp(r.x+dx,2,W-2),y:clamp(r.y+dir*d,2,118)});
  if(kind==="slant")return[at(0,3),at(cut*10,11)];
  if(kind==="hitch")return[at(0,4),at(-cut*1,3)];
  if(kind==="out")return[at(0,4),at(-cut*9,5)];
  if(kind==="go")return[at(0,18)];
  return null}
-function applyHot(){if(!G||!G.live)return;const o=G.poss,cfg=o==="home"?hotCfg():{on:defChoice==="blitz",WR1:"slant",TE:"hitch"};if(!cfg.on)return;
+function applyHot(){if(!G||!G.live)return;const o=G.poss,cfg=o==="home"?hotCfg():{on:defChoice==="blitz",WR1:"slant",TE:"hitch"};if(o==="home"&&G.plan&&G.plan.hot)cfg.on=true;if(!cfg.on)return;
  const los=yOf(o,G.spot),box=defense().filter(d=>(d.role==="dl"||d.role==="lb")&&Math.abs(d.y-los)<=7).length;
  if(!(box>=6||["blitz","goalline","rund"].includes(defPlay)))return;
  let called=false;offense().forEach(r=>{if(r.role!=="wr"&&r.role!=="te")return;const k=cfg[r.label];if(!k)return;const rt=hotRoute(r,k);if(rt){r.route=rt;r.wp=0;called=called||o==="home"&&r.label}});
  if(called&&o==="home")log("Hot read at the line: "+called+" goes "+cfg[called]+".")}
 // the snap: the CPU audibles first, then the usual snap, then the hot routes on top of the routes it set
 const _snapBase42=snap;
-snap=function(){if(G&&G.state==="presnap"&&G.poss==="cpu")cpuAudible();_snapBase42();if(G&&G.state==="live"&&G.live&&isPass(G.live.play))applyHot()};
+snap=function(){if(G&&G.state==="presnap"){if(G.poss==="cpu")cpuAudible();countObs()}_snapBase42();if(G&&G.state==="live"&&G.live&&isPass(G.live.play))applyHot();if(G&&G.state==="live"){audibleUsed=false;audibleOpen=false}};
+// ================= YOUR COACHING (build 1.69) =================
+// You get the coaching tools the CPU already uses: formations, play depth and hole width, defensive shells,
+// audibles at the line, hot routes, a playbook you build, a coach's call, halftime plans and a scouting report.
+// Each control calls the same functions the CPU's calls use (setOff, setAlign, setTweak and setDef in coach42.js).
+// Nothing here decides a result: the controls change the play, and the engine plays it out.
+
+const OFF_ALL=PASS_FAMS.concat(RUN_FAMS);
+const CLASSIC_FAMS=["inside","outside","slants","verts","curl","screen","power","sweep","post","mesh"];
+const PRESETS={full:OFF_ALL,classic:CLASSIC_FAMS,ground:RUN_FAMS.concat(["screen","slants"]),air:PASS_FAMS};
+const ALIGN_TEXT={
+ UC:"The quarterback takes the snap under center. Balanced look.",
+ SG:"The quarterback is back in the gun for more time to throw.",
+ IF:"Tailback deep behind the quarterback. Good for power and inside runs.",
+ TR:"Three receivers stacked to one side.",
+ BU:"Receivers bunched together on one side.",
+ EM:"Four receivers and the back spread wide. A spread look for quick passes.",
+ AC:"Two tight ends. A balanced run and pass look."};
+const SHELL_TEXT={B:"Standard alignment.",W:"A safety creeps up toward the line.",O:"Linebackers shade toward one side.",C:"Linebackers crash the line.",S:"Corners play wider and deeper."};
+// the second-half plans. Each one changes a default you use from the second half on.
+const PLANS={
+ run:{name:"Run focus",text:"Wide holes for your runs.",set:{runTweak:"W"}},
+ air:{name:"Air it out",text:"Deep routes for your passes.",set:{passTweak:"D"}},
+ hot:{name:"Beat the blitz",text:"Hot routes on for the second half.",set:{hot:true}},
+ stop:{name:"Stop the run",text:"Your shell becomes Overload.",set:{shell:"O"}},
+ none:{name:"No change",text:"Keep the calls you have.",set:{}}};
+// the scouting report's line for each CPU coaching style
+const SCOUT={
+ RUN:"They want to run it and wear you down. Expect inside and power runs on early downs.",
+ AIR:"They throw early and often. Expect deep shots and spread sets.",
+ BAL:"No clear identity. They mix runs and passes.",
+ PRS:"They send extra rushers. Expect blitzes and quick throws.",
+ CON:"They play it safe. Runs on early downs and few deep shots."};
+// the audible reads the defense lined up before the snap. Each look has plays that work against it.
+const READS={
+ blitz:[["hitch","quick throw beats the rush"],["screen","screen behind a rushed defense"],["draw","delayed handoff against the rush"]],
+ goalline:[["power","hit the short yardage"],["fade","throw over a crowded box"]],
+ rund:[["outside","attack the edge of a light box"],["out","throw past a light box"]],
+ man:[["mesh","rub routes against man coverage"],["curl","the curl beats the trail"],["out","break away from man"]],
+ zone:[["dig","sit in the gap between zones"],["flood","stretch the zone"],["curl","find the soft spot"]],
+ cover2:[["flood","attack the seam between the safeties"],["dig","work the middle of the field"],["verts","stretch the safeties"]],
+ prevent:[["inside","take the short yards"],["slants","take the short yards"],["hitch","take the short yards"]],
+ nickel:[["slants","beat the nickel inside"],["counter","fake the cornerback out of position"],["mesh","rub routes against the nickel"]]};
+
+let audibleOpen=false,audibleUsed=false,pbMsg="";
+
+// ---- the playbooks: saved in settings, so they persist between visits ----
+function offPlaybook(){const s=new Set(Array.isArray(settings.offPlay)?settings.offPlay:[]);const a=OFF_ALL.filter(k=>s.has(k));return a.length?a:OFF_ALL.slice()}
+function defPlaybook(){const s=new Set(Array.isArray(settings.defPlay)?settings.defPlay:[]);const a=DEF_FAMS.filter(k=>s.has(k));return a.length?a:DEF_FAMS.slice()}
+function setPlaybook(which,list){const off=which==="off";settings[off?"offPlay":"defPlay"]=(off?OFF_ALL:DEF_FAMS).filter(k=>list.includes(k));saveSettings();renderBooks();renderPlaybook()}
+
+// the strips show the active playbook. This replaces the classic strips that game.js builds at load.
+function renderBooks(){const ob=$("offBook"),db=$("defBook");if(!ob||!db)return;
+ ob.innerHTML="";offPlaybook().forEach(k=>{const b=document.createElement("button");b.dataset.off=k;b.textContent=OFF_PLAYS[k][0];b.onclick=()=>setOff(k);ob.appendChild(b)});
+ db.innerHTML="";defPlaybook().forEach(k=>{const b=document.createElement("button");b.dataset.def=k;b.textContent=DEF_PLAYS[k][0];b.onclick=()=>setDef(k);db.appendChild(b)});
+ markOffSel(callKey());document.querySelectorAll("[data-def]").forEach(b=>b.classList.toggle("selected",b.dataset.def===defChoice))}
+
+// each game starts on the first play of your playbook, under center in the standard shell
+function resetCallSheet(){const off=offPlaybook(),fam=off.includes("inside")?"inside":off[0];
+ userCall={fam,align:"UC",tw:isPassFam(fam)?"S":"M"};userDefTweak="B";audibleOpen=false;audibleUsed=false;pbMsg=""}
+const _startGame44=startGame;
+startGame=function(...a){resetCallSheet();const r=_startGame44.apply(this,a);
+ if(G&&!offPlaybook().includes(userCall.fam))setOff(offPlaybook()[0]);return r};
+
+// ---- the call sheet: formation, depth or hole, audible and coach's call on offense; the shell on defense ----
+function offSheetHtml(){const fam=userCall.fam,pass=isPassFam(fam),tw=tweakFor(fam,userCall.tw),v=OFF_VARIANTS[callKey()]||{name:OFF_PLAYS[fam][0]};
+ const tweaks=pass?PASS_TWEAKS:RUN_TWEAKS;
+ const alignRow=`<div class="csRow"><span class="csLbl">FORMATION</span>${ALIGN_KEYS.map(a=>`<button class="chip${a===userCall.align?" on":""}" data-act="align" data-v="${a}" title="${esc(ALIGNS[a].name)}">${a} · ${esc(ALIGNS[a].name)}</button>`).join("")}</div>`;
+ const tweakRow=`<div class="csRow"><span class="csLbl">${pass?"DEPTH":"HOLE"}</span>${Object.keys(tweaks).map(t=>`<button class="chip${t===tw?" on":""}" data-act="tweak" data-v="${t}">${esc(tweaks[t].name)}</button>`).join("")}</div>`;
+ let aud="";
+ if(audibleUsed)aud=`<p class="small muted">Audible used on this play.</p>`;
+ else if(audibleOpen){const o=audibleOpts();
+  aud=`<div class="csRow"><span class="csLbl">AUDIBLE</span>${o.map(x=>`<button class="chip" data-act="audible" data-v="${x.k}" title="${esc(x.why)}">${esc(OFF_PLAYS[x.k][0])}</button>`).join("")||`<span class="small muted">Nothing in your playbook fits this look.</span>`}<button data-act="audible-cancel">CANCEL</button></div>`+o.map(x=>`<p class="small muted">${esc(OFF_PLAYS[x.k][0])}: ${esc(x.why)}.</p>`).join("")}
+ const btns=`<div class="csRow"><button data-act="coach">🎯 COACH'S CALL</button>${audibleUsed||audibleOpen?"":`<button data-act="audible-open">🔀 AUDIBLE</button>`}</div>`;
+ const plan=G&&G.planKey&&G.planKey!=="none"?`<p class="small muted">Second-half plan: ${esc(PLANS[G.planKey].name)}.</p>`:"";
+ return `<p class="small"><b>${esc(v.name)}</b></p>${alignRow}${tweakRow}${aud}${btns}${plan}`}
+function defSheetHtml(){return `<div class="csRow"><span class="csLbl">SHELL</span>${Object.keys(DEF_TWEAKS).map(t=>`<button class="chip${t===userDefTweak?" on":""}" data-act="shell" data-v="${t}">${esc(DEF_TWEAKS[t].name)}</button>`).join("")}</div><p class="small muted">${esc(SHELL_TEXT[userDefTweak]||"")} The shell stays until you change it.</p>`}
+// shown only before the snap. It is rebuilt only when its content changes, so a tap is not lost.
+function syncCallSheet(){const el=$("callSheet");if(!el||!G)return;
+ const pre=G.state==="presnap";el.style.display=pre?"":"none";if(!pre)return;
+ const html=G.poss==="home"?offSheetHtml():defSheetHtml();
+ if(el.dataset.h!==html){el.dataset.h=html;el.innerHTML=html}}
+function bindCallSheet(){const el=$("callSheet");if(!el)return;
+ el.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+  if(a==="align")setAlign(v);
+  else if(a==="tweak")setTweak(v);
+  else if(a==="shell")setDef(defChoice+"."+v);
+  else if(a==="coach")coachCall();
+  else if(a==="audible-open"){audibleOpen=true;syncCallSheet()}
+  else if(a==="audible-cancel"){audibleOpen=false;syncCallSheet()}
+  else if(a==="audible")audible(v)})}
+
+// the audible: one per snap, chosen from the defense that is lined up, with the formation kept
+function audibleOpts(){const cur=userCall.fam,def=G&&G.cpuDef,pb=offPlaybook(),out=[];
+ (READS[def]||[]).forEach(([k,why])=>{if(k!==cur&&pb.includes(k)&&out.length<3)out.push({k,why})});
+ return out}
+function audible(k){if(audibleUsed||!OFF_PLAYS[k]||!G||G.state!=="presnap"||G.poss!=="home")return;
+ setOff(k);audibleUsed=true;audibleOpen=false;log("Audible to "+OFF_PLAYS[k][0]+".");syncCallSheet()}
+
+// the coach's suggestion for this down and distance, from your playbook and your second-half plan
+function coachCall(){if(!G||G.state!=="presnap"||G.poss!=="home")return;
+ const S=gameSit("home"),toGo=G.lineToGain-G.spot,pb=offPlaybook(),pl=G.plan||{};
+ const deepSit=S.twoMin&&S.trailing;let pool;
+ if(S.goalLine||toGo<=2)pool=["power","inside","draw","sweep","trap"];
+ else if(deepSit||(toGo>=8&&G.down>=2))pool=["fade","dig","out","flood","verts","hitch"];
+ else pool=Math.random()<(pl.runTweak?0.6:0.5)?RUN_FAMS:["slants","curl","mesh","screen","hitch","out"];
+ let c=pool.filter(k=>pb.includes(k));if(!c.length)c=pb;
+ const k=pick(c);setOff(k);
+ if(deepSit&&isPassFam(k))setTweak("D");
+ log("Coach calls "+OFF_PLAYS[k][0]+".")}
+
+// ---- what you have shown, so the CPU coach can react at halftime ----
+function countObs(){if(!G)return;G.obs=G.obs||{run:0,pass:0,deep:0};G.obsDef=G.obsDef||{stop:0,cover:0};
+ if(G.poss==="home"){if(!OFF_PLAYS[offPlay])return;
+  if(isPassFam(offPlay)){G.obs.pass++;const v=OFF_VARIANTS[curVar.home];if(v&&v.tweak==="D")G.obs.deep++}else G.obs.run++}
+ else{if(["blitz","goalline","rund"].includes(defChoice))G.obsDef.stop++;
+  else if(["man","zone","cover2","prevent","nickel"].includes(defChoice))G.obsDef.cover++}}
+// halftime: the CPU coach reads what it saw and moves its own leans for the second half
+function coachHalftime(){const c=coachOf("cpu"),o=G.obs||{run:0,pass:0,deep:0},d=G.obsDef||{stop:0,cover:0},notes=[];
+ const tot=o.run+o.pass;
+ if(tot>=4){const r=o.run/tot;
+  if(r>=.6){c.adj.blitz=clamp(c.adj.blitz+.1,-.2,.2);notes.push("You ran "+Math.round(r*100)+"% of the time. The CPU coach is sending more pressure.")}
+  else if(r<=.4){c.adj.blitz=clamp(c.adj.blitz-.1,-.2,.2);notes.push("You threw "+Math.round((1-r)*100)+"% of the time. The CPU coach is calling more coverage.")}}
+ const dt=d.stop+d.cover;
+ if(dt>=4){const s=d.stop/dt;
+  if(s>=.6){c.adj.run=clamp(c.adj.run-.08,-.2,.2);c.adj.deep=clamp(c.adj.deep+.08,-.2,.2);notes.push("Your defense stacks the box. The CPU coach is throwing more.")}
+  else if(s<=.4){c.adj.run=clamp(c.adj.run+.08,-.2,.2);c.adj.deep=clamp(c.adj.deep-.05,-.2,.2);notes.push("Your defense is in coverage. The CPU coach is running more.")}}
+ if(!notes.length)notes.push("The CPU coach keeps its first-half plan.");
+ return notes}
+// the second-half plan. The tweak it sets applies only to the play family it is about.
+function setPlan(k){if(!G||!PLANS[k])return;G.planKey=k;G.plan=Object.assign({},PLANS[k].set);
+ if(G.plan.shell){userDefTweak=G.plan.shell;if(G.state==="presnap"&&G.poss==="cpu")lineDefense()}
+ const want=isPassFam(userCall.fam)?G.plan.passTweak:G.plan.runTweak;if(want)userCall.tw=want;
+ commitCall();log("Second-half plan: "+PLANS[k].name+".");appendHalftime()}
+function appendHalftime(){const body=$("halftimeBody");if(!body||!G)return;
+ body.querySelectorAll("#htPlan").forEach(n=>n.remove());
+ const cur=G.planKey||"none";
+ const btns=Object.keys(PLANS).map(k=>`<button class="chip${cur===k?" on":""}" data-plan="${k}" title="${esc(PLANS[k].text)}">${esc(PLANS[k].name)}</button>`).join("");
+ const d=document.createElement("div");d.className="htPlan";d.id="htPlan";
+ d.innerHTML=`<div class="tag">SECOND-HALF PLAN</div><p class="small muted">${esc(PLANS[cur].text)}</p><div class="csRow">${btns}</div><p class="small"><b>CPU coach adjusts:</b> ${(G.htNotes||[]).map(n=>esc(n)).join(" ")}</p>`;
+ d.onclick=e=>{const b=e.target.closest("[data-plan]");if(b)setPlan(b.dataset.plan)};
+ body.appendChild(d)}
+// halftime wraps the original: the CPU adjusts first, then the plan buttons go under the score
+const _showHalftime44=showHalftime;
+showHalftime=function(){if(!G)return _showHalftime44();G.htNotes=coachHalftime();_showHalftime44();appendHalftime()};
+
+// the scouting report: the opponent's coach style and its tendencies, shown before kickoff
+function appendScout(){const box=$("pregameBody");if(!box||!G||!G.cpu)return;box.querySelectorAll(".scoutBox").forEach(n=>n.remove());
+ const c=coachOf("cpu"),st=STYLES[c.style],pct=n=>Math.round(n*100)+"%";
+ const bar=(lbl,v)=>`<div class="scRow"><span>${lbl}</span><div class="scTrack"><i style="width:${Math.round(v*100)}%"></i></div><b>${pct(v)}</b></div>`;
+ const d=document.createElement("div");d.className="scoutBox";
+ d.innerHTML=`<div class="tag">SCOUTING REPORT</div><b>${esc(G.cpu.name)}: ${esc(st.name)}</b><p class="small muted">${esc(SCOUT[c.style])}</p>${bar("Run lean",st.run)}${bar("Deep shots",st.deep)}${bar("Blitz lean",st.blitz)}`;
+ box.appendChild(d)}
+const _showPregame44=showPregame;
+showPregame=function(next){_showPregame44(next);try{appendScout()}catch(e){}};
+
+// ---- the playbook screen: offense and defense playbooks, presets, hot routes and the formation and shell notes ----
+function renderPlaybook(){const el=$("playbookBody");if(!el)return;
+ const off=offPlaybook(),def=defPlaybook(),h=hotCfg();
+ const chip=(k,name,on,which)=>`<button class="chip${on?" on":""}" data-pb="${which}" data-k="${k}" aria-pressed="${on}">${esc(name)}</button>`;
+ const sel=key=>`<select data-hot="${key}" aria-label="${key} route">${Object.keys(HOT_KINDS).map(k=>`<option value="${k}"${h[key]===k?" selected":""}>${esc(HOT_KINDS[k])}</option>`).join("")}</select>`;
+ el.innerHTML=`
+ <div class="panel"><b>OFFENSE PLAYBOOK</b><p class="small muted">The plays on your offense strip in games. Tap to add or remove. Keep at least one. Formations and depth are chosen in the call sheet.</p>
+  <div class="csRow"><button data-pb="preset" data-k="full">FULL</button><button data-pb="preset" data-k="classic">CLASSIC</button><button data-pb="preset" data-k="ground">GROUND</button><button data-pb="preset" data-k="air">AIR</button></div>
+  <div class="small muted">PASS</div><div class="pbGrid">${PASS_FAMS.map(k=>chip(k,OFF_PLAYS[k][0],off.includes(k),"off")).join("")}</div>
+  <div class="small muted">RUN</div><div class="pbGrid">${RUN_FAMS.map(k=>chip(k,OFF_PLAYS[k][0],off.includes(k),"off")).join("")}</div>
+  <p id="pbNote" class="small" style="color:#ffd27a">${esc(pbMsg)}</p></div>
+ <div class="panel"><b>DEFENSE PLAYBOOK</b><p class="small muted">The defenses on your defense strip. Set the shell (base, walk-up, overload, crash, spread) in the call sheet.</p>
+  <div class="pbGrid">${DEF_FAMS.map(k=>chip(k,DEF_PLAYS[k][0],def.includes(k),"def")).join("")}</div></div>
+ <div class="panel"><b>HOT ROUTES</b><p class="small muted">When the defense loads the box or shows a blitz, these receivers change routes at the snap.</p>
+  <div class="csRow"><button data-pb="hot" aria-pressed="${h.on}" class="chip${h.on?" on":""}">${h.on?"HOT ROUTES ON":"HOT ROUTES OFF"}</button></div>
+  <div class="csRow"><span class="csLbl">WR1</span>${sel("WR1")}<span class="csLbl">WR2</span>${sel("WR2")}<span class="csLbl">TE</span>${sel("TE")}</div></div>
+ <div class="panel"><b>FORMATIONS</b>${ALIGN_KEYS.map(a=>`<p class="small"><b>${a} · ${esc(ALIGNS[a].name)}</b> (personnel ${ALIGNS[a].pers}): ${esc(ALIGN_TEXT[a])}</p>`).join("")}</div>
+ <div class="panel"><b>DEFENSIVE SHELLS</b>${Object.keys(DEF_TWEAKS).map(t=>`<p class="small"><b>${esc(DEF_TWEAKS[t].name)}</b>: ${esc(SHELL_TEXT[t])}</p>`).join("")}</div>`}
+function playbookClick(e){const b=e.target.closest("button");if(!b)return;const a=b.dataset.pb;if(!a)return;
+ if(a==="off"||a==="def"){const k=b.dataset.k,list=(a==="off"?offPlaybook():defPlaybook()).slice(),i=list.indexOf(k);
+  if(i>=0){if(list.length<=1){pbMsg="Keep at least one play in the playbook.";renderPlaybook();return}list.splice(i,1)}else list.push(k);
+  pbMsg="";setPlaybook(a,list)}
+ else if(a==="preset"){pbMsg="";setPlaybook("off",PRESETS[b.dataset.k]||OFF_ALL)}
+ else if(a==="hot"){const c=hotCfg();c.on=!c.on;saveHot(c);renderPlaybook()}}
+function playbookChange(e){const s=e.target.closest("select[data-hot]");if(!s)return;const c=hotCfg();c[s.dataset.hot]=s.value;saveHot(c);renderPlaybook()}
+
+// the call sheet re-renders after every ui() update; the strips and the playbook follow the saved playbook
+const _ui44=ui;
+ui=function(){_ui44();syncCallSheet()};
+
+// one-time setup: move the old hot-route key into settings, then wire the sheet and the playbook
+(function initCoaching(){
+ try{const old=localStorage.getItem("hitstick_hot");if(old){const v=JSON.parse(old);if(v&&typeof v==="object")settings.hot=Object.assign({on:false,WR1:"slant",WR2:"out",TE:"hitch"},v);saveSettings();localStorage.removeItem("hitstick_hot")}}catch(e){}
+ bindCallSheet();renderBooks();renderPlaybook();
+ const pb=$("playbookBody");if(pb){pb.addEventListener("click",playbookClick);pb.addEventListener("change",playbookChange)}
+})();
 // ================= STADIUM ATMOSPHERE (build 1.68) =================
 // Every home team gets its own stadium, designed from the team's name and colors: roof, bowl, light towers,
 // tunnel, skyline, seat palette, field treatment and chants. The stadium is original (no real venue, sign or logo).
@@ -3147,7 +3354,7 @@ function skyColor(){if(!G)return[.05,.08,.14];const t=G.time||"day";
 // ---------- stadium geometry ----------
 // seat blocks are drawn every few frames by the crowd pass (they bob and ripple); the stands under them are static
 let CROWD_BLOCKS=[],LAMP_LIST=[];
-function hashStr(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
+function stadHash(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
 // where a seat sits around the bowl, 0..1: the wave runs around this loop
 function bowlS(x,z){return((Math.atan2(z-60,x-MID)/(Math.PI*2))+1)%1}
 function seatBlock(b,R,st,x0,tp,z0,x1,z1,cols,sd){
@@ -3172,7 +3379,9 @@ function stadiumStands(b,st,R){
 function stadiumRoof(b,st,topMax){
  const dN=6+(st.tiers-1)*3.8+3.6,de=28+(st.tiers-1)*3.8+3.6,roofC=rgb(st.roof==="dome"?"#2a3240":"#3a4454"),rim=rgb(st.seatB);
  if(st.roof==="dome"||st.roof==="retract"){
-  box(b,-dN,topMax+2.4,-de,W+dN,topMax+3.2,120+de,roofC);
+  // a solid roof plate would sit between the broadcast camera and the field, so the roof is open trusses instead
+  for(let x=-dN;x<=W+dN;x+=12)box(b,x-.3,topMax+2.4,-de,x+.3,topMax+2.9,120+de,roofC);
+  for(let z=-de;z<=120+de;z+=12)box(b,-dN,topMax+2.4,z-.3,W+dN,topMax+2.9,z+.3,roofC);
   for(let x=-dN+2;x<W+dN;x+=12){box(b,x,topMax+2.4,-de,x+.8,topMax+2.8,-de+1,rim);box(b,x,topMax+2.4,120+de-1,x+.8,topMax+2.8,120+de,rim);LAMP_LIST.push([x,topMax+2.2,-de+.5],[x,topMax+2.2,120+de-.5])}
   for(let z=-de+2;z<120+de;z+=12){box(b,-dN,topMax+2.4,z,-dN+1,topMax+2.8,z+.8,rim);box(b,W+dN-1,topMax+2.4,z,W+dN,topMax+2.8,z+.8,rim);LAMP_LIST.push([-dN+.5,topMax+2.2,z],[W+dN-.5,topMax+2.2,z])}
  }else if(st.roof==="partial"){
@@ -3205,7 +3414,7 @@ function stadiumLights(b,st){
 // builds the static stadium for the home team: stands, roof, skyline, tunnel, lights, sideline, and the lamp glow
 let LAMPSET=null,POOLSET=null,LAMPB=null,POOLB=null;
 function buildStadium(b){
- const st=curStadium(),R=mulberry32(hashStr(st.key)+11);
+ const st=curStadium(),R=mulberry32(stadHash(st.key)+11);
  LAMP_LIST=[];CROWD_BLOCKS=[];
  const topMax=stadiumStands(b,st,R);
  stadiumRoof(b,st,topMax);
@@ -3278,7 +3487,7 @@ startGame=function(...a){_startGame43(...a);try{pickGameTime()}catch(e){}};
 // ---------- the field: this stadium's mowing and end zones, wear from the play traffic, wet grass in the rain, snow cover ----------
 function hexMix(hex,k){const c=rgb(hex);return"rgb("+c.map(v=>Math.round(Math.min(255,v*255*k))).join(",")+")"}
 function fieldCanvas(){const st=curStadium(),c=document.createElement("canvas");c.width=Math.round(W*12);c.height=1440;const g=c.getContext("2d");g.scale(12,12);
- const A=hexMix("#24804a",st.tint),B=hexMix("#1d6d40",st.tint),band=st.mow==="narrow"?2.5:5,R=mulberry32(hashStr(st.key)+31);
+ const A=hexMix("#24804a",st.tint),B=hexMix("#1d6d40",st.tint),band=st.mow==="narrow"?2.5:5,R=mulberry32(stadHash(st.key)+31);
  for(let i=0;i<Math.ceil(120/band);i++){g.fillStyle=i%2?A:B;g.fillRect(0,i*band,W,band)}
  // the play traffic wears the grass down in the middle of the field
  const wear=Math.min(60,(G.wear||0)/2);g.fillStyle="rgba(92,66,36,.42)";
