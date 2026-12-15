@@ -210,13 +210,14 @@ body.live-field .field-wrap{top:var(--bugB,4px)}
 .callout.chant{color:#ffe23a;border:1px solid #ffe23a88}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet"></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.66</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.68</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
 <details><summary>HIT STICK BUILD 1.20 · Dec 8, 2026</summary><ul class="small"><li>Punts are on the field: the punt team lines up, the snap comes back, the punter catches it, drops it and kicks. The return team rushes and the returner catches it where it lands. CPU punts look the same</li><li>The camera follows the ball on punts so the kick is easy to see</li></ul></details>
-<details open><summary>HIT STICK BUILD 1.66 · Dec 14, 2026</summary><ul class="small"><li><b>Players move with momentum, not jumps.</b> Stiff arms, juke moves, spin moves, dives, trucks and whiffs now push or slide the player instead of moving him instantly. Bodies no longer snap apart after a collision.</li><li><b>Catches and kick returns.</b> A receiver slides to the ball on a catch instead of snapping to it. The kick returner runs to the ball on his own.</li><li><b>Settings stay saved.</b> Quarter length, difficulty, sound, voice and music, plus your helmet, sleeve, glove and cleat choices, are kept after you reload.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.68 · Dec 14, 2026</summary><ul class="small"><li><b>Every stadium is different.</b> Each home team has its own original stadium: open, partly covered, domed or retractable roof, deeper or steeper stands, light towers or masts, a run-out tunnel, a skyline behind the end, seats in team colors, its own mowing pattern and end-zone style. None of them uses a real venue, sign or logo.</li><li><b>Crowds move.</b> The seats bob and ripple, and the big plays start a wave around the bowl. A touchdown brings a flash, a chant from the stadium and a louder roar.</li><li><b>Day, dusk, night and indoor games.</b> Night games have lamp glow and light on the grass. Domes are indoors.</li><li><b>Weather and field.</b> Rain darkens the sky, wets the grass and now and then lights the sky with lightning. Snow covers the field. The middle of the field wears down as the game goes on.</li><li><b>Sideline.</b> A head coach paces each sideline, and players stand on the line and rise when the crowd rises.</li><li><b>Super Bowl.</b> The title game opens with a gold banner and a gold flash.</li><li><b>CPU coaches.</b> The CPU now uses formations (trips, bunch, empty, ace), audibles that answer your defense, hot routes when the box is loaded, and coaching styles. New passing plays (hitch, out, dig, flood, fade) and run plays (counter, draw, trap) are in the library.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.66 · Dec 14, 2026</summary><ul class="small"><li><b>Players move with momentum, not jumps.</b> Stiff arms, juke moves, spin moves, dives, trucks and whiffs now push or slide the player instead of moving him instantly. Bodies no longer snap apart after a collision.</li><li><b>Catches and kick returns.</b> A receiver slides to the ball on a catch instead of snapping to it. The kick returner runs to the ball on his own.</li><li><b>Settings stay saved.</b> Quarter length, difficulty, sound, voice and music, plus your helmet, sleeve, glove and cleat choices, are kept after you reload.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.65 · Dec 14, 2026</summary><ul class="small"><li><b>Blitzes on passing downs.</b> On 3rd or 4th and 7 or more, the CPU sometimes brings pressure. If you have been throwing quick passes, it sits back in coverage instead.</li><li><b>Linemen pick up loose rushers.</b> When a rusher gets within 3 yards of the QB, the nearest free lineman moves to him at normal speed.</li><li><b>Helmets and sleeves.</b> Pick your helmet color and a sleeve band in Settings. The CPU keeps its own colors.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.64 · Dec 14, 2026</summary><ul class="small"><li><b>Gloves and cleats on the field.</b> Gloves now show on the hands, and cleats show their color. Pick each one in Settings. Your choice is saved in this browser.</li><li><b>Two new celebrations.</b> The flex (fists up, elbows bent) and the bow (bent forward at the waist) join the arms-up, sky-point and spike celebrations.</li><li><b>More commentary.</b> Touchdowns, turnovers, sacks, first downs, big gains, short gains, fumbles and incompletions each have more lines, so the broadcast repeats less.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.63 · Dec 14, 2026</summary><ul class="small"><li><b>Running backs read the hole.</b> If the hole fills up before the back gets there, he cuts to the nearby gap with the most room. He still runs there at his normal speed. A high-IQ back switches sooner.</li></ul></details>
@@ -549,7 +550,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.66";
+const BUILD_ID="1.68";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -651,7 +652,8 @@ $("delYes").onclick=()=>{$("confirmBox").classList.remove("show");if(currentSlot
 const W=53.3,MID=W/2;
 const OFF_PLAYS={inside:["INSIDE ZONE","RB hits the middle behind the line."],outside:["OUTSIDE ZONE","RB stretches wide to the edge."],slants:["SLANTS","Receivers cut inside quickly."],verts:["FOUR VERTS","Everyone goes deep."],curl:["CURLS","Receivers push up, then turn back."],screen:["RB SCREEN","Short toss to the RB behind blockers."],power:["POWER","Hits the hole between the guard and tackle, straight ahead."],sweep:["SWEEP","RB runs wide behind the blockers. Fast to the edge."],post:["POST-CORNER","Outside receivers run posts. Slot receivers run corners."],mesh:["MESH","Two receivers cross underneath. Outside men come back."]};
 const DEF_PLAYS={man:["MAN","Defensive backs lock onto receivers."],zone:["ZONE","Defenders guard areas and break on the ball."],blitz:["BLITZ","Linebackers rush. Man coverage behind."],prevent:["PREVENT","Deep shell. Stops the bomb, gives up short gains."],goalline:["GOAL LINE","Big bodies up front for short yardage."],rund:["RUN D","Extra men in the box."],cover2:["COVER 2","Two deep safeties split the field. Corners sit underneath."],nickel:["NICKEL","Five defensive backs. Speed against the pass."]};
-const isPass=p=>["slants","verts","curl","screen","post","mesh"].includes(p);
+const isPass=p=>["slants","verts","curl","screen","post","mesh","hitch","out","dig","flood","fade"].includes(p);
+let VDEPTH=1,VHOLE=1; // set per snap from the variant (coach42.js): route depth and run-hole width
 // formation entries: [role, x, yards beyond the line of scrimmage]
 const row=(role,xs,d)=>xs.map(x=>[role,MID+x,d]);
 const FORMATIONS={
@@ -690,16 +692,14 @@ function newSeries(team,spot){G.lastCall=null;G.poss=team;G.spot=clamp(Math.roun
 // line everybody up for the next scrimmage play
 function setup(){cpuSubCheck();if(G.practice&&G.down>4){G.down=1;G.lineToGain=Math.min(100,G.spot+10)}if(G.form)for(const k in G.form)G.form[k]=clamp(G.form[k]+rand(-.15,.15),-1,1);G.state="presnap";G.live=null;G.playClock=25;G.falseStart=G.poss==="cpu"&&Math.random()<.008;players=[];pass=null;moveTarget=null;
  const o=G.poss,d=other(o),dir=dirOf(o),los=yOf(o,G.spot),at=n=>los+dir*n;
- [-4,-2,0,2,4].forEach((dx,i)=>add(o,"ol",MID+dx,at(-.8),["LT","LG","C","RG","RT"][i]));
- add(o,"qb",MID,at(-5),"QB");add(o,"rb",MID+3,at(-6),"RB").style=pick(["power","elusive","speed"]);
- add(o,"wr",5,at(-.8),"WR1");add(o,"wr",48,at(-.8),"WR2");add(o,"wr",12,at(-2),"WR3");add(o,"te",MID+6.5,at(-.8),"TE");
+ layOffense(o,at);
  if(o==="home")G.cpuWait=null,G.cpuDef=chooseCpuDef(),offPlay=userOff;else{offPlay=chooseCpuPlay();G.cpuWait=rand(15,19)}
  lineDefense();
  nameOnField("home");nameOnField("cpu");ball={x:MID,y:at(-.8),carrier:null};user=o==="home"?players.find(p=>p.role==="qb"):defaultDefender()}
 function defaultDefender(){const c=players.filter(p=>p.team==="home"&&p.role==="lb");return c[Math.floor(c.length/2)]||players.find(p=>p.team==="home")}
 function lineDefense(){const o=G.poss,d=other(o),dir=dirOf(o),los=yOf(o,G.spot);players=players.filter(p=>p.team===o);
  defPlay=d==="home"?defChoice:G.cpuDef;const n={};
- FORMATIONS[defPlay].forEach(([role,x,depth])=>{n[role]=(n[role]||0)+1;add(d,role,x,los+dir*depth,role.toUpperCase()+n[role])});
+ defFormation(defPlay,d==="home"?userDefTweak:cpuDefTweak).forEach(([role,x,depth])=>{n[role]=(n[role]||0)+1;add(d,role,x,los+dir*depth,role.toUpperCase()+n[role])});
  if(d==="home")user=defaultDefender()}
 function chooseCpuPlay(){const S=gameSit("cpu"),toGo=G.lineToGain-G.spot;
  // leading late: keep the ball between the tackles and run the clock down
@@ -729,8 +729,8 @@ function setOff(p){offPlay=p;userOff=p;document.querySelectorAll("[data-off]").f
 function setDef(p){defChoice=p;document.querySelectorAll("[data-def]").forEach(b=>b.classList.toggle("selected",b.dataset.def===p));$("playInfo").textContent=DEF_PLAYS[p][0]+" • "+DEF_PLAYS[p][1];if(G&&G.state==="presnap"&&G.poss==="cpu")lineDefense();drawPlayDiagrams()}
 
 // ---------- snap ----------
-function routeFor(r,play,bd){const dir=dirOf(r.team);if(r.role==="rb"){if(!["slants","curl","verts","post","mesh"].includes(play))return null;const side=r.x<MID?-1:1;return[{x:clamp(r.x+side*7,2,W-2),y:clamp(r.y+dir*2.5,2,118)}]}
- const at=(dx,d)=>({x:clamp(r.x+dx,2,W-2),y:clamp(r.y+dir*d,2,118)});
+function routeFor(r,play,bd){const dir=dirOf(r.team);if(r.role==="rb"&&!r.slot){if(!["slants","curl","verts","post","mesh"].includes(play))return null;const side=r.x<MID?-1:1;return[{x:clamp(r.x+side*7,2,W-2),y:clamp(r.y+dir*2.5,2,118)}]}
+ const at=(dx,d)=>({x:clamp(r.x+dx,2,W-2),y:clamp(r.y+dir*d*VDEPTH,2,118)});
  const inward=r.x<MID?1:-1,cut=bd||inward; // cut = the way this receiver breaks, away from his defender
  if(play==="slants")return[at(0,3),at(cut*12,13),at(cut*20,21)];
  if(play==="verts"){const deep=r.label==="TE"||r.label==="WR3";return[at(cut*(deep?2:1),15),at(cut*(deep?3:2),50)]}
@@ -738,6 +738,11 @@ function routeFor(r,play,bd){const dir=dirOf(r.team);if(r.role==="rb"){if(!["sla
  if(play==="screen")return[at(0,9),at(0,16)];
  if(play==="post"){const inside=Math.abs(r.x-MID)<16;return inside?[at(0,7),at(-cut*8,17)]:[at(0,10),at(cut*9,22)]}
  if(play==="mesh"){const inside=Math.abs(r.x-MID)<16||r.role==="te";return inside?[at(0,3),at(cut*18,5)]:[at(0,8),at(-cut*2,5)]}
+ if(play==="hitch")return[at(0,4.5),at(-cut*1.5,4)];
+ if(play==="out")return[at(0,7),at(-cut*11,8)];
+ if(play==="dig")return[at(0,10),at(cut*12,11)];
+ if(play==="flood"){const outside=Math.abs(r.x-MID)>16;return outside?[at(0,10),at(-cut*8,18)]:[at(-cut*6,3)]}
+ if(play==="fade"){const outside=Math.abs(r.x-MID)>16;return outside?[at(-cut*3,24)]:[at(0,12)]}
  return null}
 // route adjustment: a receiver with a defender in his way works his next route point away from that defender.
 // He only changes the point he is running to, so the break is a smooth cut at his normal speed, not a jump.
@@ -758,10 +763,10 @@ function snap(){if(G){ensureAudio();startCrowdBed();setCrowdLevel(crowdLevel())}
  if(G){nameOnField("home");nameOnField("cpu")}if(G&&G.state==="kickmeter"){kickPress();return}if(!G||G.state!=="presnap")return;
  if(!G.drive||G.drive.team!==G.poss){G.drive={team:G.poss,plays:0,yds:0};G.driveSnapAt=null;G.driveSnap=null}noteUserCall();G.lastCall=null;G.state="live";G.t=0;G.running=true;G.live={type:"scrim",play:offPlay,thrown:false,caught:false,throwAt:rand(2.0,3.4),los:yOf(G.poss,G.spot),immune:0,cool:0};qbHandoffCue();
  const o=G.poss,off=offense(),def=defense(),qb=off.find(p=>p.role==="qb"),rb=off.find(p=>p.role==="rb");snapCalls();
- const recs=off.filter(p=>p.role==="wr"||p.role==="te");
+ applyVar(o);const recs=off.filter(p=>p.role==="wr"||p.role==="te"||(p.role==="rb"&&p.slot));
  
  if(isPass(offPlay)){ball.carrier=qb;rb.route=offPlay==="screen"?[{x:rb.x<MID?10:43,y:rb.y-dirOf(o)*0},{x:rb.x<MID?7:46,y:G.live.los+dirOf(o)*2}]:routeFor(rb,offPlay,null)}
- else{ball.carrier=rb;const side=Math.random()<.5?-1:1;const h=offPlay==="inside"?{x:MID+rand(-1.5,1.5),d:3}:offPlay==="power"?{x:MID+side*4.5+rand(-.8,.8),d:2.5}:offPlay==="sweep"?{x:MID+side*17,d:6}:{x:MID+side*13,d:3};G.live.hole={x:h.x,y:G.live.los+dirOf(o)*h.d}}
+ else{ball.carrier=rb;const side=Math.random()<.5?-1:1;const h=runHole(offPlay,side);G.live.hole={x:h.x,y:G.live.los+dirOf(o)*h.d}}
  // coverage jobs
  const free=[...recs];def.forEach(d=>{d.react=((d.role==="db"?rand(.35,.6):rand(.45,.8))+(d.team==="cpu"&&settings.difficulty===0?.1:0))*reactIQ(d);d.zone={x:d.x,y:d.y};d.rush=d.role==="dl"||(defPlay==="blitz"&&d.role==="lb")||(defPlay==="goalline"&&d.role==="lb")});
  if(["man","blitz","goalline","rund"].includes(defPlay)){def.filter(d=>d.role==="db").concat(def.filter(d=>d.role==="lb"&&!d.rush)).forEach(d=>{if(!free.length)return;free.sort((a,b)=>Math.abs(a.x-d.x)-Math.abs(b.x-d.x));d.man=free.shift()})}
@@ -2008,17 +2013,6 @@ function poseOf(p,dt,face){const g=p.gfx||(p.gfx={ph:rand(0,6.28),spd:0,ang:idle
  g.lastPose=pose;return{ang:g.ang,pose}}
 
 // ---------- textures ----------
-function fieldCanvas(){const c=document.createElement("canvas");c.width=Math.round(W*12);c.height=1440;const g=c.getContext("2d");g.scale(12,12);
- for(let i=0;i<24;i++){g.fillStyle=i%2?"#24804a":"#1d6d40";g.fillRect(0,i*5,W,5)}
- g.fillStyle=G.cpu.color;g.fillRect(0,0,W,10);g.fillStyle=G.home.color;g.fillRect(0,110,W,10);
- g.fillStyle="#fff";
- for(let y=10;y<=110;y+=5){const goal=y===10||y===110;g.globalAlpha=goal?.95:.8;g.fillRect(0,y-(goal?.14:.07),W,goal?.28:.14)}
- g.globalAlpha=.8;for(let y=11;y<110;y++){g.fillRect(18.5-.25,y-.04,.5,.08);g.fillRect(W-18.5-.25,y-.04,.5,.08)}
- g.globalAlpha=.9;g.fillRect(0,0,.22,120);g.fillRect(W-.22,0,.22,120);
- g.globalAlpha=1;g.font="bold 3.4px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillStyle="rgba(255,255,255,.85)";
- for(let y=20;y<=100;y+=10){const n=y<=60?y-10:110-y;g.fillText(String(n),7,y+1.2);g.fillText(String(n),W-7,y+1.2)}
- g.font="bold 4px sans-serif";g.fillStyle="rgba(255,255,255,.9)";g.fillText(G.cpu.abbr,W/2,5.2);g.fillText(G.home.abbr,W/2,115);
- return c}
 function shadowCanvas(){const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d"),gr=g.createRadialGradient(32,32,2,32,32,32);
  gr.addColorStop(0,"rgba(0,0,0,.6)");gr.addColorStop(.6,"rgba(0,0,0,.3)");gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,64,64);return c}
 function tex(c){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
@@ -2027,17 +2021,6 @@ function tex(c){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pi
 
 // ---------- static stadium ----------
 const CROWD=["#c8102e","#1f3c88","#f4f4f4","#ffd21f","#2c7a4b","#3a3f4b","#e0e6ef","#7a1f3d","#ff7a1a","#5b8def","#8a8f99"];
-function stands(b){
- for(let t=0;t<4;t++){const d=6+t*3.8,dep=3.6,top=2.2+(t+1)*2.4;
-  for(const sd of [-1,1]){const xa=sd<0?-(d+dep):W+d,xb=sd<0?-d:W+d+dep;
-   box(b,xa,0,-30,xb,top-1.1,170,rgb("#2b3442"));
-   for(let z=-28;z<170;z+=4)box(b,xa+.25,top-1.1,z,xb-.25,top-.1,z+3.4,rgb(CROWD[Math.floor(Math.random()*CROWD.length)]))}
-  const de=28+t*3.8;
-  for(const sd of [-1,1]){const za=sd<0?-(de+dep):120+de,zb=sd<0?-de:120+de+dep;
-   box(b,-30,0,za,W+30,top-1.1,zb,rgb("#2b3442"));
-   for(let x=-26;x<W+26;x+=4)box(b,x,top-1.1,za+.25,x+3.4,top-.1,zb-.25,rgb(CROWD[Math.floor(Math.random()*CROWD.length)]))}
- }}
-function towers(b){[[-34,-34],[W+34,-34],[-34,154],[W+34,154]].forEach(([x,z])=>{bake(b,GCYL,mtx(x,0,z,0,0,.5,30,.5),rgb("#8f98a6"));box(b,x-1.5,30,z-.6,x+1.5,31,z+.6,rgb("#fff4d0"))})}
 function posts(b){[0,120].forEach(z0=>{const z=z0===0?-1.2:121.2;
  // goal post in the style of the stadium photo: yellow uprights and crossbar, one centre stem down to a dark padded base
  bake(b,GCYL,mtx(MID-3.1,0,z,0,0,.18,10.7,.18),rgb("#ffd21f"));bake(b,GCYL,mtx(MID+3.1,0,z,0,0,.18,10.7,.18),rgb("#ffd21f"));
@@ -2054,14 +2037,14 @@ function buildWorldGL(){
  if(fieldTex)gl.deleteTexture(fieldTex);fieldTex=tex(fieldCanvas());
  const b=bld(60000,120000);
  bake(b,GQUAD,mtx(MID,-.04,60,0,0,800,1,800),rgb("#13301c"));
- stands(b);towers(b);posts(b);benches(b);WORLDSET=upload(b,WORLDSET);const sb=bld(4,6);bake(sb,GQUAD,mtx(MID,.04,60,0,0,W,1,120),[1,1,1]);SNOWSET=upload(sb,SNOWSET)}
+ buildStadium(b);posts(b);WORLDSET=upload(b,WORLDSET);const sb=bld(4,6);bake(sb,GQUAD,mtx(MID,.04,60,0,0,W,1,120),[1,1,1]);SNOWSET=upload(sb,SNOWSET)}
 
 // ---------- GL plumbing ----------
 const VS="attribute vec3 aP;attribute vec3 aN;attribute vec2 aT;attribute vec3 aC;uniform mat4 uVP;varying vec3 vN;varying vec2 vT;varying vec3 vC;"+
  "void main(){gl_Position=uVP*vec4(aP,1.0);vN=aN;vT=aT;vC=aC;}";
-const FS="precision mediump float;varying vec3 vN;varying vec2 vT;varying vec3 vC;uniform sampler2D uS;uniform float uTx;uniform float uA;"+
+const FS="precision mediump float;varying vec3 vN;varying vec2 vT;varying vec3 vC;uniform sampler2D uS;uniform float uTx;uniform float uA;uniform float uL;"+
  "void main(){vec3 n=normalize(vN);float d=max(dot(n,normalize(vec3(0.5,1.0,0.35))),0.0);float l=0.42+0.66*d;vec4 c=vec4(vC,1.0);"+
- "if(uTx>0.5){c=texture2D(uS,vT)*vec4(vC,1.0);}gl_FragColor=vec4(c.rgb*l,c.a*uA);}";
+ "if(uTx>0.5){c=texture2D(uS,vT)*vec4(vC,1.0);}gl_FragColor=vec4(c.rgb*l*uL,c.a*uA);}";
 function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s}
 function initGL(){if(!gl)return false;
  try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
@@ -2070,8 +2053,8 @@ function initGL(){if(!gl)return false;
   gl.useProgram(prog);
   A={p:gl.getAttribLocation(prog,"aP"),n:gl.getAttribLocation(prog,"aN"),t:gl.getAttribLocation(prog,"aT"),c:gl.getAttribLocation(prog,"aC")};
   [A.p,A.n,A.t,A.c].forEach(a=>gl.enableVertexAttribArray(a));
-  U={vp:gl.getUniformLocation(prog,"uVP"),tx:gl.getUniformLocation(prog,"uTx"),a:gl.getUniformLocation(prog,"uA"),s:gl.getUniformLocation(prog,"uS")};
-  DYNB=bld(24000,80000);SHB=bld(600,1200);
+  U={vp:gl.getUniformLocation(prog,"uVP"),tx:gl.getUniformLocation(prog,"uTx"),a:gl.getUniformLocation(prog,"uA"),s:gl.getUniformLocation(prog,"uS"),l:gl.getUniformLocation(prog,"uL")};
+  DYNB=bld(40000,120000);SHB=bld(600,1200);
   DYNVB=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,DYNVB);gl.bufferData(gl.ARRAY_BUFFER,DYNB.v.byteLength,gl.DYNAMIC_DRAW);
   DYNIB=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,DYNIB);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,DYNB.i.byteLength,gl.DYNAMIC_DRAW);
   SHVB=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,SHVB);gl.bufferData(gl.ARRAY_BUFFER,SHB.v.byteLength,gl.DYNAMIC_DRAW);
@@ -2088,6 +2071,7 @@ function uploadDraw(b,vb,ib,t){if(!b.ni)return;gl.bindBuffer(gl.ARRAY_BUFFER,vb)
 function buildDynamic(dt){DYNB.nv=0;DYNB.ni=0;SHB.nv=0;SHB.ni=0;const face=dirOf(G.poss);
  players.forEach(p=>{const q=poseOf(p,dt,face);figure(DYNB,p.x,p.y,q.ang,q.pose,kitFor(p));shadow(SHB,p.x,p.y,1.1)});
  officials.forEach(r=>{const q=poseOf(r,dt,face);figure(DYNB,r.x,r.y,q.ang,q.pose,REF);shadow(SHB,r.x,r.y,1)});
+ sidelineFigures(dt);
  const z=ball.z||0;let bx=ball.x,bz=ball.y;
  if(lastB){const vx=bx-lastB.x,vy=bz-lastB.y;if(Math.hypot(vx,vy)>1e-3)bAng=Math.atan2(vx,vy)}
  lastB={x:bx,y:bz};
@@ -2097,10 +2081,10 @@ function renderScene(dt){
  const key=G.home.name+"|"+G.cpu.name+"|"+G.home.color+G.cpu.color+G.home.trim+G.cpu.trim;
  if(key!==worldKey){worldKey=key;buildWorldGL()}
  const pw=Math.round(cw*dpr),ph=Math.round(ch*dpr);if(wcv.width!==pw||wcv.height!==ph){wcv.width=pw;wcv.height=ph}
- gl.viewport(0,0,pw,ph);gl.clearColor(.05,.08,.14,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.viewport(0,0,pw,ph);const SKY=skyColor();gl.clearColor(SKY[0],SKY[1],SKY[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);
- gl.useProgram(prog);gl.uniformMatrix4fv(U.vp,false,VIEW.vp);gl.uniform1f(U.a,1);
- drawSet(FIELDSET,fieldTex);drawSet(WORLDSET,0);
+ gl.useProgram(prog);gl.uniformMatrix4fv(U.vp,false,VIEW.vp);gl.uniform1f(U.a,1);gl.uniform1f(U.l,lightLevel());
+ refreshFieldTex();drawSet(FIELDSET,fieldTex);drawSet(WORLDSET,0);drawCrowd(dt);weatherFx(dt);if(G.lightOn){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1f(U.a,.06);drawSet(POOLSET,0);gl.uniform1f(U.a,.32);drawSet(LAMPSET,0);gl.uniform1f(U.a,1);gl.depthMask(true);gl.disable(gl.BLEND)}
  if(G.weather==="Snow"&&(G.snowDepth||0)>0){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1f(U.a,Math.min(.55,(G.snowDepth||0)*.6));drawSet(SNOWSET,0);gl.uniform1f(U.a,1);gl.depthMask(true);gl.disable(gl.BLEND)}
  buildDynamic(dt);uploadDraw(DYNB,DYNVB,DYNIB,0);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
@@ -2931,4 +2915,404 @@ $("helmetPick").textContent=equipState.helmet.toUpperCase();
 $("sleevePick").textContent=equipState.sleeves.toUpperCase();
 $("helmetPick").onclick=()=>setEquip("helmet",["team","black","white","gold"],"helmetPick");
 $("sleevePick").onclick=()=>setEquip("sleeves",["none","black","white","gold"],"sleevePick");
+// ================= COACHING & PLAYBOOK (build 1.67) =================
+// Engine families (OFF_PLAYS / DEF_PLAYS) still drive the physics. A VARIANT is a family plus a formation
+// (alignment and personnel) plus a tweak (route depth for passes, hole depth for runs). Defense variants are a
+// family plus a shell tweak (walk-up safety, overload, crash the linebackers, spread the corners).
+// Only the family reaches the engine's branches; the variant changes alignment and route/hole geometry.
+
+// new engine families (routes and holes are handled in game.js routeFor / snap)
+Object.assign(OFF_PLAYS,{
+ hitch:["HITCH","Quick sit-down routes for the short game."],
+ out:["OUTS","Receivers break to the sideline at the first cut."],
+ dig:["DIGS","Receivers cut across the middle at intermediate depth."],
+ flood:["FLOOD","Three levels to one side. The deepest route is the big play."],
+ fade:["FADE","Outside receivers run deep corner routes."],
+ counter:["COUNTER","Fake one way, then hit the hole the other way."],
+ draw:["DRAW","The RB takes a delayed handoff up the middle."],
+ trap:["TRAP","A guard pulls and kicks out. The RB runs through the gap behind him."]});
+const PASS_FAMS=["slants","verts","curl","screen","post","mesh","hitch","out","dig","flood","fade"];
+const RUN_FAMS=["inside","outside","power","sweep","counter","draw","trap"];
+const isPassFam=f=>PASS_FAMS.includes(f);
+
+// formations: alignment of the eleven. Personnel 11 = 1 RB, 1 TE, 3 WR. 10 = Empty (4 WR, RB spread). 12 = Ace (2 TE).
+const ALIGNS={
+ UC:{name:"Under Center",pers:"11"},
+ SG:{name:"Shotgun",pers:"11"},
+ IF:{name:"I-Form",pers:"11"},
+ TR:{name:"Trips",pers:"11"},
+ BU:{name:"Bunch",pers:"11"},
+ EM:{name:"Empty",pers:"10"},
+ AC:{name:"Ace",pers:"12"}};
+const ALIGN_KEYS=Object.keys(ALIGNS);
+// route/hole depth multipliers. The tweak is the only change inside a family and alignment.
+const PASS_TWEAKS={Q:{name:"Quick",depth:.7},S:{name:"Standard",depth:1},D:{name:"Deep",depth:1.35}};
+const RUN_TWEAKS={M:{name:"Middle",hole:1},T:{name:"Tight",hole:.7},W:{name:"Wide",hole:1.25}};
+// defense shells: positions on top of the family's FORMATIONS entry
+const DEF_TWEAKS={B:{name:"Base"},W:{name:"Walk-up safety"},O:{name:"Overload"},C:{name:"Crash"},S:{name:"Spread"}};
+const DEF_FAMS=["man","zone","blitz","prevent","goalline","rund","cover2","nickel"];
+
+// every variant: key "fam.ALIGN.TWEAK". Built once; the list is the full library.
+const OFF_VARIANTS={};
+PASS_FAMS.forEach(f=>ALIGN_KEYS.forEach(a=>Object.keys(PASS_TWEAKS).forEach(t=>{
+ const k=f+"."+a+"."+t;OFF_VARIANTS[k]={key:k,fam:f,align:a,pers:ALIGNS[a].pers,tweak:t,depth:PASS_TWEAKS[t].depth,hole:1,
+  name:OFF_PLAYS[f][0]+" · "+ALIGNS[a].name+" · "+PASS_TWEAKS[t].name,desc:OFF_PLAYS[f][1]}})));
+RUN_FAMS.forEach(f=>ALIGN_KEYS.forEach(a=>Object.keys(RUN_TWEAKS).forEach(t=>{
+ const k=f+"."+a+"."+t;OFF_VARIANTS[k]={key:k,fam:f,align:a,pers:ALIGNS[a].pers,tweak:t,depth:1,hole:RUN_TWEAKS[t].hole,
+  name:OFF_PLAYS[f][0]+" · "+ALIGNS[a].name+" · "+RUN_TWEAKS[t].name,desc:OFF_PLAYS[f][1]}})));
+
+const DEF_VARIANTS={};
+DEF_FAMS.forEach(f=>Object.keys(DEF_TWEAKS).forEach(t=>{
+ const k=f+"."+t;DEF_VARIANTS[k]={key:k,fam:f,tweak:t,name:DEF_PLAYS[f][0]+" · "+DEF_TWEAKS[t].name,desc:DEF_PLAYS[f][1]}}));
+
+// the variant a family name means when it is used alone (the engine's original formation)
+const defaultOffKey=f=>f+".UC."+(isPassFam(f)?"S":"M");
+const defaultDefKey=f=>f+".B";
+// the classic playbook is exactly what the game played before 1.67
+const CLASSIC_OFF=["inside","outside","slants","verts","curl","screen","power","sweep","post","mesh"].map(defaultOffKey);
+const CLASSIC_DEF=["man","zone","blitz","prevent","goalline","rund","cover2","nickel"].map(defaultDefKey);
+
+// ---- engine helpers ----
+// the variant each side is running right now (keys into OFF_VARIANTS); the defense tweak for the user and the CPU
+let curVar={home:"inside.UC.M",cpu:"inside.UC.M"};
+let userDefTweak="B",cpuDefTweak="B";
+// set the route depth and hole width that the snap uses for this side's play
+function applyVar(side){const v=OFF_VARIANTS[curVar[side]];VDEPTH=v?v.depth:1;VHOLE=v?v.hole:1}
+// the offense's alignment: OL, QB, RB, and the receivers for this variant's formation
+function layOffense(o,at){const v=OFF_VARIANTS[curVar[o]]||OFF_VARIANTS[defaultOffKey("inside")],a=v.align;
+ [-4,-2,0,2,4].forEach((dx,i)=>add(o,"ol",MID+dx,at(-.8),["LT","LG","C","RG","RT"][i]));
+ add(o,"qb",MID,at(a==="SG"?-6.5:a==="IF"?-4.5:-5),"QB");
+ const rbAt=a==="SG"?[MID-2.5,-7]:a==="IF"?[MID+.5,-8]:a==="EM"?[MID+17,-.8]:[MID+3,-6];
+ const rb=add(o,"rb",rbAt[0],at(rbAt[1]),"RB");rb.style=pick(["power","elusive","speed"]);if(a==="EM")rb.slot=true;
+ add(o,"wr",5,at(-.8),"WR1");
+ if(a==="TR"){add(o,"wr",MID+17,at(-.8),"WR2");add(o,"wr",MID+11,at(-1.4),"WR3");add(o,"te",MID+6.5,at(-.8),"TE")}
+ else if(a==="BU"){add(o,"wr",MID+9,at(-2.6),"WR2");add(o,"wr",MID+13,at(-3.6),"WR3");add(o,"te",MID+6.5,at(-.8),"TE")}
+ else if(a==="EM"){add(o,"wr",48,at(-.8),"WR2");add(o,"wr",12,at(-2),"WR3");add(o,"wr",MID+6.5,at(-.8),"WR4")}
+ else if(a==="AC"){add(o,"wr",48,at(-.8),"WR2");add(o,"te",12,at(-1.2),"TE2");add(o,"te",MID+6.5,at(-.8),"TE")}
+ else{add(o,"wr",48,at(-.8),"WR2");add(o,"wr",12,at(-2),"WR3");add(o,"te",MID+6.5,at(-.8),"TE")}}
+// hole for a run family. side is -1 or 1; VHOLE scales the width. Counter goes away from the side it fakes to.
+function runHole(f,side){const v=VHOLE||1;switch(f){
+ case "inside":return{x:MID+rand(-1.5,1.5)*v,d:3};
+ case "power":return{x:MID+side*4.5*v+rand(-.8,.8),d:2.5};
+ case "sweep":return{x:MID+side*17*v,d:6};
+ case "counter":return{x:MID-side*9*v,d:3};
+ case "draw":return{x:MID+rand(-2,2),d:5};
+ case "trap":return{x:MID+side*5*v,d:2.5};
+ default:return{x:MID+side*13*v,d:3}}}
+// the defense shell: positions on top of the family's formation
+function defFormation(fam,tweak){const base=FORMATIONS[fam].map(e=>e.slice());
+ if(!tweak||tweak==="B")return base;
+ const lb=base.filter(e=>e[0]==="lb"),s=base.filter(e=>e[0]==="s"),db=base.filter(e=>e[0]==="db");
+ if(tweak==="W"&&s.length){const sf=s.reduce((a,b)=>Math.abs(a[1]-MID)<Math.abs(b[1]-MID)?a:b);sf[1]=MID+(sf[1]<MID?-4:4);sf[2]=Math.max(4,sf[2]-7)}
+ if(tweak==="O")lb.forEach(e=>{e[1]=clamp(e[1]+(e[1]<MID?-1.5:1.5),1,W-1);e[2]=Math.max(1,e[2]-.6)});
+ if(tweak==="C")lb.forEach(e=>{e[2]=Math.max(1,e[2]-2.5)});
+ if(tweak==="S")db.forEach(e=>{e[1]=clamp(e[1]+(e[1]<MID?-3:3),1,W-1);e[2]+=1});
+ return base}
+
+// ---- selection: the user's calls and the CPU's calls ----
+function markOffSel(key){document.querySelectorAll("[data-off]").forEach(b=>b.classList.toggle("selected",b.dataset.off===key))}
+// the user's offense call: a variant key, or a family name (which means its classic formation)
+setOff=function(p){const key=OFF_VARIANTS[p]?p:defaultOffKey(p),v=OFF_VARIANTS[key];if(!v)return;
+ curVar.home=key;offPlay=v.fam;userOff=v.fam;markOffSel(key);
+ $("playInfo").textContent=v.name+" • "+v.desc;
+ if(G&&G.state==="presnap"&&G.poss==="home")relayOffense();
+ drawPlayDiagrams()};
+// the user's defense call: a family, or a family with a shell ("man.W")
+const _setDef42=setDef;
+setDef=function(p){const parts=String(p).split("."),fam=parts[0];userDefTweak=parts[1]||"B";_setDef42(fam)};
+// the offense moves to a new formation before the snap (a pre-snap choice, not a movement during the play)
+function relayOffense(){const o=G.poss,dir=dirOf(o),los=yOf(o,G.spot),at=n=>los+dir*n;
+ players=players.filter(p=>p.team!==o);layOffense(o,at);nameOnField(o);
+ if(o==="home")user=players.find(p=>p.team==="home"&&p.role==="qb");
+ ball={x:MID,y:at(-.8),carrier:null}}
+// the CPU's formation for its play, from the down, the distance and the game situation
+function cpuVariant(fam){const toGo=G.lineToGain-G.spot,S=gameSit("cpu");let a,tw;
+ if(isPassFam(fam)){
+  a=toGo>=8?pick(["SG","EM","TR","SG","BU"]):toGo>=4?pick(["SG","TR","BU","AC","UC"]):pick(["UC","SG","AC","BU"]);
+  tw=(toGo>=8||(S.twoMin&&S.trailing))?pick(["D","S","D"]):pick(["Q","S","S"]);
+ }else{
+  a=S.goalLine||toGo<=2?pick(["UC","IF","AC"]):pick(["UC","IF","SG","AC"]);
+  tw=pick(["M","M","T","W"]);
+ }
+ const k=fam+"."+a+"."+tw;return OFF_VARIANTS[k]?k:defaultOffKey(fam)}
+const _ccp42=chooseCpuPlay;
+chooseCpuPlay=function(){const fam=_ccp42();curVar.cpu=cpuVariant(fam);return fam};
+// the CPU's shell: crowd the box against the run, drop into coverage against the pass
+function cpuTweak(fam){const toGo=G.lineToGain-G.spot;
+ if(["blitz","goalline","rund"].includes(fam))return pick(["B","C","O","B"]);
+ if(["prevent","cover2","zone"].includes(fam))return pick(["B","S","W"]);
+ if(toGo>=8)return pick(["B","S","S","W"]);
+ return pick(["B","B","W","O","C"])}
+const _ccd42=chooseCpuDef;
+chooseCpuDef=function(){const fam=_ccd42();cpuDefTweak=cpuTweak(fam);return fam};
+
+// ---- CPU coaching styles: each team's coach leans a certain way. Derived from the team, fixed for the game. ----
+const STYLES={
+ RUN:{name:"Ground and pound",run:.62,deep:.12,blitz:.2,goFor:.35},
+ AIR:{name:"Air raid",run:.34,deep:.4,blitz:.25,goFor:.5},
+ BAL:{name:"Balanced",run:.5,deep:.22,blitz:.3,goFor:.4},
+ PRS:{name:"Pressure",run:.45,deep:.2,blitz:.5,goFor:.45},
+ CON:{name:"Conservative",run:.56,deep:.1,blitz:.15,goFor:.2}};
+function coachOf(team){G.coach=G.coach||{};if(!G.coach[team]){let h=0;const nm=String((G[team]&&G[team].name)||team)+team;for(let i=0;i<nm.length;i++)h=(h*31+nm.charCodeAt(i))>>>0;
+ const keys=Object.keys(STYLES);G.coach[team]={style:keys[h%keys.length],adj:{run:0,blitz:0,deep:0}}}return G.coach[team]}
+// the coach's current numbers, with any halftime adjustment applied
+function coachNum(team,k){const c=coachOf(team),st=STYLES[c.style];return clamp(st[k]+(c.adj[k]||0),.05,.9)}
+// the CPU's play family: the original situational logic decides the special cases (two-minute, red zone, fourth down).
+// Everywhere else the coach's run/pass lean decides about half the time.
+chooseCpuPlay=function(){let fam=_ccp42();const S=gameSit("cpu");
+ if(!S.twoMin&&!S.redZone&&!S.fourth&&G.down<=2&&Math.random()<.45){
+  fam=Math.random()<coachNum("cpu","run")?pick(["inside","outside","power","sweep"]):pick(["slants","curl","verts","post","mesh","hitch","out","dig","fade","flood"])}
+ curVar.cpu=cpuVariant(fam);return fam};
+// the CPU's formation: passing formations on passing downs, deep alignments when the coach likes the deep shot
+function cpuVariant(fam){const toGo=G.lineToGain-G.spot,S=gameSit("cpu");let a,tw;
+ if(isPassFam(fam)){
+  a=toGo>=8?pick(["SG","EM","TR","SG","BU"]):toGo>=4?pick(["SG","TR","BU","AC","UC"]):pick(["UC","SG","AC","BU"]);
+  const deep=Math.random()<coachNum("cpu","deep")+(toGo>=8?.1:0)||(S.twoMin&&S.trailing);
+  tw=deep?"D":pick(["Q","S","S"]);
+ }else{
+  a=S.goalLine||toGo<=2?pick(["UC","IF","AC"]):pick(["UC","IF","SG","AC"]);
+  tw=pick(["M","M","T","W"]);
+ }
+ const k=fam+"."+a+"."+tw;return OFF_VARIANTS[k]?k:defaultOffKey(fam)}
+
+// ---- CPU audibles: the CPU reads the user's defense call and changes its play at the line, same formation ----
+function cpuAudible(){if(!G||G.poss!=="cpu"||!curVar.cpu)return;const fam=offPlay,dk=defChoice,a=curVar.cpu.split(".")[1];let nf=null;
+ if(isPassFam(fam)&&dk==="blitz"&&Math.random()<.6)nf=pick(["screen","hitch","slants"]);
+ else if(isPassFam(fam)&&["verts","fade","post","dig"].includes(fam)&&["prevent","cover2"].includes(dk)&&Math.random()<.5)nf=pick(["inside","power","outside"]);
+ else if(RUN_FAMS.includes(fam)&&["rund","goalline"].includes(dk)&&Math.random()<.5)nf=pick(["slants","mesh","curl"]);
+ if(!nf)return;const k=nf+"."+a+"."+(isPassFam(nf)?"Q":"M");if(!OFF_VARIANTS[k])return;
+ curVar.cpu=k;offPlay=nf;log("CPU audibles to "+OFF_VARIANTS[k].name+".")}
+
+// ---- hot routes: a receiver's route changes at the line when the defense loads the box or shows a blitz ----
+function hotCfg(){try{const v=JSON.parse(localStorage.getItem("hitstick_hot")||"null");if(v&&typeof v==="object")return Object.assign({on:false,WR1:"slant",WR2:"out",TE:"hitch"},v)}catch(e){}
+ return{on:false,WR1:"slant",WR2:"out",TE:"hitch"}}
+function saveHot(c){try{localStorage.setItem("hitstick_hot",JSON.stringify(c))}catch(e){}}
+function hotRoute(r,kind){const dir=dirOf(r.team),cut=r.x<MID?1:-1;const at=(dx,d)=>({x:clamp(r.x+dx,2,W-2),y:clamp(r.y+dir*d,2,118)});
+ if(kind==="slant")return[at(0,3),at(cut*10,11)];
+ if(kind==="hitch")return[at(0,4),at(-cut*1,3)];
+ if(kind==="out")return[at(0,4),at(-cut*9,5)];
+ if(kind==="go")return[at(0,18)];
+ return null}
+function applyHot(){if(!G||!G.live)return;const o=G.poss,cfg=o==="home"?hotCfg():{on:defChoice==="blitz",WR1:"slant",TE:"hitch"};if(!cfg.on)return;
+ const los=yOf(o,G.spot),box=defense().filter(d=>(d.role==="dl"||d.role==="lb")&&Math.abs(d.y-los)<=7).length;
+ if(!(box>=6||["blitz","goalline","rund"].includes(defPlay)))return;
+ let called=false;offense().forEach(r=>{if(r.role!=="wr"&&r.role!=="te")return;const k=cfg[r.label];if(!k)return;const rt=hotRoute(r,k);if(rt){r.route=rt;r.wp=0;called=called||o==="home"&&r.label}});
+ if(called&&o==="home")log("Hot read at the line: "+called+" goes "+cfg[called]+".")}
+// the snap: the CPU audibles first, then the usual snap, then the hot routes on top of the routes it set
+const _snapBase42=snap;
+snap=function(){if(G&&G.state==="presnap"&&G.poss==="cpu")cpuAudible();_snapBase42();if(G&&G.state==="live"&&G.live&&isPass(G.live.play))applyHot()};
+// ================= STADIUM ATMOSPHERE (build 1.68) =================
+// Every home team gets its own stadium, designed from the team's name and colors: roof, bowl, light towers,
+// tunnel, skyline, seat palette, field treatment and chants. The stadium is original (no real venue, sign or logo).
+// Time of day and weather are picked per game. Crowds, sideline and lights animate on top of the static bowl.
+
+const STADIUM_ROOFS={open:"Field",partial:"Park",dome:"Dome",retract:"Arena"};
+const STADIUM_BOWL_NAMES=["Bowl","Stadium","Ground","Yard"];
+const STADIUM_CACHE={};
+function stadiumOf(team){
+ const key=String((team&&(team.abbr||team.name))||"FB");if(STADIUM_CACHE[key])return STADIUM_CACHE[key];
+ let h=2166136261>>>0;for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619)>>>0}
+ const R=mulberry32(h),pk=a=>a[Math.floor(R()*a.length)];
+ const parts=String((team&&team.name)||key).split(" "),nick=parts[parts.length-1].toUpperCase(),city=parts.length>1?parts.slice(0,-1).join(" "):key;
+ const roof=pk(["open","open","open","partial","dome","retract"]);
+ const word=roof==="open"||roof==="partial"?pk(STADIUM_BOWL_NAMES):(roof==="dome"?"Dome":"Arena");
+ const primary=(team&&team.color)||"#1d3557",trim=(team&&team.trim)||"#f4f4f4";
+ const st={key,roof,city,name:city+" "+word,
+  tiers:pk([3,4]),steep:R()<.5,
+  lights:roof==="dome"||roof==="retract"?pk(["ring","ring","masts"]):pk(["towers","masts","corners","towers"]),
+  lightTint:pk(["#fff6dc","#e6f0ff","#ffe9b0"]),
+  tunnel:pk(["arch","slab","twin"]),
+  seatA:primary,seatB:trim,
+  band:pk(["band","stripes","none","band"]),
+  endZone:pk(["solid","chevron","bars"]),
+  skyline:pk(["city","flat","hills"]),skyH:.55+R()*.9,
+  crowd:pk(["full","full","rowdy","sparse"]),
+  tint:.9+R()*.2,                     // grass tone: this stadium's turf is a little lighter or darker
+  mow:pk(["wide","narrow"]),          // mowing stripes
+  chants:[`${nick}! ${nick}! ${nick}!`,`LET'S GO ${nick}!`,`DE-FENSE!`,`${city.toUpperCase()}!`],
+  nick};
+ STADIUM_CACHE[key]=st;return st}
+function curStadium(){return stadiumOf(G&&G.home)}
+// the sky and the light for the game's time of day and weather
+function pickGameTime(){if(!G)return;const st=curStadium();
+ if(st.roof==="dome"||st.roof==="retract"){G.time=Math.random()<.5?"indoor":"day";}
+ else{const r=Math.random();G.time=r<.36?"night":r<.5?"dusk":"day"}
+ G.stadium=st.key;G.lightOn=G.time!=="day"||st.roof==="dome"}
+function lightLevel(){if(!G)return 1;const t=G.time||"day";const base={day:1.12,dusk:.92,night:.84,indoor:1.0}[t]||1;
+ const wx=G.weather==="Rain"?.9:G.weather==="Cloudy"?.95:G.weather==="Snow"?.97:1;return base*wx}
+function skyColor(){if(!G)return[.05,.08,.14];const t=G.time||"day";
+ const c={day:[.42,.67,.9],dusk:[.56,.33,.3],night:[.03,.05,.1],indoor:[.06,.07,.09]}[t]||[.42,.67,.9];
+ const k=G.weather==="Rain"?.55:G.weather==="Cloudy"?.7:G.weather==="Snow"?.78:1;return c.map(v=>v*k)}
+
+// ---------- stadium geometry ----------
+// seat blocks are drawn every few frames by the crowd pass (they bob and ripple); the stands under them are static
+let CROWD_BLOCKS=[],LAMP_LIST=[];
+function hashStr(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
+// where a seat sits around the bowl, 0..1: the wave runs around this loop
+function bowlS(x,z){return((Math.atan2(z-60,x-MID)/(Math.PI*2))+1)%1}
+function seatBlock(b,R,st,x0,tp,z0,x1,z1,cols,sd){
+ if(st.crowd==="sparse"&&R()<.3)return;
+ const xc=(x0+x1)/2,zc=(z0+z1)/2;
+ CROWD_BLOCKS.push({x0,z0,x1,z1,y:tp-1.1,col:cols[Math.floor(R()*cols.length)],s:bowlS(xc,zc),ph:R()*6.28,rowdy:st.crowd==="rowdy"})}
+function stadiumStands(b,st,R){
+ const tiers=st.tiers,steep=st.steep?2.7:2.2,tops=[];
+ const cols=[st.seatA,st.seatA,st.seatA,st.seatB,st.seatB,...CROWD].map(rgb);
+ for(let t=0;t<tiers;t++){
+  const d=6+t*3.8,dep=3.6,tp=2.2+(t+1)*steep;tops.push(tp);
+  for(const sd of [-1,1]){const xa=sd<0?-(d+dep):W+d,xb=sd<0?-d:W+d+dep;
+   box(b,xa,0,-30,xb,tp-1.1,170,rgb("#2b3442"));
+   for(let z=-28;z<170;z+=4)seatBlock(b,R,st,xa+.25,tp,z,xb-.25,z+3.4,cols,sd)}
+  const de=28+t*3.8;
+  for(const sd of [-1,1]){const za=sd<0?-(de+dep):120+de,zb=sd<0?-de:120+de+dep;
+   box(b,-30,0,za,W+30,tp-1.1,zb,rgb("#2b3442"));
+   for(let x=-26;x<W+26;x+=4)seatBlock(b,R,st,x,tp,za+.25,x+3.4,zb-.25,cols,sd)}
+ }
+ return tops[tiers-1]}
+// the roof and its lights. Domes close the sky; partial roofs cover the sides; open bowls have none
+function stadiumRoof(b,st,topMax){
+ const dN=6+(st.tiers-1)*3.8+3.6,de=28+(st.tiers-1)*3.8+3.6,roofC=rgb(st.roof==="dome"?"#2a3240":"#3a4454"),rim=rgb(st.seatB);
+ if(st.roof==="dome"||st.roof==="retract"){
+  box(b,-dN,topMax+2.4,-de,W+dN,topMax+3.2,120+de,roofC);
+  for(let x=-dN+2;x<W+dN;x+=12){box(b,x,topMax+2.4,-de,x+.8,topMax+2.8,-de+1,rim);box(b,x,topMax+2.4,120+de-1,x+.8,topMax+2.8,120+de,rim);LAMP_LIST.push([x,topMax+2.2,-de+.5],[x,topMax+2.2,120+de-.5])}
+  for(let z=-de+2;z<120+de;z+=12){box(b,-dN,topMax+2.4,z,-dN+1,topMax+2.8,z+.8,rim);box(b,W+dN-1,topMax+2.4,z,W+dN,topMax+2.8,z+.8,rim);LAMP_LIST.push([-dN+.5,topMax+2.2,z],[W+dN-.5,topMax+2.2,z])}
+ }else if(st.roof==="partial"){
+  for(const sd of [-1,1]){const xa=sd<0?-dN:W+6,xb=sd<0?-6:W+dN;box(b,xa,topMax+2.4,-de,xb,topMax+3,120+de,roofC)}
+ }}
+// the sky-facing skyline behind the north end: each city gets its own
+function stadiumSkyline(b,st,R){
+ const z=-260,n=st.skyline==="city"?34:st.skyline==="hills"?12:8;
+ for(let i=0;i<n;i++){const x=-320+i*(680/n)+R()*12,w=st.skyline==="city"?10+R()*16:st.skyline==="hills"?40+R()*40:24+R()*20;
+  const h=(st.skyline==="city"?22+R()*70:st.skyline==="hills"?8+R()*14:6+R()*10)*st.skyH;
+  const shade=st.skyline==="city"?["#1c2433","#222b3c","#2a3346"]:["#2c3a2e","#33422f","#2a3a4a"];
+  box(b,x,0,z,x+w,h,z+14,rgb(shade[Math.floor(R()*shade.length)]))}}
+// the run-out tunnel at the north end, in one of three shapes
+function stadiumTunnel(b,st){
+ const tc=rgb(st.seatA),tr=rgb(st.seatB),dark=rgb("#0b0e14"),z=-31;
+ const opening=(cx,w)=>{box(b,cx-w/2,0,z-1,cx+w/2,4.2,z+1,dark);
+  box(b,cx-w/2-1,0,z-1,cx-w/2,6,z+1,tc);box(b,cx+w/2,0,z-1,cx+w/2+1,6,z+1,tc);box(b,cx-w/2-1,6,z-1,cx+w/2+1,7,z+1,tr)};
+ if(st.tunnel==="arch")opening(MID,8);
+ else if(st.tunnel==="twin"){opening(MID-5,5);opening(MID+5,5)}
+ else{box(b,MID-6,0,z-1,MID+6,5,z+1,tr);box(b,MID-3,0,z-1.1,MID+3,4.2,z+1.1,dark)}}
+// the light towers: the look of the lamps changes from bowl to bowl
+function stadiumLights(b,st){
+ const lc=rgb(st.lightTint);
+ if(st.lights==="towers"){[[-34,-34],[W+34,-34],[-34,154],[W+34,154]].forEach(([x,z])=>{bake(b,GCYL,mtx(x,0,z,0,0,.5,30,.5),rgb("#8f98a6"));box(b,x-2.5,30,z-1,x+2.5,31.4,z+1,lc);LAMP_LIST.push([x,31.2,z])})}
+ else if(st.lights==="masts"){for(const x of [-20,W+20])for(const z of [10,50,90,130]){bake(b,GCYL,mtx(x,0,z,0,0,.22,24,.22),rgb("#8f98a6"));box(b,x-.9,24,z-3,x+.9,24.7,z+3,lc);LAMP_LIST.push([x,24.4,z])}}
+ else if(st.lights==="corners"){[[-30,-30],[W+30,154]].forEach(([x,z])=>{bake(b,GCYL,mtx(x,0,z,0,0,.7,34,.7),rgb("#8f98a6"));box(b,x-3,34,z-3,x+3,35,z+3,lc);LAMP_LIST.push([x,35.2,z])})}
+ else{/* ring lights sit on the roof rim, built in stadiumRoof */}
+}
+
+// builds the static stadium for the home team: stands, roof, skyline, tunnel, lights, sideline, and the lamp glow
+let LAMPSET=null,POOLSET=null,LAMPB=null,POOLB=null;
+function buildStadium(b){
+ const st=curStadium(),R=mulberry32(hashStr(st.key)+11);
+ LAMP_LIST=[];CROWD_BLOCKS=[];
+ const topMax=stadiumStands(b,st,R);
+ stadiumRoof(b,st,topMax);
+ stadiumSkyline(b,st,R);
+ stadiumTunnel(b,st);
+ stadiumLights(b,st);
+ benches(b);
+ // the glow around each lamp, and a light pool on the grass: both are used only at night and in domes
+ LAMPB=LAMPB||bld(6000,12000);LAMPB.nv=0;LAMPB.ni=0;
+ LAMP_LIST.forEach(([x,y,z])=>bake(LAMPB,GSPHERE,mtx(x,y,z,0,0,1.6,1.6,1.6),rgb(st.lightTint)));
+ LAMPSET=upload(LAMPB,LAMPSET);
+ POOLB=POOLB||bld(4,6);POOLB.nv=0;POOLB.ni=0;
+ bake(POOLB,GQUAD,mtx(MID,.07,60,0,0,W,1,120),rgb(st.lightTint));
+ POOLSET=upload(POOLB,POOLSET)}
+// ---------- animated crowd: seat blocks rebuilt 20 times a second, with a wave on big plays ----------
+let CROWDB=null,CROWDVB=null,CROWDIB=null,crowdT=0,crowdAcc=0,crowdHype=0,crowdWaveT=-99;
+function initCrowdGL(){if(CROWDB)return;CROWDB=bld(90000,180000);
+ CROWDVB=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,CROWDVB);gl.bufferData(gl.ARRAY_BUFFER,CROWDB.v.byteLength,gl.DYNAMIC_DRAW);
+ CROWDIB=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,CROWDIB);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,CROWDB.i.byteLength,gl.DYNAMIC_DRAW)}
+function buildCrowd(){CROWDB.nv=0;CROWDB.ni=0;
+ const st=curStadium(),calm=st.crowd==="sparse"?.012:.026,hype=Math.min(1,crowdHype),since=crowdT-crowdWaveT,waveOn=since>=0&&since<3.2,front=since*.32;
+ for(const k of CROWD_BLOCKS){
+  let dd=Math.abs(k.s-front);dd=Math.min(dd,1-dd);
+  const wave=waveOn?Math.exp(-(dd*dd)/.0036):0;
+  const bob=calm+hype*(.2+(k.rowdy?.1:0))*(.5+.5*Math.sin(crowdT*(5+k.ph*.2)+k.ph));
+  box(CROWDB,k.x0,k.y,k.z0,k.x1,k.y+1+bob+wave*.55,k.z1,k.col)}}
+function drawCrowd(dt){if(!CROWD_BLOCKS.length)return;initCrowdGL();
+ crowdT+=dt;crowdHype=Math.max(0,crowdHype-dt*.3);crowdAcc+=dt;
+ if(crowdAcc>=.05||!CROWDB.ni){crowdAcc=0;buildCrowd();
+  gl.bindBuffer(gl.ARRAY_BUFFER,CROWDVB);gl.bufferSubData(gl.ARRAY_BUFFER,0,CROWDB.v.subarray(0,CROWDB.nv*11));
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,CROWDIB);gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER,0,CROWDB.i.subarray(0,CROWDB.ni))}
+ if(!CROWDB.ni)return;
+ gl.bindBuffer(gl.ARRAY_BUFFER,CROWDVB);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,CROWDIB);setPtr();bindTex(0);gl.drawElements(gl.TRIANGLES,CROWDB.ni,gl.UNSIGNED_INT,0)}
+// the crowd reacts to a roar: louder roars lift the seats longer, and the big ones start a wave around the bowl
+function crowdFx(level,secs,contour){
+ if(!G)return;const lv=Math.max(0,level||0);
+ crowdHype=Math.max(crowdHype,Math.min(1,lv*(secs||2)*.3));
+ if(lv*(secs||2)>=2.6&&contour!=="ooh"&&crowdT-crowdWaveT>6)crowdWaveT=crowdT}
+
+// ---------- sideline: a coach paces each sideline and players stand on the line; they rise with the crowd ----------
+const SIDE_T={t:0};
+function coachCol(team){return Object.assign({},teamCol(team),{pants:"#2a2f38",hel:"#2a2f38"})}
+function sidelineFigures(dt){if(!G||!DYNB)return;SIDE_T.t+=dt;const t=SIDE_T.t,hype=Math.min(1,crowdHype||0);
+ for(const sd of [-1,1]){const team=sd<0?"home":"cpu",x=sd<0?-2.1:W+2.1,ang=sd<0?Math.PI/2:-Math.PI/2;
+  const cz=60+Math.sin(t*.22+(sd<0?0:2))*16,ph=t*4.4,sw=Math.sin(ph);
+  figure(DYNB,x,cz,ang,{lean:.04,legL:sw*.45,legR:-sw*.45,armL:sw*.25,armR:-sw*.25,lift:Math.abs(sw)*.03},coachCol(team));
+  shadow(SHB,x,cz,1);
+  for(let i=0;i<3;i++){const pz=34+i*16+(sd<0?0:4),px=x+(sd<0?1.1:-1.1),up=hype>.35?-2.5:.2;
+   figure(DYNB,px,pz,ang,{lean:hype>.35?-.04:0,legL:0,legR:0,armL:up,armR:up,lift:hype>.35?Math.abs(Math.sin(t*6+i))*.15:0},teamCol(team));
+   shadow(SHB,px,pz,1)}}}
+// ---------- the crowd's voice in the picture: a stadium chant on big roars, a flash for the touchdowns ----------
+let flashEl=null;
+function stadiumFlash(kind){try{if(!flashEl){flashEl=document.createElement("div");flashEl.className="stadFlash";document.body.appendChild(flashEl)}
+ flashEl.style.setProperty("--fc",kind==="gold"?"rgba(255,210,90,.34)":kind==="white"?"rgba(235,242,255,.3)":"rgba(255,255,255,.22)");
+ flashEl.classList.remove("go");void flashEl.offsetWidth;flashEl.classList.add("go")}catch(e){}}
+(function(){try{const s=document.createElement("style");s.textContent=".stadFlash{position:fixed;inset:0;pointer-events:none;opacity:0;background:var(--fc,transparent);z-index:40}.stadFlash.go{animation:stadFlash .9s ease-out}@keyframes stadFlash{0%{opacity:1}100%{opacity:0}}";document.head.appendChild(s)}catch(e){}})();
+const _crowdRoar43=crowdRoar;
+crowdRoar=function(level=1,secs=2.6,contour="cheer"){
+ _crowdRoar43(level,secs,contour);crowdFx(level,secs,contour);
+ if(G&&level*secs>=2.4&&contour!=="ooh"&&G.state!=="over"&&Math.random()<.5)callout(pick(curStadium().chants),1800,"chant");
+ if(G&&level*secs>=2.6&&contour!=="ooh")stadiumFlash(G.bugPkg==="superbowl"?"gold":"white")};
+// lightning now and then in the rain, with the sky flashing white
+let lightningT=0;
+function weatherFx(dt){if(!G||G.weather!=="Rain")return;lightningT-=dt;
+ if(lightningT<=0){lightningT=rand(9,22);stadiumFlash("white")}}
+// time of day is picked for each game, after the game is set up
+const _startGame43=startGame;
+startGame=function(...a){_startGame43(...a);try{pickGameTime()}catch(e){}};
+
+// ---------- the field: this stadium's mowing and end zones, wear from the play traffic, wet grass in the rain, snow cover ----------
+function hexMix(hex,k){const c=rgb(hex);return"rgb("+c.map(v=>Math.round(Math.min(255,v*255*k))).join(",")+")"}
+function fieldCanvas(){const st=curStadium(),c=document.createElement("canvas");c.width=Math.round(W*12);c.height=1440;const g=c.getContext("2d");g.scale(12,12);
+ const A=hexMix("#24804a",st.tint),B=hexMix("#1d6d40",st.tint),band=st.mow==="narrow"?2.5:5,R=mulberry32(hashStr(st.key)+31);
+ for(let i=0;i<Math.ceil(120/band);i++){g.fillStyle=i%2?A:B;g.fillRect(0,i*band,W,band)}
+ // the play traffic wears the grass down in the middle of the field
+ const wear=Math.min(60,(G.wear||0)/2);g.fillStyle="rgba(92,66,36,.42)";
+ for(let i=0;i<wear;i++){g.beginPath();g.ellipse(MID+(R()-.5)*18,20+R()*80,2.4+R()*2.4,1.4+R()*1.6,0,0,Math.PI*2);g.fill()}
+ if(G.weather==="Rain"){g.fillStyle="rgba(20,40,60,.2)";g.fillRect(0,0,W,120);g.fillStyle="rgba(120,160,190,.14)";
+  for(let i=0;i<40;i++){g.beginPath();g.ellipse(R()*W,R()*120,1.6+R()*3,.8+R()*1.3,0,0,Math.PI*2);g.fill()}}
+ if((G.snowDepth||0)>0){g.fillStyle="rgba(240,246,255,"+Math.min(.35,G.snowDepth*.35).toFixed(2)+")";g.fillRect(0,0,W,120)}
+ const ez=(y0,col)=>{g.fillStyle=col;g.fillRect(0,y0,W,10);
+  if(st.endZone==="chevron"){g.strokeStyle="rgba(255,255,255,.35)";g.lineWidth=1.2;for(let x=-10;x<W+10;x+=6){g.beginPath();g.moveTo(x,y0+10);g.lineTo(x+3,y0);g.lineTo(x+6,y0+10);g.stroke()}}
+  else if(st.endZone==="bars"){g.fillStyle="rgba(255,255,255,.22)";for(let x=0;x<W;x+=6)g.fillRect(x,y0,3,10)}};
+ ez(0,G.cpu.color);ez(110,G.home.color);
+ g.fillStyle="#fff";
+ for(let y=10;y<=110;y+=5){const goal=y===10||y===110;g.globalAlpha=goal?.95:.8;g.fillRect(0,y-(goal?.14:.07),W,goal?.28:.14)}
+ g.globalAlpha=.8;for(let y=11;y<110;y++){g.fillRect(18.5-.25,y-.04,.5,.08);g.fillRect(W-18.5-.25,y-.04,.5,.08)}
+ g.globalAlpha=.9;g.fillRect(0,0,.22,120);g.fillRect(W-.22,0,.22,120);
+ g.globalAlpha=1;g.font="bold 3.4px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillStyle="rgba(255,255,255,.85)";
+ for(let y=20;y<=100;y+=10){const n=y<=60?y-10:110-y;g.fillText(String(n),7,y+1.2);g.fillText(String(n),W-7,y+1.2)}
+ g.font="bold 4px sans-serif";g.fillStyle="rgba(255,255,255,.9)";g.fillText(G.cpu.abbr,W/2,5.2);g.fillText(G.home.abbr,W/2,115);
+ return c}
+let fieldKeyNow="";
+function refreshFieldTex(){if(!G||!gl)return;const st=curStadium(),k=st.key+"|"+G.weather+"|"+Math.floor((G.wear||0)/6)+"|"+Math.round((G.snowDepth||0)*4);
+ if(k===fieldKeyNow)return;fieldKeyNow=k;if(fieldTex)gl.deleteTexture(fieldTex);fieldTex=tex(fieldCanvas())}
+// every play adds wear to the field
+const _snap43=snap;
+snap=function(){_snap43();if(G&&G.state==="live"&&G.live&&G.live.type==="scrim")G.wear=(G.wear||0)+1};
+
+// ---------- stadium-specific entrance and the Super Bowl presentation ----------
+const ROOF_WORD={open:"Open air",partial:"Partly covered",dome:"Domed",retract:"Retractable roof"};
+const TIME_WORD={day:"Day game",dusk:"Dusk",night:"Night game",indoor:"Indoors"};
+(function(){try{const s=document.createElement("style");s.textContent=".stadHdr{margin:0 0 10px;padding:9px 11px;border-radius:12px;background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12)}.stadHdr b{display:block;font-size:15px;letter-spacing:.04em}.stadHdr span{font-size:12px;opacity:.75}.sbBanner{display:inline-block;margin-top:7px;padding:5px 12px;border-radius:999px;font-weight:800;letter-spacing:.12em;color:#1a1200;background:linear-gradient(90deg,#f6d365,#fda085);box-shadow:0 0 16px rgba(255,200,80,.45)}";document.head.appendChild(s)}catch(e){}})();
+const _showPregame43=showPregame;
+showPregame=function(next){_showPregame43(next);
+ try{const box=$("pregameBody");if(!box||!G)return;const st=curStadium(),sb=G.bugPkg==="superbowl";
+  box.insertAdjacentHTML("afterbegin",'<div class="stadHdr"><b>'+esc(st.name)+'</b><span>'+ROOF_WORD[st.roof]+' · '+TIME_WORD[G.time||"day"]+' · '+esc(G.weather||"")+'</span>'+(sb?'<div class="sbBanner">SUPER BOWL</div>':'')+'</div>');
+  callout((sb?"SUPER BOWL · ":"")+"NOW ENTERING "+st.name.toUpperCase(),2600,"chant");
+  if(sb)stadiumFlash("gold")}catch(e){}};
 </script></body></html>
