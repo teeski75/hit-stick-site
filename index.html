@@ -114,7 +114,7 @@ footer{text-align:center;color:#7890a9;font-size:11px;padding:18px}
 .repAngle{top:84px}
 /* During a live play on a short landscape screen (phone sideways), pin the field to the whole screen so the
    HIT STICK / DIVE, TRUCK and joystick controls are always on screen instead of scrolled below it. */
-body.live-field{overflow:hidden}body.live-field .field-wrap{position:fixed;inset:4px;height:auto;min-height:0;width:auto;z-index:20;border-radius:12px}body.live-field .bug{position:fixed;top:4px;left:50%;transform:translateX(-50%);width:min(calc(100vw - 20px),360px);margin:0;z-index:21;border-radius:12px}body.live-field .gPts{font-size:20px}body.live-field .gName{font-size:12px}body.live-field .gName .badge{width:22px;height:22px;font-size:9px}body.live-field .gDisc{width:52px;height:52px}body.live-field .gDisc #clockLabel{font-size:11px}body.live-field .gDisc #pclock{font-size:10px}body.live-field .gInfo{padding:1px 4px}body.live-field .gInfo .small{font-size:11px}body.live-field .gTO i{width:8px}body.live-field .gTeam{padding:2px 6px}body.live-field .gTeam.l{padding-right:24px}body.live-field .gTeam.r{padding-left:24px}body.live-field .pauseBtn,body.live-field #zoomBtn{top:82px}body.live-field .staBar{top:110px}body.live-field main{visibility:visible}body.live-field.live-play main{visibility:hidden}body.live-field .field-wrap,body.live-field .bug{visibility:visible}body.live-field .game-layout>div:not(.field-wrap){position:fixed;left:4px;right:4px;bottom:4px;height:40vh;overflow:auto;z-index:22;background:#071122f2;border:1px solid #ffffff22;border-radius:12px;padding:8px;box-sizing:border-box}body.live-field.live-play .game-layout>div:not(.field-wrap){display:none}body.live-field .field-wrap{bottom:calc(40vh + 12px)}body.live-field.live-play .field-wrap{bottom:4px}
+body.live-field{overflow:hidden}body.live-field .field-wrap{position:fixed;inset:4px;height:auto;min-height:0;width:auto;z-index:20;border-radius:12px}body.live-field .bug{position:fixed;top:var(--hdrB,64px);left:50%;transform:translateX(-50%);width:min(calc(100vw - 20px),360px);margin:0;z-index:21;border-radius:12px}body.live-field .gPts{font-size:20px}body.live-field .gName{font-size:12px}body.live-field .gName .badge{width:22px;height:22px;font-size:9px}body.live-field .gDisc{width:52px;height:52px}body.live-field .gDisc #clockLabel{font-size:11px}body.live-field .gDisc #pclock{font-size:10px}body.live-field .gInfo{padding:1px 4px}body.live-field .gInfo .small{font-size:11px}body.live-field .gTO i{width:8px}body.live-field .gTeam{padding:2px 6px}body.live-field .gTeam.l{padding-right:24px}body.live-field .gTeam.r{padding-left:24px}body.live-field .pauseBtn,body.live-field #zoomBtn{top:calc(var(--bugB,66px) + 16px)}body.live-field .staBar{top:110px}body.live-field main{visibility:visible}body.live-field.live-play main{visibility:hidden}body.live-field .field-wrap,body.live-field .bug{visibility:visible}body.live-field .game-layout>div:not(.field-wrap){position:fixed;left:4px;right:4px;bottom:4px;height:40vh;overflow:auto;z-index:22;background:#071122f2;border:1px solid #ffffff22;border-radius:12px;padding:8px;box-sizing:border-box}body.live-field.live-play .game-layout>div:not(.field-wrap){display:none}body.live-field .field-wrap{bottom:calc(40vh + 12px)}body.live-field.live-play .field-wrap{bottom:4px}
 /* a quick flash on each action button so every press is visibly acknowledged */
 .pressed{animation:pressPop .28s ease-out}
 @keyframes pressPop{0%{transform:scale(.86);filter:brightness(1.6)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
@@ -208,6 +208,7 @@ body.live-field .bug .gDisc #pclock,body.live-field .bug[data-bug] .gDisc #pcloc
 body.live-field .bug .gInfo,body.live-field .bug[data-bug] .gInfo{padding:1px 6px;line-height:1.1}
 body.live-field .bug .gInfo .small,body.live-field .bug[data-bug] .gInfo .small{font-size:9px}
 body.live-field .bug .gTO i,body.live-field .bug[data-bug] .gTO i{width:7px;height:3px}
+}
 
 body.live-field .field-wrap{top:var(--bugB,4px)}
 
@@ -215,14 +216,41 @@ body.live-field .field-wrap{top:var(--bugB,4px)}
 .callout{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:7;pointer-events:none;max-width:70%;background:#0b1d33d9;color:#fff;font:800 12px system-ui,sans-serif;letter-spacing:.05em;padding:5px 10px;border-radius:999px;opacity:0;transition:opacity .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .callout.show{opacity:1}
 .callout.chant{color:#ffe23a;border:1px solid #ffe23a88}
+/* ---- theme 1.83: stadium night. Broadcast type, lit turf backdrop, gold-edged panels ---- */
+:root{--gold2:#ffd87a;--hit:#ff6a5c;--ink:#061019;--edge:#2b4d70}
+body{background:radial-gradient(1100px 520px at 50% -12%,#2a5d8f59,transparent 62%),radial-gradient(900px 480px at 100% 110%,#1d5c3a40,transparent 60%),repeating-linear-gradient(90deg,#ffffff05 0 2px,transparent 2px 64px),linear-gradient(180deg,#0b1d33,#07111f 65%);background-color:#07111f}
+h1,h2,h3,.logo,.hero h1,.menu button,button.primary,.gold,.pass,.actBtn,.tabs button,.bSub{font-family:Oswald,system-ui,-apple-system,Segoe UI,sans-serif}
+h2{font-size:clamp(22px,4vw,30px);letter-spacing:.05em;text-transform:uppercase;margin:6px 0 12px;padding-left:12px;border-left:4px solid var(--gold)}
+header{background:linear-gradient(180deg,#0b1c31f2,#07111fe6);border-bottom:2px solid #ffc85744;box-shadow:0 6px 18px #0006;gap:8px}
+header>div:first-child{margin-right:auto}
+.logo{font-size:24px;letter-spacing:3px;text-transform:uppercase}
+.tag{color:var(--muted);letter-spacing:.08em}
+button{border-radius:10px;text-transform:uppercase;letter-spacing:.05em;font-family:Oswald,system-ui,sans-serif;font-weight:600;font-size:16px;box-shadow:inset 0 1px 0 #ffffff1f,0 2px 0 #050d18;transition:filter .15s,transform .08s}
+button:hover:not(:disabled){filter:brightness(1.12)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.menu button{font-size:18px;letter-spacing:.07em;border-left:4px solid var(--gold);background:linear-gradient(180deg,#22405f,#17304b);text-align:left;padding-left:18px}
+.menu button:first-child{background:linear-gradient(180deg,#63f5a4,#2fcf74);color:#062014;border-left-color:#fff3b0}
+.hero h1{text-transform:uppercase;letter-spacing:.03em;text-shadow:0 0 28px #5fb6ff55,0 5px 25px #000}
+.hero h1 span{color:var(--green);text-shadow:0 0 22px #42e88999,0 5px 25px #000}
+.panel{background:linear-gradient(160deg,#16314f,#0b1828);border:1px solid var(--edge);border-top:2px solid var(--gold);box-shadow:0 10px 28px #0007,inset 0 1px 0 #ffffff12;border-radius:14px}
+.stat{background:linear-gradient(180deg,#0c1d31,#081423);border:1px solid #1f3a58}
+.stat b{font-family:Oswald,system-ui,sans-serif;letter-spacing:.03em}
+.tabs button.active,.playbook button.selected,.chip.on{box-shadow:0 0 0 2px #ffffff33 inset,0 2px 0 #0a3a22}
+.primary,button.primary{background:linear-gradient(180deg,#63f5a4,#2fcf74);color:#062014;border-color:#9dffc9}
+.gold{background:linear-gradient(180deg,#ffe49a,#ffc04d);color:#211600}
+.danger{background:linear-gradient(180deg,#ff8377,#e0454f)}
+.kmTitle{font-family:Oswald,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.setting{border-bottom-color:#22405e}
+body.live-field footer{display:none}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet"></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.82</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.83</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button id="tutBtn" data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 1.82 · Dec 17, 2026</summary><ul class="small"><li><b>No more running back jump at the snap.</b> A CPU audible used to move the running back up to 3 yards on the snap frame. The formation now sets his depth before the snap, so he stays put when the ball is snapped.</li><li><b>The ball slides into the hands.</b> At the snap, and on catches, the ball now travels to the carrier instead of appearing in his hands. A handoff to a back lined up wide takes a little longer.</li><li><b>Kickoffs have 11 on the receiving side.</b> The return team now sets up 10 blockers around the returner, so both sides have 11 players on the field.</li><li><b>Online stats follow the game.</b> The host sends team and player stats to the guest, with the two sides swapped. When the room's size limit is reached, the most active players are kept and the rest are left out for the guest.</li><li><b>Checked.</b> Two full computer-played games show no player or ball jumps, no players off the field, and no page errors. The two-page online test passes in both the room and the connection-fallback modes.</li><li><b>Still not tried on two real devices.</b> Please test CREATE ROOM and JOIN ROOM on two devices and tell us what happens.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.83 · Dec 18, 2026</summary><ul class="small"><li><b>Stadium-night look.</b> Condensed broadcast type for headings and buttons, a lit-field backdrop, gold-edged panels, and a header with the full-screen and HOME buttons together.</li><li><b>Runs from the wide set.</b> A run out of the EM formation keeps the back in the backfield, so nobody hands off to a back lined up 17 yards out. A CPU audible also can't turn a wide-set pass into a run.</li><li><b>CPU lines up in its play.</b> The CPU's offense used to line up in last play's formation and then run the new play from it. It now lines up in the play it runs.</li><li><b>Scoreboard clears the header.</b> During a live play on phones and desktops, the scoreboard sits below the header, so HOME, full screen, pause and zoom are all tappable.</li><li><b>Field calls show on desktop.</b> Coverage calls and team chants were only styled on phones. They now show on every screen size.</li><li><b>Checked.</b> A full computer-played game shows no player or ball jumps and no page errors. The two-page online test passes in both modes.</li><li><b>Still not tried on two real devices.</b> Please test CREATE ROOM and JOIN ROOM on two devices and tell us what happens.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.82 · Dec 17, 2026</summary><ul class="small"><li><b>No more running back jump at the snap.</b> A CPU audible used to move the running back up to 3 yards on the snap frame. The formation now sets his depth before the snap, so he stays put when the ball is snapped.</li><li><b>The ball slides into the hands.</b> At the snap, and on catches, the ball now travels to the carrier instead of appearing in his hands. A handoff to a back lined up wide takes a little longer.</li><li><b>Kickoffs have 11 on the receiving side.</b> The return team now sets up 10 blockers around the returner, so both sides have 11 players on the field.</li><li><b>Online stats follow the game.</b> The host sends team and player stats to the guest, with the two sides swapped. When the room's size limit is reached, the most active players are kept and the rest are left out for the guest.</li><li><b>Checked.</b> Two full computer-played games show no player or ball jumps, no players off the field, and no page errors. The two-page online test passes in both the room and the connection-fallback modes.</li><li><b>Still not tried on two real devices.</b> Please test CREATE ROOM and JOIN ROOM on two devices and tell us what happens.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.81 · Dec 17, 2026</summary><ul class="small"><li><b>Online play works on the GitHub Pages link.</b> CREATE ROOM and JOIN ROOM now connect the two browsers directly with WebRTC, through the free PeerJS signaling service. No account is needed.</li><li><b>Both players use the same link.</b> The GitHub Pages link and the claude.ai link use different connections, so a room made on one can't be joined from the other. The host's tab must stay open.</li><li><b>Clearer room messages.</b> You are told when the connection library can't load, when no room is open with that code, and when a code is already in use.</li><li><b>Not yet tried on two real devices.</b> Please test CREATE ROOM and JOIN ROOM on two devices and tell us what happens.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.80 · Dec 17, 2026</summary><ul class="small"><li><b>Usernames for online play.</b> Make a username (3 to 16 letters, numbers or _) before you create or join a room. It is saved on this device.</li><li><b>See who joined.</b> The Players list shows the host and the guest with their usernames and teams. The status line says when a friend joins and which team they picked.</li><li><b>Teams can't clash.</b> The team your friend picked is greyed out for you, so you can't both be the same team.</li><li><b>Start works once a friend picks a different team.</b> The game starts about two seconds later, or press START sooner.</li><li><b>Clearer room messages.</b> While a room opens the screen says so. If it can't open, you are told why and what to try.</li><li><b>New online lobby layout.</b> The online screen is set out as cards: username, room, players and team.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.79 · Dec 17, 2026</summary><ul class="small"><li><b>Create room works.</b> The room used to give up after 15 seconds and never try again, so pressing CREATE did nothing when the room was slow to open. The room is now requested when the page loads, can take up to 70 seconds, and CREATE or JOIN tries again on the next press. While it opens you see "Opening a room…". If it still cannot open, the status says "Couldn't open a room. Try again."</li></ul></details>
@@ -595,7 +623,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.82";
+const BUILD_ID="1.83";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -783,8 +811,8 @@ function setRbDepth(o){const rb=players.find(p=>p.team===o&&p.role==="rb");if(!r
  if(want!==have){rb.y=los+(rb.y-los)*(want/have);rb._depthK=want}}
 function setup(){cpuSubCheck();if(G.practice&&G.down>4){G.down=1;G.lineToGain=Math.min(100,G.spot+10)}if(G.form)for(const k in G.form)G.form[k]=clamp(G.form[k]+rand(-.15,.15),-1,1);G.state="presnap";G.live=null;G.playClock=25;G.falseStart=G.poss==="cpu"&&Math.random()<.008;players=[];pass=null;moveTarget=null;
  const o=G.poss,d=other(o),dir=dirOf(o),los=yOf(o,G.spot),at=n=>los+dir*n;
- layOffense(o,at);
  if(isHumanSide(o)){G.cpuWait=null;if(!isHumanSide(other(o)))G.cpuDef=chooseCpuDef();offPlay=humanPlay(o,"off")}else{offPlay=chooseCpuPlay();G.cpuWait=rand(15,19)}
+ layOffense(o,at);   // after the play is chosen, so the CPU lines up in the formation it is running
  setRbDepth(o);
  lineDefense();
  nameOnField("home");nameOnField("cpu");ball={x:MID,y:at(-.8),carrier:null};humanSetup(o)}
@@ -1637,7 +1665,7 @@ function uiHit(){uiSlide();uiIntercept();uiRules();const b=$("hitBtn"),tb=$("tru
  const live=G.state==="live"&&!!L&&!!user&&(L.type==="scrim"||L.type==="return")&&!!ball.carrier;
  const carry=live&&ball.carrier===user;
  const inGame=!!G&&G.state!=="over"&&G.state!=="toss"&&!!$("quick")&&$("quick").classList.contains("active");if(inGame&&!document.body.classList.contains("live-field"))window.scrollTo(0,0);
- document.body.classList.toggle("live-field",inGame);document.body.classList.toggle("live-play",live);
+ document.body.classList.toggle("live-field",inGame);document.body.classList.toggle("live-play",live);if(typeof bugOffset==="function")bugOffset();   // measure the scoreboard in its live-field place
  b.style.display=live?"":"none";if(tb)tb.style.display=carry?"":"none";const mv=carry&&L.type==="scrim"&&(!isPass(L.play)||L.caught);const sp=$("spinBtn"),hu=$("hurdleBtn");if(sp){sp.style.display=mv?"":"none";sp.classList.toggle("cool",!!user&&(user.spinCd||0)>0)}if(hu){hu.style.display=mv?"":"none";hu.classList.toggle("cool",!!user&&(user.hurdleCd||0)>0)}
  if(!live)return;const c=ball.carrier;
  if(c===user){const near=defense().some(d=>!isDown(d)&&dist(d,c)<2.3);setTxt(b,L.cdH>0?"…":near?"🤜 STIFF ARM":"🤸 DIVE")}
@@ -2824,7 +2852,7 @@ function applyBugForGame(){const b=document.querySelector(".bug");if(!b||!G)retu
  $("pkgTag").textContent=BUG_PACKAGES[pkg].tag;G.bugDesign=design;G.bugPkg=pkg}
 // every HUD update: red zone and two-minute states on the bug, and the game's package once the game starts
 // the field starts just below the scorebug, so the bug never covers the play
-function bugOffset(){const b=document.querySelector(".bug");if(!b)return;document.body.style.setProperty("--bugB",Math.round(b.getBoundingClientRect().bottom+6)+"px")}
+function bugOffset(){const h=document.querySelector("header");if(h)document.body.style.setProperty("--hdrB",Math.round(h.getBoundingClientRect().bottom+4)+"px");const b=document.querySelector(".bug");if(!b)return;document.body.style.setProperty("--bugB",Math.round(b.getBoundingClientRect().bottom+6)+"px")}
 addEventListener("resize",bugOffset);
 function bugState(){const b=document.querySelector(".bug");if(!b||!G)return;
  if(!G.bugDesign)applyBugForGame();bugOffset();
@@ -3087,8 +3115,10 @@ function applyVar(side){const v=OFF_VARIANTS[curVar[side]];VDEPTH=v?v.depth:1;VH
 function layOffense(o,at){const v=OFF_VARIANTS[curVar[o]]||OFF_VARIANTS[defaultOffKey("inside")],a=v.align;
  [-4,-2,0,2,4].forEach((dx,i)=>add(o,"ol",MID+dx,at(-.8),["LT","LG","C","RG","RT"][i]));
  add(o,"qb",MID,at(a==="SG"?-6.5:a==="IF"?-4.5:-5),"QB");
- const rbAt=a==="SG"?[MID-2.5,-7]:a==="IF"?[MID+.5,-8]:a==="EM"?[MID+17,-.8]:[MID+3,-6];
- const rb=add(o,"rb",rbAt[0],at(rbAt[1]),"RB");rb.style=pick(["power","elusive","speed"]);if(a==="EM")rb.slot=true;
+ // the wide back is only for a pass out of the EM set; a run from EM keeps the back in the backfield
+ const wide=a==="EM"&&isPassFam(v.fam);
+ const rbAt=a==="SG"?[MID-2.5,-7]:a==="IF"?[MID+.5,-8]:wide?[MID+17,-.8]:[MID+3,-6];
+ const rb=add(o,"rb",rbAt[0],at(rbAt[1]),"RB");rb.style=pick(["power","elusive","speed"]);if(wide)rb.slot=true;
  add(o,"wr",5,at(-.8),"WR1");
  if(a==="TR"){add(o,"wr",MID+17,at(-.8),"WR2");add(o,"wr",MID+11,at(-1.4),"WR3");add(o,"te",MID+6.5,at(-.8),"TE")}
  else if(a==="BU"){add(o,"wr",MID+9,at(-2.6),"WR2");add(o,"wr",MID+13,at(-3.6),"WR3");add(o,"te",MID+6.5,at(-.8),"TE")}
@@ -3184,7 +3214,7 @@ function cpuVariant(fam){const toGo=G.lineToGain-G.spot,S=gameSit("cpu");let a,t
 // ---- CPU audibles: the CPU reads the user's defense call and changes its play at the line, same formation ----
 function cpuAudible(){if(!G||G.poss!=="cpu"||!curVar.cpu||isHumanSide("cpu"))return;const fam=offPlay,dk=defChoice,a=curVar.cpu.split(".")[1];let nf=null;
  if(isPassFam(fam)&&dk==="blitz"&&Math.random()<.6)nf=pick(["screen","hitch","slants"]);
- else if(isPassFam(fam)&&["verts","fade","post","dig"].includes(fam)&&["prevent","cover2"].includes(dk)&&Math.random()<.5)nf=pick(["inside","power","outside"]);
+ else if(isPassFam(fam)&&["verts","fade","post","dig"].includes(fam)&&["prevent","cover2"].includes(dk)&&a!=="EM"&&Math.random()<.5)nf=pick(["inside","power","outside"]);   // no run out of the wide set: the back is out wide
  else if(RUN_FAMS.includes(fam)&&["rund","goalline"].includes(dk)&&Math.random()<.5)nf=pick(["slants","mesh","curl"]);
  if(!nf)return;const k=nf+"."+a+"."+(isPassFam(nf)?"Q":"M");if(!OFF_VARIANTS[k])return;
  curVar.cpu=k;offPlay=nf;log("CPU audibles to "+OFF_VARIANTS[k].name+".")}
