@@ -217,12 +217,13 @@ body.live-field .field-wrap{top:var(--bugB,4px)}
 .callout.chant{color:#ffe23a;border:1px solid #ffe23a88}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet"></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.81</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.82</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button id="tutBtn" data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 1.81 · Dec 17, 2026</summary><ul class="small"><li><b>Online play works on the GitHub Pages link.</b> CREATE ROOM and JOIN ROOM now connect the two browsers directly with WebRTC, through the free PeerJS signaling service. No account is needed.</li><li><b>Both players use the same link.</b> The GitHub Pages link and the claude.ai link use different connections, so a room made on one can't be joined from the other. The host's tab must stay open.</li><li><b>Clearer room messages.</b> You are told when the connection library can't load, when no room is open with that code, and when a code is already in use.</li><li><b>Not yet tried on two real devices.</b> Please test CREATE ROOM and JOIN ROOM on two devices and tell us what happens.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.82 · Dec 17, 2026</summary><ul class="small"><li><b>No more running back jump at the snap.</b> A CPU audible used to move the running back up to 3 yards on the snap frame. The formation now sets his depth before the snap, so he stays put when the ball is snapped.</li><li><b>The ball slides into the hands.</b> At the snap, and on catches, the ball now travels to the carrier instead of appearing in his hands. A handoff to a back lined up wide takes a little longer.</li><li><b>Kickoffs have 11 on the receiving side.</b> The return team now sets up 10 blockers around the returner, so both sides have 11 players on the field.</li><li><b>Online stats follow the game.</b> The host sends team and player stats to the guest, with the two sides swapped. When the room's size limit is reached, the most active players are kept and the rest are left out for the guest.</li><li><b>Checked.</b> Two full computer-played games show no player or ball jumps, no players off the field, and no page errors. The two-page online test passes in both the room and the connection-fallback modes.</li><li><b>Still not tried on two real devices.</b> Please test CREATE ROOM and JOIN ROOM on two devices and tell us what happens.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.81 · Dec 17, 2026</summary><ul class="small"><li><b>Online play works on the GitHub Pages link.</b> CREATE ROOM and JOIN ROOM now connect the two browsers directly with WebRTC, through the free PeerJS signaling service. No account is needed.</li><li><b>Both players use the same link.</b> The GitHub Pages link and the claude.ai link use different connections, so a room made on one can't be joined from the other. The host's tab must stay open.</li><li><b>Clearer room messages.</b> You are told when the connection library can't load, when no room is open with that code, and when a code is already in use.</li><li><b>Not yet tried on two real devices.</b> Please test CREATE ROOM and JOIN ROOM on two devices and tell us what happens.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.80 · Dec 17, 2026</summary><ul class="small"><li><b>Usernames for online play.</b> Make a username (3 to 16 letters, numbers or _) before you create or join a room. It is saved on this device.</li><li><b>See who joined.</b> The Players list shows the host and the guest with their usernames and teams. The status line says when a friend joins and which team they picked.</li><li><b>Teams can't clash.</b> The team your friend picked is greyed out for you, so you can't both be the same team.</li><li><b>Start works once a friend picks a different team.</b> The game starts about two seconds later, or press START sooner.</li><li><b>Clearer room messages.</b> While a room opens the screen says so. If it can't open, you are told why and what to try.</li><li><b>New online lobby layout.</b> The online screen is set out as cards: username, room, players and team.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.79 · Dec 17, 2026</summary><ul class="small"><li><b>Create room works.</b> The room used to give up after 15 seconds and never try again, so pressing CREATE did nothing when the room was slow to open. The room is now requested when the page loads, can take up to 70 seconds, and CREATE or JOIN tries again on the next press. While it opens you see "Opening a room…". If it still cannot open, the status says "Couldn't open a room. Try again."</li></ul></details>
 <details><summary>HIT STICK BUILD 1.78 · Dec 17, 2026</summary><ul class="small"><li><b>Online room is back.</b> The ONLINE ROOM button is back on the home menu, and the room works as it did in 1.76. The message that said online play needs the Claude app is gone. If a room cannot open, the status line stays quiet instead.</li></ul></details>
@@ -594,7 +595,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.81";
+const BUILD_ID="1.82";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -775,10 +776,16 @@ function startGame(home,cpu,isFranchise,practice){markTut();stopMusic();PAUSED=f
  log(`${home.name} vs ${cpu.name}. Coin toss!`);ui();showPregame(startToss)}
 function newSeries(team,spot){G.lastCall=null;G.poss=team;G.spot=clamp(Math.round(spot),1,99);G.down=1;G.lineToGain=Math.min(100,G.spot+10);setup()}
 // line everybody up for the next scrimmage play
+// the back's depth for this play: a run play lines him up half as deep (so he is near the line when the ball is snapped)
+// and the move is made here, before the snap, so nothing jumps when the ball is snapped
+function setRbDepth(o){const rb=players.find(p=>p.team===o&&p.role==="rb");if(!rb||!G)return;
+ const want=isPass(offPlay)?1:.5,los=yOf(o,G.spot),have=rb._depthK===undefined?1:rb._depthK;
+ if(want!==have){rb.y=los+(rb.y-los)*(want/have);rb._depthK=want}}
 function setup(){cpuSubCheck();if(G.practice&&G.down>4){G.down=1;G.lineToGain=Math.min(100,G.spot+10)}if(G.form)for(const k in G.form)G.form[k]=clamp(G.form[k]+rand(-.15,.15),-1,1);G.state="presnap";G.live=null;G.playClock=25;G.falseStart=G.poss==="cpu"&&Math.random()<.008;players=[];pass=null;moveTarget=null;
  const o=G.poss,d=other(o),dir=dirOf(o),los=yOf(o,G.spot),at=n=>los+dir*n;
  layOffense(o,at);
  if(isHumanSide(o)){G.cpuWait=null;if(!isHumanSide(other(o)))G.cpuDef=chooseCpuDef();offPlay=humanPlay(o,"off")}else{offPlay=chooseCpuPlay();G.cpuWait=rand(15,19)}
+ setRbDepth(o);
  lineDefense();
  nameOnField("home");nameOnField("cpu");ball={x:MID,y:at(-.8),carrier:null};humanSetup(o)}
 function defaultDefender(team="home"){const c=players.filter(p=>p.team===team&&p.role==="lb");return c[Math.floor(c.length/2)]||players.find(p=>p.team===team)}
@@ -810,7 +817,7 @@ function chooseCpuDef(){const S=gameSit("cpu"),toGo=G.lineToGain-G.spot;if(G.spo
  if(toGo<=2)return pick(["rund","goalline","man"]);
  if(toGo>=9)return adaptDef(["zone","zone","man","blitz","prevent","cover2","nickel"]);
  return adaptDef(["man","zone","man","blitz","rund","cover2","nickel"])}
-function setOff(p){offPlay=p;userOff=p;document.querySelectorAll("[data-off]").forEach(b=>b.classList.toggle("selected",b.dataset.off===p));$("playInfo").textContent=OFF_PLAYS[p][0]+" • "+OFF_PLAYS[p][1];drawPlayDiagrams()}
+function setOff(p){offPlay=p;userOff=p;if(G&&G.state==="presnap")setRbDepth(G.poss);document.querySelectorAll("[data-off]").forEach(b=>b.classList.toggle("selected",b.dataset.off===p));$("playInfo").textContent=OFF_PLAYS[p][0]+" • "+OFF_PLAYS[p][1];drawPlayDiagrams()}
 function setDef(p){defChoice=p;if(!SCOPE){document.querySelectorAll("[data-def]").forEach(b=>b.classList.toggle("selected",b.dataset.def===p));$("playInfo").textContent=DEF_PLAYS[p][0]+" • "+DEF_PLAYS[p][1]}if(G&&G.state==="presnap"&&G.poss!==actTeam())lineDefense();if(!SCOPE)drawPlayDiagrams()}
 
 // ---------- snap ----------
@@ -850,9 +857,11 @@ function snap(){if(G){ensureAudio();startCrowdBed();setCrowdLevel(crowdLevel())}
  const o=G.poss,off=offense(),def=defense(),qb=off.find(p=>p.role==="qb"),rb=off.find(p=>p.role==="rb");snapCalls();
  applyVar(o);const recs=off.filter(p=>p.role==="wr"||p.role==="te"||(p.role==="rb"&&p.slot));
  
- if(isPass(offPlay)){ball.carrier=qb;rb.route=offPlay==="screen"?[{x:rb.x<MID?10:43,y:rb.y-dirOf(o)*0},{x:rb.x<MID?7:46,y:G.live.los+dirOf(o)*2}]:routeFor(rb,offPlay,null)}
- else{ball.carrier=rb;const side=Math.random()<.5?-1:1;const h=runHole(offPlay,side);G.live.hole={x:h.x,y:G.live.los+dirOf(o)*h.d};rb.y=G.live.los+(rb.y-G.live.los)*.5}
- // coverage jobs
+ ball._cx=ball.x;ball._cy=ball.y;ball._ct=0;   // the ball slides from the center to the hands, it does not appear there
+if(isPass(offPlay)){ball.carrier=qb;rb.route=offPlay==="screen"?[{x:rb.x<MID?10:43,y:rb.y-dirOf(o)*0},{x:rb.x<MID?7:46,y:G.live.los+dirOf(o)*2}]:routeFor(rb,offPlay,null)}
+ else{ball.carrier=rb;const side=Math.random()<.5?-1:1;const h=runHole(offPlay,side);G.live.hole={x:h.x,y:G.live.los+dirOf(o)*h.d}}
+ ball._gd=Math.min(1,Math.max(.25,Math.hypot(ball._cx-ball.carrier.x,ball._cy-ball.carrier.y)/20));   // the snap glide takes longer the farther the carrier is (about 20 yards a second)
+// coverage jobs
  const free=[...recs];def.forEach(d=>{d.react=((d.role==="db"?rand(.35,.6):rand(.45,.8))+(d.team==="cpu"&&settings.difficulty===0?.1:0))*reactIQ(d);d.zone={x:d.x,y:d.y};d.rush=d.role==="dl"||(defPlay==="blitz"&&d.role==="lb")||(defPlay==="goalline"&&d.role==="lb")});
  if(["man","blitz","goalline","rund"].includes(defPlay)){def.filter(d=>d.role==="db").concat(def.filter(d=>d.role==="lb"&&!d.rush)).forEach(d=>{if(!free.length)return;free.sort((a,b)=>Math.abs(a.x-d.x)-Math.abs(b.x-d.x));d.man=free.shift()})}
  recs.forEach(r=>{const md=def.find(d=>d.man===r);const bd=md?(Math.sign(r.x-md.x)||null):null;r.route=routeFor(r,offPlay,bd);r.wp=0});
@@ -962,7 +971,11 @@ rushContests(L,def,off,qb,dt,dir,passPlay&&!pass&&!!qb);
  ball.x=pass.sx+(pass.tx-pass.sx)*q;ball.y=pass.sy+(pass.ty-pass.sy)*q;ball.z=.2*(1-q)+.12*q+4*pass.peak*q*(1-q);
  if(q>=1)resolvePass();return}
  if(L.bounce){bounceTick(dt);return}
- c=ball.carrier;if(!c)return;ball.x=c.x;ball.y=c.y;ball.z=0;
+ c=ball.carrier;if(!c)return;
+ // right after a catch the ball glides from the spot it was caught at into the receiver's hands, so it never jumps
+ if(ball._ct!==undefined&&ball._ct<(ball._gd||.25)){ball._ct+=dt;const k=Math.min(1,ball._ct/(ball._gd||.25));ball.x=ball._cx+(c.x-ball._cx)*k;ball.y=ball._cy+(c.y-ball._cy)*k}
+ else{ball.x=c.x;ball.y=c.y}
+ ball.z=0;
  if(spotOf(o,c.y)>=100){touchdown(o);return}
  if(c.x<=.3||c.x>=W-.3){endScrim("oob");return}
  if(!isHum(c)&&L.immune<=0&&!isDown(c)&&(!isPass(L.play)||L.caught)){const near=def.find(d=>!isDown(d)&&d.block<=0&&dist(d,c)<2.1);
@@ -1109,7 +1122,7 @@ function resolvePass(){const L=G.live,r=pass.target,P=pass,spot={x:P.tx,y:P.ty},
  if(complete&&sideD<1.2&&Math.random()<(sideD<.8?.55:.35)*(r.catchStyle==="toe"?.6:1)){recStat(G.poss,"pa");showBanner("OUT OF BOUNDS!",pname(r)+" can't get both feet in","#ff6b6b");log("Both feet not in bounds.");startBounce(spot,P);return}
  // drops: a clean catch can still come off the hands, more often with a defender close and in rain or snow
  if(complete&&Math.random()<clamp(.05+(dd<2?.07:0)+G.wx.pass*.5,.03,.2)*(1-.3*(r.form||0))*(r.attr?clamp(1-.2*r.attr.hands,.6,1.3):1)){recStat(G.poss,"pa");r.dropT=.7;showBanner("DROPPED!",pname(r)+" can't hold on","#ff6b6b");log("DROPPED pass by "+r.label+".");startBounce(spot,P);return}
- if(complete){recStat(G.poss,"pa");recStat(G.poss,"pc");pStat(L.passer,"cmp");pStat(r,"rec");L.caught=true;L.passed=true;{const ax=spot.x-r.x,ay=spot.y-r.y;r.vx+=clamp(ax*3,-2,2);r.vy+=clamp(ay*3,-2,2)}ball.carrier=r;L.immune=.25;if(isHumanSide(G.poss))setHumanOn(G.poss,r);
+ if(complete){recStat(G.poss,"pa");recStat(G.poss,"pc");pStat(L.passer,"cmp");pStat(r,"rec");L.caught=true;L.passed=true;{const ax=spot.x-r.x,ay=spot.y-r.y;r.vx+=clamp(ax*3,-2,2);r.vy+=clamp(ay*3,-2,2)}ball.carrier=r;ball._cx=spot.x;ball._cy=spot.y;ball._ct=0;ball._gd=.25;L.immune=.25;if(isHumanSide(G.poss))setHumanOn(G.poss,r);
   if((G.poss==="home"&&r.y<=0)||(G.poss==="cpu"&&r.y>=120)){endScrim("incomplete");return}
   if(P.contested)showBanner("CONTESTED CATCH!",pname(r)+" comes down with it","#42e889");
   if(P.diving){r.dive=0;impactFx(r.x,r.y,"#e8dcc0");knockDown(r,.9,d);showBanner("DIVING CATCH!",pname(r)+" hits the turf with it","#42e889");log("DIVING CATCH by "+pname(r)+"!");ui();endScrim("catch",null);return}
@@ -1331,7 +1344,7 @@ function kickLineup(kicker){players=[];const rec=other(kicker),dir=dirOf(kicker)
  add(kicker,"k",MID+.6,tee-dir*2.6,"K");if(GUEST_ON){setHumanOn(kicker,players.find(p=>p.team===kicker&&p.role==="k"))}
  for(let i=0;i<10;i++)add(kicker,"cover",3+i*5.4,yOf(rec,40),"KT");
  add(rec,"ret",MID,yr,"RET");
- for(let i=0;i<5;i++)add(rec,"block",8+i*10,yOf(rec,35),"BL");for(let i=0;i<4;i++)add(rec,"block",12+i*10,yOf(rec,32.5),"BL")}
+ for(let i=0;i<5;i++)add(rec,"block",8+i*10,yOf(rec,35),"BL");for(let i=0;i<5;i++)add(rec,"block",12+i*10,yOf(rec,32.5),"BL")}
 function koLaunch(r){G.kick=null;G.ko=r;G.state="koflight";G.t=0;G.running=false;ball={x:r.sx,y:r.sy,carrier:null,z:0};log(r.msg+" Kick is up...");ui()}
 function launchKo(){const k=G.kick,kd=k.onside?10:k.p*MAXK,lat=(k.aim*4+k.a*5)*G.wx.kick*(1-.4*edgeOf(k.team||"home")),diff=kd-k.D;
  const perfect=Math.abs(diff)<=2&&Math.abs(k.a)<.15&&Math.abs(k.aim)<.1;
@@ -3126,7 +3139,7 @@ const _setDef42=setDef;
 setDef=function(p){const parts=String(p).split("."),fam=parts[0];if(parts[1]&&DEF_TWEAKS[parts[1]])userDefTweak=parts[1];_setDef42(fam)};
 // the offense moves to a new formation before the snap (a pre-snap choice, not a movement during the play)
 function relayOffense(){const o=G.poss,dir=dirOf(o),los=yOf(o,G.spot),at=n=>los+dir*n;
- players=players.filter(p=>p.team!==o);layOffense(o,at);nameOnField(o);
+ players=players.filter(p=>p.team!==o);layOffense(o,at);setRbDepth(o);nameOnField(o);
  if(isHumanSide(o))setHumanOn(o,players.find(p=>p.team===o&&p.role==="qb"));
  ball={x:MID,y:at(-.8),carrier:null}}
 const _ccp42=chooseCpuPlay;
@@ -3850,7 +3863,7 @@ var ONL={api:undefined,room:null,unsubs:[],role:null,code:null,myTeam:null,oppTe
  inq:[],cmdSeq:0,q:[],lastCmd:0,lastMt:-1,mtLive:false,mtObj:null,clSent:"",lastGuestCl:"",
  seenEv:-1,appliedFid:-1,freshRos:false,frameAt:0,lastN:-1,firstFrame:true,
  hostWas:false,hostSeen:0,guestWas:false,guestSeen:0,guestGone:false,
- pubT:null,inT:null,tmr:null,lastSize:0,autoT:null,myName:"",nameEdit:false,busy:false,joinedAt:0,beatT:0,rosKey:""};
+ pubT:null,inT:null,tmr:null,lastSize:0,autoT:null,room2:null,statSig:"",stT:null,myName:"",nameEdit:false,busy:false,joinedAt:0,beatT:0,rosKey:""};
 
 const ONL_CODE_CHARS="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 // per-frame player fields: the same ones the replay recorder keeps, plus the jump height
@@ -3972,6 +3985,45 @@ function onlGuestLeft(){
  commentary("Your opponent left the room. The CPU takes over for the rest of the game.",true);
  if(G.state==="kickmeter"&&G.kick&&G.kick.team==="cpu"){try{kickPress()}catch(e){console.error(e)}}
  else if(G.state==="presnap")setup()}
+
+// ---- STATS: a second room (the same code with an s) carries the box score and leaders, so the frame stays small ----
+// the host sends its stats when they change; the guest turns them into its own stats, with home and cpu swapped
+function onlStatsSummary(){
+ if(!G||!G.stats)return null;
+ const rows=[...(G.pst?G.pst.values():[])].map(r=>{const k=[],v=[];for(const key in r){if(key==="name"||key==="pos"||key==="team")continue;if(typeof r[key]==="number"&&r[key]){k.push(key);v.push(r[key])}}return{n:String(r.name||"").slice(0,20),p:r.pos||"",t:r.team,k,v}}).filter(r=>r.k.length);
+ return {s:{home:G.stats.home||{},cpu:G.stats.cpu||{}},p:rows}}
+function onlPublishStats(){
+ if(!ONL.room2||ONL.role!=="h"||!ONL.started)return;
+ const full=onlStatsSummary();if(!full)return;
+ const cap=ONL.room2.cap||3900;
+ let sum=full,sig=JSON.stringify(sum);
+ if(sig.length>cap){   // the claude room caps presence at about 4 KiB: keep the most active players that fit
+  const act=r=>r.v.reduce((a,b)=>a+Math.abs(b),0);
+  const rows=full.p.slice().sort((a,b)=>act(b)-act(a));
+  while(rows.length&&sig.length>cap){rows.pop();sum={s:full.s,p:rows};sig=JSON.stringify(sum)}
+ }
+ if(sig===ONL.statSig)return;
+ if(sum.p.length<full.p.length)console.warn("stats: the room fits "+sum.p.length+" of "+full.p.length+" players");
+ ONL.statSig=sig;ONL.room2.presence({sx:sum}).catch(()=>{})}
+function onlApplyStats(sx){
+ if(!G||!sx||!sx.s||!Array.isArray(sx.p))return;
+ const sig=JSON.stringify(sx);if(sig===ONL.statSig)return;ONL.statSig=sig;
+ G.stats={home:Object.assign({},sx.s.cpu),cpu:Object.assign({},sx.s.home)};
+ G.pst=new Map();
+ sx.p.forEach(r=>{const row={name:r.n,pos:r.p,team:onlT(r.t)};(r.k||[]).forEach((k,i)=>{row[k]=r.v[i]});G.pst.set(row.team+"|"+row.name,row)})}
+function onlOnStatPeers(ch){
+ if(ONL.role!=="g")return;
+ const h=ch.peers.find(p=>!p.sameTab&&p.presence&&p.presence.r==="h");
+ if(h&&h.presence.sx)onlApplyStats(h.presence.sx)}
+// joins the stat room; a failure only means the stats are not mirrored, the game still runs
+async function onlJoinStats(api,code,host){
+ try{
+  const r2=await api.join("hs"+code.toLowerCase()+"s",{host});
+  if(!ONL.room||ONL.code!==code){try{r2.leave()}catch(e){}return}
+  ONL.room2=r2;
+  r2.presence({r:host?"h":"g"}).catch(()=>{});
+  ONL.unsubs.push(r2.onPeers(ch=>onlOnStatPeers(ch),()=>{}));
+ }catch(e){ONL.room2=null}}
 
 // ---- GUEST: the picture from the host ----
 function onlApply(f){
@@ -4096,6 +4148,7 @@ function onlPeerJoin(name,host){
    peers(){return peersNow()},
    onPeers(fn){const h={fn};handlers.push(h);setTimeout(()=>{try{fn({peers:peersNow(),joined:[],left:[],updated:[]})}catch(e){}},0);return ()=>{handlers=handlers.filter(x=>x!==h)}},
    connected(){return online},
+   cap:60000,
    onConnection(fn){connH.push(fn);setTimeout(()=>{try{fn(online)}catch(e){}},0);return ()=>{connH=connH.filter(x=>x!==fn)}},
    leave(){try{if(conn)conn.close()}catch(e){}try{peer&&peer.destroy()}catch(e){}conn=null;theirs=null;setOnline(false);return Promise.resolve()}
   };
@@ -4205,7 +4258,7 @@ async function onlCreate(){
   try{room=await api.join("hs"+code.toLowerCase(),{host:true})}
   catch(e){onlMsg(onlRoomFail("Could not open the room",e));return}
   ONL.room=room;ONL.code=code;ONL.role="h";
-  onlSubscribe();
+  onlSubscribe();onlJoinStats(api,code,true);
   ONL.beatT=Date.now();ONL.room.presence(onlLobbyPresence()).catch(()=>{});
   ONL.tmr=setInterval(onlHousekeep,250);
   onlMsg("");
@@ -4228,7 +4281,7 @@ async function onlJoin(){
   try{room=await api.join("hs"+code.toLowerCase(),{host:false})}
   catch(e){onlMsg(onlRoomFail("Could not join that room",e));return}
   ONL.room=room;ONL.code=code;ONL.role="g";ONL.joinedAt=Date.now();
-  onlSubscribe();
+  onlSubscribe();onlJoinStats(api,code,false);
   ONL.beatT=Date.now();ONL.room.presence(onlLobbyPresence()).catch(()=>{});
   ONL.tmr=setInterval(onlHousekeep,250);
   onlMsg("");
@@ -4248,7 +4301,7 @@ function onlStart(){
  show("quick");
  startGame(look(ONL.myTeam),look(ONL.oppTeam),false,false);
  ONL.room.presence({ol:1,r:"h",ph:"game",hello:[ONL.myTeam,ONL.oppTeam]}).catch(()=>{});
- ONL.pubT=setInterval(onlPublish,100);
+ ONL.pubT=setInterval(onlPublish,100);ONL.stT=setInterval(onlPublishStats,500);
  onlRender()}
 // a host's room is closed by the host, or the guest's room by the host: leave, and say so
 function onlHostLeft(){
@@ -4258,8 +4311,9 @@ function onlHostLeft(){
 function onlineLeave(toHome){
  ONL.unsubs.splice(0).forEach(f=>{try{f()}catch(e){}});
  if(ONL.room){const r=ONL.room;ONL.room=null;try{r.leave().catch(()=>{})}catch(e){}}
- clearInterval(ONL.pubT);clearInterval(ONL.inT);clearInterval(ONL.tmr);clearTimeout(ONL.autoT);ONL.autoT=null;
- ONL.pubT=ONL.inT=ONL.tmr=null;
+ clearInterval(ONL.pubT);clearInterval(ONL.inT);clearInterval(ONL.tmr);clearInterval(ONL.stT);clearTimeout(ONL.autoT);ONL.autoT=null;
+ ONL.pubT=ONL.inT=ONL.tmr=ONL.stT=null;
+ if(ONL.room2){const r2=ONL.room2;ONL.room2=null;try{r2.leave().catch(()=>{})}catch(e){}}ONL.statSig="";
  const wasInGame=ONL.started;
  ONL.role=null;ONL.code=null;ONL.started=false;ONL.guestGone=false;ONL.busy=false;ONL.joinedAt=0;ONL.beatT=0;ONL.rosKey="";
  ONL.inq=[];ONL.q=[];ONL.cmdSeq=0;ONL.lastCmd=0;ONL.fid=0;ONL.rosSig="";ONL.rosFid=-1;ONL.n=0;
