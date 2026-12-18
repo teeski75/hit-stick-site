@@ -217,12 +217,13 @@ body.live-field .field-wrap{top:var(--bugB,4px)}
 .callout.chant{color:#ffe23a;border:1px solid #ffe23a88}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet"></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.79</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.80</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button id="tutBtn" data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 1.79 · Dec 17, 2026</summary><ul class="small"><li><b>Create room works.</b> The room used to give up after 15 seconds and never try again, so pressing CREATE did nothing when the room was slow to open. The room is now requested when the page loads, can take up to 70 seconds, and CREATE or JOIN tries again on the next press. While it opens you see "Opening a room…". If it still cannot open, the status says "Couldn't open a room. Try again."</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.80 · Dec 17, 2026</summary><ul class="small"><li><b>Usernames for online play.</b> Make a username (3 to 16 letters, numbers or _) before you create or join a room. It is saved on this device.</li><li><b>See who joined.</b> The Players list shows the host and the guest with their usernames and teams. The status line says when a friend joins and which team they picked.</li><li><b>Teams can't clash.</b> The team your friend picked is greyed out for you, so you can't both be the same team.</li><li><b>Start works once a friend picks a different team.</b> The game starts about two seconds later, or press START sooner.</li><li><b>Clearer room messages.</b> While a room opens the screen says so. If it can't open, you are told why and what to try.</li><li><b>New online lobby layout.</b> The online screen is set out as cards: username, room, players and team.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.79 · Dec 17, 2026</summary><ul class="small"><li><b>Create room works.</b> The room used to give up after 15 seconds and never try again, so pressing CREATE did nothing when the room was slow to open. The room is now requested when the page loads, can take up to 70 seconds, and CREATE or JOIN tries again on the next press. While it opens you see "Opening a room…". If it still cannot open, the status says "Couldn't open a room. Try again."</li></ul></details>
 <details><summary>HIT STICK BUILD 1.78 · Dec 17, 2026</summary><ul class="small"><li><b>Online room is back.</b> The ONLINE ROOM button is back on the home menu, and the room works as it did in 1.76. The message that said online play needs the Claude app is gone. If a room cannot open, the status line stays quiet instead.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.77 · Dec 17, 2026</summary><ul class="small"><li><b>Online room removed.</b> The ONLINE ROOM button and its screen are gone from the home menu, and the room code is no longer in the game. Play Now, Franchise, Practice and everything else work as before.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.76 · Dec 17, 2026</summary><ul class="small"><li><b>Online room starts by itself.</b> When your friend picks a different team, the game starts about two seconds later. You no longer press START to begin (the button still works if you want to start sooner). The host's pregame and coin toss are automatic: a random coin decides who kicks off.</li><li><b>Still needed for online play.</b> Your tab has to stay open for the whole game, because your browser runs the game. You also have to share the page with your friend from its Share menu on claude.ai. If you close the tab, the room ends for your friend.</li></ul></details>
@@ -592,7 +593,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.79";
+const BUILD_ID="1.80";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -3835,7 +3836,7 @@ function timeoutCard46(){if(!G||!G.to)return;
 const _nextQuarter46=nextQuarter;
 nextQuarter=function(){const wasOver=G&&G.state==="over";_nextQuarter46();
  try{if(G&&G.state==="over"&&!wasOver)showBanner("FINAL",G.home.abbr+" "+G.score.home+" — "+G.cpu.abbr+" "+G.score.cpu,"#ffe23a")}catch(e){}};
-// ===== ONLINE ROOMS (build 1.74) =====
+// ===== ONLINE ROOMS (build 1.80) =====
 // Two devices, one game, one room code. The HOST's device runs the whole engine. About ten times a second it sends the
 // GUEST a picture of the game, turned half a turn, so the guest's own team is "home" on the guest's screen and every
 // existing screen and control works unchanged there. The guest sends back its stick, its move taps, its call sheet and its
@@ -3848,7 +3849,7 @@ var ONL={api:undefined,room:null,unsubs:[],role:null,code:null,myTeam:null,oppTe
  inq:[],cmdSeq:0,q:[],lastCmd:0,lastMt:-1,mtLive:false,mtObj:null,clSent:"",lastGuestCl:"",
  seenEv:-1,appliedFid:-1,freshRos:false,frameAt:0,lastN:-1,firstFrame:true,
  hostWas:false,hostSeen:0,guestWas:false,guestSeen:0,guestGone:false,
- pubT:null,inT:null,tmr:null,lastSize:0};
+ pubT:null,inT:null,tmr:null,lastSize:0,autoT:null,myName:"",nameEdit:false,busy:false,joinedAt:0,beatT:0,rosKey:""};
 
 const ONL_CODE_CHARS="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 // per-frame player fields: the same ones the replay recorder keeps, plus the jump height
@@ -4066,46 +4067,115 @@ function onlRoomError(e){
  const code=e&&e.code||"upstream_error";
  onlMsg("The room closed ("+code+").");
  if(code!=="upstream_error"){onlineLeave(false)}}
+// ---- the room: a username, creating and joining, the lobby (build 1.80) ----
+// A player makes a username first. Name, team and role travel in presence, so the lobby can show both players.
+const ONL_NAME_RE=/^[A-Za-z0-9_]{3,16}$/;
+const ONL_NAME_KEY="hitstick_online_name";
+const ONL_CSS=".roomCode{font:900 44px system-ui,sans-serif;letter-spacing:.22em;color:#ffe23a;text-align:center;margin:8px 0 4px}"+
+ ".olWrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}"+
+ ".olHead{padding:6px 2px}"+
+ ".olKicker{font:800 12px system-ui,sans-serif;letter-spacing:.2em;color:#8fb6ff}"+
+ ".olTitle{font:900 40px/1.05 system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;margin:4px 0 2px;color:#fff}"+
+ ".olSub{color:#9fb0c8;font-size:14px}"+
+ ".olCard{background:linear-gradient(160deg,#17305a,#0b1831);border:2px solid #2c4a7a;border-radius:16px;padding:14px 16px}"+
+ ".olSel{border-color:#fff}"+
+ ".olLabel{display:block;font:800 12px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9fb0c8;margin-bottom:6px}"+
+ ".olTop{display:flex;justify-content:space-between;align-items:center;gap:8px}"+
+ ".olBig{font:900 26px system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#fff;margin:2px 0}"+
+ ".olEditRow,.olJoin{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}"+
+ ".olEditRow input,.olJoin input{flex:1 1 160px;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid #2c4a7a;background:#0a1426;color:#fff;font:700 16px system-ui,sans-serif}"+
+ ".olSelect{width:100%;padding:10px 12px;border-radius:12px;border:1px solid #2c4a7a;background:#0a1426;color:#fff;font:700 16px system-ui,sans-serif}"+
+ ".olBtn{width:100%;margin-top:8px}.olJoin .olBtn{width:auto;flex:0 0 auto;margin-top:0}"+
+ ".olMini{min-height:0;padding:4px 10px;font-size:12px}"+
+ ".olPlayer{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:#08122a;margin-top:6px;border:1px solid #1f3560}"+
+ ".olPlayer.you{border-color:#ffe23a}.olPlayer.wait .olName{color:#9fb0c8;font-weight:600}"+
+ ".olTag{font:800 11px system-ui,sans-serif;letter-spacing:.14em;color:#ffe23a}"+
+ ".olName{font:800 18px system-ui,sans-serif;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}"+
+ ".olTeam{font:600 13px system-ui,sans-serif;color:#9fb0c8;text-align:right;white-space:nowrap}"+
+ ".olStatus{font:600 15px system-ui,sans-serif;color:#dfe8f7;padding:4px 2px;min-height:1.4em}"+
+ ".olErr{color:#ffb3b3;min-height:1.2em;font-size:14px;padding:0 2px}"+
+ ".olActions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}";
+function onlNameLoad(){try{const v=localStorage.getItem(ONL_NAME_KEY)||"";return ONL_NAME_RE.test(v)?v:""}catch(e){return ""}}
+function onlNameStore(v){try{localStorage.setItem(ONL_NAME_KEY,v)}catch(e){}}
+// names and teams from the other device are shown as plain text, kept short, and a team must be a real team
+function onlShowName(v){return String(v||"").slice(0,16)}
+function onlTeamOk(t){return typeof t==="string"&&teams.indexOf(t)>=0}
+function onlPeersNow(){try{return ONL.room?(ONL.room.peers()||[]):[]}catch(e){return []}}
+function onlHostPeer(peers){return peers.find(p=>!p.sameTab&&p.presence&&p.presence.r==="h")||null}
 function onlMsg(t){const el=$("onMsg");if(el)el.textContent=t||""}
+function onlNameMsg(t){const el=$("onNameMsg");if(el)el.textContent=t||""}
 function onlCodeNew(){let s="";for(let i=0;i<5;i++)s+=ONL_CODE_CHARS[Math.floor(Math.random()*ONL_CODE_CHARS.length)];return s}
-async function onlCreate(){
- if(ONL.room||ONL.role)return;
- onlMsg("Opening a room…");
- const api=await onlApi();
- if(!api){onlMsg("Couldn't open a room. Try again.");return}
- const code=onlCodeNew();
- ONL.myTeam=$("onTeam").value;
- try{ONL.room=await api.join("hs"+code.toLowerCase())}
- catch(e){onlMsg("Could not open a room: "+((e&&e.code)||"unknown error")+".");return}
- ONL.code=code;ONL.role="h";
- onlSubscribe();
- ONL.room.presence({ol:1,r:"h",ph:"lobby",team:ONL.myTeam}).catch(()=>{});
- ONL.tmr=setInterval(onlHousekeep,250);
- onlMsg("");
+// what this player's lobby card says: sent on join, and again every 1.5 s in the lobby, so a late join is never missed
+function onlLobbyPresence(){return {ol:1,r:ONL.role,team:ONL.myTeam,name:ONL.myName}}
+// the reason a room could not open, in plain words
+function onlRoomFail(what,e){
+ if(typeof claude==="undefined"||!claude||!claude.use)return "This copy of the game has no room service. Open the game from its claude.ai link to host or join.";
+ const code=e&&e.code;
+ return what+(code?" ("+code+")":"")+". Press the button again."}
+function onlNameSave(){
+ const v=($("onNameIn").value||"").trim();
+ if(!ONL_NAME_RE.test(v)){onlNameMsg("Use 3 to 16 letters, numbers or underscores.");return}
+ ONL.myName=v;ONL.nameEdit=false;onlNameStore(v);onlNameMsg("");
  onlRender()}
+function onlNameToggle(){
+ ONL.nameEdit=!ONL.nameEdit;onlNameMsg("");
+ if(ONL.nameEdit)$("onNameIn").value=ONL.myName;
+ onlRender();
+ if(ONL.nameEdit)$("onNameIn").focus()}
+async function onlCreate(){
+ if(ONL.room||ONL.role||ONL.busy)return;
+ if(!ONL.myName){onlMsg("Create a username first.");return}
+ ONL.busy=true;
+ try{
+  onlMsg("Opening a room…");
+  const slow=setTimeout(()=>{if(ONL.busy&&!ONL.room)onlMsg("Still opening the room. This can take up to a minute…")},8000);
+  const api=await onlApi();
+  clearTimeout(slow);
+  if(!api){onlMsg(onlRoomFail("The room service did not answer"));return}
+  const code=onlCodeNew();
+  ONL.myTeam=$("onTeam").value;
+  let room=null;
+  try{room=await api.join("hs"+code.toLowerCase())}
+  catch(e){onlMsg(onlRoomFail("Could not open the room",e));return}
+  ONL.room=room;ONL.code=code;ONL.role="h";
+  onlSubscribe();
+  ONL.beatT=Date.now();ONL.room.presence(onlLobbyPresence()).catch(()=>{});
+  ONL.tmr=setInterval(onlHousekeep,250);
+  onlMsg("");
+  onlRender();
+ }finally{ONL.busy=false}}
 async function onlJoin(){
- if(ONL.room||ONL.role)return;
+ if(ONL.room||ONL.role||ONL.busy)return;
+ if(!ONL.myName){onlMsg("Create a username first.");return}
  const code=($("onInput").value||"").trim().toUpperCase();
  if(!/^[A-HJ-NP-Z2-9]{5}$/.test(code)){onlMsg("Enter the 5-character room code.");return}
- onlMsg("Joining the room…");
- const api=await onlApi();
- if(!api){onlMsg("Couldn't open a room. Try again.");return}
- ONL.myTeam=$("onTeam").value;
- try{ONL.room=await api.join("hs"+code.toLowerCase())}
- catch(e){onlMsg("Could not join that room: "+((e&&e.code)||"unknown error")+".");return}
- ONL.code=code;ONL.role="g";
- onlSubscribe();
- ONL.room.presence({ol:1,r:"g",team:ONL.myTeam}).catch(()=>{});
- ONL.tmr=setInterval(onlHousekeep,250);
- onlMsg("");
- onlRender()}
+ ONL.busy=true;
+ try{
+  onlMsg("Joining the room…");
+  const slow=setTimeout(()=>{if(ONL.busy&&!ONL.room)onlMsg("Still joining. This can take up to a minute…")},8000);
+  const api=await onlApi();
+  clearTimeout(slow);
+  if(!api){onlMsg(onlRoomFail("The room service did not answer"));return}
+  ONL.myTeam=$("onTeam").value;
+  let room=null;
+  try{room=await api.join("hs"+code.toLowerCase())}
+  catch(e){onlMsg(onlRoomFail("Could not join that room",e));return}
+  ONL.room=room;ONL.code=code;ONL.role="g";ONL.joinedAt=Date.now();
+  onlSubscribe();
+  ONL.beatT=Date.now();ONL.room.presence(onlLobbyPresence()).catch(()=>{});
+  ONL.tmr=setInterval(onlHousekeep,250);
+  onlMsg("");
+  onlRender();
+ }finally{ONL.busy=false}}
 function onlGuestPeerNow(){return ONL.room?onlGuestPeer(ONL.room.peers()):null}
 function onlStart(){
  if(ONL.role!=="h"||ONL.started||!ONL.room)return;
  const g=onlGuestPeerNow();
- if(!g||!g.presence.team){onlMsg("Wait for a guest to pick a team.");return}
- if(g.presence.team===ONL.myTeam){onlMsg("Pick a different team from your guest.");return}
- ONL.oppTeam=g.presence.team;ONL.started=true;GUEST_ON=true;ONL.guestGone=false;
+ const gt=g&&g.presence.team;
+ if(!g||!gt){onlMsg("Wait for your friend to join and pick a team.");return}
+ if(!onlTeamOk(gt)){onlMsg("Your friend's team didn't come through. Ask them to pick it again.");return}
+ if(gt===ONL.myTeam){onlMsg("Your friend picked the same team. They need to pick another.");return}
+ ONL.oppTeam=gt;ONL.started=true;GUEST_ON=true;ONL.guestGone=false;
  ONL.lastCmd=Array.isArray(g.presence.q)?g.presence.q.reduce((m,c)=>Math.max(m,(c&&c.i)||0),0):0;
  ONL.lastMt=-1;ONL.mtLive=false;ONL.inq=[];ONL.evs=[];ONL.evSeq=0;ONL.fid=0;ONL.rosSig="";ONL.rosFid=-1;ONL.n=0;
  show("quick");
@@ -4124,7 +4194,7 @@ function onlineLeave(toHome){
  clearInterval(ONL.pubT);clearInterval(ONL.inT);clearInterval(ONL.tmr);clearTimeout(ONL.autoT);ONL.autoT=null;
  ONL.pubT=ONL.inT=ONL.tmr=null;
  const wasInGame=ONL.started;
- ONL.role=null;ONL.code=null;ONL.started=false;ONL.guestGone=false;
+ ONL.role=null;ONL.code=null;ONL.started=false;ONL.guestGone=false;ONL.busy=false;ONL.joinedAt=0;ONL.beatT=0;ONL.rosKey="";
  ONL.inq=[];ONL.q=[];ONL.cmdSeq=0;ONL.lastCmd=0;ONL.fid=0;ONL.rosSig="";ONL.rosFid=-1;ONL.n=0;
  ONL.evs=[];ONL.evSeq=0;ONL.seenEv=-1;ONL.appliedFid=-1;ONL.firstFrame=true;ONL.lastN=-1;
  ONL.hostWas=false;ONL.guestWas=false;ONL.mtObj=null;ONL.mtLive=false;ONL.clSent="";ONL.lastGuestCl="";
@@ -4132,35 +4202,104 @@ function onlineLeave(toHome){
  if(wasInGame&&G){G=null;players=[];pass=null}
  if(toHome)show("home");
  onlRender()}
+// every quarter second in the lobby: re-send this player's card now and then, and redraw the lobby from the room
 function onlHousekeep(){
- if(ONL.started&&!G&&ONL.room){onlineLeave(true)}}
+ if(ONL.started&&!G&&ONL.room){onlineLeave(true);return}
+ if(!ONL.room||ONL.started)return;
+ const now=Date.now();
+ if(now-ONL.beatT>1500){ONL.beatT=now;ONL.room.presence(onlLobbyPresence()).catch(()=>{})}
+ onlRender()}
+// the Players list: rebuilt only when what it shows changes
+function onlRoster(peers){
+ const list=$("onRoster");if(!list)return;
+ const rows=[];
+ if(ONL.role==="h"){
+  const g=onlGuestPeer(peers);
+  rows.push({tag:"HOST",name:ONL.myName,team:ONL.myTeam,you:true});
+  rows.push(g?{tag:"GUEST",name:onlShowName(g.presence.name)||"Player",team:onlTeamOk(g.presence.team)?g.presence.team:"Picking a team"}
+             :{tag:"GUEST",name:"Waiting for a friend",team:"",wait:true});
+ }else if(ONL.role==="g"){
+  const h=onlHostPeer(peers);
+  rows.push(h?{tag:"HOST",name:onlShowName(h.presence.name)||"Host",team:onlTeamOk(h.presence.team)?h.presence.team:"Picking a team"}
+             :{tag:"HOST",name:"Connecting…",team:"",wait:true});
+  rows.push({tag:"GUEST",name:ONL.myName,team:ONL.myTeam,you:true});
+ }else{
+  rows.push({tag:"",name:"Create or join a room to see players here.",team:"",wait:true});
+ }
+ const key=JSON.stringify(rows);
+ if(key===ONL.rosKey)return;
+ ONL.rosKey=key;
+ list.textContent="";
+ for(const r of rows){
+  const d=document.createElement("div");d.className="olPlayer"+(r.you?" you":"")+(r.wait?" wait":"");
+  const tg=document.createElement("span");tg.className="olTag";tg.textContent=r.tag||"";
+  const nm=document.createElement("span");nm.className="olName";nm.textContent=r.name||"";
+  const tm=document.createElement("span");tm.className="olTeam";tm.textContent=r.team||"";
+  d.append(tg,nm,tm);list.appendChild(d)}
+}
 function onlRender(){
- const s=$("onStatus");if(!s)return;
- const box=$("onCodeBox"),bc=$("onCreate"),bj=$("onJoin"),inp=$("onInput"),st=$("onStart");
- if(!box)return;
+ const s=$("onStatus"),box=$("onCodeBox");if(!s||!box)return;
+ const bc=$("onCreate"),bj=$("onJoin"),inp=$("onInput"),st=$("onStart"),sel=$("onTeam");
+ const nIn=$("onNameIn"),nShow=$("onNameShow"),nEd=$("onNameEdit"),nCh=$("onNameChange"),nSave=$("onNameSave");
+ const inRoom=!!(ONL.room&&ONL.role);
+ const hasName=!!ONL.myName;
+ const editing=!hasName||ONL.nameEdit;
+ // the username card: shown as text, or as the entry box while it is being made or changed
+ nShow.textContent=hasName?ONL.myName:"Not set";
+ nShow.style.display=editing?"none":"";
+ nEd.style.display=editing?"":"none";
+ nCh.style.display=hasName?"":"none";
+ nCh.textContent=editing&&hasName?"CANCEL":"CHANGE";
+ const nameLocked=inRoom||ONL.started;
+ nCh.disabled=nameLocked;nIn.disabled=nameLocked;nSave.disabled=nameLocked;
+ const peers=onlPeersNow();
+ const guestP=ONL.role==="h"?onlGuestPeer(peers):null;
+ const hostP=ONL.role==="g"?onlHostPeer(peers):null;
+ const other=(guestP&&guestP.presence.team)||(hostP&&hostP.presence.team)||null;
+ // the other side's team is greyed out; a guest who landed on the host's team moves to another one by itself
+ if(sel){
+  for(const o of sel.options){const dis=!!other&&o.value===other;if(o.disabled!==dis)o.disabled=dis}
+  if(ONL.role==="g"&&!ONL.started&&other&&sel.value===other){
+   const alt=teams.filter(t=>t!==other);
+   const pick=alt[Math.floor(Math.random()*alt.length)];
+   sel.value=pick;ONL.myTeam=pick;ONL.room.presence({team:pick}).catch(()=>{})}
+ }
  if(ONL.started){
   s.textContent=ONL.role==="h"?(ONL.guestGone?"Game in progress. Your opponent left, so the CPU plays their side.":"Game in progress. Your opponent is "+ONL.oppTeam+"."):"Game in progress against "+ONL.oppTeam+".";
-  st.disabled=true;bc.disabled=true;bj.disabled=true;inp.disabled=true;return}
+  st.disabled=true;bc.disabled=true;bj.disabled=true;inp.disabled=true;onlRoster(peers);return}
  if(ONL.role==="h"){
   box.style.display="";$("onCode").textContent=ONL.code;
-  const g=onlGuestPeerNow();
-  s.textContent=g?"Guest is here"+(g.presence.team?" with "+g.presence.team+". The game starts in a moment.":", choosing a team."):"Waiting for a guest to join with this code.";
-  const ready=!!(g&&g.presence.team&&g.presence.team!==ONL.myTeam);
+  const gN=onlShowName(guestP&&guestP.presence.name)||"Your friend";
+  const gT=guestP&&guestP.presence.team;
+  const ok=!!(guestP&&onlTeamOk(gT));
+  const ready=ok&&gT!==ONL.myTeam;
+  if(!guestP)s.textContent="Waiting for a friend. Give them the code above.";
+  else if(!gT)s.textContent=gN+" joined. Picking a team…";
+  else if(!ok)s.textContent=gN+" joined. Their team didn't come through yet.";
+  else if(!ready)s.textContent=gN+" picked "+gT+", the same as you. They need to pick another team.";
+  else s.textContent=gN+" joined with "+gT+". The game starts in a moment, or press START now.";
   st.disabled=!ready;
   // the game starts by itself a moment after a guest picks a different team (START still works sooner)
   if(ready&&!ONL.autoT)ONL.autoT=setTimeout(()=>{ONL.autoT=null;onlStart()},2000);
   if(!ready&&ONL.autoT){clearTimeout(ONL.autoT);ONL.autoT=null}
-  bc.disabled=true;bj.disabled=true;inp.disabled=true;return}
+  bc.disabled=true;bj.disabled=true;inp.disabled=true;
+  onlRoster(peers);return}
  if(ONL.role==="g"){
   box.style.display="none";
-  s.textContent=ONL.hostWas?"Connected. Waiting for the host to start the game.":"Waiting for the host to start the game.";
-  st.disabled=true;bc.disabled=true;bj.disabled=true;inp.disabled=true;return}
+  const hN=onlShowName(hostP&&hostP.presence.name)||"the host";
+  const hT=(hostP&&onlTeamOk(hostP.presence.team))?hostP.presence.team:"";
+  if(!hostP){
+   const long=ONL.joinedAt&&Date.now()-ONL.joinedAt>15000;
+   s.textContent=long?"No room is open with this code yet. Check the code, or ask your friend to press CREATE ROOM.":"Connecting to the room…"}
+  else s.textContent="Joined "+hN+"'s room"+(hT?" with "+hT:"")+". Waiting for "+hN+" to start the game.";
+  st.disabled=true;bc.disabled=true;bj.disabled=true;inp.disabled=true;onlRoster(peers);return}
  box.style.display="none";
- s.textContent="Create a room to host, or enter a code to join.";
- st.disabled=true;bc.disabled=false;bj.disabled=false;inp.disabled=false}
+ s.textContent=hasName?"Create a room to host, or enter a code to join.":"Create a username to continue.";
+ bc.disabled=!hasName;bj.disabled=!hasName;inp.disabled=!hasName;st.disabled=true;
+ onlRoster(peers)}
 function openOnline(){
  if(ONL.started){show("quick");return}
- onlMsg("");
+ onlMsg("");onlNameMsg("");
  onlRender();
  show("online")}
 function onlBack(){onlineLeave(true)}
@@ -4201,31 +4340,46 @@ $("newGame").onclick=()=>{if(ONL.role||ONL.started){onlineLeave(false);openOnlin
 
 (function onlBuildUi(){
  onlApiStart();
+ ONL.myName=onlNameLoad();
  const home=$("home");
  const menu=home&&home.querySelector(".menu");
  if(menu){const b=document.createElement("button");b.textContent="🌐 ONLINE ROOM";b.onclick=openOnline;menu.insertBefore(b,menu.children[3]||null)}
  const sec=document.createElement("section");sec.id="online";sec.className="screen";
- sec.innerHTML=`<h2>🌐 Online Room</h2>
- <div class="panel"><b>Host a room</b>
-  <div class="menu"><button class="primary" id="onCreate">CREATE A ROOM</button></div>
-  <div id="onCodeBox" style="display:none"><div class="small muted">Give your friend this code</div><div id="onCode" class="roomCode"></div></div>
+ sec.innerHTML=`<div class="olWrap">
+ <div class="olHead"><div class="olKicker">ONLINE · HEAD TO HEAD</div><h2 class="olTitle">Play a friend</h2><div class="olSub">Two devices, one room code.</div></div>
+ <div class="olCard">
+  <div class="olTop"><span class="olLabel">Username</span><button id="onNameChange" class="olMini">CHANGE</button></div>
+  <div id="onNameShow" class="olBig"></div>
+  <div id="onNameEdit" class="olEditRow"><input id="onNameIn" maxlength="16" autocomplete="off" placeholder="3 to 16 letters, numbers or _" aria-label="Username"><button id="onNameSave" class="primary">SAVE NAME</button></div>
+  <div id="onNameMsg" class="olErr"></div>
  </div>
- <div class="panel"><b>Join a room</b>
-  <div class="custom"><label>Room code<input id="onInput" maxlength="5" autocomplete="off" placeholder="ABCDE" style="text-transform:uppercase"></label></div>
-  <div class="menu"><button id="onJoin">JOIN</button></div>
+ <div class="olCard olSel">
+  <div class="olLabel">Room</div>
+  <button class="primary olBtn" id="onCreate">CREATE ROOM</button>
+  <div id="onCodeBox" class="olCodeBox" style="display:none"><div class="small muted">Give your friend this code</div><div id="onCode" class="roomCode"></div></div>
+  <div class="olJoin"><input id="onInput" maxlength="5" autocomplete="off" placeholder="CODE" aria-label="Room code" style="text-transform:uppercase"><button id="onJoin">JOIN ROOM</button></div>
  </div>
- <div class="panel"><b>Your team</b><div class="custom"><label>Team<select id="onTeam"></select></label></div></div>
- <div class="panel"><div id="onStatus" class="small"></div><div id="onMsg" class="small" style="color:#ffb3b3;margin-top:6px"></div></div>
- <div class="menu"><button id="onStart" class="primary" disabled>▶ START GAME</button><button id="onLeave">← BACK</button></div>
- <p class="small muted">Both players need access to this page (the Share menu) and the same room code. The host's game length and difficulty apply to the game. If the guest leaves, the CPU plays their side.</p>`;
+ <div class="olCard"><div class="olLabel">Players</div><div id="onRoster"></div></div>
+ <div class="olCard"><label class="olLabel" for="onTeam">Your team</label><select id="onTeam" class="olSelect"></select></div>
+ <div id="onStatus" class="olStatus"></div>
+ <div id="onMsg" class="olErr"></div>
+ <div class="menu olActions"><button id="onStart" class="primary" disabled>▶ START GAME</button><button id="onLeave">← BACK</button></div>
+ <p class="small muted">Both players need access to this page (the Share menu) and the same room code. The host's game length and difficulty apply to the game. If the guest leaves, the CPU plays their side.</p>
+ </div>`;
  (home?home.parentNode:document.body).insertBefore(sec,home?home.nextSibling:null);
  const sel=$("onTeam");teams.forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;sel.appendChild(o)});
  sel.value=teams[Math.floor(Math.random()*teams.length)];
  sel.onchange=()=>{ONL.myTeam=sel.value;if(ONL.room&&!ONL.started)ONL.room.presence({team:sel.value}).catch(()=>{});onlRender()};
+ $("onNameIn").value=ONL.myName;
+ $("onNameSave").onclick=()=>onlNameSave();
+ $("onNameIn").addEventListener("keydown",e=>{if(e.key==="Enter")onlNameSave()});
+ $("onNameChange").onclick=()=>onlNameToggle();
  $("onCreate").onclick=()=>onlCreate();
  $("onJoin").onclick=()=>onlJoin();
+ $("onInput").addEventListener("keydown",e=>{if(e.key==="Enter")onlJoin()});
  $("onStart").onclick=()=>onlStart();
  $("onLeave").onclick=()=>onlBack();
- try{const st=document.createElement("style");st.textContent=".roomCode{font:900 44px system-ui,sans-serif;letter-spacing:.22em;color:#ffe23a;text-align:center;margin:8px 0 4px}";document.head.appendChild(st)}catch(e){}
+ try{const st=document.createElement("style");st.textContent=ONL_CSS;document.head.appendChild(st)}catch(e){}
+ onlRender();
 })();
 </script></body></html>
