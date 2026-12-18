@@ -217,12 +217,13 @@ body.live-field .field-wrap{top:var(--bugB,4px)}
 .callout.chant{color:#ffe23a;border:1px solid #ffe23a88}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet"></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.80</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.81</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button id="tutBtn" data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 1.80 · Dec 17, 2026</summary><ul class="small"><li><b>Usernames for online play.</b> Make a username (3 to 16 letters, numbers or _) before you create or join a room. It is saved on this device.</li><li><b>See who joined.</b> The Players list shows the host and the guest with their usernames and teams. The status line says when a friend joins and which team they picked.</li><li><b>Teams can't clash.</b> The team your friend picked is greyed out for you, so you can't both be the same team.</li><li><b>Start works once a friend picks a different team.</b> The game starts about two seconds later, or press START sooner.</li><li><b>Clearer room messages.</b> While a room opens the screen says so. If it can't open, you are told why and what to try.</li><li><b>New online lobby layout.</b> The online screen is set out as cards: username, room, players and team.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.81 · Dec 17, 2026</summary><ul class="small"><li><b>Online play works on the GitHub Pages link.</b> CREATE ROOM and JOIN ROOM now connect the two browsers directly with WebRTC, through the free PeerJS signaling service. No account is needed.</li><li><b>Both players use the same link.</b> The GitHub Pages link and the claude.ai link use different connections, so a room made on one can't be joined from the other. The host's tab must stay open.</li><li><b>Clearer room messages.</b> You are told when the connection library can't load, when no room is open with that code, and when a code is already in use.</li><li><b>Not yet tried on two real devices.</b> Please test CREATE ROOM and JOIN ROOM on two devices and tell us what happens.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.80 · Dec 17, 2026</summary><ul class="small"><li><b>Usernames for online play.</b> Make a username (3 to 16 letters, numbers or _) before you create or join a room. It is saved on this device.</li><li><b>See who joined.</b> The Players list shows the host and the guest with their usernames and teams. The status line says when a friend joins and which team they picked.</li><li><b>Teams can't clash.</b> The team your friend picked is greyed out for you, so you can't both be the same team.</li><li><b>Start works once a friend picks a different team.</b> The game starts about two seconds later, or press START sooner.</li><li><b>Clearer room messages.</b> While a room opens the screen says so. If it can't open, you are told why and what to try.</li><li><b>New online lobby layout.</b> The online screen is set out as cards: username, room, players and team.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.79 · Dec 17, 2026</summary><ul class="small"><li><b>Create room works.</b> The room used to give up after 15 seconds and never try again, so pressing CREATE did nothing when the room was slow to open. The room is now requested when the page loads, can take up to 70 seconds, and CREATE or JOIN tries again on the next press. While it opens you see "Opening a room…". If it still cannot open, the status says "Couldn't open a room. Try again."</li></ul></details>
 <details><summary>HIT STICK BUILD 1.78 · Dec 17, 2026</summary><ul class="small"><li><b>Online room is back.</b> The ONLINE ROOM button is back on the home menu, and the room works as it did in 1.76. The message that said online play needs the Claude app is gone. If a room cannot open, the status line stays quiet instead.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.77 · Dec 17, 2026</summary><ul class="small"><li><b>Online room removed.</b> The ONLINE ROOM button and its screen are gone from the home menu, and the room code is no longer in the game. Play Now, Franchise, Practice and everything else work as before.</li></ul></details>
@@ -593,7 +594,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.80";
+const BUILD_ID="1.81";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -3836,7 +3837,7 @@ function timeoutCard46(){if(!G||!G.to)return;
 const _nextQuarter46=nextQuarter;
 nextQuarter=function(){const wasOver=G&&G.state==="over";_nextQuarter46();
  try{if(G&&G.state==="over"&&!wasOver)showBanner("FINAL",G.home.abbr+" "+G.score.home+" — "+G.cpu.abbr+" "+G.score.cpu,"#ffe23a")}catch(e){}};
-// ===== ONLINE ROOMS (build 1.80) =====
+// ===== ONLINE ROOMS (build 1.81) =====
 // Two devices, one game, one room code. The HOST's device runs the whole engine. About ten times a second it sends the
 // GUEST a picture of the game, turned half a turn, so the guest's own team is "home" on the guest's screen and every
 // existing screen and control works unchanged there. The guest sends back its stick, its move taps, its call sheet and its
@@ -4049,10 +4050,13 @@ function remoteCmd(n,a){ONL.cmdSeq++;ONL.q.push({i:ONL.cmdSeq,c:n,a:a||{}});if(O
  if(ONL.room)ONL.room.presence({q:ONL.q}).catch(()=>{})}
 
 // ---- the room: joining, leaving, the lobby ----
-// the room service is asked for once, when the page loads, so it has time to answer (it can take a minute)
+// the room service is asked for once, when the page loads, so it has time to answer (it can take a minute).
+// In the claude.ai artifact the room service is used; on any other page (GitHub Pages) the WebRTC connection is used.
 var ONL_API_P=null;
 function onlApiStart(){
- if(!ONL_API_P&&typeof claude!=="undefined"&&claude&&claude.use)ONL_API_P=Promise.resolve().then(()=>claude.use("room")).catch(()=>null);
+ if(!ONL_API_P){
+  if(typeof claude!=="undefined"&&claude&&claude.use)ONL_API_P=Promise.resolve().then(()=>claude.use("room")).catch(()=>null);
+  else ONL_API_P=onlPeerApi().catch(()=>null)}
  return ONL_API_P}
 async function onlApi(){
  const p=onlApiStart();
@@ -4060,6 +4064,67 @@ async function onlApi(){
  const api=await Promise.race([p,new Promise(r=>setTimeout(()=>r(null),70000))]);
  if(!api)ONL_API_P=null; // not answered yet or refused: the next press asks again
  return api||null}
+// ---- the room on a page without the room service (GitHub Pages): the two browsers connect directly with WebRTC (PeerJS, free signaling) ----
+// This gives the same calls the room service gives (join, presence, peers, onPeers, onConnection, leave), so the lobby and the game do not change.
+var ONL_PEER_SRC="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js";
+var ONL_PEER_PREFIX="hitstick-room-";
+function onlLoadPeer(){
+ if(typeof Peer!=="undefined")return Promise.resolve();
+ return new Promise((res,rej)=>{
+  const sc=document.createElement("script");sc.src=ONL_PEER_SRC;sc.async=true;
+  sc.onload=()=>typeof Peer!=="undefined"?res():rej(new Error("no Peer"));
+  sc.onerror=()=>{sc.remove();rej(new Error("load failed"))};
+  document.head.appendChild(sc)})}
+function onlPeerJoin(name,host){
+ const id=ONL_PEER_PREFIX+String(name).replace(/^hs/,"");
+ return new Promise((res,rej)=>{
+  let settled=false,peer=null,conn=null,theirs=null,online=false;
+  let mine={},handlers=[],connH=[];
+  const peersNow=()=>theirs?[{presence:theirs,sameTab:false}]:[];
+  const emit=()=>{const peers=peersNow();handlers.slice().forEach(h=>{try{h.fn({peers,joined:[],left:[],updated:[]})}catch(e){console.error(e)}})};
+  const setOnline=v=>{if(online===v)return;online=v;connH.slice().forEach(f=>{try{f(v)}catch(e){}})};
+  const send=()=>{if(conn&&conn.open){try{conn.send({t:"pres",p:mine})}catch(e){}}};
+  const attach=c=>{
+   conn=c;
+   c.on("data",m=>{if(m&&m.t==="pres"){theirs=m.p||{};emit()}});
+   c.on("close",()=>{if(conn===c){conn=null;theirs=null;emit()}});
+   c.on("error",()=>{});
+  };
+  const fail=code=>{if(settled)return;settled=true;try{peer&&peer.destroy()}catch(e){}rej(Object.assign(new Error(code),{code}))};
+  const api={
+   presence(patch){for(const k of Object.keys(patch||{})){if(patch[k]===null)delete mine[k];else mine[k]=patch[k]}send();return Promise.resolve()},
+   peers(){return peersNow()},
+   onPeers(fn){const h={fn};handlers.push(h);setTimeout(()=>{try{fn({peers:peersNow(),joined:[],left:[],updated:[]})}catch(e){}},0);return ()=>{handlers=handlers.filter(x=>x!==h)}},
+   connected(){return online},
+   onConnection(fn){connH.push(fn);setTimeout(()=>{try{fn(online)}catch(e){}},0);return ()=>{connH=connH.filter(x=>x!==fn)}},
+   leave(){try{if(conn)conn.close()}catch(e){}try{peer&&peer.destroy()}catch(e){}conn=null;theirs=null;setOnline(false);return Promise.resolve()}
+  };
+  peer=host?new Peer(id):new Peer();
+  peer.on("error",e=>{const t=e&&e.type;
+   if(!settled){fail(t==="peer-unavailable"?"not_found":t==="unavailable-id"?"taken":"upstream_error");return}
+   setOnline(false)});
+  peer.on("disconnected",()=>{setOnline(false)});
+  peer.on("open",()=>{
+   setOnline(true);
+   if(host){
+    settled=true;res(api);
+    peer.on("connection",c=>{
+     if(conn&&conn.open){try{c.close()}catch(e){}return}   // one guest per room
+     attach(c);
+     c.on("open",()=>{send();emit()});
+    });
+   }else{
+    const c=peer.connect(id,{reliable:true});
+    const t=setTimeout(()=>fail("timeout"),20000);
+    c.on("open",()=>{clearTimeout(t);attach(c);settled=true;send();res(api)});
+    c.on("error",()=>fail("upstream_error"));
+   }
+  });
+ })}
+function onlPeerApi(){
+ return onlLoadPeer().then(()=>({join:(name,opt)=>onlPeerJoin(name,!!(opt&&opt.host))}))}
+function onlApiFail(){
+ return (typeof claude!=="undefined"&&claude&&claude.use)?"The room service did not answer. Press the button again.":"Could not load the connection library. Check your internet connection, then press the button again."}
 function onlSubscribe(){
  ONL.unsubs.push(ONL.room.onPeers(ch=>{if(ONL.role==="h")onlOnHostPeers(ch);else onlOnGuestPeers(ch);onlRender()},e=>onlRoomError(e)));
  ONL.unsubs.push(ONL.room.onConnection(on=>{onlMsg(on?"":"Reconnecting to the room…")},e=>onlRoomError(e)))}
@@ -4109,8 +4174,10 @@ function onlCodeNew(){let s="";for(let i=0;i<5;i++)s+=ONL_CODE_CHARS[Math.floor(
 function onlLobbyPresence(){return {ol:1,r:ONL.role,team:ONL.myTeam,name:ONL.myName}}
 // the reason a room could not open, in plain words
 function onlRoomFail(what,e){
- if(typeof claude==="undefined"||!claude||!claude.use)return "This copy of the game has no room service. Open the game from its claude.ai link to host or join.";
  const code=e&&e.code;
+ if(code==="not_found")return "No room is open with that code. Check the code, or ask your friend to press CREATE ROOM.";
+ if(code==="taken")return "That room code is already in use. Press CREATE ROOM again.";
+ if(code==="timeout")return "Your friend's device didn't answer in time. Check both connections and try again.";
  return what+(code?" ("+code+")":"")+". Press the button again."}
 function onlNameSave(){
  const v=($("onNameIn").value||"").trim();
@@ -4131,11 +4198,11 @@ async function onlCreate(){
   const slow=setTimeout(()=>{if(ONL.busy&&!ONL.room)onlMsg("Still opening the room. This can take up to a minute…")},8000);
   const api=await onlApi();
   clearTimeout(slow);
-  if(!api){onlMsg(onlRoomFail("The room service did not answer"));return}
+  if(!api){onlMsg(onlApiFail());return}
   const code=onlCodeNew();
   ONL.myTeam=$("onTeam").value;
   let room=null;
-  try{room=await api.join("hs"+code.toLowerCase())}
+  try{room=await api.join("hs"+code.toLowerCase(),{host:true})}
   catch(e){onlMsg(onlRoomFail("Could not open the room",e));return}
   ONL.room=room;ONL.code=code;ONL.role="h";
   onlSubscribe();
@@ -4155,10 +4222,10 @@ async function onlJoin(){
   const slow=setTimeout(()=>{if(ONL.busy&&!ONL.room)onlMsg("Still joining. This can take up to a minute…")},8000);
   const api=await onlApi();
   clearTimeout(slow);
-  if(!api){onlMsg(onlRoomFail("The room service did not answer"));return}
+  if(!api){onlMsg(onlApiFail());return}
   ONL.myTeam=$("onTeam").value;
   let room=null;
-  try{room=await api.join("hs"+code.toLowerCase())}
+  try{room=await api.join("hs"+code.toLowerCase(),{host:false})}
   catch(e){onlMsg(onlRoomFail("Could not join that room",e));return}
   ONL.room=room;ONL.code=code;ONL.role="g";ONL.joinedAt=Date.now();
   onlSubscribe();
