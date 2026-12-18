@@ -217,12 +217,13 @@ body.live-field .field-wrap{top:var(--bugB,4px)}
 .callout.chant{color:#ffe23a;border:1px solid #ffe23a88}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet"></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.78</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.79</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button id="tutBtn" data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 1.78 · Dec 17, 2026</summary><ul class="small"><li><b>Online room is back.</b> The ONLINE ROOM button is back on the home menu, and the room works as it did in 1.76. The message that said online play needs the Claude app is gone. If a room cannot open, the status line stays quiet instead.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.79 · Dec 17, 2026</summary><ul class="small"><li><b>Create room works.</b> The room used to give up after 15 seconds and never try again, so pressing CREATE did nothing when the room was slow to open. The room is now requested when the page loads, can take up to 70 seconds, and CREATE or JOIN tries again on the next press. While it opens you see "Opening a room…". If it still cannot open, the status says "Couldn't open a room. Try again."</li></ul></details>
+<details><summary>HIT STICK BUILD 1.78 · Dec 17, 2026</summary><ul class="small"><li><b>Online room is back.</b> The ONLINE ROOM button is back on the home menu, and the room works as it did in 1.76. The message that said online play needs the Claude app is gone. If a room cannot open, the status line stays quiet instead.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.77 · Dec 17, 2026</summary><ul class="small"><li><b>Online room removed.</b> The ONLINE ROOM button and its screen are gone from the home menu, and the room code is no longer in the game. Play Now, Franchise, Practice and everything else work as before.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.76 · Dec 17, 2026</summary><ul class="small"><li><b>Online room starts by itself.</b> When your friend picks a different team, the game starts about two seconds later. You no longer press START to begin (the button still works if you want to start sooner). The host's pregame and coin toss are automatic: a random coin decides who kicks off.</li><li><b>Still needed for online play.</b> Your tab has to stay open for the whole game, because your browser runs the game. You also have to share the page with your friend from its Share menu on claude.ai. If you close the tab, the room ends for your friend.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.75 · Dec 17, 2026</summary><ul class="small"><li><b>Better CPU running backs and run blocking.</b> On run plays the back lines up closer to the line, so he reaches the hole before the defense does. He reads the hole from farther out, and uses spin and hurdle moves more often when a defender is close. Run blockers engage their man from farther away, so the line gets to the defenders before the back arrives. The inside, power, counter and trap holes are closer to the line, and the outside zone is 7 yards wide instead of 13. Passing plays are not changed. This applies to your own runs too. In headless test games, CPU runs averaged about 5.3 yards per carry, up from about 1.5 to 2.5 before. Those numbers vary a lot from run to run.</li><li><b>Tutorial and playbook.</b> The TUTORIAL button leaves the home menu once you have finished it, skipped it, or have a franchise save. PLAYBOOK moved from the home menu into Franchise, and its back button returns to Franchise.</li><li><b>Known issue.</b> Kickoffs still line up 11 kicking players against 10 receiving players.</li></ul></details>
@@ -591,7 +592,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.78";
+const BUILD_ID="1.79";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -4047,14 +4048,17 @@ function remoteCmd(n,a){ONL.cmdSeq++;ONL.q.push({i:ONL.cmdSeq,c:n,a:a||{}});if(O
  if(ONL.room)ONL.room.presence({q:ONL.q}).catch(()=>{})}
 
 // ---- the room: joining, leaving, the lobby ----
+// the room service is asked for once, when the page loads, so it has time to answer (it can take a minute)
+var ONL_API_P=null;
+function onlApiStart(){
+ if(!ONL_API_P&&typeof claude!=="undefined"&&claude&&claude.use)ONL_API_P=Promise.resolve().then(()=>claude.use("room")).catch(()=>null);
+ return ONL_API_P}
 async function onlApi(){
- if(ONL.api!==undefined)return ONL.api;
- ONL.api=null;
- try{
-  if(typeof claude!=="undefined"&&claude&&claude.use){
-   ONL.api=await Promise.race([claude.use("room"),new Promise(r=>setTimeout(()=>r(null),15000))])}
- }catch(e){ONL.api=null}
- return ONL.api}
+ const p=onlApiStart();
+ if(!p)return null;
+ const api=await Promise.race([p,new Promise(r=>setTimeout(()=>r(null),70000))]);
+ if(!api)ONL_API_P=null; // not answered yet or refused: the next press asks again
+ return api||null}
 function onlSubscribe(){
  ONL.unsubs.push(ONL.room.onPeers(ch=>{if(ONL.role==="h")onlOnHostPeers(ch);else onlOnGuestPeers(ch);onlRender()},e=>onlRoomError(e)));
  ONL.unsubs.push(ONL.room.onConnection(on=>{onlMsg(on?"":"Reconnecting to the room…")},e=>onlRoomError(e)))}
@@ -4068,7 +4072,7 @@ async function onlCreate(){
  if(ONL.room||ONL.role)return;
  onlMsg("Opening a room…");
  const api=await onlApi();
- if(!api){onlMsg("");return}
+ if(!api){onlMsg("Couldn't open a room. Try again.");return}
  const code=onlCodeNew();
  ONL.myTeam=$("onTeam").value;
  try{ONL.room=await api.join("hs"+code.toLowerCase())}
@@ -4085,7 +4089,7 @@ async function onlJoin(){
  if(!/^[A-HJ-NP-Z2-9]{5}$/.test(code)){onlMsg("Enter the 5-character room code.");return}
  onlMsg("Joining the room…");
  const api=await onlApi();
- if(!api){onlMsg("");return}
+ if(!api){onlMsg("Couldn't open a room. Try again.");return}
  ONL.myTeam=$("onTeam").value;
  try{ONL.room=await api.join("hs"+code.toLowerCase())}
  catch(e){onlMsg("Could not join that room: "+((e&&e.code)||"unknown error")+".");return}
@@ -4196,6 +4200,7 @@ $("punt").onclick=()=>punt();
 $("newGame").onclick=()=>{if(ONL.role||ONL.started){onlineLeave(false);openOnline();return}if(G)startGame(G.home,G.cpu,false)};
 
 (function onlBuildUi(){
+ onlApiStart();
  const home=$("home");
  const menu=home&&home.querySelector(".menu");
  if(menu){const b=document.createElement("button");b.textContent="🌐 ONLINE ROOM";b.onclick=openOnline;menu.insertBefore(b,menu.children[3]||null)}
