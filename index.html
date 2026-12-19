@@ -260,12 +260,13 @@ h3{font-family:Oswald,system-ui,sans-serif;text-transform:uppercase;letter-spaci
 .kv.myGame span{color:var(--white);font-weight:700}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet"></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.85</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.86</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button id="tutBtn" data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 1.85 · Dec 18, 2026</summary><ul class="small"><li><b>Only the side that is kicking presses KICK.</b> Your KICK button no longer moves your friend's kickoff, field goal or extra point. While they kick, you see the meter and the KICK button stays hidden.</li><li><b>Choose your team before you create or join.</b> The team list starts empty, so nobody gets a team they did not pick. A guest cannot pick the host's team.</li><li><b>The defense waits for the offense's call, and the offense waits for the defense.</b> SNAP stays off until the defense has set. The offense's play clock stops while the defense is still choosing. If the defense takes 15 seconds, the defense is set with the formation it has.</li><li><b>Fewer freezes in online games.</b> A picture too big for the room is trimmed before it is skipped, the peer connection is no longer held to the 4 KB room limit, and the guest sees a note when the host's picture pauses.</li><li><b>Checked.</b> Two-browser tests cover the team choice, both sides' kicks, the watching side's KICK, and the handshake with each side on offense.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.86 · Dec 19, 2026</summary><ul class="small"><li><b>The pass is a real arc.</b> The ball now follows gravity the whole way: the release speed is worked out so the ball reaches the catch height at the moment it arrives. Longer throws go higher, and short throws stay flatter.</li><li><b>The nose follows the flight.</b> The ball points along its path, so it tips up on the release, levels at the top and dips into the catch. Passes spiral, and kicks spin in the air.</li><li><b>Balls bounce like a football.</b> Incomplete passes and fumbles come off the turf at a different angle and height each time, and the ball turns a little off the line it came in on.</li><li><b>Players move more naturally.</b> A sprint has a bent-elbow arm pump and a small bob with every step. Poses ease from one to the next, so throws, catches and tackles no longer snap into place.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.85 · Dec 18, 2026</summary><ul class="small"><li><b>Only the side that is kicking presses KICK.</b> Your KICK button no longer moves your friend's kickoff, field goal or extra point. While they kick, you see the meter and the KICK button stays hidden.</li><li><b>Choose your team before you create or join.</b> The team list starts empty, so nobody gets a team they did not pick. A guest cannot pick the host's team.</li><li><b>The defense waits for the offense's call, and the offense waits for the defense.</b> SNAP stays off until the defense has set. The offense's play clock stops while the defense is still choosing. If the defense takes 15 seconds, the defense is set with the formation it has.</li><li><b>Fewer freezes in online games.</b> A picture too big for the room is trimmed before it is skipped, the peer connection is no longer held to the 4 KB room limit, and the guest sees a note when the host's picture pauses.</li><li><b>Checked.</b> Two-browser tests cover the team choice, both sides' kicks, the watching side's KICK, and the handshake with each side on offense.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.84 · Dec 18, 2026</summary><ul class="small"><li><b>Shorter franchise overview.</b> Last week's scores now fold into a single line. Open it to see all 16 games, with your game highlighted.</li><li><b>Less repeated on the dashboard.</b> The team name and team rating no longer appear twice, and the Simulate button label fits on one line on phones.</li><li><b>Cleaner tabs and panels.</b> The dashboard tabs are a single segmented bar, and panel labels, headings, and stat tiles share the stadium look.</li><li><b>Checked.</b> A franchise run through three simulated weeks shows the new layout on phone and desktop with no page errors.</li><li><b>Still not tried on two real devices.</b> Please test CREATE ROOM and JOIN ROOM on two devices and tell us what happens.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.83 · Dec 18, 2026</summary><ul class="small"><li><b>Stadium-night look.</b> Condensed broadcast type for headings and buttons, a lit-field backdrop, gold-edged panels, and a header with the full-screen and HOME buttons together.</li><li><b>Runs from the wide set.</b> A run out of the EM formation keeps the back in the backfield, so nobody hands off to a back lined up 17 yards out. A CPU audible also can't turn a wide-set pass into a run.</li><li><b>CPU lines up in its play.</b> The CPU's offense used to line up in last play's formation and then run the new play from it. It now lines up in the play it runs.</li><li><b>Scoreboard clears the header.</b> During a live play on phones and desktops, the scoreboard sits below the header, so HOME, full screen, pause and zoom are all tappable.</li><li><b>Field calls show on desktop.</b> Coverage calls and team chants were only styled on phones. They now show on every screen size.</li><li><b>Checked.</b> A full computer-played game shows no player or ball jumps and no page errors. The two-page online test passes in both modes.</li><li><b>Still not tried on two real devices.</b> Please test CREATE ROOM and JOIN ROOM on two devices and tell us what happens.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.82 · Dec 17, 2026</summary><ul class="small"><li><b>No more running back jump at the snap.</b> A CPU audible used to move the running back up to 3 yards on the snap frame. The formation now sets his depth before the snap, so he stays put when the ball is snapped.</li><li><b>The ball slides into the hands.</b> At the snap, and on catches, the ball now travels to the carrier instead of appearing in his hands. A handoff to a back lined up wide takes a little longer.</li><li><b>Kickoffs have 11 on the receiving side.</b> The return team now sets up 10 blockers around the returner, so both sides have 11 players on the field.</li><li><b>Online stats follow the game.</b> The host sends team and player stats to the guest, with the two sides swapped. When the room's size limit is reached, the most active players are kept and the rest are left out for the guest.</li><li><b>Checked.</b> Two full computer-played games show no player or ball jumps, no players off the field, and no page errors. The two-page online test passes in both the room and the connection-fallback modes.</li><li><b>Still not tried on two real devices.</b> Please test CREATE ROOM and JOIN ROOM on two devices and tell us what happens.</li></ul></details>
@@ -641,7 +642,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.85";
+const BUILD_ID="1.86";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -1013,10 +1014,10 @@ rushContests(L,def,off,qb,dt,dir,passPlay&&!pass&&!!qb);
  // ball
  if(pass){if(pass.delay>0){ // windup: the ball stays in the passer's hands until he lets it go
   pass.delay-=dt;const qb=pass.passer;ball.x=qb.x;ball.y=qb.y;ball.z=.2;
-  if(pass.delay<=0){const len=Math.hypot(pass.tx-qb.x,pass.ty-qb.y);pass.sx=qb.x;pass.sy=qb.y;pass.t=0;pass.dur=Math.max(.3,len/32);pass.peak=clamp(.5+len*.02,.6,1.4);ball.carrier=null}
+  if(pass.delay<=0){const len=Math.hypot(pass.tx-qb.x,pass.ty-qb.y);pass.sx=qb.x;pass.sy=qb.y;pass.t=0;pass.dur=Math.max(.3,len/32);pass.peak=clamp(.5+len*.02,.6,1.4);pass.vz0=passVz0(pass.dur);ball.carrier=null}
   return}
  pass.t+=dt;const q=Math.min(1,pass.t/pass.dur);if(!pass.pre&&q>=.82)preCatch(pass);
- ball.x=pass.sx+(pass.tx-pass.sx)*q;ball.y=pass.sy+(pass.ty-pass.sy)*q;ball.z=.2*(1-q)+.12*q+4*pass.peak*q*(1-q);
+ ball.x=pass.sx+(pass.tx-pass.sx)*q;ball.y=pass.sy+(pass.ty-pass.sy)*q;ball.z=passZ(pass);
  if(q>=1)resolvePass();return}
  if(L.bounce){bounceTick(dt);return}
  c=ball.carrier;if(!c)return;
@@ -1668,7 +1669,7 @@ function startLoose(c){const L=G.live;if(!L)return;if(L.type==="scrim")pStat(c,"
 // the ball bounces and rolls; everybody chases it; the first player down on it takes it
 function looseTick(dt){const L=G.live,lb=L.loose,o=G.poss;lb.t+=dt;
  lb.vz-=16*dt;ball.z=Math.max(0,(ball.z||0)+lb.vz*dt);
- if(ball.z<=0){ball.z=0;if(Math.abs(lb.vz)>2){lb.vz=-lb.vz*.4;lb.bounces++;lb.vx*=.75;lb.vy*=.75}else lb.vz=0}
+ if(ball.z<=0){ball.z=0;if(Math.abs(lb.vz)>2){footballBounce(lb,Math.abs(lb.vz),.75);lb.bounces++}else lb.vz=0}
  const fr=Math.exp(-2.4*dt);lb.vx*=fr;lb.vy*=fr;ball.x+=lb.vx*dt;ball.y+=lb.vy*dt;
  players.forEach(p=>{if(!isDown(p)&&dist(p,ball)<18)move(p,ball.x,ball.y,dt,p.team===o?.9:1)});
  if(ball.x<=.3||ball.x>=W-.3){const sp=clamp(Math.round(spotOf(o,ball.y)),1,99);G.running=false;L.loose=null;
@@ -2051,7 +2052,7 @@ const ZOOMS=[["WIDE",1],["NORMAL",1.25],["CLOSE",1.6]];let zoom=1,cw=600,ch=600,
 const ZOOM_BACK=[50,34,22];          // live camera distance behind the play, by zoom level (yards)
 const cam={x:MID,y:null,back:34,dir:-1};
 let VIEW=null,officials=[],worldKey="";
-let prog=null,A={},U={},DYNB=null,DYNVB=null,DYNIB=null,SHB=null,SHVB=null,SHIB=null,FIELDSET=null,WORLDSET=null,fieldTex=null,shadowTex=null,GLOK=false,lastB=null,bAng=0;
+let prog=null,A={},U={},DYNB=null,DYNVB=null,DYNIB=null,SHB=null,SHVB=null,SHIB=null,FIELDSET=null,WORLDSET=null,fieldTex=null,shadowTex=null,GLOK=false,lastB=null,bAng=0,bElev=0;
 const gl=wcv.getContext("webgl",{antialias:true})||wcv.getContext("experimental-webgl",{antialias:true});
 
 // ---------- math (column-major 4x4) ----------
@@ -2142,13 +2143,23 @@ function puntPose(pose,u){
  else if(u<.4){const k=u/.4;pose.lean=.25+.08*k;pose.armL=-1.1;pose.armR=.3+.3*k;pose.legL=-.35;pose.legR=.2+.45*k}
  else if(u<.72){const k=(u-.4)/.32;pose.lean=.33-.12*k;pose.armL=-1.4;pose.armR=.6-1.9*k;pose.legL=-.4;pose.legR=.65-2.1*k}
  else{pose.lean=.2;pose.armL=-1.2;pose.armR=-1.3;pose.legL=-.4;pose.legR=-1.45}}
+// poses change in steps when a player changes state (a throw, a catch, a tackle); easing the joints toward the new pose keeps them from snapping
+const EASE_KEYS=["lean","lift","fall","legL","legR","armL","armR","foreL","foreR","tuck"];
+function easePose(g,pose,dt){const k=1-Math.exp(-dt*20),prev=g.pz||{},out={};
+ for(const key in pose){const t=pose[key];if(!EASE_KEYS.includes(key)){out[key]=t;continue}
+  const c=prev[key];out[key]=(t===undefined||c===undefined)?t:c+(t-c)*k}
+ g.pz=out;return out}
 function poseOf(p,dt,face){const g=p.gfx||(p.gfx={ph:rand(0,6.28),spd:0,ang:idleAng(p)});
  const sp=Math.min(10,Math.hypot(p.vx||0,p.vy||0));g.spd+=(sp-g.spd)*Math.min(1,dt*8);
  g.ph+=g.spd*dt*2.4;
- const sm=p.style==="power"?.8:p.style==="elusive"?1.2:1,amp=g.spd>.35?Math.min(.7,g.spd*.09)*sm:0,sw=Math.sin(g.ph)*amp;
+ const sm=p.style==="power"?.8:p.style==="elusive"?1.2:1,amp=g.spd>.35?Math.min(.8,g.spd*.095)*sm:0,sw=Math.sin(g.ph)*amp;
  if(p.spinT>0)g.ang+=Math.PI*2*dt/.55;else if(g.spd>.5&&!(p.role==="qb"&&ball.carrier===p&&!(G.live&&G.live.scrambled)))g.ang+=angDiff(Math.atan2(p.vx||0,p.vy||0),g.ang)*Math.min(1,dt*8);
  else if(!(p.down>0))g.ang+=angDiff(idleAng(p),g.ang)*Math.min(1,dt*6);
- const pose={lean:Math.min(.2,g.spd*.022),legL:sw,legR:-sw,armL:-sw*.9,armR:sw*.9};
+ const run=Math.min(1,g.spd/4.5);   // 0 standing, 1 at full sprint
+ const pose={lean:Math.min(.2,g.spd*.022)+.05*run,legL:sw,legR:-sw,armL:-sw*.9,armR:sw*.9,lift:.045*run*(1-Math.cos(2*g.ph))/2};   // the body bobs once per step
+ // the elbows bend into the pump while running and relax to the figure's default when standing
+ pose.foreL=pose.armL+(-1.25*run+(1-run)*(Math.max(0,pose.armL)*.5+.12));
+ pose.foreR=pose.armR+(-1.25*run+(1-run)*(Math.max(0,pose.armR)*.5+.12));
  if(p.role==="k"&&G.state==="koflight"&&G.ko&&G.ko.punt){puntPose(pose,G.t-(G.ko.w-.6))}
  else if(p.role==="k"&&(G.state==="kickfly"||G.state==="koflight")){const q=Math.min(1,G.t/.55);pose.legL=0;pose.legR=-1.4*q;pose.lean=.12}
  movePose(p,pose);
@@ -2176,7 +2187,7 @@ function poseOf(p,dt,face){const g=p.gfx||(p.gfx={ph:rand(0,6.28),spd:0,ang:idle
  if(p.arm>0&&!(p.stiffT>0))pose.armR=-1.5;
  if(p.down>0){const el=(p.downMax||1.2)-p.down,ft=Math.min(1,el/.4),gu=Math.min(1,p.down/.45);pose.fall=(p.fallFwd||1)*1.45*Math.min(ft,gu);pose.lift=.12;pose.armL=pose.armR=el<.4?-.9:.3}
  if(carrying(p))carryPose(pose,g.ph,g.spd);
- g.lastPose=pose;return{ang:g.ang,pose}}
+ const eased=easePose(g,pose,dt);g.lastPose=eased;return{ang:g.ang,pose:eased}}
 
 // ---------- textures ----------
 function shadowCanvas(){const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d"),gr=g.createRadialGradient(32,32,2,32,32,32);
@@ -2240,9 +2251,13 @@ function buildDynamic(dt){DYNB.nv=0;DYNB.ni=0;SHB.nv=0;SHB.ni=0;const face=dirOf
  sidelineFigures(dt);
  const z=ball.z||0;let bx=ball.x,bz=ball.y;
  if(lastB){const vx=bx-lastB.x,vy=bz-lastB.y;if(Math.hypot(vx,vy)>1e-3)bAng=Math.atan2(vx,vy)}
- lastB={x:bx,y:bz};
- let bh=ball.carrier?1.05:.16+z*6;const hp=ball.carrier&&!pass?handsOf(ball.carrier):null;if(hp){bx=hp[0];bh=hp[1];bz=hp[2]}const flying=!!pass||!!(G.live&&G.live.bounce);if(flying)bSpin+=dt*(pass?18:5);
- ballMeshSpin(DYNB,bx,bh,bz,bAng,z>.02?-.4:0,flying?bSpin:0);shadow(SHB,bx,bz,z>.02?.35:.25)}
+ let bh=ball.carrier?1.05:.16+z*6;
+ // the nose follows the flight path: its elevation is how fast the ball is rising against how fast it is travelling across the field
+ if(lastB&&dt>0){const run=Math.hypot(bx-lastB.x,bz-lastB.y)/dt,rise=(bh-lastB.h)/dt;bElev+=(Math.atan2(rise,Math.max(run,.01))-bElev)*Math.min(1,dt*12)}
+ lastB={x:bx,y:bz,h:bh};
+ const hp=ball.carrier&&!pass?handsOf(ball.carrier):null;if(hp){bx=hp[0];bh=hp[1];bz=hp[2]}
+ const kickFly=G.state==="kickfly"||G.state==="koflight";const flying=!!pass||!!(G.live&&G.live.bounce)||kickFly;if(flying)bSpin+=dt*(pass?18:kickFly?12:5);
+ ballMeshSpin(DYNB,bx,bh,bz,bAng,flying&&!ball.carrier?-bElev:0,flying?bSpin:0);shadow(SHB,bx,bz,z>.02?.35:.25)}
 function renderScene(dt){
  const key=G.home.name+"|"+G.cpu.name+"|"+G.home.color+G.cpu.color+G.home.trim+G.cpu.trim;
  if(key!==worldKey){worldKey=key;buildWorldGL()}
@@ -2469,11 +2484,23 @@ function drawImpacts(dt){if(!VIEW)return;IMPACTS=IMPACTS.filter(i=>i.t<.45);
  for(const i of IMPACTS){i.t+=dt;const k=i.t/.45,q=proj(i.x,.05,i.y);if(!q)continue;const r=(.6+1.6*k)*VIEW.focal/q.d;
   ctx.beginPath();ctx.arc(q.x,q.y,r,0,Math.PI*2);ctx.strokeStyle=i.col;ctx.globalAlpha=.55*(1-k);ctx.lineWidth=3;ctx.stroke();ctx.globalAlpha=1}}
 
+// a pass in the air is a projectile: gravity pulls it down the whole way. The release speed is solved so the ball is at the
+// catch height exactly when it arrives. Heights are the ball's render height (hands about 1.36, catch about .88); PASS_G is in
+// those units per second squared. ball.z is the render height converted with (h - .16) / 6.
+const PASS_G=34,PASS_H0=1.36,PASS_H1=.88;
+function passVz0(T){return (PASS_H1-PASS_H0)/T+.5*PASS_G*T}
+function passZ(P){const t=clamp(P.t,0,P.dur);const h=PASS_H0+P.vz0*t-.5*PASS_G*t*t;return Math.max(0,(h-.16)/6)}
+
+// a football does not come off the turf like a ball: its shape is oblong, so each bounce keeps a different share of the
+// speed and turns the ball a little off the line it came in on. keep is the share of sideways speed that survives.
+function footballBounce(B,speed,keep){B.vz=speed*(.32+rand(0,.2));const a=rand(-.3,.3),c=Math.cos(a),s=Math.sin(a);
+ const vx=B.vx*c-B.vy*s,vy=B.vx*s+B.vy*c;B.vx=vx*keep;B.vy=vy*keep}
+
 // the ball after an incomplete pass: it lands, bounces a few times, skids and stops
 function startBounce(spot,P){const L=G.live;if(!L)return;const vx=P?(P.tx-P.sx)/P.dur*.12:0,vy=P?(P.ty-P.sy)/P.dur*.12:0;
  L.bounce={t:0,vz:2.8,vx,vy,n:0};ball.carrier=null;ball.x=spot.x;ball.y=spot.y;ball.z=0}
 function bounceTick(dt){const L=G.live,B=L.bounce;if(!B)return;B.t+=dt;B.vz-=16*dt;ball.z=Math.max(0,(ball.z||0)+B.vz*dt);
- if(ball.z<=0){ball.z=0;if(B.vz<-1.2&&B.n<3){B.vz=-B.vz*.45;B.n++;B.vx*=.6;B.vy*=.6}else B.vz=0}
+ if(ball.z<=0){ball.z=0;if(B.vz<-1.2&&B.n<3){footballBounce(B,-B.vz,.6);B.n++}else B.vz=0}
  const fr=Math.exp(-3.5*dt);B.vx*=fr;B.vy*=fr;ball.x=clamp(ball.x+B.vx*dt,.5,W-.5);ball.y=clamp(ball.y+B.vy*dt,0,120);
  if((B.vz===0&&Math.hypot(B.vx,B.vy)<.4&&B.t>.3)||B.t>2.4){L.bounce=null;ball.z=0;endScrim("incomplete")}}
 
