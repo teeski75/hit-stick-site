@@ -260,12 +260,13 @@ h3{font-family:Oswald,system-ui,sans-serif;text-transform:uppercase;letter-spaci
 .kv.myGame span{color:var(--white);font-weight:700}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet"></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.84</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.85</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
 <div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button id="tutBtn" data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 1.84 · Dec 18, 2026</summary><ul class="small"><li><b>Shorter franchise overview.</b> Last week's scores now fold into a single line. Open it to see all 16 games, with your game highlighted.</li><li><b>Less repeated on the dashboard.</b> The team name and team rating no longer appear twice, and the Simulate button label fits on one line on phones.</li><li><b>Cleaner tabs and panels.</b> The dashboard tabs are a single segmented bar, and panel labels, headings, and stat tiles share the stadium look.</li><li><b>Checked.</b> A franchise run through three simulated weeks shows the new layout on phone and desktop with no page errors.</li><li><b>Still not tried on two real devices.</b> Please test CREATE ROOM and JOIN ROOM on two devices and tell us what happens.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.85 · Dec 18, 2026</summary><ul class="small"><li><b>Only the side that is kicking presses KICK.</b> Your KICK button no longer moves your friend's kickoff, field goal or extra point. While they kick, you see the meter and the KICK button stays hidden.</li><li><b>Choose your team before you create or join.</b> The team list starts empty, so nobody gets a team they did not pick. A guest cannot pick the host's team.</li><li><b>The defense waits for the offense's call, and the offense waits for the defense.</b> SNAP stays off until the defense has set. The offense's play clock stops while the defense is still choosing. If the defense takes 15 seconds, the defense is set with the formation it has.</li><li><b>Fewer freezes in online games.</b> A picture too big for the room is trimmed before it is skipped, the peer connection is no longer held to the 4 KB room limit, and the guest sees a note when the host's picture pauses.</li><li><b>Checked.</b> Two-browser tests cover the team choice, both sides' kicks, the watching side's KICK, and the handshake with each side on offense.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.84 · Dec 18, 2026</summary><ul class="small"><li><b>Shorter franchise overview.</b> Last week's scores now fold into a single line. Open it to see all 16 games, with your game highlighted.</li><li><b>Less repeated on the dashboard.</b> The team name and team rating no longer appear twice, and the Simulate button label fits on one line on phones.</li><li><b>Cleaner tabs and panels.</b> The dashboard tabs are a single segmented bar, and panel labels, headings, and stat tiles share the stadium look.</li><li><b>Checked.</b> A franchise run through three simulated weeks shows the new layout on phone and desktop with no page errors.</li><li><b>Still not tried on two real devices.</b> Please test CREATE ROOM and JOIN ROOM on two devices and tell us what happens.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.83 · Dec 18, 2026</summary><ul class="small"><li><b>Stadium-night look.</b> Condensed broadcast type for headings and buttons, a lit-field backdrop, gold-edged panels, and a header with the full-screen and HOME buttons together.</li><li><b>Runs from the wide set.</b> A run out of the EM formation keeps the back in the backfield, so nobody hands off to a back lined up 17 yards out. A CPU audible also can't turn a wide-set pass into a run.</li><li><b>CPU lines up in its play.</b> The CPU's offense used to line up in last play's formation and then run the new play from it. It now lines up in the play it runs.</li><li><b>Scoreboard clears the header.</b> During a live play on phones and desktops, the scoreboard sits below the header, so HOME, full screen, pause and zoom are all tappable.</li><li><b>Field calls show on desktop.</b> Coverage calls and team chants were only styled on phones. They now show on every screen size.</li><li><b>Checked.</b> A full computer-played game shows no player or ball jumps and no page errors. The two-page online test passes in both modes.</li><li><b>Still not tried on two real devices.</b> Please test CREATE ROOM and JOIN ROOM on two devices and tell us what happens.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.82 · Dec 17, 2026</summary><ul class="small"><li><b>No more running back jump at the snap.</b> A CPU audible used to move the running back up to 3 yards on the snap frame. The formation now sets his depth before the snap, so he stays put when the ball is snapped.</li><li><b>The ball slides into the hands.</b> At the snap, and on catches, the ball now travels to the carrier instead of appearing in his hands. A handoff to a back lined up wide takes a little longer.</li><li><b>Kickoffs have 11 on the receiving side.</b> The return team now sets up 10 blockers around the returner, so both sides have 11 players on the field.</li><li><b>Online stats follow the game.</b> The host sends team and player stats to the guest, with the two sides swapped. When the room's size limit is reached, the most active players are kept and the rest are left out for the guest.</li><li><b>Checked.</b> Two full computer-played games show no player or ball jumps, no players off the field, and no page errors. The two-page online test passes in both the room and the connection-fallback modes.</li><li><b>Still not tried on two real devices.</b> Please test CREATE ROOM and JOIN ROOM on two devices and tell us what happens.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.81 · Dec 17, 2026</summary><ul class="small"><li><b>Online play works on the GitHub Pages link.</b> CREATE ROOM and JOIN ROOM now connect the two browsers directly with WebRTC, through the free PeerJS signaling service. No account is needed.</li><li><b>Both players use the same link.</b> The GitHub Pages link and the claude.ai link use different connections, so a room made on one can't be joined from the other. The host's tab must stay open.</li><li><b>Clearer room messages.</b> You are told when the connection library can't load, when no room is open with that code, and when a code is already in use.</li><li><b>Not yet tried on two real devices.</b> Please test CREATE ROOM and JOIN ROOM on two devices and tell us what happens.</li></ul></details>
@@ -640,7 +641,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.84";
+const BUILD_ID="1.85";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -828,7 +829,7 @@ function newSeries(team,spot){G.lastCall=null;G.poss=team;G.spot=clamp(Math.roun
 function setRbDepth(o){const rb=players.find(p=>p.team===o&&p.role==="rb");if(!rb||!G)return;
  const want=isPass(offPlay)?1:.5,los=yOf(o,G.spot),have=rb._depthK===undefined?1:rb._depthK;
  if(want!==have){rb.y=los+(rb.y-los)*(want/have);rb._depthK=want}}
-function setup(){cpuSubCheck();if(G.practice&&G.down>4){G.down=1;G.lineToGain=Math.min(100,G.spot+10)}if(G.form)for(const k in G.form)G.form[k]=clamp(G.form[k]+rand(-.15,.15),-1,1);G.state="presnap";G.live=null;G.playClock=25;G.falseStart=G.poss==="cpu"&&Math.random()<.008;players=[];pass=null;moveTarget=null;
+function setup(){cpuSubCheck();if(G.practice&&G.down>4){G.down=1;G.lineToGain=Math.min(100,G.spot+10)}if(G.form)for(const k in G.form)G.form[k]=clamp(G.form[k]+rand(-.15,.15),-1,1);G.state="presnap";G.live=null;G.playClock=25;G.offSet=false;G.defSet=false;G.hsWait=0;G.falseStart=G.poss==="cpu"&&Math.random()<.008;players=[];pass=null;moveTarget=null;
  const o=G.poss,d=other(o),dir=dirOf(o),los=yOf(o,G.spot),at=n=>los+dir*n;
  if(isHumanSide(o)){G.cpuWait=null;if(!isHumanSide(other(o)))G.cpuDef=chooseCpuDef();offPlay=humanPlay(o,"off")}else{offPlay=chooseCpuPlay();G.cpuWait=rand(15,19)}
  layOffense(o,at);   // after the play is chosen, so the CPU lines up in the formation it is running
@@ -898,7 +899,7 @@ function adjustRoute(r){
  r.adjFor=r.wp;if(Math.random()>adjustChance(r))return;   // a low-IQ receiver sometimes misses the adjustment
  const away=Math.sign(r.x-md.x)||(r.x<MID?-1:1),shift=close<1.6?2.2:1.2;
  r.route[r.wp]={x:clamp(w.x+away*shift,2,W-2),y:w.y}}
-function snap(){if(G){ensureAudio();startCrowdBed();setCrowdLevel(crowdLevel())}if(G&&G.falseStart){G.falseStart=false;G.spot=Math.max(1,G.spot-5);showBanner("FALSE START","CPU offense, 5 yards","#ffc857");log("False start on CPU. Five yards back.");setup();ui();return}
+function snap(){if(G){ensureAudio();startCrowdBed();setCrowdLevel(crowdLevel())}if(hsOn()&&!(G.offSet&&G.defSet)){callout(G.offSet?"Waiting for the defense to set.":"Call your play first.",1600);ui();return}if(G&&G.falseStart){G.falseStart=false;G.spot=Math.max(1,G.spot-5);showBanner("FALSE START","CPU offense, 5 yards","#ffc857");log("False start on CPU. Five yards back.");setup();ui();return}
  if(G){nameOnField("home");nameOnField("cpu")}if(G&&G.state==="kickmeter"){kickPress();return}if(!G||G.state!=="presnap")return;
  if(!G.drive||G.drive.team!==G.poss){G.drive={team:G.poss,plays:0,yds:0};G.driveSnapAt=null;G.driveSnap=null}noteUserCall();G.lastCall=null;G.state="live";G.t=0;G.running=true;G.live={type:"scrim",play:offPlay,thrown:false,caught:false,throwAt:rand(2.0,3.4),los:yOf(G.poss,G.spot),immune:0,cool:0};qbHandoffCue();
  const o=G.poss,off=offense(),def=defense(),qb=off.find(p=>p.role==="qb"),rb=off.find(p=>p.role==="rb");snapCalls();
@@ -1280,7 +1281,11 @@ function tick(dt){if(!G||PAUSED)return;if(G.state==="over"){if(G.ceremony)ceremo
  else if(G.state==="dead"){frameStart(dt);G.wait-=dt;if(G.wait<=0){const n=G.next;G.next=null;n();ui()}}
  else if(G.state==="kick"){if(G.kicker==="cpu"&&!isHumanSide("cpu")){G.wait-=dt;if(G.wait<=0)kickoff()}}
  else if(G.state==="kickmeter")kickMeterTick(dt);else if(G.state==="kickrun")kickRunTick(dt);else if(G.state==="kickfly")kickFlyTick(dt);else if(G.state==="koflight")koFlyTick(dt);
- else if(G.state==="presnap"){G.playClock-=dt*2;driveHumanPresnap(dt);
+ else if(G.state==="presnap"){
+  // online: the offense's clock stops while it waits on the defense; a defense that takes too long is set by the clock
+  if(hsOn()&&G.offSet&&!G.defSet){G.hsWait=(G.hsWait||0)+dt;if(G.hsWait>=15){G.defSet=true;log("The defense ran out of time. Set.")}}
+  else G.playClock-=dt*2;
+  driveHumanPresnap(dt);
   if(G.poss==="cpu"&&!isHumanSide("cpu")){if(G.playClock<=G.cpuWait){if(!(G.down===4&&cpuFourthDown()))snap()}}
   else if(G.playClock<=0){const back=Math.min(5,G.spot-1);G.spot-=back;G.running=false;dead("DELAY OF GAME. 5-yard penalty.",setup)}}}
 function nextQuarter(){
@@ -1293,12 +1298,19 @@ function ui(){if(!G)return;const pre=G.state==="presnap",live=G.state==="live",m
  const vis=(id,v)=>$(id).style.display=v?"":"none";
  vis("offBook",mine&&pre);vis("defBook",!mine&&pre);
  document.querySelectorAll(".playbook button").forEach(b=>b.disabled=!pre);
- vis("snapBall",pre&&mine);const canPass=live&&mine&&L.type==="scrim"&&isPass(L.play)&&!L.thrown;
- const kickM=G.state==="kickmeter";const carrying=live&&user&&ball.carrier===user;vis("joy",live||kickM);vis("joyZone",live||kickM);vis("fieldAct",live||kickM);vis("kickMeter",kickM);$("fieldAct").textContent=kickM?"🥅 KICK":canPass?"🏈 PASS":carrying?"💨 JUKE":"💥 TACKLE";$("fieldAct").classList.toggle("pass",!!canPass||kickM);uiHit();uiRep();
+ // online: the defense waits for the offense's call, and the offense waits for the defense's set before the snap
+ // the screen always shows this page's own side ("home"), even when a remote command redraws it from inside the guest's scope
+ const hs=hsOn(),hsMine=hs&&G.poss==="home",defWait=hs&&!hsMine&&!G.offSet;
+ document.querySelectorAll("[data-def]").forEach(b=>b.disabled=!pre||defWait);
+ document.querySelectorAll("[data-act='shell']").forEach(b=>b.disabled=defWait);
+ vis("snapBall",pre&&mine);$("snapBall").disabled=hs&&hsMine&&!(G.offSet&&G.defSet);const canPass=live&&mine&&L.type==="scrim"&&isPass(L.play)&&!L.thrown;
+ const kickM=G.state==="kickmeter";const otherIsPerson=GUEST_ON||REMOTE;   // on the guest's page GUEST_ON is false, so REMOTE says the other side is a person too
+ const kickAct=kickM&&!!G.kick&&(!otherIsPerson||G.kick.team==="home");const carrying=live&&user&&ball.carrier===user;vis("joy",live||kickAct);vis("joyZone",live||kickAct);vis("fieldAct",live||kickAct);vis("kickMeter",kickM);$("fieldAct").textContent=kickAct?"🥅 KICK":canPass?"🏈 PASS":carrying?"💨 JUKE":"💥 TACKLE";$("fieldAct").classList.toggle("pass",!!canPass||kickAct);uiHit();uiRep();
  vis("switchMan",!mine&&(pre||live));vis("kickoff",G.state==="kick"&&G.kicker==="home");vis("extraPoint",G.state==="xp"&&G.xpTeam==="home");
  vis("fieldGoal",pre&&mine&&fgDistance()<=62);vis("punt",pre&&mine&&fgDistance()>62);
- $("phaseTitle").textContent=G.state==="over"?"GAME OVER":G.state==="kick"?(G.kicker==="home"?"KICKOFF — YOUR KICK":"CPU IS KICKING OFF…"):G.state==="xp"?"EXTRA POINT":G.state==="kickmeter"?(G.kick&&G.kick.kind==="ko"?"KICKOFF":G.kick&&G.kick.kind==="xp"?"EXTRA POINT KICK":"FIELD GOAL"):mine?"YOUR OFFENSE":"YOUR DEFENSE";
- $("phaseHelp").textContent=pre?(mine?"Pick a play, then SNAP.":"Pick a defense. The CPU hikes on its own."):live?(mine?"Drag the joystick to run. Tap a receiver to throw.":"Drag the joystick to move your highlighted defender."):G.state==="over"?"Restart or quit.":"";
+ $("phaseTitle").textContent=G.state==="over"?"GAME OVER":G.state==="kick"?(G.kicker==="home"?"KICKOFF — YOUR KICK":(GUEST_ON||REMOTE)?"OPPONENT IS KICKING OFF…":"CPU IS KICKING OFF…"):G.state==="xp"?"EXTRA POINT":G.state==="kickmeter"?(G.kick&&G.kick.kind==="ko"?"KICKOFF":G.kick&&G.kick.kind==="xp"?"EXTRA POINT KICK":"FIELD GOAL"):mine?"YOUR OFFENSE":"YOUR DEFENSE";
+ const kickWatch=kickM&&!kickAct;
+ $("phaseHelp").textContent=pre&&hs?(hsMine?(!G.offSet?"Call your play. The defense sets after you call.":!G.defSet?"Waiting for the defense to set.":"Defense is set. Press SNAP to hike."):(!G.offSet?"Waiting for the offense to call a play.":!G.defSet?"Pick your defense. The offense hikes after you set.":"Your defense is set. Waiting for the snap.")):pre?(mine?"Pick a play, then SNAP.":"Pick a defense. The CPU hikes on its own."):live?(mine?"Drag the joystick to run. Tap a receiver to throw.":"Drag the joystick to move your highlighted defender."):kickWatch?"The other side is kicking. Watch the meter.":G.state==="over"?"Restart or quit.":"";
  $("leaveGame").textContent=G.franchise?"BACK TO FRANCHISE":"NEW MATCHUP";$("newGame").style.display=G.franchise?"none":""}
 let hud="";
 function drawHud(){if(!G)return;drawDrive();bugState();const o=G.poss,sp=Math.round(G.spot),toGo=Math.max(1,Math.round(G.lineToGain-G.spot)),s=Math.ceil(G.secs);
@@ -1313,7 +1325,7 @@ function drawHud(){if(!G)return;drawDrive();bugState();const o=G.poss,sp=Math.ro
 // ---------- drawing + camera ----------
 let last=null,uiKey="";
 function loop(now){const dt=last===null?.016:Math.min(.05,(now-last)/1000);last=now;
- if(G&&$("quick").classList.contains("active")&&!document.hidden){tick(dt);const k=G.state+G.poss+(G.live?G.live.type+!!G.live.thrown+!!G.live.caught:"")+(ball.carrier===user);if(k!==uiKey){uiKey=k;ui()}drawHud();drawStamina();draw(dt);if(G.state==="kickmeter")drawKickMeter()}
+ if(G&&$("quick").classList.contains("active")&&!document.hidden){tick(dt);const k=G.state+G.poss+(G.offSet?"o":"")+(G.defSet?"d":"")+(G.live?G.live.type+!!G.live.thrown+!!G.live.caught:"")+(ball.carrier===user);if(k!==uiKey){uiKey=k;ui()}drawHud();drawStamina();draw(dt);if(G.state==="kickmeter")drawKickMeter()}
  requestAnimationFrame(loop)}
 // ---------- joystick ----------
 // Floating stick: touch anywhere in the joystick corner and the ring appears under your thumb.
@@ -1348,6 +1360,8 @@ function kickMeterTick(dt){const k=G.kick;if(!k)return;
  else if(k.stage==="power"){k.p+=k.pd*dt*.75;if(k.p>=1){k.p=1;k.pd=-1}else if(k.p<=0){k.p=0;k.pd=1}}
  else if(k.stage==="acc"){k.a+=k.ad*dt*1.5;if(k.a>=1){k.a=1;k.ad=-1}else if(k.a<=-1){k.a=-1;k.ad=1}}}
 function kickPress(){const k=G&&G.kick;if(!k||G.state!=="kickmeter")return;
+ // only the side that is kicking presses its kick: an opponent's KICK press does nothing
+ if(isHumanSide(k.team)&&k.team!==actTeam())return;
  if(k.stage==="aim"){k.stage="power";k.p=0;k.pd=1}
  else if(k.stage==="power"){k.stage="acc";k.a=-1;k.ad=1}
  else beginKickRun();ui()}
@@ -3956,7 +3970,7 @@ function onlFrame(){
   g:{q:G.quarter,s:Math.round(G.secs||0),sc:[G.score.cpu,G.score.home],to:{home:G.to.cpu,cpu:G.to.home},
      dn:G.down,ltg:onlR(G.lineToGain||0),sp:onlR(G.spot||0),po:onlT(G.poss),st:G.state,pc:onlR(G.playClock||0),
      rn:!!G.running,kr:G.kicker?onlT(G.kicker):null,xp:G.xpTeam?onlT(G.xpTeam):null,ft:G.firstKicker?onlT(G.firstKicker):null,
-     wx:G.weather||null,sd:onlR(G.snowDepth||0),t:onlR(G.t||0),ps:!!PAUSED},
+     wx:G.weather||null,sd:onlR(G.snowDepth||0),t:onlR(G.t||0),ps:!!PAUSED,os:G.offSet?1:0,ds:G.defSet?1:0},
   L:G.live?onlEnc(G.live,0):null,
   K:G.kick?onlEnc(G.kick,0):null,
   O:G.ko?onlEnc(G.ko,0):null,
@@ -3967,23 +3981,37 @@ function onlFrame(){
  if(G.kick&&G.kick.kind!=="ko"&&typeof G.kick.D==="number")f.K.D=onlR(120-G.kick.D);
  if(ONL.rosFid!==ONL.fid||ONL.n%20===0){
   f.ros=players.map(p=>[onlT(p.team),p.role,p.label,p.name||"",p.style||"",p.form||0]);
-  ONL.rosFid=ONL.fid}
+  }
  return f}
 function onlEvent(kind,a,b,c){if(!ONL.room||ONL.role!=="h"||!ONL.started)return;
  ONL.evSeq++;ONL.evs.push([ONL.evSeq,kind,a,b===undefined?null:b,c===undefined?null:c]);if(ONL.evs.length>12)ONL.evs.shift()}
 function onlPublish(){
  if(!ONL.room||ONL.role!=="h"||!ONL.started||!G)return;
- const f=onlFrame();const size=JSON.stringify(f).length;ONL.lastSize=size;
- if(size>3900){console.error("online frame too large: "+size+" bytes");return}
- ONL.room.presence({ol:1,r:"h",ph:"game",hello:[ONL.myTeam,ONL.oppTeam],st:f}).catch(()=>{})}
+ const cap=ONL.room.cap||3900;   // the claude room caps presence near 4 KiB; the peer connection takes far more
+ const f=onlFrame();let size=JSON.stringify(f).length;
+ if(size>cap){f.ev=f.ev.slice(-2);size=JSON.stringify(f).length}   // trim the event list before skipping a frame
+ ONL.lastSize=size;
+ if(size>cap){ONL.drops=(ONL.drops||0)+1;if(ONL.drops===1||ONL.drops%50===0){console.warn("online frame too large, skipped: "+size+" bytes");log("The picture to your friend was too big for one update. It catches up on the next one.")}return}
+ ONL.room.presence({ol:1,r:"h",ph:"game",hello:[ONL.myTeam,ONL.oppTeam],st:f}).catch(()=>{});
+ if(f.ros)ONL.rosFid=ONL.fid}
 
 // ---- HOST: a command from the guest runs on the guest's team, inside the engine's scope for that team ----
+// the online handshake, in order: the offense calls its play, the defense sets, then the offense can hike
+function hsOn(){return !!(G&&G.state==="presnap"&&(GUEST_ON||REMOTE))}
+function handshakeAct(){if(!hsOn())return;
+ if(actTeam()===G.poss){G.offSet=true;G.defSet=false}   // the offense called or changed its play: the defense answers that call
+ else if(G.offSet)G.defSet=true}                       // the defense set after the offense's call
+// every click on a call or defense control counts once: the guest counts its clicks and sends the count with its call sheet
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-off],[data-def],[data-act]");if(!t||t.disabled)return;
+ if(REMOTE){ONL.actN=(ONL.actN||0)+1;return}handshakeAct()},true);
 function onlApplyCall(a){
+ const acted=a.k!==undefined&&ONL.lastActK!==undefined&&a.k!==ONL.lastActK;if(a.k!==undefined)ONL.lastActK=a.k;
  userCall=Object.assign({fam:"inside",align:"UC",tw:"M"},a.c||{});
  if(a.o)userOff=a.o; if(a.d)defChoice=a.d; if(a.t)userDefTweak=a.t;
- if(!G||G.state!=="presnap")return;
- if(G.poss==="cpu")commitCall();
- else setDef(defChoice+(userDefTweak?"."+userDefTweak:""))}
+ if(G&&G.state==="presnap"){
+  if(G.poss==="cpu")commitCall();
+  else setDef(defChoice+(userDefTweak?"."+userDefTweak:""))}
+ if(acted)handshakeAct()}
 function onlRun(c){const a=c.a||{};
  switch(c.c){
   case "fieldAct":fieldAct();return;
@@ -4093,7 +4121,7 @@ function onlApply(f){
  ball._fx=ball.x;ball._fy=ball.y;ball._tx=b[0];ball._ty=b[1];ball.z=b[2];ball.carrier=b[3]>=0?players[b[3]]||null:null;
  const g=f.g;const wasState=G.state,wasQ=G.quarter;
  G.quarter=g.q;G.secs=g.s;G.score={home:g.sc[0],cpu:g.sc[1]};G.to={home:g.to.home,cpu:g.to.cpu};
- G.down=g.dn;G.lineToGain=g.ltg;G.spot=g.sp;G.poss=g.po;G.state=g.st;G.playClock=g.pc;G.running=g.rn;
+ G.down=g.dn;G.lineToGain=g.ltg;G.spot=g.sp;G.poss=g.po;G.state=g.st;G.playClock=g.pc;G.running=g.rn;G.offSet=!!g.os;G.defSet=!!g.ds;
  G.kicker=g.kr;G.xpTeam=g.xp;G.firstKicker=g.ft;G.weather=g.wx;G.snowDepth=g.sd;G.t=g.t;
  G.live=f.L?onlDec(f.L):null;G.kick=f.K?onlDec(f.K):null;G.ko=f.O?onlDec(f.O):null;
  pass=f.P?onlDec(f.P):null;
@@ -4124,7 +4152,7 @@ function onlOnGuestPeers(change){
  if(pr.st&&pr.st.n!==ONL.lastN){ONL.lastN=pr.st.n;onlApply(pr.st)}
  ONL.needRos=!pr.st||ONL.appliedFid!==pr.st.fid}
 function onlStartGuest(hello){
- ONL.oppTeam=hello[0];ONL.myTeam=hello[1];ONL.started=true;REMOTE=true;ONL.guestGone=false;
+ ONL.oppTeam=hello[0];ONL.myTeam=hello[1];ONL.started=true;REMOTE=true;ONL.guestGone=false;ONL.actN=0;
  ONL.inT=setInterval(onlGuestTick,50);
  show("quick");
  startGame(look(ONL.myTeam),look(ONL.oppTeam),false,false);
@@ -4143,8 +4171,8 @@ function onlGuestTick(){
  const p={in:onlInput(),nr:ONL.needRos?1:0};
  if(moveTarget){if(ONL.mtObj!==moveTarget){ONL.mtObj=moveTarget;ONL.mtSeq=(ONL.mtSeq||0)+1;p.mt={x:onlR(moveTarget.x),y:onlR(moveTarget.y),i:ONL.mtSeq}}}
  else if(ONL.mtObj){ONL.mtObj=null;p.mt=null}
- const cl=JSON.stringify([userCall,userOff,defChoice,userDefTweak]);
- if(cl!==ONL.clSent){ONL.clSent=cl;p.cl={c:userCall,o:userOff,d:defChoice,t:userDefTweak}}
+ const cl=JSON.stringify([userCall,userOff,defChoice,userDefTweak,ONL.actN||0]);
+ if(cl!==ONL.clSent){ONL.clSent=cl;p.cl={c:userCall,o:userOff,d:defChoice,t:userDefTweak,k:ONL.actN||0}}
  ONL.room.presence(p).catch(()=>{})}
 // a button press from the guest: queued for the host, which runs it on its own engine
 function remoteCmd(n,a){ONL.cmdSeq++;ONL.q.push({i:ONL.cmdSeq,c:n,a:a||{}});if(ONL.q.length>8)ONL.q.shift();
@@ -4292,6 +4320,7 @@ function onlNameToggle(){
  onlRender();
  if(ONL.nameEdit)$("onNameIn").focus()}
 async function onlCreate(){
+ if(!$("onTeam").value){onlMsg("Choose your team first.");return}
  if(ONL.room||ONL.role||ONL.busy)return;
  if(!ONL.myName){onlMsg("Create a username first.");return}
  ONL.busy=true;
@@ -4314,6 +4343,7 @@ async function onlCreate(){
   onlRender();
  }finally{ONL.busy=false}}
 async function onlJoin(){
+ if(!$("onTeam").value){onlMsg("Choose your team first.");return}
  if(ONL.room||ONL.role||ONL.busy)return;
  if(!ONL.myName){onlMsg("Create a username first.");return}
  const code=($("onInput").value||"").trim().toUpperCase();
@@ -4344,7 +4374,7 @@ function onlStart(){
  if(!g||!gt){onlMsg("Wait for your friend to join and pick a team.");return}
  if(!onlTeamOk(gt)){onlMsg("Your friend's team didn't come through. Ask them to pick it again.");return}
  if(gt===ONL.myTeam){onlMsg("Your friend picked the same team. They need to pick another.");return}
- ONL.oppTeam=gt;ONL.started=true;GUEST_ON=true;ONL.guestGone=false;
+ ONL.oppTeam=gt;ONL.started=true;GUEST_ON=true;ONL.guestGone=false;ONL.lastActK=0;
  ONL.lastCmd=Array.isArray(g.presence.q)?g.presence.q.reduce((m,c)=>Math.max(m,(c&&c.i)||0),0):0;
  ONL.lastMt=-1;ONL.mtLive=false;ONL.inq=[];ONL.evs=[];ONL.evSeq=0;ONL.fid=0;ONL.rosSig="";ONL.rosFid=-1;ONL.n=0;
  show("quick");
@@ -4367,7 +4397,7 @@ function onlineLeave(toHome){
  ONL.role=null;ONL.code=null;ONL.started=false;ONL.guestGone=false;ONL.busy=false;ONL.joinedAt=0;ONL.beatT=0;ONL.rosKey="";
  ONL.inq=[];ONL.q=[];ONL.cmdSeq=0;ONL.lastCmd=0;ONL.fid=0;ONL.rosSig="";ONL.rosFid=-1;ONL.n=0;
  ONL.evs=[];ONL.evSeq=0;ONL.seenEv=-1;ONL.appliedFid=-1;ONL.firstFrame=true;ONL.lastN=-1;
- ONL.hostWas=false;ONL.guestWas=false;ONL.mtObj=null;ONL.mtLive=false;ONL.clSent="";ONL.lastGuestCl="";
+ ONL.hostWas=false;ONL.guestWas=false;ONL.mtObj=null;ONL.mtLive=false;ONL.clSent="";ONL.lastGuestCl="";ONL.lastActK=undefined;
  GUEST_ON=false;REMOTE=false;HUM.cpu=null;HUM.cpuMT=null;GUEST_IN.x=0;GUEST_IN.y=0;GUEST_IN.m=0;GUEST_IN.ax=0;
  if(wasInGame&&G){G=null;players=[];pass=null}
  if(toHome)show("home");
@@ -4375,6 +4405,8 @@ function onlineLeave(toHome){
 // every quarter second in the lobby: re-send this player's card now and then, and redraw the lobby from the room
 function onlHousekeep(){
  if(ONL.started&&!G&&ONL.room){onlineLeave(true);return}
+ // the guest says so when the host's picture stops arriving, instead of freezing silently
+ if(ONL.started&&ONL.role==="g"&&G&&ONL.frameAt){const st=performance.now()-ONL.frameAt>3000;if(st!==!!ONL.stalled){ONL.stalled=st;log(st?"The picture from the host has paused. It resumes when the host's game catches up.":"The host's picture is back.")}}
  if(!ONL.room||ONL.started)return;
  const now=Date.now();
  if(now-ONL.beatT>1500){ONL.beatT=now;ONL.room.presence(onlLobbyPresence()).catch(()=>{})}
@@ -4429,10 +4461,9 @@ function onlRender(){
  // the other side's team is greyed out; a guest who landed on the host's team moves to another one by itself
  if(sel){
   for(const o of sel.options){const dis=!!other&&o.value===other;if(o.disabled!==dis)o.disabled=dis}
+  // the guest chooses its own team: a team the host already has is cleared, and the guest picks another
   if(ONL.role==="g"&&!ONL.started&&other&&sel.value===other){
-   const alt=teams.filter(t=>t!==other);
-   const pick=alt[Math.floor(Math.random()*alt.length)];
-   sel.value=pick;ONL.myTeam=pick;ONL.room.presence({team:pick}).catch(()=>{})}
+   sel.value="";ONL.myTeam=null;ONL.room.presence({team:null}).catch(()=>{})}
  }
  if(ONL.started){
   s.textContent=ONL.role==="h"?(ONL.guestGone?"Game in progress. Your opponent left, so the CPU plays their side.":"Game in progress. Your opponent is "+ONL.oppTeam+"."):"Game in progress against "+ONL.oppTeam+".";
@@ -4461,7 +4492,8 @@ function onlRender(){
   if(!hostP){
    const long=ONL.joinedAt&&Date.now()-ONL.joinedAt>15000;
    s.textContent=long?"No room is open with this code yet. Check the code, or ask your friend to press CREATE ROOM.":"Connecting to the room…"}
-  else s.textContent="Joined "+hN+"'s room"+(hT?" with "+hT:"")+". Waiting for "+hN+" to start the game.";
+  else if(!ONL.myTeam)s.textContent="Joined "+hN+"'s room. Choose your team below"+(hT?" (not "+hT+")":"")+".";
+  else s.textContent="Joined "+hN+"'s room with "+ONL.myTeam+". Waiting for "+hN+" to start the game.";
   st.disabled=true;bc.disabled=true;bj.disabled=true;inp.disabled=true;onlRoster(peers);return}
  box.style.display="none";
  s.textContent=hasName?"Create a room to host, or enter a code to join.":"Create a username to continue.";
@@ -4537,8 +4569,8 @@ $("newGame").onclick=()=>{if(ONL.role||ONL.started){onlineLeave(false);openOnlin
  <p class="small muted">Both players need access to this page (the Share menu) and the same room code. The host's game length and difficulty apply to the game. If the guest leaves, the CPU plays their side.</p>
  </div>`;
  (home?home.parentNode:document.body).insertBefore(sec,home?home.nextSibling:null);
- const sel=$("onTeam");teams.forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;sel.appendChild(o)});
- sel.value=teams[Math.floor(Math.random()*teams.length)];
+ const sel=$("onTeam");const ph=document.createElement("option");ph.value="";ph.textContent="Choose a team";ph.disabled=true;ph.selected=true;sel.appendChild(ph);teams.forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;sel.appendChild(o)});
+ sel.value="";   // the player picks a team; nothing is chosen for them
  sel.onchange=()=>{ONL.myTeam=sel.value;if(ONL.room&&!ONL.started)ONL.room.presence({team:sel.value}).catch(()=>{});onlRender()};
  $("onNameIn").value=ONL.myName;
  $("onNameSave").onclick=()=>onlNameSave();
