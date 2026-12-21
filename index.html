@@ -258,14 +258,194 @@ h3{font-family:Oswald,system-ui,sans-serif;text-transform:uppercase;letter-spaci
 .scoreList{max-height:260px;overflow:auto;margin-top:8px;padding-right:4px}
 .kv.myGame{background:linear-gradient(90deg,#ffc85726,transparent 80%);border-radius:8px;padding-left:8px;padding-right:8px;border-bottom-color:transparent}
 .kv.myGame span{color:var(--white);font-weight:700}
+.portrait{width:112px;height:auto;display:block;flex:none}
+.scHero{display:flex;gap:14px;align-items:center;margin:8px 0 12px}
+.scOvr{display:inline-flex;flex-direction:column;align-items:flex-start;margin-top:6px}
+.scOvr b{font-family:Orbitron,sans-serif;font-size:40px;line-height:1;color:var(--gold2)}
+.scOvr span{font-size:12px;letter-spacing:.08em;color:#9fb3c8}
+.scSlots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+.scSlotTop{display:flex;gap:12px;align-items:center}
+.scSlot h3{margin:4px 0}
+.scCreate{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px;align-items:start}
+.scCol{display:flex;flex-direction:column;gap:12px;min-width:0}
+.scPreviewPanel{text-align:center;position:sticky;top:8px}
+.scFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.scFields label,.scLabel{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#c9d6e3;margin-top:8px}
+.swRow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;align-items:center}
+.sw{width:34px;height:34px;min-height:34px;border-radius:50%;border:2px solid #fff4;padding:0;cursor:pointer;display:inline-block}
+.sw.on{outline:3px solid var(--gold2);outline-offset:2px}
+.scPos{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.scChoice{margin:10px 0}
+.scAns{display:block;width:100%;text-align:left;white-space:normal;margin:6px 0}
+.scUp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.scUp button{text-align:left}
+.bar{display:inline-block;width:120px;height:10px;background:#0006;border-radius:6px;overflow:hidden;vertical-align:middle}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#2a9d8f,#ffc857)}
+.me{color:var(--gold2)}
+@media (max-width:760px){.scCreate{grid-template-columns:1fr}.scPreviewPanel{position:static}.scHero{flex-direction:column;text-align:center}}
+body.career-live #newGame{display:none!important}
+body.career-live #defBook{display:none!important}
+/* ---- superstar presentation: broadcast bands, player card, playbook, press room, draft board, walk-out ---- */
+.sbHead{font-family:Oswald,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:14px;color:#fff;background:linear-gradient(90deg,#0a1f38,#15355a 70%,#1b3f66);border-left:4px solid var(--gold2);padding:7px 10px;margin:14px 0 8px;border-radius:6px}
+.scStatus{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#050d18;border:1px solid #2b4d70;border-radius:12px;padding:8px 10px;margin-bottom:10px}
+.scStatusTeam{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:16px;margin-right:auto}
+.upBadge{background:linear-gradient(180deg,#ffe49a,#ffc04d);color:#211600;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.08em;padding:4px 8px;border-radius:6px;animation:scPulse 1.4s ease-in-out infinite}
+@keyframes scPulse{0%,100%{box-shadow:0 0 0 0 #ffc85799}50%{box-shadow:0 0 0 6px #ffc85700}}
+.scCoin{font-family:Oswald,sans-serif;font-size:13px;color:var(--muted)}.coin b{color:var(--gold2);font-size:16px}
+.moraleTxt{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.moraleTxt .bar{width:70px}
+.scCard{--cc:#1d3557;--ct:#fff;position:relative;width:176px;flex:none;border-radius:14px;overflow:hidden;background:radial-gradient(120% 60% at 50% 0%,#ffffff26,transparent 60%),repeating-linear-gradient(135deg,#ffffff0d 0 6px,transparent 6px 12px),linear-gradient(180deg,var(--cc),#061019 130%);border:2px solid #ffffff55;box-shadow:0 14px 30px #000a;color:var(--ct);padding:6px 6px 0}
+.scCard.sm{width:124px}
+.scCard .portrait{width:100%;max-width:150px;height:auto;margin:4px auto 0;display:block;filter:drop-shadow(0 6px 8px #0008)}
+.scCardNum{position:absolute;right:4px;top:-8px;font-family:Oswald,sans-serif;font-size:104px;line-height:1;font-weight:700;color:#ffffff1c;pointer-events:none}
+.scCard.sm .scCardNum{font-size:72px}
+.scCardPlate{position:relative;display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#f5f7fa,#d9dee6);color:#061019;margin:6px -6px 0;padding:6px 8px;border-top:3px solid var(--gold2)}
+.scCardPos{font-family:Oswald,sans-serif;font-size:18px;background:#061019;color:#fff;border-radius:6px;padding:2px 6px}
+.scCardPlate small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.scCardPlate b{display:block;font-family:Oswald,sans-serif;font-size:18px;text-transform:uppercase;line-height:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scCardNo{margin-left:auto;font-family:Oswald,sans-serif;font-size:20px}
+.scCardFoot{font-size:10px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:6px 4px 8px;background:#0006;margin:0 -6px}
+.scHero{display:flex;gap:14px;align-items:flex-start;margin:8px 0 12px}
+.scHeroInfo{flex:1;min-width:0}
+.scNext{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(90deg,#16391f,#0b1828);border:1px solid #2fcf74;border-radius:14px;padding:12px;margin:10px 0}
+.scNextInfo{display:flex;gap:10px;align-items:center;min-width:0}
+.scNext b{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase}
+.oppChip{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--c);color:var(--ct,#fff);border:3px solid #fff;font-family:Oswald,sans-serif;font-weight:700;font-size:15px;flex:none}
+.pbRow{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:9px 0;border-bottom:1px solid #22405e}
+.pbRow.on .pbName b{color:var(--gold2)}
+.pbName{display:flex;flex-direction:column;min-width:0}
+.pbName span{font-size:12px}
+.pbRow button{min-height:40px;font-size:14px;white-space:nowrap}
+.pbDone{font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.08em;color:#63f5a4;white-space:nowrap}
+.scSlot{display:flex;gap:12px;align-items:flex-start}
+.scSlotInfo{flex:1;min-width:0}
+.scEmpty{align-items:center;text-align:center;justify-content:center;flex-direction:column}
+.scEmptyBig{font-family:Oswald,sans-serif;font-size:60px;line-height:1;color:#ffffff33}
+.epList{background:linear-gradient(180deg,#0e2036,#0a1828);border:1px solid #2a4663;border-radius:12px;overflow:hidden}
+.epRow{display:grid;grid-template-columns:minmax(110px,.9fr) minmax(0,1.4fr);gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #ffffff12}
+.epRow:last-child{border-bottom:0}
+.epLbl{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:#dbe6f2}
+.epCtl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.epCtl input:not([type=range]),.epCtl select{background:#f5f7fa;color:#061019;border:0;border-radius:8px;padding:8px 10px;min-height:40px;font-weight:700;width:100%;min-width:0}
+.epCtl input[type=range]{flex:1;min-width:120px;accent-color:var(--gold2)}
+.epVal{font-family:Oswald,sans-serif;color:var(--gold2);font-size:15px}
+.epHint{grid-column:2;margin:-4px 0 0;font-size:11px;color:var(--muted)}
+.pillRow{display:flex;gap:6px;flex-wrap:wrap}
+.pillRow button{min-height:40px}
+.scPosGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.posTile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:8px 2px;min-height:62px;background:linear-gradient(180deg,#22405f,#17304b);border:1px solid #2b4d70}
+.posTile b{font-family:Oswald,sans-serif;font-size:22px;line-height:1}
+.posTile span{font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:#cfd8e3;text-align:center;line-height:1.1;margin-top:3px}
+.posTile.on{background:linear-gradient(180deg,#ffffff,#d9e2ee);color:#061019;border-color:#fff;box-shadow:0 0 0 2px var(--gold2)}
+.posTile.on span{color:#061019}
+.scCreate .scPreviewPanel{display:flex;flex-direction:column;align-items:center;gap:6px}
+.schoolCard{border-top:6px solid var(--c)}
+.schoolHead{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.schoolBadge{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--c);color:var(--ct,#fff);font-family:Oswald,sans-serif;font-weight:700;border:3px solid #fff;flex:none}
+.cbGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.cbTile{background:linear-gradient(180deg,#0f2137,#081423);border:1px solid #2a4663;border-radius:12px;padding:12px}
+.cbTile b{display:block;font-family:Oswald,sans-serif;font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
+.cbBar{display:block;width:100%;height:8px;margin:6px 0 4px}
+.cbBar i{background:linear-gradient(90deg,#ff6a5c,#ffc857,#63f5a4)}
+.pressGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px;align-items:start}
+.reps{background:#0a1626;border:1px solid #2a4663;border-radius:12px;padding:8px}
+.rep{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px;margin:4px 0;border:1px solid transparent;opacity:.6}
+.rep.on{opacity:1;border-color:#ffffffaa;background:#ffffff0d}
+.rep.done{opacity:.45}
+.repAv{width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#2b4d70,#15283d);display:grid;place-items:center;font-family:Oswald,sans-serif;font-weight:700;flex:none}
+.rep b{display:block;font-size:14px}
+.tone{height:6px;border-radius:4px;background:#ffffff1a;margin:5px 0 2px;overflow:hidden}
+.tone i{display:block;height:100%;width:50%}
+.tone.friendly i{width:85%;background:#63f5a4}
+.tone.neutral i{width:50%;background:#ffc857}
+.tone.aggressive i{width:20%;background:#ff6a5c}
+.toneLbl{font-family:Oswald,sans-serif;font-size:11px;letter-spacing:.1em}
+.pressQ{background:linear-gradient(170deg,#132a45,#0a1626);border:1px solid #2a4663;border-radius:12px;padding:12px}
+.qHead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toneBadge{margin-left:auto;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.1em;padding:3px 8px;border-radius:6px;background:#ffffff14}
+.toneBadge.friendly{color:#63f5a4}.toneBadge.neutral{color:#ffc857}.toneBadge.aggressive{color:#ff8f84}
+.qText{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase;line-height:1.15;margin:10px 0}
+.pressAns .scAns{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ansTxt{text-align:left}
+.impact{font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.06em;padding:3px 7px;border-radius:6px;background:#ffffff14;white-space:nowrap}
+.impact.up{background:#63f5a422;color:#63f5a4}
+.impact.down{background:#ff6a5c22;color:#ff8f84}
+.impactPanel{margin-top:10px;border-top:1px solid #2a4663;padding-top:8px}
+.board{display:grid}
+.pickRow{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) 40px 44px;gap:6px;align-items:center;padding:7px 6px;border-bottom:1px solid #ffffff14;font-size:13px}
+.pickRow.me{background:linear-gradient(90deg,#ffc85733,transparent);color:var(--gold2)}
+.pkNo{font-family:Oswald,sans-serif;color:var(--muted)}
+.pkOvr{font-family:Oswald,sans-serif;text-align:right}
+.onClock{display:flex;align-items:center;gap:12px;border-radius:12px;padding:12px;background:linear-gradient(90deg,var(--c,#1d3557) 0%,var(--c,#1d3557) 55%,#050d18 100%);color:var(--ct,#fff);box-shadow:0 10px 24px #000a;margin:8px 0}
+.onClock small{display:block;font-family:Oswald,sans-serif;letter-spacing:.2em;font-size:12px}
+.onClock b{display:block;font-family:Oswald,sans-serif;font-size:26px;text-transform:uppercase;line-height:1.05}
+.clockDot{width:12px;height:12px;border-radius:50%;background:#ff6a5c;flex:none;animation:scDot 1.2s infinite}
+@keyframes scDot{0%{box-shadow:0 0 0 0 #ff6a5ccc}100%{box-shadow:0 0 0 12px #ff6a5c00}}
+.clockAb{margin-left:auto;font-family:Oswald,sans-serif;font-size:30px;font-weight:700;opacity:.9}
+.prevPick{display:flex;gap:10px;align-items:center;background:#0a1626;border:1px solid #2a4663;border-radius:12px;padding:10px;margin:8px 0}
+.draftNight{display:flex;gap:12px;align-items:center;border-radius:14px;padding:12px;background:radial-gradient(120% 90% at 50% 0%,#ffffff1f,transparent 60%),linear-gradient(180deg,var(--c,#1d3557),#050d18);color:var(--ct,#fff);border:1px solid #ffffff33;margin:8px 0;box-shadow:0 12px 26px #000a}
+.jersey{width:118px;height:auto;flex:none;filter:drop-shadow(0 8px 12px #000a)}
+.scBanner{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);border-radius:14px;overflow:hidden;box-shadow:0 12px 26px #000a;margin:8px 0 6px;background:#050d18}
+.scBanTeam{padding:10px 12px;display:flex;flex-direction:column;justify-content:center;gap:2px;background:linear-gradient(90deg,var(--c) 0%,var(--c) 62%,#050d18 100%)}
+.scBanTeam.r{text-align:right;background:linear-gradient(270deg,var(--c) 0%,var(--c) 62%,#050d18 100%)}
+.scBanTeam b{font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.scBanTeam i{font-style:normal;font-family:Oswald,sans-serif;font-size:42px;line-height:1;font-weight:700;text-shadow:0 3px 8px #0009}
+.scBanMid{background:#e8ecf2;color:#061019;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Oswald,sans-serif;letter-spacing:.12em;text-align:center}
+.scBanMid small{font-size:11px}
+.scBanMid b{font-size:22px;letter-spacing:.04em}
+.potg{border-radius:14px;overflow:hidden;border:1px solid #2b4d70;background:linear-gradient(160deg,#16314f,#0b1828);margin:10px 0}
+.potgHead{background:#0a1f38;text-align:center;font-family:Oswald,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:9px;font-size:15px;border-bottom:2px solid var(--gold2)}
+.potgBody{display:flex;gap:12px;align-items:center;padding:12px}
+.potgTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1;min-width:0}
+.tile{background:linear-gradient(180deg,#1b2c40,#0e1a2a);border:1px solid #2a4663;border-radius:10px;padding:10px 4px;text-align:center}
+.tile b{display:block;font-family:Oswald,sans-serif;font-size:34px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.tile span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.vsRow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #ffffff14;font-family:Oswald,sans-serif;font-size:18px}
+.vsRow span:first-child{text-align:left}
+.vsRow span:last-child{text-align:right}
+.vsRow em{font-style:normal;font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;text-align:center}
+.vsRow.lead span:first-child{color:var(--gold2)}
+.drive{background:#0a1626ee;border-radius:12px;padding:10px 12px;border:1px solid #2a4663;margin:10px 0}
+.drive .sbHead{margin-top:0}
+.dRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff14;font-size:14px}
+.dChk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;background:#63f5a4;color:#062014;font-weight:900;margin-right:8px;font-size:13px;vertical-align:middle}
+.dChk.no{background:#3a4a5e;color:#ffffff88}
+.dXp{font-family:Oswald,sans-serif;color:var(--gold2);font-size:16px}
+.dTot{display:flex;justify-content:space-between;align-items:center;padding:10px 0 0;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.dTot b{color:#c6ff3d;font-size:20px}
+.roOverlay{position:fixed;inset:0;z-index:95;overflow:hidden;background:radial-gradient(90% 60% at 50% 30%,var(--c) 0%,#061019 78%),#061019;display:flex;flex-direction:column;align-items:center;transition:opacity .35s;cursor:pointer}
+.roOverlay.out{opacity:0}
+.roFlames{position:absolute;left:0;right:0;bottom:0;height:72%;pointer-events:none}
+.rf{position:absolute;bottom:0;width:30px;margin-left:-15px;border-radius:50% 50% 20% 20%/60% 60% 20% 20%;background:linear-gradient(0deg,#fff3b0,var(--o,#ffc857) 35%,#ff6a5c 72%,transparent);filter:blur(1px);transform-origin:bottom;animation:scFlame .9s ease-in-out infinite alternate;opacity:.9}
+@keyframes scFlame{from{transform:scaleY(.55) scaleX(.9);opacity:.6}to{transform:scaleY(1.05) scaleX(1.05);opacity:1}}
+.roSmoke{position:absolute;left:0;right:0;bottom:0;height:55%;background:radial-gradient(60% 45% at 25% 100%,#ffffff26,transparent),radial-gradient(60% 45% at 75% 100%,#ffffff22,transparent);animation:scSmoke 3s ease-in-out infinite alternate}
+@keyframes scSmoke{from{transform:translateY(8px)}to{transform:translateY(-8px)}}
+.roBanner{position:relative;margin-top:44px;text-align:center;font-family:Oswald,sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 4px 18px #000}
+.roBanner small{letter-spacing:.3em;color:var(--gold2)}
+.roBanner b{display:block;font-size:44px;line-height:1}
+.roBanner span{font-size:16px;letter-spacing:.1em;color:#ffffffcc}
+.roPlayer{position:relative;margin-top:12px;animation:scWalk 1.6s cubic-bezier(.2,.8,.2,1) both}
+.roPlayer .portrait{width:min(56vw,230px);height:auto;filter:drop-shadow(0 16px 22px #000c)}
+@keyframes scWalk{from{transform:translateY(60px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+.roPlate{position:relative;margin-top:-6px;background:linear-gradient(90deg,#f5f7fa,#d9dee6);color:#061019;font-family:Oswald,sans-serif;text-transform:uppercase;padding:6px 18px;border-top:3px solid var(--gold2);display:flex;gap:10px;align-items:center}
+.roPlate b{font-size:24px}
+.roSkip{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:Oswald,sans-serif;letter-spacing:.2em;font-size:12px;color:#ffffffaa}
+@media (max-width:760px){.epRow{grid-template-columns:1fr}.epHint{grid-column:1}.scPosGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.pressGrid{grid-template-columns:1fr}.scHero{flex-direction:column;align-items:center}.scHeroInfo{text-align:center}.scCard{width:200px}.potgBody{flex-direction:column;align-items:stretch}.scCard.sm{align-self:center}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet"></head>
 <body>
-<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.87</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
+<header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.89</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
 <main>
 <section id="title" class="screen active" role="button" tabindex="0" aria-label="Press any button to start"><div class="tBg"></div><div class="tGlow"></div><div class="tBox"><h1>HIT STICK <span>27</span></h1><div class="tTag">MERRY CHRISTMAS</div><div class="tPress"><span>PRESS ANY BUTTON</span></div></div></section><section id="home" class="screen"><div class="hero"><div class="tag">WELCOME TO THE GRIDIRON</div><h1>HIT <span>STICK</span></h1><p class="muted">Build your franchise. Call your plays. Make the stop.</p></div>
-<div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button disabled class="soon" title="Coming soon">⭐ SUPERSTAR — COMING SOON</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button id="tutBtn" data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
+<div class="menu"><button class="primary" data-go="franchise">🏆 FRANCHISE MODE</button><button data-go="quick">🏈 PLAY NOW</button><button data-go="practice">🎯 PRACTICE</button><button data-go="superstar">⭐ SUPERSTAR</button><button data-go="settings">⚙️ SETTINGS</button><button data-go="how">🎮 HOW TO PLAY</button><button id="tutBtn" data-go="tutorial">🎓 TUTORIAL</button><button data-go="updates">📰 UPDATE NOTES<span class="newDot" id="updDot"></span></button></div></section>
+<section id="superstar" class="screen"><h2>⭐ Superstar Mode</h2><p class="muted">Build a player and take him from high school to the NFL. Careers save on this device, three slots.</p><div id="scSlots" class="scSlots"></div><div class="row"><button data-sc="hist">📚 CAREER HISTORY</button><button data-go="home">← BACK</button></div></section>
+<section id="scCreate" class="screen"><h2>Create your player</h2><div id="scFormBody"></div></section>
+<section id="scHub" class="screen"><div id="scHubBody"></div></section>
+<section id="scStage" class="screen"><div id="scStageBody"></div></section>
+<section id="scPost" class="screen"><div class="panel" id="scPostBody"></div></section>
+<section id="scHist" class="screen"><h2>Career history</h2><div id="scHistBody"></div><div class="row"><button data-sc="hist-back">← BACK</button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 1.87 · Dec 19, 2026</summary><ul class="small"><li><b>Players turn faster.</b> A player who turns 90 degrees now faces the new way in about 0.4 seconds, down from about 1.1 seconds, and keeps about the same speed through the turn.</li><li><b>Stops are unchanged.</b> Players still stop on the spot without overshooting or jittering.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.89 · Dec 20, 2026</summary><ul class="small"><li><b>Every NFL team has its own entrance.</b> The run-out starts in a tunnel shaped like the team's stadium and lit in its colours. Each team has its own mascot, chant, crowd tradition and entrance music.</li><li><b>Teammates run out one at a time.</b> Each one gets a name and a roar from the crowd. The stands get louder as the team comes out, with towels, claps and stomping on the beat.</li><li><b>The player comes out last.</b> Spotlights, team smoke, a banner, a stadium screen, and the chant on the beat. Tap to skip.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.88 · Dec 20, 2026</summary><ul class="small"><li><b>Superstar mode is in the game.</b> Build a player and take him from high school to the NFL. Three save slots live on this device.</li><li><b>The coach calls the plays.</b> You control your player with the ball on offense. The coach calls the offense from the playbook you earn, changes the call at the line, and calls the defense, punts and fair catches. Kickoff and field goal aim stay yours.</li><li><b>Everything else is unchanged.</b> Play Now, Franchise, Practice, Settings and the tutorial work as before.</li></ul></details><details><summary>HIT STICK BUILD 1.87 · Dec 19, 2026</summary><ul class="small"><li><b>Players turn faster.</b> A player who turns 90 degrees now faces the new way in about 0.4 seconds, down from about 1.1 seconds, and keeps about the same speed through the turn.</li><li><b>Stops are unchanged.</b> Players still stop on the spot without overshooting or jittering.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.86 · Dec 19, 2026</summary><ul class="small"><li><b>The pass is a real arc.</b> The ball now follows gravity the whole way: the release speed is worked out so the ball reaches the catch height at the moment it arrives. Longer throws go higher, and short throws stay flatter.</li><li><b>The nose follows the flight.</b> The ball points along its path, so it tips up on the release, levels at the top and dips into the catch. Passes spiral, and kicks spin in the air.</li><li><b>Balls bounce like a football.</b> Incomplete passes and fumbles come off the turf at a different angle and height each time, and the ball turns a little off the line it came in on.</li><li><b>Players move more naturally.</b> A sprint has a bent-elbow arm pump and a small bob with every step. Poses ease from one to the next, so throws, catches and tackles no longer snap into place.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.85 · Dec 18, 2026</summary><ul class="small"><li><b>Only the side that is kicking presses KICK.</b> Your KICK button no longer moves your friend's kickoff, field goal or extra point. While they kick, you see the meter and the KICK button stays hidden.</li><li><b>Choose your team before you create or join.</b> The team list starts empty, so nobody gets a team they did not pick. A guest cannot pick the host's team.</li><li><b>The defense waits for the offense's call, and the offense waits for the defense.</b> SNAP stays off until the defense has set. The offense's play clock stops while the defense is still choosing. If the defense takes 15 seconds, the defense is set with the formation it has.</li><li><b>Fewer freezes in online games.</b> A picture too big for the room is trimmed before it is skipped, the peer connection is no longer held to the 4 KB room limit, and the guest sees a note when the host's picture pauses.</li><li><b>Checked.</b> Two-browser tests cover the team choice, both sides' kicks, the watching side's KICK, and the handshake with each side on offense.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.84 · Dec 18, 2026</summary><ul class="small"><li><b>Shorter franchise overview.</b> Last week's scores now fold into a single line. Open it to see all 16 games, with your game highlighted.</li><li><b>Less repeated on the dashboard.</b> The team name and team rating no longer appear twice, and the Simulate button label fits on one line on phones.</li><li><b>Cleaner tabs and panels.</b> The dashboard tabs are a single segmented bar, and panel labels, headings, and stat tiles share the stadium look.</li><li><b>Checked.</b> A franchise run through three simulated weeks shows the new layout on phone and desktop with no page errors.</li><li><b>Still not tried on two real devices.</b> Please test CREATE ROOM and JOIN ROOM on two devices and tell us what happens.</li></ul></details>
@@ -643,7 +823,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= TUTORIAL + UPDATE DOT =================
-const BUILD_ID="1.87";
+const BUILD_ID="1.89";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 const TUT=[
@@ -4612,4 +4792,1889 @@ $("newGame").onclick=()=>{if(ONL.role||ONL.started){onlineLeave(false);openOnlin
  try{const st=document.createElement("style");st.textContent=ONL_CSS;document.head.appendChild(st)}catch(e){}
  onlRender();
 })();
+// ================= SUPERSTAR CAREER =================
+// One career is the object SC, saved per slot in localStorage. Games are the real engine: the career player is
+// put into his team's roster (the fullRoster wrapper below), and he is the controlled player whenever he is on the field.
+// Career numbers come from the engine's own player stat lines (G.pst), so stats match what happened on the field.
+
+const SC_SLOTS=3;
+const SC_GRP={QB:"QB",RB:"RB",WR:"WR",TE:"TE",LT:"OL",LG:"OL",C:"OL",RG:"OL",RT:"OL",EDGE:"DL",DT:"DL",MLB:"LB",OLB:"LB",CB:"CB",FS:"S",SS:"S"};
+const SC_POS_NAME={QB:"Quarterback",RB:"Running back",WR:"Wide receiver",TE:"Tight end",LT:"Left tackle",LG:"Left guard",C:"Center",RG:"Right guard",RT:"Right tackle",EDGE:"Edge rusher",DT:"Defensive tackle",MLB:"Middle linebacker",OLB:"Outside linebacker",CB:"Cornerback",FS:"Free safety",SS:"Strong safety"};
+const SC_POS_LIST=["QB","RB","WR","TE","LT","LG","C","RG","RT","EDGE","DT","MLB","OLB","CB","FS","SS"];
+const SC_STARTERS={QB:1,RB:1,WR:3,TE:1,OL:5,DL:4,LB:3,CB:2,S:2};
+const SC_W={QB:{spd:.1,str:.1,agi:.1,awr:.3,skl:.4,tgh:0},RB:{spd:.3,str:.15,agi:.25,awr:.1,skl:.15,tgh:.05},WR:{spd:.3,str:.05,agi:.25,awr:.15,skl:.2,tgh:.05},TE:{spd:.15,str:.25,agi:.1,awr:.15,skl:.15,tgh:.2},OL:{spd:.05,str:.4,agi:.1,awr:.15,skl:.1,tgh:.2},DL:{spd:.1,str:.4,agi:.1,awr:.1,skl:.15,tgh:.15},LB:{spd:.2,str:.2,agi:.15,awr:.2,skl:.15,tgh:.1},CB:{spd:.3,str:.05,agi:.25,awr:.2,skl:.15,tgh:.05},S:{spd:.25,str:.1,agi:.15,awr:.25,skl:.1,tgh:.15}};
+const SC_ATTR=[["spd","Speed"],["str","Strength"],["agi","Agility"],["awr","Awareness"],["skl","Position skill"],["tgh","Toughness"]];
+const SC_SKILL={QB:"accuracy and arm",RB:"ball carrying",WR:"hands and routes",TE:"hands and blocking",OL:"pass blocking",DL:"pass rush",LB:"run stopping",CB:"coverage",S:"coverage and tackling"};
+const SC_SKIN=["#f6d7bd","#e7b98f","#c68c5e","#a66a3f","#7a4a2b","#4d2f1c"];
+const SC_SKIN_NAME=["Fair","Light","Medium","Tan","Deep","Dark"];
+const SC_HAIR=["Short","Fade","Afro","Braids","Mohawk","Long","Shaved"];
+const SC_HAIR_C=["#1b1410","#4a2e1a","#8a5a2b","#d9b26b","#c0c0c0","#c8462d"];
+const SC_HAIR_C_NAME=["Black","Dark brown","Brown","Blonde","Silver","Red"];
+const SC_PAINT=[{n:"Navy",c:"#1d3557"},{n:"Red",c:"#c8102e"},{n:"Gold",c:"#ffc857"},{n:"Teal",c:"#2a9d8f"},{n:"Black",c:"#111111"},{n:"White",c:"#ffffff"},{n:"Purple",c:"#6a4c93"},{n:"Orange",c:"#ff7b00"}];
+const SC_GLOVES=["None","White","Black","Helmet color"];
+const SC_SLEEVES=["None","Short","Long"];
+const SC_COLLEGES=[
+ {name:"Ashford State",abbr:"ASH",color:"#7a1f2b",trim:"#f2c14e",ovr:68},
+ {name:"Brightwater University",abbr:"BWU",color:"#1d4e89",trim:"#ffffff",ovr:72},
+ {name:"Cedar Ridge College",abbr:"CRC",color:"#2d6a4f",trim:"#d8f3dc",ovr:60},
+ {name:"Harbor Tech",abbr:"HTC",color:"#ff6b35",trim:"#1b1b1b",ovr:66},
+ {name:"Northgate State",abbr:"NGS",color:"#003049",trim:"#fcbf49",ovr:74},
+ {name:"Pinecrest University",abbr:"PCU",color:"#5a189a",trim:"#e0aaff",ovr:62},
+ {name:"Redstone A&M",abbr:"RAM",color:"#9d0208",trim:"#ffba08",ovr:70},
+ {name:"Silver Valley College",abbr:"SVC",color:"#495057",trim:"#dee2e6",ovr:58}];
+const SC_CITIES=["Maple Creek","Lakeside","Ironwood","Granite Falls","Riverbend","Stonebridge","Oak Hollow","Westfield","Pine Harbor","Fairview","Eastmoor","Copper Ridge","Silver Lake","Redwater","Glenwood","Crestview"];
+const SC_MASCOTS=["Hawks","Bears","Wolves","Miners","Rangers","Knights","Titans","Bulldogs","Falcons","Storm","Panthers","Raiders","Comets","Pioneers","Lynx","Cougars"];
+const SC_PAIRS=[["#7a1f2b","#f2c14e"],["#1d4e89","#ffffff"],["#2d6a4f","#d8f3dc"],["#ff6b35","#1b1b1b"],["#003049","#fcbf49"],["#5a189a","#e0aaff"],["#9d0208","#ffba08"],["#495057","#dee2e6"],["#0b5345","#f7dc6f"],["#4a235a","#d2b4de"]];
+const SC_DRAFT_MIX=[["QB",8],["RB",9],["WR",13],["TE",6],["OL",17],["DL",16],["LB",11],["CB",12],["S",8]];
+const SC_DRILLS={pos:"Position drill",speed:"Speed and strength",film:"Film study"};
+// the playbook is earned: playbook points (PP) from each game buy plays and audibles. Inside Zone is the one play
+// you must run first in every game; the others are unlocked on the hub.
+const SC_PLAY_COST={inside:0,outside:2,slants:0,screen:3,curl:3,power:3,sweep:4,mesh:4,verts:5,post:5};
+const SC_PLAY_ORDER=Object.keys(SC_PLAY_COST);
+const SC_AUDIBLE_COST=4;
+const SC_Q=[
+ {q:"Why should a team pick you?",rep:{n:"Dana Reyes",o:"Gridline Network",t:"FRIENDLY"},a:[["Film: your effort on every snap",2],["Film: your reads and decisions",1],["Size and toughness on the field",0]]},
+ {q:"What part of your game are you still working on?",rep:{n:"Marcus Hale",o:"Sideline Post",t:"AGGRESSIVE"},a:[["My routine: I trust my habits too much",1],["Playing four quarters at full speed",0],["Nothing I can't fix with work",-2]]},
+ {q:"Where do you see yourself in five years?",rep:{n:"Priya Shah",o:"Metro Sports Radio",t:"NEUTRAL"},a:[["Starting and leading the locker room",2],["A reliable rotation player",1],["Wherever the coaches need me",1]]}];
+
+let SC=null,SC_SLOT=0,SC_INJECT=null,SC_STARTING=false,SCF=null;
+
+// ---------- small helpers ----------
+const scR=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const scPick=a=>a[Math.floor(Math.random()*a.length)];
+const scShuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const scGauss=(m,s)=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const scClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const scFull=()=>SC.p.first+" "+SC.p.last;
+const scHt=h=>Math.floor(h/12)+"'"+(h%12)+'"';
+
+// ---------- saving (per slot; a blocked or full store is reported, never hidden) ----------
+const scKey=i=>"hitstick_career_"+i;
+function scParse(s){try{const d=JSON.parse(s);return d&&d.v===1?d:null}catch(e){return null}}
+// a save that will not parse falls back to the copy written before the last save
+function scLoad(i){try{let d=scParse(localStorage.getItem(scKey(i)));if(!d)d=scParse(localStorage.getItem(scKey(i)+"_bak"));if(!d)return null;
+ if(!d.plays)d.plays=["inside"];if(!d.plays.includes("slants"))d.plays.push("slants");if(d.pp==null)d.pp=0;if(d.audible==null)d.audible=false;return scMigrate(d)}catch(e){return null}}
+// the previous save is kept as the backup, so one failed or cut-off write cannot lose the career
+function scWrite(i,c){try{const s=JSON.stringify(c),prev=localStorage.getItem(scKey(i));
+ if(prev&&prev!==s){try{localStorage.setItem(scKey(i)+"_bak",prev)}catch(e){}}
+ localStorage.setItem(scKey(i),s);return true}catch(e){return false}}
+function scRemove(i){try{localStorage.removeItem(scKey(i));localStorage.removeItem(scKey(i)+"_bak")}catch(e){}}
+function scSave(){if(!SC)return false;SC.saved=Date.now();return scWrite(SC_SLOT,SC)}
+function scNews(t){if(!SC)return;SC.news.unshift(t);if(SC.news.length>30)SC.news.length=30}
+
+// ---------- teams: NFL teams come from the game's data; school and opponent teams are made here and registered ----------
+function scRegInfo(t){INFO[t.key]={name:t.key,abbr:t.abbr,color:t.color,trim:t.trim,division:"",since:0,ovr:t.ovr,off:t.off,def:t.def};delete ROSTER_CACHE[t.key]}
+function scRegisterAll(){if(SC)Object.values(SC.reg).forEach(scRegInfo)}
+function scMakeTeam(kind,ovr){let key,n=0;
+ do{key=scPick(SC_CITIES)+" "+scPick(SC_MASCOTS);n++}while(n<60&&(INFO[key]||(SC&&SC.reg[key])));
+ const pair=scPick(SC_PAIRS),ab=key.split(" ").map(w=>w[0]).join("").toUpperCase().slice(0,3);
+ return{key,name:key,abbr:ab,color:pair[0],trim:pair[1],ovr,off:scClamp(ovr+scR(-4,4),30,95),def:scClamp(ovr+scR(-4,4),30,95),kind}}
+function scNewTeam(kind){const t=scMakeTeam(kind,kind==="hs"?scR(46,56):scR(56,74));SC.reg[t.key]=t;scRegInfo(t);return t}
+function scCollegeTeam(c){const t={key:c.name,name:c.name,abbr:c.abbr,color:c.color,trim:c.trim,ovr:c.ovr,off:c.ovr,def:c.ovr,kind:"col"};SC.reg[t.key]=t;scRegInfo(t);return t}
+function scNflTeam(key){const i=INFO[key];return{key,name:key,abbr:i.abbr,color:i.color,trim:i.trim,ovr:i.ovr,off:i.off,def:i.def,kind:"nfl"}}
+
+// ---------- the career player's ratings ----------
+function scOvr(a,grp){const w=SC_W[grp];let s=0;for(const k in w)s+=w[k]*a[k];return scClamp(Math.round(s),40,99)}
+function scRecalc(){SC.ovr=scOvr(SC.attrs,SC.grp)}
+function scStartAttrs(grp,h,wt){const w=SC_W[grp],a={};const body=(wt-230)/40,lean=(230-wt)/60;
+ for(const [k] of SC_ATTR){let v=48+w[k]*60+scR(-5,5);if(k==="str")v+=body;if(k==="spd")v+=lean;a[k]=scClamp(Math.round(v),40,80)}
+ return a}
+function scBump(k,n,why){const old=SC.attrs[k];if(old>=99)return;SC.attrs[k]=old+n;scRecalc();scNews(why+": "+SC_ATTR.find(x=>x[0]===k)[1]+" "+old+" to "+(old+n))}
+function scUpCost(v){return Math.max(15,15+(v-50)*2)}
+function scUpgrade(k){if(!SC||SC.attrs[k]>=99)return;const c=scUpCost(SC.attrs[k]);if(SC.xp<c)return;SC.xp-=c;SC.attrs[k]++;scRecalc();scSave()}
+function scDevelop(){const a=SC.age;const r=a<22?[1,3]:a<25?[0,2]:a<28?[0,1]:a<31?[-1,1]:a<34?[-2,0]:[-3,-1];
+ for(const [k] of SC_ATTR)SC.attrs[k]=scClamp(SC.attrs[k]+scR(r[0],r[1]),40,99);scRecalc()}
+// ---------- depth chart: the career player against the team's roster ----------
+function scDepthIndex(){if(!SC)return -1;return fullRoster(SC.team.key).filter(p=>p.pos===SC.grp).findIndex(p=>p.career)}
+function scIsStarter(){const d=scDepthIndex();return d>=0&&d<SC_STARTERS[SC.grp]}
+function scRivals(){if(!SC)return[];return fullRoster(SC.team.key).filter(p=>p.pos===SC.grp&&!p.career).slice(0,SC_STARTERS[SC.grp])}
+function scSyncInject(){if(!SC){SC_INJECT=null;return}
+ SC_INJECT={team:SC.team.key,me:{pos:SC.grp,ovr:SC.ovr+(SC.battleBonus||0),age:SC.age,name:scFull(),featured:true,career:true}}}
+
+// fullRoster: the same list the game always returns, with the career player placed by rating at his position.
+// A copy is returned, so the cached roster is never changed.
+const _scFullRoster=fullRoster;
+fullRoster=function(team){const base=_scFullRoster(team);
+ if(!SC_INJECT||team!==SC_INJECT.team)return base;
+ const me=SC_INJECT.me,list=base.slice();let at=-1,last=-1;
+ list.forEach((p,i)=>{if(p.pos===me.pos){if(at<0&&p.ovr<me.ovr)at=i;last=i}});
+ list.splice(at>=0?at:last+1,0,me);return list};
+
+// the controlled player: when the career player is on the field, the human side starts the play with him
+const _scHumanSetup=humanSetup;
+humanSetup=function(o){_scHumanSetup(o);
+ if(!G||!G.career||!SC_INJECT)return;
+ const me=players.find(p=>p.team==="home"&&p.name===SC_INJECT.me.name);if(me)setHumanOn("home",me)};
+
+// screens: the career screens and the game screen keep the career player in the roster; other screens clear it
+const _scShow=show;
+show=function(id){const keep=id.startsWith("sc")||(id==="quick"&&(SC_STARTING||!!(G&&G.career)));
+ if(!keep)SC_INJECT=null;_scShow(id);if(keep&&SC&&!SC_INJECT)scSyncInject()};
+
+// ---------- career creation ----------
+function scNewCareer(f){
+ const grp=SC_GRP[f.pos];
+ SC={v:1,slot:SC_SLOT,created:Date.now(),saved:Date.now(),len:f.len,
+  p:{first:f.first,last:f.last,num:f.num,h:f.h,w:f.w,pos:f.pos,skin:f.skin,hair:f.hair,hairC:f.hairC,paint:f.paint,gloves:f.gloves,sleeves:f.sleeves,sleeveC:f.sleeveC,cleats:f.cleats,dream:f.dream},
+  grp,attrs:scStartAttrs(grp,f.h,f.w),ovr:0,xp:0,age:15,stage:"hs",phase:"season",season:1,seasonInStage:1,
+  team:null,reg:{},sched:[],rec:{w:0,l:0},agg:scNewAgg(),career:scNewAgg(),hist:[],log:[],news:[],ach:[],
+  morale:60,loyalty:50,streakBackup:0,train:"film",draftBonus:0,iStep:0,iLog:[],contract:null,draft:null,pool:[],picks:[],dIdx:0,offers:[],fa:[],pendingTrade:null,last:null,saved:Date.now(),plays:["inside","slants"],audible:false,pp:0};
+ scRecalc();
+ SC.team=scNewTeam("hs");
+ SC.p.dream=f.dream;
+ scSchedule();
+ scNews("Your high school season starts. "+SC.team.name+" open against "+SC.sched[0].opp+".");
+ scMigrate(SC);scMatesSet();scSyncInject();scSave();
+}
+function scNewAgg(){const a={games:0,starts:0};SC_STAT_KEYS.forEach(k=>a[k]=0);return a}
+const SC_STAT_KEYS=["yds","ptd","rushYds","car","rtd","recYds","rec","rectd","tkl","sacks","ints","cmp","att","int","fum"];
+const scYds=a=>(a.yds||0)+(a.rushYds||0)+(a.recYds||0);
+
+// ---------- schedules ----------
+function scGame(opp,home){return{opp,home,po:false,label:"",done:false}}
+function scSchedule(){if(SC.stage==="col"){scCfbSchedule();return}if(SC.stage==="nfl"){scNflSchedule();return}
+ const short=SC.len==="short",n=short?2:8;const opps=[...Array(n)].map(()=>scNewTeam("hs").key);
+ SC.sched=opps.map((k,i)=>scGame(k,i%2===0))}
+// ---------- weekly objectives ----------
+function scObjectives(){const o=[{id:"win",text:"Win the game"}];
+ if(SC.grp==="QB")o.push({id:"stat",stat:"yds",need:200,text:"Pass for 200 yards"});
+ else if(SC.grp==="RB")o.push({id:"stat",stat:"rushYds",need:70,text:"Rush for 70 yards"});
+ else if(SC.grp==="WR"||SC.grp==="TE")o.push({id:"stat",stat:"recYds",need:50,text:"Catch passes for 50 yards"});
+ else if(SC.grp==="OL")o.push({id:"team",team:"ry",need:100,text:"Your team rushes for 100 yards"});
+ else o.push({id:"stat",stat:"tkl",need:4,text:"Make 4 tackles"});
+ return o}
+
+// ---------- starting a game ----------
+function scPlayNext(){if(!SC||SC.phase!=="season")return;
+ const g=scNextGame();if(!g)return;
+ if(!g.practice){scNews("Pick this week's practice before the game.");scSave();scRenderHub();return}
+ g.obj=scObjectives();scRivalNow(g);
+ scSyncInject();
+ SC.gameIdx=SC.sched.indexOf(g);
+ scSave();
+ // the team's own entrance: first-person tunnel, run-out with teammates, then the player; a tap skips it
+ scEntrance(SC.team.key,g.opp,()=>scStartCareerGame(g));
+}
+function scStartCareerGame(g){if(!SC||SC.phase!=="season"||g.done)return;
+ const home=look(SC.team.key),cpu=look(g.opp);
+ SC_STARTING=true;show("quick");SC_STARTING=false;
+ startGame(home,cpu,false,false);
+ G.career=true;G.careerIdx=SC.gameIdx;G.careerObj=g.obj;G.scReqDone=false;
+ // the coin toss, the pregame card and the kickoff choice are the CPU's: no screens for them in a career game
+ ["pregameModal","tossModal"].forEach(id=>{const m=$(id);if(m)m.classList.remove("show")});
+ tossDone(false);
+ setOff("inside");resetCallSheet();
+ document.body.classList.add("career-live");
+ scSave();
+}
+function scUnlock(k){if(!SC||SC.plays.includes(k)||SC_PLAY_COST[k]==null)return;const c=SC_PLAY_COST[k];if(SC.pp<c)return;
+ SC.pp-=c;SC.plays.push(k);scNews("New play in your playbook: "+OFF_PLAYS[k][0]+".");scSave()}
+function scUnlockAudible(){if(!SC||SC.audible||SC.pp<SC_AUDIBLE_COST)return;
+ SC.pp-=SC_AUDIBLE_COST;SC.audible=true;scNews("Audibles unlocked. You can change the play at the line, once per snap.");scSave()}
+
+// the game's own end-of-game screen calls showPostgame: the career result is recorded there, once
+const _scShowPostgame=showPostgame;
+showPostgame=function(){
+ if(G&&G.career&&!G.careerDone){G.careerDone=true;try{scFinishGame()}catch(e){console.error("career",e)}}
+ _scShowPostgame.apply(this,arguments);
+ // CONTINUE is always there (BACK TO CAREER is only in the win row), so it returns to the career too
+ if(G&&G.career){$("pgFranchise").textContent="BACK TO CAREER";$("pgClose").onclick=()=>{$("postgameModal").classList.remove("show");scLeaveGame(true)}}};
+const _scPgF=$("pgFranchise").onclick;
+$("pgFranchise").onclick=function(e){if(G&&G.career){$("postgameModal").classList.remove("show");scLeaveGame(true);return}return _scPgF.call(this,e)};
+
+// ---------- season end and stage changes ----------
+function scSeasonLabel(){if(SC.stage==="hs")return"High school, year "+SC.seasonInStage;if(SC.stage==="col")return"College, year "+SC.seasonInStage;return SC.seasonInStage===1?"Rookie season":"NFL season "+SC.seasonInStage}
+function scChooseCollege(c){SC.team=scCollegeTeam(c);SC.stage="col";SC.phase="offseason";SC.seasonInStage=1;SC.season++;scCfbEnsure();scNews("You signed with "+c.name+".");scMatesSet();scSyncInject();scSave();scRoute()}
+function scCollegeOffers(){const dream=SC_COLLEGES.find(c=>c.name===SC.p.dream);const list=[];
+ if(dream&&dream.ovr<=SC.ovr+12)list.push(dream);
+ for(const c of scShuffle(SC_COLLEGES.filter(c=>c!==dream))){if(list.length>=3)break;list.push(c)}
+ return scShuffle(list).slice(0,3)}
+function scDeclare(v){if(v==="return"){SC.seasonInStage=3;SC.season++;SC.phase="offseason";scNews("You return to school for a third season.")}
+ else{SC.phase="comb";scNews("You declare for the NFL Draft.")}scSyncInject();scSave();scRoute()}
+
+// ---------- NFL: contracts, free agency, retirement ----------
+function scNflSeasonEnd(){if(SC.age>=37||(SC.age>=31&&SC.ovr<=70)){SC.phase="retire";return}scNflNext()}
+function scNflNext(){
+ if(SC.pendingTrade){SC.team=scNflTeam(SC.pendingTrade);SC.contract.team=SC.pendingTrade;scNews("You report to "+SC.team.name+" after the trade.");SC.pendingTrade=null}
+ SC.contract.years--;
+ if(SC.contract.years<=0){SC.phase="fa";SC.fa=scFaOffers();scNews("Your contract has expired. Free agency is open.");return}
+ SC.seasonInStage++;SC.season++;SC.phase="offseason"}
+function scFaOffers(){const sal=scClamp(0.8+(SC.ovr-62)*0.35,0.8,22);const out=[];
+ if(SC.loyalty>=40)out.push({team:SC.team.key,resign:true,years:scR(2,3),salary:+(sal*0.92).toFixed(1)});
+ for(const k of scShuffle(teams.filter(k=>k!==SC.team.key)).slice(0,3))out.push({team:k,resign:false,years:scR(2,4),salary:+(sal*(0.9+Math.random()*0.3)).toFixed(1)});
+ return out}
+function scFaSign(o){if(o.resign){SC.loyalty=clampLoy(SC.loyalty+5)}else{SC.team=scNflTeam(o.team);SC.loyalty=40}
+ SC.contract={team:o.team,years:o.years,salary:o.salary,bonus:0};
+ SC.seasonInStage++;SC.season++;SC.phase="offseason";scSyncInject();
+ scNews("You signed with "+SC.team.name+": $"+o.salary.toFixed(1)+"M a year for "+o.years+" years.");scSave();scRoute()}
+function clampLoy(v){return scClamp(v,0,100)}
+function scTradeRequest(){if(!SC||SC.phase!=="season"||SC.stage!=="nfl")return;
+ const ok=Math.random()<scClamp(0.25+(SC.ovr-60)/60,0.1,0.8);
+ if(ok){const k=scPick(teams.filter(t=>t!==SC.team.key));SC.pendingTrade=k;scNews("Trade accepted. You will report to "+k+" next season.")}
+ else{SC.morale=scClamp(SC.morale-5,0,100);scNews("Trade request declined.")}
+ scSave();scRoute()}
+function scRetire(keep){if(!SC)return;if(keep){scNflNext();scNews("You keep playing.");scSave();scRoute();return}
+ SC.stage="retired";SC.phase="retired";scNews("You retire from football at age "+SC.age+".");scSyncInject();scSave();scRoute()}
+
+// ---------- draft ----------
+function scStartDraft(){
+ const pool=[{name:scFull(),grp:SC.grp,ovr:SC.ovr,school:SC.team.name,me:true}];
+ for(const [grp,n] of SC_DRAFT_MIX)for(let i=0;i<Math.round(n*2.6);i++)pool.push({name:scPick(ROSTER_FIRST)+" "+scPick(ROSTER_LAST),grp,ovr:scClamp(Math.round(scGauss(62,6)),48,84),school:scPick(SC_CITIES)+" State",me:false});
+ SC.pool=pool;
+ const order=teams.slice().sort((a,b)=>INFO[a].ovr-INFO[b].ovr||Math.random()-.5);
+ const grade=p=>p.ovr+(p.me?SC.draftBonus+(SC.rep-50)/10:0);
+ const avail=pool.map((_,i)=>i),picks=[];
+ for(let r=1;r<=7;r++)for(let k=0;k<order.length;k++){
+  const team=order[k],need=scNeeds(team);
+  let best=-1,bv=-1e9;
+  for(const i of avail){const p=pool[i],v=grade(p)+1.2*need[p.grp]+(Math.random()*3-1.5);if(v>bv){bv=v;best=i}}
+  if(best<0)break;
+  const at=avail.indexOf(best);avail.splice(at,1);
+  const p=pool[best];picks.push({ov:(r-1)*order.length+k+1,rnd:r,pk:k+1,team,name:p.name,grp:p.grp,school:p.school,ovr:p.ovr,me:!!p.me})}
+ SC.picks=picks;SC.dIdx=0;SC.phase="draft";scSave()}
+function scNeeds(team){const ros=fullRoster(team),need={};
+ for(const g of Object.keys(SC_STARTERS)){const k=SC_STARTERS[g],top=ros.filter(p=>p.pos===g).slice(0,k);
+  const avg=top.length?top.reduce((a,p)=>a+p.ovr,0)/k:40;need[g]=scClamp((74-avg)/4,0,4)}
+ return need}
+function scProjection(){const grade=SC.pool.map(p=>({me:p.me,g:p.ovr+(p.me?SC.draftBonus+(SC.rep-50)/10:0)})).sort((a,b)=>b.g-a.g);
+ const rank=grade.findIndex(x=>x.me)+1;return{rank,round:Math.ceil(rank/32)}}
+function scDraftDone(){
+ const mine=SC.picks.find(p=>p.me);
+ if(mine){SC.draft={round:mine.rnd,pick:mine.pk,overall:mine.ov,team:mine.team};scNews("Drafted in round "+mine.rnd+", pick "+mine.pk+" (overall "+mine.ov+") by "+mine.team+".");
+  SC.offers=[{team:mine.team,years:4,salary:mine.rnd===1?5.5:mine.rnd<=3?2.2:mine.rnd<=5?1.0:0.8,bonus:0,label:"Standard rookie deal"},
+   {team:mine.team,years:3,salary:mine.rnd===1?5.0:mine.rnd<=3?2.0:mine.rnd<=5?0.9:0.7,bonus:mine.rnd===1?11:mine.rnd<=3?4.4:2,label:"Signing-bonus deal"}]}
+ else{const k=scPick(teams);SC.draft=null;scNews("Undrafted. You sign as a free agent with "+k+".");
+  SC.offers=[{team:k,years:1,salary:0.8,bonus:0,label:"Undrafted free agent deal"}]}
+ SC.phase="contract";scSave();scRoute()}
+function scSign(o){SC.team=scNflTeam(o.team);SC.contract={team:o.team,years:o.years,salary:o.salary,bonus:o.bonus||0};
+ SC.stage="nfl";SC.phase="offseason";SC.seasonInStage=1;SC.season++;scSyncInject();
+ scNews("You signed with "+o.team+": $"+o.salary.toFixed(1)+"M a year for "+o.years+" years.");scSave();scRoute()}
+
+// ---------- interview ----------
+function scInterview(i){const q=SC_Q[SC.iStep],a=q.a[i];SC.draftBonus+=a[1];SC.morale=scClamp(SC.morale+a[1],0,100);SC.iLog.push(a[0]);SC.iStep++;
+ if(SC.iStep>=SC_Q.length){scStartDraft()}
+ scSave();scRoute()}
+
+// ---------- combine: numbers from the career player's ratings ----------
+function scCombine(){const a=SC.attrs;return[
+ ["40-yard dash",(5.4+(70-a.spd)*0.02).toFixed(2)+" s"],
+ ["Vertical jump",(28+(a.agi-50)*0.25).toFixed(1)+" in"],
+ ["Bench press",scClamp(Math.round(8+(a.str-50)*0.35),4,40)+" reps"],
+ ["20-yard shuttle",(4.5+(70-a.agi)*0.02).toFixed(2)+" s"]]}
+
+// ---------- achievements ----------
+const SC_ACH=[
+ {id:"first",name:"First game",desc:"Play a career game",ok:()=>SC.career.games>=1},
+ {id:"big",name:"100-yard game",desc:"Gain 100 yards in one game",ok:()=>SC.log.some(g=>g.yds>=100)},
+ {id:"td",name:"Touchdown",desc:"Score a touchdown",ok:()=>SC.career.ptd+SC.career.rtd+SC.career.rectd>=1},
+ {id:"sack",name:"Sacker",desc:"Record a sack in one game",ok:()=>SC.log.some(g=>g.sacks>=1)},
+ {id:"start",name:"Starter",desc:"Start an NFL game",ok:()=>SC.log.some(g=>g.starter&&g.stage==="nfl")},
+ {id:"draft",name:"Drafted",desc:"Get picked in the NFL Draft",ok:()=>!!SC.draft},
+ {id:"r1",name:"First-round pick",desc:"Go in round one",ok:()=>!!SC.draft&&SC.draft.round===1},
+ {id:"k",name:"1,000-yard season",desc:"Gain 1,000 yards in an NFL season",ok:()=>SC.hist.some(h=>h.stage==="nfl"&&h.yds>=1000)},
+ {id:"hof",name:"Hall of Fame watch",desc:"8,000 career yards at 85 overall",ok:()=>scYds(SC.career)>=8000&&SC.ovr>=85}];
+function scCheckAch(){if(!SC)return;for(const a of SC_ACH){if(SC.ach.some(x=>x.id===a.id))continue;if(a.ok()){SC.ach.push({id:a.id,season:SC.season});scNews("Achievement unlocked: "+a.name+".")}}}
+
+// ---------- leaving the game ----------
+function scLeaveGame(after){G=null;PAUSED=false;document.body.classList.remove("live-field","live-play","career-live");
+ if(after&&SC&&SC.last){show("scPost");scRenderPost()}else scRoute()}
+function scQuitGame(){if(!G)return;setPaused(false);G=null;PAUSED=false;document.body.classList.remove("live-field","live-play","career-live");scRoute()}
+const _scLeave=$("leaveGame").onclick;
+$("leaveGame").onclick=function(e){if(!G||!G.career)return _scLeave.call(this,e);
+ if(G.state==="over"){scLeaveGame(true);return}
+ setPaused(true);askConfirm("Quit this game? It will not count toward your career.",()=>{setPaused(false);scQuitGame()},()=>setPaused(false))};
+const _scQuitGame=quitGame;
+quitGame=function(){if(G&&G.career){scQuitGame();return}return _scQuitGame()};
+const _scUi=ui;
+ui=function(){_scUi.apply(this,arguments);if(G&&G.career)$("leaveGame").textContent="LEAVE GAME"};
+
+// ---------- routing: where the career goes next ----------
+function scRoute(){if(!SC){show("superstar");scRenderMenu();return}
+ if(!SC.mates&&SC.team&&(SC.phase==="season"||SC.phase==="offseason")){scSyncInject();scMatesSet()}
+ const due=scStoryDue();if(due&&typeof scCutOpen==="function")scCutOpen(due.s,due.key);
+ if(SC.phase==="season"){show("scHub");scRenderHub()}
+ else{show("scStage");scRenderStage()}}
+
+// ---------- actions (one entry point for every button) ----------
+function scAct(a,el){
+ if(a==="menu"){show("superstar");scRenderMenu()}
+ else if(a==="slot"){const i=+el.dataset.i;SC_SLOT=i;
+  if(el.dataset.mode==="create"){SCF=scFormDefault();show("scCreate");scRenderCreate()}
+  else{const d=scLoad(i);if(!d){SCF=scFormDefault();show("scCreate");scRenderCreate();return}
+   SC=d;scRegisterAll();scSyncInject();scRoute()}}
+ else if(a==="delete"){const i=+el.dataset.i;if(confirm("Delete this career? It cannot be undone."))scRemove(i);if(SC&&SC_SLOT===i){SC=null;scSyncInject()}scRenderMenu()}
+ else if(a==="hist"){show("scHist");scRenderHist()}
+ else if(a==="create-cancel"){show("superstar");scRenderMenu()}
+ else if(a==="create"){scCreateSubmit()}
+ else if(a==="play"){scPlayNext()}
+ else if(a==="route"){scRoute()}
+ else if(a==="up"){scUpgrade(el.dataset.k);scRenderHub()}
+ else if(a==="trade"){scTradeRequest()}
+ else if(a==="retire-now"){if(confirm("Retire now? Your career ends here.")){SC.phase="retire";scSave();scRoute()}}
+ else if(a==="save"){const ok=scSave();scNews(ok?"Career saved.":"Could not save: this browser is blocking storage.");scRenderHub()}
+ else if(a==="offer"){const i=+el.dataset.i;
+  if(SC.phase==="recruit")scChooseCollege(SC.offers[i]);
+  else if(SC.phase==="contract")scSign(SC.offers[i]);
+  else if(SC.phase==="fa")scFaSign(SC.fa[i])}
+ else if(a==="declare"){scDeclare(el.dataset.v)}
+ else if(a==="combine-next"){SC.phase="interview";SC.iStep=0;scSave();scRoute()}
+ else if(a==="interview"){scInterview(+el.dataset.i)}
+ else if(a==="draft-next"){SC.dIdx=Math.min(SC.picks.length,SC.dIdx+1);scSave();scRenderStage()}
+ else if(a==="draft-me"){const m=SC.picks.findIndex(p=>p.me);if(m>=0)SC.dIdx=Math.max(SC.dIdx,m);scSave();scRenderStage()}
+ else if(a==="draft-finish"){SC.dIdx=SC.picks.length;scDraftDone()}
+ else if(a==="retire"){scRetire(el.dataset.v==="keep")}
+ else if(a==="draft-done"){scDraftDone()}
+ else if(a==="post"){scRoute()}
+ else if(a==="unlock"){scUnlock(el.dataset.k);scRenderHub()}
+ else if(a==="unlock-audible"){scUnlockAudible();scRenderHub()}
+ else if(a==="hist-back"){show("superstar");scRenderMenu()}
+ else scAct2(a,el)
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sc]");if(b)scAct(b.dataset.sc,b)});
+
+// ---------- the CPU runs everything except your player ----------
+// You control only the career player, and only while he is on the field. Kicks, extra points, kickoffs, fourth downs,
+// the defense, timeouts, the coin toss and halftime belong to the CPU. You call the offense from the plays you have earned.
+function scMe(){if(!SC_INJECT)return null;return players.find(q=>q.team==="home"&&q.name===SC_INJECT.me.name)||null}
+
+// the fourth-down decision for the career side: the same rules the CPU uses for itself
+function scFourthHome(){const S=gameSit("home"),toGo=G.lineToGain-G.spot,fg=fgDistance();
+ const needTD=S.endgame&&S.trailing&&-S.diff>3;
+ if(fg<=52&&!needTD){fieldGoal();return true}
+ if(needTD)return false;
+ if(S.comeback&&(toGo<=10||G.spot>50))return false;
+ if(toGo<=2&&G.spot>50&&!(S.endgame&&S.leading))return false;
+ if(!(toGo<=1&&G.spot>55)){if(fg<=62)fieldGoal();else punt();return true}
+ return false}
+
+// a kick for your side is run by the CPU: the same kick meter, pressed for it. A good kick lands on its distance,
+// a miss falls short (field goals and extra points) or goes wide (field goals)
+const _scStartKick=startKick;
+startKick=function(kind){_scStartKick.call(this,kind);
+ if(!(G&&G.career&&G.state==="kickmeter"&&G.kick&&G.kick.team==="home"))return;
+ const k=G.kick,chance=kind==="ko"?1:kind==="xp"?.94:(k.len<40?.94:k.len<50?.82:.62),good=Math.random()<chance;
+ kickPress();
+ k.p=kind==="ko"?.8:(good?k.D:Math.max(0,k.D-10))/MAXK;
+ kickPress();
+ k.a=good?0:1.2;
+ kickPress()};
+
+// the game's controls that are not yours: timeouts, switching defenders, picking a defender by tapping another player,
+// and the second-half plan screen (it closes by itself)
+const _scTimeout=timeout;
+timeout=function(){if(G&&G.career){log("The CPU manages the clock. Timeouts are not used in career games.");return}return _scTimeout.apply(this,arguments)};
+const _scSwitch=switchDefender;
+switchDefender=function(){if(G&&G.career)return;return _scSwitch.apply(this,arguments)};
+const _scPick=pickHuman;
+pickHuman=function(p){if(G&&G.career&&SC_INJECT&&p&&p.name!==SC_INJECT.me.name)return;return _scPick.apply(this,arguments)};
+const _scHalf=showHalftime;
+showHalftime=function(){_scHalf.apply(this,arguments);
+ if(G&&G.career&&typeof scHalfIv==="function")setTimeout(()=>{const m=$("halftimeModal");if(G&&G.career&&m&&m.classList.contains("show"))scHalfIv()},600)};
+
+// the offense's playbook in a career game: the earned plays, and the one play that must run first
+const _scOffPb=offPlaybook;
+offPlaybook=function(){if(G&&G.career&&SC){if(!G.scReqDone)return["inside"];return SC_PLAY_ORDER.filter(k=>SC.plays.includes(k)&&OFF_ALL.includes(k))}return _scOffPb()};
+const _scOffSheet=offSheetHtml;
+offSheetHtml=function(){let h=_scOffSheet.apply(this,arguments);
+ if(G&&G.career&&SC&&!SC.audible)h=h.replace('<button data-act="audible-open">🔀 AUDIBLE</button>','');return h};
+const _scDefSheet=defSheetHtml;
+defSheetHtml=function(){if(G&&G.career)return`<p class="small muted">The CPU runs the defense. You control your player on the field.</p>`;return _scDefSheet.apply(this,arguments)};
+const _scAudible=audible;
+audible=function(k){if(G&&G.career&&SC&&!SC.audible)return;return _scAudible.apply(this,arguments)};
+
+// every frame: the CPU makes its own calls, and you hold only your player
+const _scTick=tick;
+tick=function(dt){
+ if(G&&G.career&&!PAUSED&&G.state!=="over"){
+  if(G.state!=="presnap"){G.scDefDone=false;G.scFourthDone=false}
+  if(G.state==="xp"&&G.xpTeam==="home")extraPoint();
+  else if(G.state==="kick"&&G.kicker==="home")kickoff();
+  else if(G.state==="presnap"&&G.poss==="home"&&G.down===4&&!G.scFourthDone){G.scFourthDone=true;scFourthHome()}
+  else if(G.state==="presnap"&&G.poss==="cpu"&&!G.scDefDone){G.scDefDone=true;setDef(chooseCpuDef())}
+  // the earned-play rule: the first offensive play of a game is the coach's call, Inside Zone
+  if(G.state==="live"&&G.live&&G.live.type==="scrim"&&G.poss==="home"&&offPlay==="inside")G.scReqDone=true}
+ _scTick.apply(this,arguments);
+ if(G&&G.career&&SC_INJECT&&(G.state==="live"||G.state==="presnap"))setHumanOn("home",scMe())};
+// ================= SUPERSTAR SCREENS =================
+// Broadcast presentation: team-color bands, player cards, a press room, a draft board and walk-outs.
+// Every button calls a function in career.js through data-sc, or a form control below. Nothing is a placeholder.
+
+const SC_STRING_KEYS=["first","last","pos","dream","len"];
+let SCF_MSG="";
+
+// the look used by the portrait, from saved indexes (SC.p) or the form (SCF): same field names
+function scLook(p){const g=p.gloves;
+ return{skin:SC_SKIN[p.skin],hairC:SC_HAIR_C[p.hairC],paint:SC_PAINT[p.paint].c,
+  gloves:g===0?null:g===1?"#ffffff":g===2?"#111111":SC_PAINT[p.paint].c,
+  sleeves:SC_SLEEVES[p.sleeves],sleeveC:SC_PAINT[p.sleeveC].c,cleats:SC_PAINT[p.cleats].c}}
+function scPortrait(p){const a=scLook(p);
+ const len=a.sleeves==="Long"?30:12;
+ const sleeve=a.sleeves==="None"?"":`<rect x="14" y="66" width="16" height="${len}" rx="7" fill="${a.sleeveC}"/><rect x="90" y="66" width="16" height="${len}" rx="7" fill="${a.sleeveC}"/>`;
+ const glove=a.gloves?`<circle cx="22" cy="118" r="8" fill="${a.gloves}"/><circle cx="98" cy="118" r="8" fill="${a.gloves}"/>`:"";
+ return`<svg class="portrait" viewBox="0 0 120 170" role="img" aria-label="Your player">
+  <rect x="40" y="118" width="15" height="36" rx="5" fill="#f1f3f6"/><rect x="65" y="118" width="15" height="36" rx="5" fill="#f1f3f6"/>
+  <ellipse cx="47" cy="158" rx="11" ry="5" fill="${a.cleats}"/><ellipse cx="73" cy="158" rx="11" ry="5" fill="${a.cleats}"/>
+  <rect x="14" y="66" width="16" height="50" rx="7" fill="${a.skin}"/><rect x="90" y="66" width="16" height="50" rx="7" fill="${a.skin}"/>
+  ${sleeve}${glove}
+  <path d="M32 60 Q60 50 88 60 L92 122 L28 122 Z" fill="${a.paint}"/>
+  <path d="M52 58 L60 68 L68 58" fill="#ffffff" opacity=".85"/>
+  <rect x="50" y="48" width="20" height="14" fill="${a.skin}"/>
+  <circle cx="60" cy="38" r="17" fill="${a.skin}"/>
+  <path d="M42 36 Q40 26 46 22 L44 40 Z" fill="${a.hairC}"/>
+  <path d="M42 36 Q42 16 60 16 Q78 16 78 36 L78 42 L42 42 Z" fill="${a.paint}"/>
+  <path d="M50 42 L50 56 M60 42 L60 56 M70 42 L70 56 M46 50 L74 50" stroke="#c9ced6" stroke-width="2.4" fill="none"/>
+ </svg>`}
+const scEsc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const scMoney=v=>"$"+Number(v).toFixed(1)+"M";
+const scHead=t=>`<div class="sbHead">${t}</div>`;
+
+// team colors for any team key (NFL teams and the made-up schools and opponents are all in INFO)
+function scTeamCol(key){const i=(key&&INFO[key])||{};return{key:key||"",name:key||"",c:i.color||"#1d3557",t:i.trim||"#ffffff",ab:String(i.abbr||key||"??").slice(0,3).toUpperCase()}}
+// black or white text, whichever reads on the color
+function scInk(hex){const h=String(hex||"#000").replace("#","");const n=h.length===3?h.split("").map(x=>x+x).join(""):h;
+ const r=parseInt(n.slice(0,2),16)||0,g=parseInt(n.slice(2,4),16)||0,b=parseInt(n.slice(4,6),16)||0;
+ return(0.299*r+0.587*g+0.114*b)>160?"#061019":"#ffffff"}
+
+// the player card from the reference art: team color, ghost number, portrait, name plate and a footer band
+function scCard(p,o={}){const c=SC_PAINT[p.paint]?SC_PAINT[p.paint].c:"#1d3557";
+ return`<div class="scCard${o.sm?" sm":""}" style="--cc:${c};--ct:${scInk(c)}">
+  <div class="scCardNum" aria-hidden="true">${scEsc(p.num)}</div>
+  ${scPortrait(p)}
+  <div class="scCardPlate"><span class="scCardPos">${scEsc(p.pos)}</span><div><small>${scEsc(p.first)}</small><b>${scEsc(p.last)}</b></div><span class="scCardNo">#${scEsc(p.num)}</span></div>
+  <div class="scCardFoot">${scEsc(o.foot||"Free agent")}${o.ovr?" • OVR "+o.ovr:""}</div></div>`}
+
+// the jersey handed over at draft night: team colors, number and last name
+function scJersey(tc,num,last){const nm=scEsc(String(last||"").slice(0,12).toUpperCase());
+ return`<svg class="jersey" viewBox="0 0 200 190" role="img" aria-label="Your jersey">
+  <path d="M62 16 Q100 34 138 16 L184 40 L168 92 L146 84 L146 178 L54 178 L54 84 L32 92 L16 40 Z" fill="${tc.c}" stroke="${tc.t}" stroke-width="4" stroke-linejoin="round"/>
+  <text x="100" y="116" text-anchor="middle" font-family="Oswald,Arial Narrow,Arial,sans-serif" font-weight="700" font-size="60" fill="${tc.t}">${scEsc(num)}</text>
+  <text x="100" y="146" text-anchor="middle" font-family="Oswald,Arial Narrow,Arial,sans-serif" font-weight="700" font-size="15" letter-spacing="2" fill="${tc.t}">${nm}</text></svg>`}
+
+const scStageName=()=>SC?(SC.stage==="hs"?"High school":SC.stage==="col"?"College":SC.stage==="nfl"?"NFL":"Retired"):"";
+
+// ---------- menu and slots ----------
+function scRenderMenu(){const el=$("scSlots");if(!el)return;let h="";
+ for(let i=0;i<SC_SLOTS;i++){const d=scLoad(i);
+  if(d){const pl=d.p;const st=d.stage==="retired"?"Retired":(d.stage==="hs"?"High school":d.stage==="col"?"College":"NFL");
+   h+=`<div class="panel scSlot">${scCard(pl,{sm:true,foot:d.team.name,ovr:d.ovr})}
+    <div class="scSlotInfo"><div class="tag">SLOT ${i+1} • ${scEsc(st)}</div><h3>${scEsc(pl.first)} ${scEsc(pl.last)}</h3>
+    <p class="small muted">#${pl.num} • ${scEsc(SC_POS_NAME[pl.pos])}</p>
+    <p class="small">Age ${d.age} • ${scEsc(d.team.name)}</p>
+    <div class="row"><button class="primary" data-sc="slot" data-i="${i}">CONTINUE</button><button data-sc="delete" data-i="${i}">DELETE</button></div></div></div>`}
+  else h+=`<div class="panel scSlot scEmpty"><div class="scEmptyBig">+</div><div class="tag">SLOT ${i+1}</div><p class="muted">Empty slot</p><div class="row"><button class="primary" data-sc="slot" data-mode="create" data-i="${i}">CREATE PLAYER</button></div></div>`}
+ el.innerHTML=h}
+
+// ---------- create your player: an "Edit player" layout with a live card ----------
+function scFormDefault(){return{first:"",last:"",num:"",h:74,w:220,skin:2,hair:1,hairC:0,paint:0,gloves:0,sleeves:0,sleeveC:4,cleats:4,pos:"QB",dream:SC_COLLEGES[1].name,len:"full"}}
+function scOpts(list,sel){return list.map((v,i)=>`<option value="${i}" ${i===sel?"selected":""}>${scEsc(v)}</option>`).join("")}
+function scSwatches(key,list,sel,isPaint){return`<div class="swRow">${list.map((c,i)=>`<button type="button" class="sw ${i===sel?"on":""}" data-fs="1" data-fk="${key}" data-v="${i}" aria-label="${scEsc(isPaint?SC_PAINT[i].n:c)}" style="background:${isPaint?SC_PAINT[i].c:c}"></button>`).join("")}</div>`}
+function scRenderCreate(){const el=$("scFormBody");if(!el||!SCF)return;const f=SCF;
+ const heights=[];for(let h=66;h<=82;h++)heights.push(h);
+ const row=(lbl,ctl,hint)=>`<div class="epRow"><span class="epLbl">${lbl}</span><div class="epCtl">${ctl}</div>${hint?`<p class="epHint">${hint}</p>`:""}</div>`;
+ const pill=(key,list,cur)=>list.map((v,i)=>`<button type="button" class="${i===cur?"primary":""}" data-fs="1" data-fk="${key}" data-v="${i}">${scEsc(v)}</button>`).join("");
+ el.innerHTML=`
+ <div class="scCreate">
+  <div class="scCol">
+   ${scHead("Player bio")}
+   <div class="epList">
+    ${row("First name",`<input data-fk="first" maxlength="14" value="${scEsc(f.first)}" placeholder="First">`)}
+    ${row("Last name",`<input data-fk="last" maxlength="14" value="${scEsc(f.last)}" placeholder="Last">`)}
+    ${row("Jersey number",`<input data-fk="num" type="number" min="0" max="99" value="${scEsc(f.num)}" placeholder="0 to 99">`)}
+    ${row("Height",`<select data-fk="h">${heights.map(h=>`<option value="${h}" ${h===f.h?"selected":""}>${scHt(h)}</option>`).join("")}</select>`)}
+    ${row("Weight",`<input data-fk="w" type="range" min="170" max="350" value="${f.w}"><span class="epVal" id="scWt">${f.w} lb</span>`)}
+    ${row("Dream college",`<select data-fk="dream">${SC_COLLEGES.map(c=>`<option value="${scEsc(c.name)}" ${c.name===f.dream?"selected":""}>${scEsc(c.name)}</option>`).join("")}</select>`,"Offers depend on your rating.")}
+   </div>
+   ${scHead("Position")}
+   <div class="scPosGrid">${SC_POS_LIST.map(p=>`<button type="button" class="posTile ${p===f.pos?"on":""}" data-fs="1" data-fk="pos" data-v="${p}"><b>${p}</b><span>${scEsc(SC_POS_NAME[p])}</span></button>`).join("")}</div>
+   <p class="small muted">${scEsc(SC_POS_NAME[f.pos])}: ${scEsc(SC_SKILL[SC_GRP[f.pos]])} matter most.</p>
+   ${scHead("Look and equipment")}
+   <div class="epList">
+    ${row("Skin tone",scSwatches("skin",SC_SKIN,f.skin,false)+`<span class="epVal">${SC_SKIN_NAME[f.skin]}</span>`)}
+    ${row("Hairstyle",`<select data-fk="hair">${scOpts(SC_HAIR,f.hair)}</select>`)}
+    ${row("Hair color",scSwatches("hairC",SC_HAIR_C,f.hairC,false)+`<span class="epVal">${SC_HAIR_C_NAME[f.hairC]}</span>`)}
+    ${row("Helmet and jersey",scSwatches("paint",SC_PAINT.map(p=>p.c),f.paint,true)+`<span class="epVal">${SC_PAINT[f.paint].n}</span>`)}
+    ${row("Gloves",`<div class="pillRow">${pill("gloves",SC_GLOVES,f.gloves)}</div>`)}
+    ${row("Sleeves",`<div class="pillRow">${pill("sleeves",SC_SLEEVES,f.sleeves)}</div>`)}
+    ${row("Sleeve color",scSwatches("sleeveC",SC_PAINT.map(p=>p.c),f.sleeveC,true)+`<span class="epVal">${SC_PAINT[f.sleeveC].n}</span>`)}
+    ${row("Cleats",scSwatches("cleats",SC_PAINT.map(p=>p.c),f.cleats,true)+`<span class="epVal">${SC_PAINT[f.cleats].n}</span>`)}
+   </div>
+   ${scHead("Season length")}
+   <div class="epList">${row("Schedule",`<div class="pillRow"><button type="button" class="${f.len==="full"?"primary":""}" data-fs="1" data-fk="len" data-v="full">FULL seasons</button><button type="button" class="${f.len==="short"?"primary":""}" data-fs="1" data-fk="len" data-v="short">SHORT seasons (test)</button></div>`,"Full: 8 high school games, 10 college games plus playoffs, 17 NFL games. Short: 2, 2 and 4 games, for a quick test.")}</div>
+  </div>
+  <div class="scCol scPreviewCol">
+   <div class="panel scPreviewPanel"><div id="scPreview">${scCard(f,{foot:f.dream})}</div><p class="small muted" id="scMsg">${scEsc(SCF_MSG)}</p>
+    <div class="row"><button class="primary" data-sc="create">CREATE PLAYER</button><button data-sc="create-cancel">CANCEL</button></div></div>
+  </div>
+ </div>`}
+function scFormPreview(){const p=$("scPreview");if(p&&SCF)p.innerHTML=scCard(SCF,{foot:SCF.dream})}
+function scFormMsg(t){SCF_MSG=t;const m=$("scMsg");if(m)m.textContent=t}
+function scCreateSubmit(){const f=SCF;if(!f)return;
+ const first=(f.first||"").trim(),last=(f.last||"").trim(),ok=s=>/^[A-Za-z][A-Za-z' -]{0,13}$/.test(s);
+ if(!ok(first)||!ok(last)){scFormMsg("First and last name: letters only, up to 14 characters.");return}
+ const num=Number(f.num);if(f.num===""||!Number.isInteger(num)||num<0||num>99){scFormMsg("Jersey number: a whole number from 0 to 99.");return}
+ SCF_MSG="";scNewCareer({...f,first,last,num});
+ scRoute()}
+
+// ---------- hub: status bar, player card, next game, playbook, the season ----------
+function scPlaybookHtml(){const pl=SC.plays||["inside"];
+ const rows=SC_PLAY_ORDER.map(k=>{const on=pl.includes(k),cost=SC_PLAY_COST[k];
+  return`<div class="pbRow${on?" on":""}"><div class="pbName"><b>${scEsc(OFF_PLAYS[k][0])}</b><span class="small muted">${scEsc(OFF_PLAYS[k][1])}</span></div>
+   ${on?`<span class="pbDone">${k==="inside"?"FIRST PLAY EVERY GAME":"IN PLAYBOOK"}</span>`:`<button data-sc="unlock" data-k="${k}" ${SC.pp>=cost?"":"disabled"}>UNLOCK ${cost} PP</button>`}</div>`}).join("");
+ return`<div class="panel">${scHead("Playbook • "+SC.pp+" PP")}<p class="small muted">You earn playbook points each game: 1 for playing, 1 for each objective, 1 for a win. The coach calls the plays from your playbook, not you. Inside Zone runs first in every game and Slants is in from the start so the coach can throw. Every other play is earned, and the coach can only call what you have earned. He also changes the call at the line when the defense shows a look.</p>${rows}</div>`}
+
+// ---------- stage screens: recruiting, declaring, combine, interview, draft, contract, free agency, retirement ----------
+function scSchoolCard(c,i,action){return`<div class="panel scChoice schoolCard" style="--c:${c.color};--ct:${scInk(c.color)}"><div class="schoolHead"><span class="schoolBadge">${scEsc(c.abbr)}</span><div><b>${scEsc(c.name)}</b><div class="small muted">Program rating ${c.ovr}</div></div></div>
+ <div class="row"><button class="primary" data-sc="${action}" data-i="${i}">CHOOSE</button></div></div>`}
+
+// the combine: four results as tiles; each bar shows where the number lands among prospects at this position
+function scCombineHtml(){const a=SC.attrs,cl=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+ const t40=5.4+(70-a.spd)*0.02,tsh=4.5+(70-a.agi)*0.02,vj=28+(a.agi-50)*0.25,br=cl(Math.round(8+(a.str-50)*0.35),4,40);
+ const grade=b=>b>=75?"STRONG":b>=45?"SOLID":"WORK ON IT";
+ const tiles=[["40-yard dash",t40.toFixed(2)+" s",cl(100-(t40-4.3)*100,4,100)],["Vertical jump",vj.toFixed(1)+" in",cl((vj-18)*2.5,4,100)],["Bench press",br+" reps",cl(br/40*100,4,100)],["20-yard shuttle",tsh.toFixed(2)+" s",cl(100-(tsh-3.9)*100,4,100)]];
+ return`${scHead("NFL combine • results")}<p class="muted small">Measured from your ratings. The bar shows where you rank among prospects at your position.</p><div class="cbGrid">${tiles.map(([n,v,b])=>`<div class="cbTile"><span class="small muted">${n}</span><b>${v}</b><div class="bar cbBar"><i style="width:${Math.round(b)}%"></i></div><span class="small">${grade(b)}</span></div>`).join("")}</div>`}
+
+// the press room: reporters with their tone on the left, the question and the answers on the right
+function scInterviewHtml(){const i=SC.iStep,q=SC_Q[i];const tone=x=>x.toLowerCase();
+ const list=SC_Q.map((x,k)=>`<div class="rep${k===i?" on":""}${k<i?" done":""}"><div class="repAv">${scEsc(x.rep.n.split(" ").map(w=>w[0]).join(""))}</div><div style="min-width:0"><b>${scEsc(x.rep.n)}</b><span class="small muted">${scEsc(x.rep.o)}</span><div class="tone ${tone(x.rep.t)}"><i></i></div><small class="toneLbl">${x.rep.t}</small></div></div>`).join("");
+ const ans=q.a.map((a,k)=>`<button class="scAns" data-sc="interview" data-i="${k}"><span class="ansTxt">${scEsc(a[0])}</span><span class="impact${a[1]>0?" up":a[1]<0?" down":""}">${a[1]>0?"+"+a[1]+" DRAFT":a[1]<0?a[1]+" DRAFT":"NEUTRAL"}</span></button>`).join("");
+ return`${scHead("Pre-draft media day • question "+(i+1)+" of "+SC_Q.length)}
+  <div class="pressGrid"><div class="reps"><div class="tag">REPORTERS</div>${list}</div>
+   <div class="pressQ"><div class="qHead"><b>${scEsc(q.rep.n)}</b><span class="small muted">${scEsc(q.rep.o)}</span><span class="toneBadge ${tone(q.rep.t)}">${q.rep.t}</span></div>
+    <div class="qText">“${scEsc(q.q)}”</div>
+    <div class="pressAns">${ans}</div>
+    <div class="impactPanel"><b>EXPECTED IMPACT</b><p class="small muted">Each answer moves your draft grade and morale. Morale now: ${SC.morale}.</p></div>
+   </div></div>`}
+
+function scRenderStage(){const el=$("scStageBody");if(!el||!SC)return;const ph=SC.phase;let h="";
+ if(ph==="recruit"){const dream=SC_COLLEGES.find(c=>c.name===SC.p.dream);
+  h=`${scHead("College recruiting")}<h2>Pick your school</h2><p class="muted">Your rating: ${SC.ovr}. ${dream&&!SC.offers.some(c=>c.name===dream.name)?scEsc(dream.name)+" did not offer.":""}</p>`+SC.offers.map((c,i)=>scSchoolCard(c,i,"offer")).join("")}
+ else if(ph==="declare"){h=`${scHead("End of season "+SC.seasonInStage)}<h2>Declare for the draft?</h2><p class="muted">You can leave for the NFL now, or return for one more college season.</p>
+  <div class="row"><button class="primary" data-sc="declare" data-v="declare">DECLARE</button><button data-sc="declare" data-v="return">RETURN TO SCHOOL</button></div>`}
+ else if(ph==="comb"){h=scCombineHtml()+`<div class="row"><button class="primary" data-sc="combine-next">TO INTERVIEWS</button></div>`}
+ else if(ph==="interview"){h=scInterviewHtml()}
+ else if(ph==="draft"){h=scDraftHtml()}
+ else if(ph==="contract"){h=scContractHtml()}
+ else if(ph==="fa"){h=`${scHead("Free agency")}<h2>Your contract is up</h2><p class="muted">Your overall: ${SC.ovr}. Sign with a team, or re-sign if your loyalty is high enough.</p>`+SC.fa.map((o,i)=>{const tc=scTeamCol(o.team);return`<div class="panel scChoice schoolCard" style="--c:${tc.c};--ct:${scInk(tc.c)}"><div class="schoolHead"><span class="schoolBadge">${scEsc(tc.ab)}</span><div><b>${o.resign?"Re-sign with "+scEsc(o.team):scEsc(o.team)}</b><div class="small muted">${scMoney(o.salary)} a year • ${o.years} years</div></div></div><div class="row"><button class="primary" data-sc="offer" data-i="${i}">SIGN</button></div></div>`}).join("")}
+ else if(ph==="retire"){const forced=SC.age>=37;h=`${scHead("Retirement")}<h2>${forced?"Time to retire":"Keep playing or retire?"}</h2><p class="muted">Age ${SC.age}, overall ${SC.ovr}. ${forced?"At 37 the decision is made for you.":""}</p>
+  <div class="row"><button class="primary" data-sc="retire" data-v="retire">RETIRE</button>${forced?"":`<button data-sc="retire" data-v="keep">KEEP PLAYING</button>`}</div>`}
+ else if(ph==="retired"){h=scRetiredHtml()}
+ else if(ph==="offseason"||ph==="portal")h=scStageExtra(ph);
+ else h="<p>Nothing to do right now.</p>";
+ el.innerHTML=h+(ph==="retired"?"":`<div class="row"><button data-sc="menu">← MENU</button></div>`)}
+
+// draft night: the rookie's team, round and pick, with the jersey
+function scContractHtml(){const dr=SC.draft;
+ const top=dr?(()=>{const tc=scTeamCol(dr.team);return`<div class="draftNight" style="--c:${tc.c};--ct:${scInk(tc.c)}">${scJersey(tc,SC.p.num,SC.p.last)}<div><div class="tag">DRAFT NIGHT</div><h2>${scEsc(dr.team)}</h2><p class="small">Round ${dr.round}, pick ${dr.pick} (overall ${dr.overall})</p></div></div>`})():`${scHead("Undrafted")}<h2>Undrafted free agent</h2>`;
+ return top+`${scHead("Rookie contract")}<p class="muted">Choose an offer from ${scEsc(SC.offers[0].team)}.</p>`+SC.offers.map((o,i)=>`<div class="panel scChoice"><b>${scEsc(o.label)}</b>
+  <div class="kv"><span>Salary</span><span>${scMoney(o.salary)} a year</span></div><div class="kv"><span>Signing bonus</span><span>${scMoney(o.bonus)}</span></div><div class="kv"><span>Length</span><span>${o.years} years</span></div>
+  <div class="row"><button class="primary" data-sc="offer" data-i="${i}">SIGN</button></div></div>`).join("")}
+
+// the draft board: the pre-draft big board, then the clock with the previous pick and the latest picks
+function scDraftHtml(){const picks=SC.picks,i=SC.dIdx,total=picks.length;
+ if(i===0){const rk=scProjection();const top=SC.pool.map(p=>({...p,g:p.ovr+(p.me?SC.draftBonus+(SC.rep-50)/10:0)})).sort((a,b)=>b.g-a.g).slice(0,25);
+  return`${scHead("Draft night • first look")}
+  <div class="scHero">${scCard(SC.p,{foot:"Projected round "+rk.round,ovr:SC.ovr})}<div class="scHeroInfo"><h2>Before the first pick</h2><p class="small">Ranked #${rk.rank} of ${SC.pool.length} prospects. Projected round ${rk.round}.</p><p class="small muted">Scouting report: strongest rating ${scStrong()}. Work on ${scWeak()}.</p></div></div>
+  ${scHead("Big board")}<div class="board">${top.map((p,n)=>`<div class="pickRow${p.me?" me":""}"><span class="pkNo">${n+1}</span><span>${scEsc(p.name)}${p.me?" (you)":""}</span><span class="small muted">${scEsc(p.school)}</span><span>${p.grp}</span><span class="pkOvr">${p.ovr}</span></div>`).join("")}</div>
+  <div class="row"><button class="primary" data-sc="draft-next">START THE DRAFT</button></div>`}
+ const cur=picks[Math.min(i,total-1)];const needs=i<total?scNeeds(cur.team):{};
+ const needTxt=Object.entries(needs).sort((a,b)=>b[1]-a[1]).slice(0,3).filter(x=>x[1]>0.3).map(x=>x[0]).join(", ")||"no clear need";
+ const col=scTeamCol(cur.team),prev=i>0?picks[Math.min(i,total)-1]:null;
+ const shown=picks.slice(Math.max(0,i-10),i).reverse();
+ const mine=picks.find(p=>p.me);const mineDone=mine&&mine.ov<=i;
+ return`${scHead("Round "+(i<total?cur.rnd:7)+" • pick "+(i<total?cur.ov:total)+" of "+total)}
+  ${i<total&&cur.me?`<div class="panel me"><b>You're on the clock</b><p class="small">Round ${cur.rnd}, pick ${cur.pk} (overall ${cur.ov}). Your name is on the board.</p></div>`:""}
+  ${i<total?`<div class="onClock" style="--c:${col.c};--ct:${scInk(col.c)}"><span class="clockDot"></span><div><small>ON THE CLOCK</small><b>${scEsc(cur.team)}</b><span class="small">Needs: ${scEsc(needTxt)}</span></div><span class="clockAb">${scEsc(col.ab)}</span></div>`:`<div class="panel"><b>The draft is over</b></div>`}
+  ${prev?`<div class="prevPick"><div><div class="tag">PREVIOUS PICK • ${scEsc(prev.team)}</div><b>${scEsc(prev.name)}</b><div class="small muted">${prev.grp} • ${prev.ovr} OVR • ${scEsc(prev.school)}</div></div></div>`:""}
+  ${mineDone?`<div class="panel me"><b>YOU: ${scEsc(mine.team)}</b><p class="small">Round ${mine.rnd}, pick ${mine.pk} (overall ${mine.ov}).</p></div>`:""}
+  ${scHead("Latest picks")}<div class="board">${shown.map(p=>`<div class="pickRow${p.me?" me":""}"><span class="pkNo">${p.ov}</span><span>${scEsc(p.team)}</span><span>${scEsc(p.name)}</span><span>${p.grp}</span><span class="pkOvr">${p.ovr}</span></div>`).join("")||"<p class='muted small'>No picks yet</p>"}</div>
+  ${i<total?`<div class="row"><button class="primary" data-sc="draft-next">NEXT PICK</button><button data-sc="draft-me" ${mine&&mine.ov-1>i?"":"disabled"}>SIM TO MY PICK</button><button data-sc="draft-finish">FINISH DRAFT</button></div>`:`<div class="row"><button class="primary" data-sc="draft-done">TO CONTRACT</button></div>`}`}
+function scStrong(){const a=SC.attrs;const k=Object.keys(a).sort((x,y)=>a[y]-a[x])[0];return SC_ATTR.find(z=>z[0]===k)[1]+" ("+a[k]+")"}
+function scWeak(){const a=SC.attrs;const k=Object.keys(a).sort((x,y)=>a[x]-a[y])[0];return SC_ATTR.find(z=>z[0]===k)[1].toLowerCase()}
+
+function scRetiredHtml(){const c=SC.career;
+ return`${scHead("Career over")}<div class="scHero">${scCard(SC.p,{foot:"Retired",ovr:SC.ovr})}<div class="scHeroInfo"><h2>${scEsc(SC.p.first)} ${scEsc(SC.p.last)}</h2><p class="muted">Retired at age ${SC.age}. Overall ${SC.ovr}.</p></div></div>
+  <div class="potgTiles">${[[scYds(c),"Career yards"],[c.ptd+c.rtd+c.rectd,"Touchdowns"],[c.games,"Games"]].map(([v,l])=>`<div class="tile"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+  <div class="panel"><div class="kv"><span>Games / starts</span><span>${c.games} / ${c.starts}</span></div><div class="kv"><span>Tackles / sacks</span><span>${c.tkl} / ${c.sacks}</span></div></div>
+  <div class="panel">${scHead("Achievements")}<ul class="small">${SC.ach.map(x=>"<li>"+scEsc(SC_ACH.find(z=>z.id===x.id).name)+"</li>").join("")||"<li class='muted'>None</li>"}</ul></div>
+  <div class="row"><button class="primary" data-sc="menu">← MENU</button></div>`}
+
+// ---------- post-game: scoreboard band, Player of the Game, team stats, the game summary ----------
+function scRenderPost(){const el=$("scPostBody");if(!el||!SC||!SC.last)return;const e=SC.last;
+ const me=scTeamCol(SC.team.key),op=scTeamCol(e.opp),g=SC.grp,t=e.tm||{},o=e.op||{};
+ let tiles;
+ if(g==="QB")tiles=[[e.pY||0,"Pass yards"],[e.ptd||0,"Pass TD"],[e.intT||0,"Int thrown"]];
+ else if(g==="RB")tiles=[[e.rushYds||0,"Rush yards"],[e.car||0,"Carries"],[e.rtd||0,"Rush TD"]];
+ else if(g==="WR"||g==="TE")tiles=[[e.recYds||0,"Rec yards"],[e.rec||0,"Catches"],[e.rectd||0,"Rec TD"]];
+ else if(g==="OL")tiles=[[t.ry||0,"Team rush yds"],[t.py||0,"Team pass yds"],[e.my,"Points"]];
+ else tiles=[[e.tkl||0,"Tackles"],[e.sacks||0,"Sacks"],[e.ints||0,"Ints"]];
+ const stats=[["Points",e.my,e.their],["Passing yards",t.py||0,o.py||0],["Rushing yards",t.ry||0,o.ry||0],["Sacks",t.sk||0,o.sk||0]];
+ const base=10,winX=e.win?10:0,ydsX=Math.min(20,Math.floor((e.yds||0)/10));
+ const sumRows=[[true,"Play the game",base],[!!e.win,"Win bonus",winX]].concat((e.objs||[]).map(x=>[!!x.done,x.text,x.done?15:0])).concat(ydsX>0?[[true,"Yards bonus",ydsX]]:[]);
+ el.innerHTML=`
+  <div class="scBanner">
+   <div class="scBanTeam" style="--c:${me.c};color:${scInk(me.c)}"><b>${scEsc(me.ab)}</b><i>${e.my}</i></div>
+   <div class="scBanMid"><small>${e.po?scEsc(e.label).toUpperCase():"FINAL"}</small><b>${e.win?"WIN":e.tie?"TIE":"LOSS"}</b></div>
+   <div class="scBanTeam r" style="--c:${op.c};color:${scInk(op.c)}"><i>${e.their}</i><b>${scEsc(op.ab)}</b></div>
+  </div>
+  <p class="muted small" style="text-align:center;margin:0 0 6px">${scEsc(e.team)} vs ${scEsc(e.opp)}</p>
+  <div class="potg"><div class="potgHead">Player of the game</div>
+   <div class="potgBody">${scCard(SC.p,{sm:true,foot:e.team})}<div class="potgTiles">${tiles.map(([v,l])=>`<div class="tile"><b>${v}</b><span>${l}</span></div>`).join("")}</div></div>
+   <p class="small muted" style="padding:0 12px 12px;margin:0">${e.starter?"Starter":"Backup"} • ${scEsc(SC.p.first)} ${scEsc(SC.p.last)} • ${scEsc(SC_POS_NAME[SC.p.pos])}</p></div>
+  <div class="panel">${scHead("Team stats")}${stats.map(([n,a,b])=>`<div class="vsRow${a>b?" lead":""}"><span>${a}</span><em>${n}</em><span>${b}</span></div>`).join("")}</div>
+  ${scPostIvHtml(e)}${e.rivalText?`<div class="panel"><b>Rival</b><p class="small">${scEsc(e.rivalText)}</p></div>`:""}
+  <div class="drive">${scHead("Game summary")}${sumRows.map(([ok,txt,v])=>`<div class="dRow"><span><span class="dChk${ok?"":" no"}">${ok?"✓":"✕"}</span>${scEsc(txt)}</span><span class="dXp">+${v}</span></div>`).join("")}
+   <div class="dTot"><span>Game total</span><b>+${e.xp} XP</b></div>
+   <div class="dTot"><span>Playbook points</span><b>+${e.pp||0} PP</b></div></div>
+  ${!e.iv||e.ivDone!=null?`<div class="row" style="margin-top:12px"><button class="primary" data-sc="post">CONTINUE</button></div>`:`<p class="small muted" style="text-align:center">Answer the reporter to continue.</p>`}`}
+
+// ---------- history ----------
+function scRenderHist(){const el=$("scHistBody");if(!el)return;let h="";
+ for(let i=0;i<SC_SLOTS;i++){const d=scLoad(i);if(!d)continue;
+  h+=`<div class="panel"><div class="tag">SLOT ${i+1}</div><h3>${scEsc(d.p.first)} ${scEsc(d.p.last)}</h3>
+   ${d.hist.length?`<div class="stats">${d.hist.map(s=>`<div class="srow"><span class="small">${scEsc(s.label)}</span><span class="sl small">${scEsc(s.team)}</span><span class="small">${s.rec} • ${s.yds} yds • ${s.ptd} TD</span></div>`).join("")}</div>`:"<p class='muted small'>No completed seasons yet.</p>"}
+   <p class="small"><b>Achievements:</b> ${d.ach.map(x=>scEsc(SC_ACH.find(z=>z.id===x.id).name)).join(", ")||"none yet"}</p>
+   <p class="small"><b>Awards:</b> ${(d.awards||[]).map(a=>scEsc(a.label)+" ("+a.season+")").join(", ")||"none yet"}</p>
+   <p class="small"><b>Recent games:</b></p><ul class="small">${d.log.slice(-6).reverse().map(g=>`<li>${scEsc(g.label||"Regular season")}: ${g.win?"W":g.tie?"T":"L"} ${g.my}-${g.their} vs ${scEsc(g.opp)}</li>`).join("")||"<li class='muted'>No games yet</li>"}</ul></div>`}
+ el.innerHTML=h||"<p class='muted'>No careers saved on this device yet.</p>"}
+
+// ---------- the walk-out before each game: team colors, flame pillars, smoke, and your player coming out ----------
+function scRunOut(homeKey,oppKey,done){
+ const old=$("scRunOut");if(old)old.remove();
+ const hc=scTeamCol(homeKey),oc=scTeamCol(oppKey);
+ const fl=[...Array(7)].map((_,i)=>`<i class="rf" style="left:${6+i*14}%;animation-delay:${(i%4)*.18}s;height:${58+(i%3)*12}%"></i>`).join("");
+ const el=document.createElement("div");el.id="scRunOut";el.className="roOverlay";
+ el.style.setProperty("--c",hc.c);el.style.setProperty("--o",oc.c);el.style.setProperty("--ct",scInk(hc.c));
+ el.innerHTML=`<div class="roSmoke"></div><div class="roFlames">${fl}</div>
+  <div class="roBanner"><small>RUN-OUT</small><b>${scEsc(hc.name)}</b><span>vs ${scEsc(oc.name)}</span></div>
+  <div class="roPlayer">${scPortrait(SC.p)}</div>
+  <div class="roPlate"><span>#${scEsc(SC.p.num)}</span><b>${scEsc(SC.p.first)} ${scEsc(SC.p.last)}</b></div>
+  <div class="roSkip">TAP TO SKIP</div>`;
+ document.body.appendChild(el);
+ let fin=false,tm=0;
+ const end=()=>{if(fin)return;fin=true;clearTimeout(tm);el.classList.add("out");setTimeout(()=>{el.remove();done()},350)};
+ el.addEventListener("click",end);tm=setTimeout(end,3600)}
+
+// ---------- events: form fields, swatches, the training choice ----------
+document.addEventListener("click",e=>{const b=e.target.closest("[data-fs]");if(!b||!SCF)return;
+ const k=b.dataset.fk,v=b.dataset.v;SCF[k]=SC_STRING_KEYS.includes(k)?v:Number(v);scRenderCreate()});
+function scFieldChange(t){if(!SCF||!t.dataset||!t.dataset.fk)return;const k=t.dataset.fk;
+ if(SC_STRING_KEYS.includes(k)||k==="first"||k==="last"||k==="num")SCF[k]=t.value;else SCF[k]=Number(t.value);
+ if(k==="w"){const w=$("scWt");if(w)w.textContent=SCF.w+" lb"}
+ scFormPreview()}
+document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("[data-fk]"))scFieldChange(e.target)});
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.id==="scTrain"&&SC){SC.train=t.value;scSave();return}
+ if(t.matches&&t.matches("[data-fk]"))scFieldChange(t)});
+// opening Superstar from the home menu draws the slots (the app's own handler only switches the screen)
+document.addEventListener("click",e=>{if(e.target.closest('[data-go="superstar"]'))scRenderMenu()});
+// ================= SUPERSTAR 2.0 (A): saves, helpers, college league =================
+// Layered on career.js. Older saves load through scMigrate, which only adds fields that are missing.
+
+const SC_BOWLS=["Harbor Bowl","Sunrise Bowl","Iron Classic","Northern Bowl","Lakeside Bowl","Star Bowl"];
+const SC_CONF_NAMES=["Coast","Plains","Mountain","Lakes"];
+const SC_NFL_ROUND=["Wild Card","Divisional","Conference Championship","Super Bowl"];
+
+// older saves gain every new field; nothing that was already saved is changed
+function scMigrate(d){
+ const defs={cfb:null,nfl:null,awards:[],lastAwards:[],rep:50,mates:null,coachTrust:50,evals:[],battleBonus:0,off:null,flags:{},wnews:[],rivalKey:null,rivalLog:[]};
+ for(const k in defs)if(d[k]===undefined)d[k]=JSON.parse(JSON.stringify(defs[k]));
+ d.agg=d.agg||{};d.career=d.career||{};d.rec=d.rec||{w:0,l:0};d.sched=d.sched||[];d.log=d.log||[];d.news=d.news||[];
+ d.hist=d.hist||[];d.ach=d.ach||[];d.iLog=d.iLog||[];d.pool=d.pool||[];d.picks=d.picks||[];d.offers=d.offers||[];d.fa=d.fa||[];
+ for(const k of SC_STAT_KEYS){if(d.agg[k]==null)d.agg[k]=0;if(d.career[k]==null)d.career[k]=0}
+ for(const o of[d.agg,d.career]){if(o.games==null)o.games=0;if(o.starts==null)o.starts=0}
+ if(d.morale==null)d.morale=60;if(d.loyalty==null)d.loyalty=50;if(d.streakBackup==null)d.streakBackup=0;if(d.draftBonus==null)d.draftBonus=0;
+ return d}
+
+// ---------- small shared helpers ----------
+function scRep(n){if(SC)SC.rep=scClamp((SC.rep||0)+n,0,100)}
+function scRepLabel(v){return v<25?"Unknown":v<45?"Local":v<65?"Rising":v<82?"Star":"Icon"}
+function scApplyFx(fx){if(!SC||!fx)return;
+ SC.coachTrust=scClamp((SC.coachTrust||0)+(fx.coachTrust||0),0,100);
+ SC.morale=scClamp((SC.morale||0)+(fx.morale||0),0,100);
+ SC.loyalty=scClamp((SC.loyalty||0)+(fx.loyalty||0),0,100);
+ scRep(fx.rep||0)}
+// league headlines: kept apart from the personal news, newest first
+function scWNews(t){if(!SC)return;SC.wnews.unshift(t);if(SC.wnews.length>40)SC.wnews.length=40}
+// an award is kept in the career history and in the list shown the next offseason
+function scAward(label,detail){if(!SC)return;
+ SC.awards.push({season:SC.season,label,detail,team:SC.team.name});
+ SC.lastAwards.push({label,detail});
+ scNews(label+": "+detail+".")}
+
+// a game between two ratings: the better side wins more often; scores never tie
+function scSimScore(oa,ob,scale){const pa=1/(1+Math.pow(10,(ob-oa)/(scale||14)));
+ const lo=scR(10,24),hi=lo+scR(3,21);return Math.random()<pa?[hi,lo]:[lo,hi]}
+
+// ---------- college: four conferences of eight, a ten-game season, a weekly national poll, playoffs and bowls ----------
+// The eight dream-school schools are conference 0, so every recruiting offer is a league team.
+function scCfbCreate(){
+ const L={conf:[[],[],[],[]],of:{},t:{},po:null,champ:null,rank:[],postDone:false};
+ SC_COLLEGES.forEach(c=>{const t=SC.reg[c.name]||scCollegeTeam(c);L.conf[0].push(t.key)});
+ for(let k=1;k<4;k++)for(let i=0;i<8;i++)L.conf[k].push(scNewTeam("col").key);
+ L.conf.forEach((list,k)=>list.forEach(key=>{L.of[key]=k;L.t[key]={w:0,l:0,cw:0,cl:0,pf:0,pa:0,ovr:SC.reg[key].ovr}}));
+ SC.cfb=L;scCfbRank()}
+// a league that is missing the user's school (never expected, but cheap to repair) gets him back in
+function scCfbEnsure(){if(!SC.cfb)scCfbCreate();const L=SC.cfb,me=SC.team.key;
+ if(L.of[me]===undefined){L.conf[0].push(me);L.of[me]=0;L.t[me]={w:0,l:0,cw:0,cl:0,pf:0,pa:0,ovr:SC.team.ovr}}}
+// the national poll: rating, plus this season's record, with conference record as a tiebreak
+function scCfbRank(){const L=SC.cfb;if(!L)return;
+ const sc=k=>{const r=L.t[k];return r.ovr+2.5*(r.w-r.l)+0.5*(r.cw-r.cl)+0.02*(r.pf-r.pa)};
+ L.prevRank=(L.rank||[]).slice();L.rank=Object.keys(L.t).sort((a,b)=>sc(b)-sc(a))}
+function scCfbRecord(a,b,sa,sb){const L=SC.cfb,A=L.t[a],B=L.t[b];A.pf+=sa;A.pa+=sb;B.pf+=sb;B.pa+=sa;
+ const same=L.of[a]===L.of[b];
+ if(sa===sb){A.tie=(A.tie||0)+1;B.tie=(B.tie||0)+1;return}
+ if(sa>sb){A.w++;B.l++;if(same){A.cw++;B.cl++}}else{B.w++;A.l++;if(same){B.cw++;A.cl++}}}
+// one league game; rec=true counts it in the standings, a label=playoff game goes into the bracket log
+function scCfbPlay(a,b,rec,label){const L=SC.cfb;const[sa,sb]=scSimScore(L.t[a].ovr,L.t[b].ovr,14);
+ if(rec)scCfbRecord(a,b,sa,sb);
+ const r={a,b,sa,sb,w:sa>sb?a:b,l:sa>sb?b:a};
+ if(label&&L.po)L.po.log.push({label,a:r.a,b:r.b,w:r.w,sa,sb});
+ return r}
+// the schedule: seven conference games (the closest-rated rival last), three outside games
+function scCfbSchedule(){scCfbEnsure();const L=SC.cfb,me=SC.team.key,k=L.of[me];
+ const mates=L.conf[k].filter(x=>x!==me),ovr=L.t[me].ovr;
+ const rival=mates.slice().sort((a,b)=>Math.abs(L.t[a].ovr-ovr)-Math.abs(L.t[b].ovr-ovr))[0];
+ const conf=scShuffle(mates.filter(x=>x!==rival)).concat([rival]);
+ const outside=scShuffle(Object.keys(L.of).filter(x=>L.of[x]!==k)).slice(0,3);
+ const all=conf.concat(outside),n=SC.len==="short"?2:10;
+ SC.rivalKey=rival;L.po=null;L.champ=null;L.postDone=false;
+ SC.sched=all.slice(0,n).map((opp,i)=>({opp,home:i%2===0,po:false,label:"",done:false,week:i+1,confGame:i<conf.length,rivalry:opp===rival}))}
+// the other games of the user's week: every league team plays once a week, so the poll moves every week
+function scCfbWeek(oppKey,week){const L=SC.cfb,me=SC.team.key;
+ const sh=scShuffle(Object.keys(L.t).filter(k=>k!==me&&k!==oppKey)),before=(L.rank||[]).slice(0,3);
+ for(let i=0;i+1<sh.length;i+=2){const r=scCfbPlay(sh[i],sh[i+1],true);
+  if(L.t[r.w].ovr+6<L.t[r.l].ovr&&Math.random()<.6)
+   scWNews("Week "+week+": upset. "+SC.reg[r.w].name+" beat "+SC.reg[r.l].name+" "+Math.max(r.sa,r.sb)+"-"+Math.min(r.sa,r.sb)+".")}
+ scCfbRank();const top=L.rank.slice(0,3);
+ if(top.join()!==before.join())scWNews("Week "+week+" poll: "+top.map(k=>SC.reg[k].name).join(", ")+" lead the national rankings.")}
+// the four-team playoff among the top seeds, all of it run by the league (used when the user is not in it)
+function scCfbSimRest(){const L=SC.cfb,seeds=L.rank.slice(0,4);
+ L.po={seeds,semis:[[seeds[0],seeds[3]],[seeds[1],seeds[2]]],log:[],champ:null};
+ const a=scCfbPlay(L.po.semis[0][0],L.po.semis[0][1],false,"Semifinal").w,
+  b=scCfbPlay(L.po.semis[1][0],L.po.semis[1][1],false,"Semifinal").w;
+ L.champ=L.po.champ=scCfbPlay(a,b,false,"National Championship").w}
+// called once the regular season is complete: the conference title, then the playoff, a bowl, or nothing
+function scCfbAfterRegular(){const L=SC.cfb,me=SC.team.key;scCfbRank();
+ const k=L.of[me],members=L.conf[k].slice();
+ const top=members.sort((a,b)=>(L.t[b].cw-L.t[b].cl)-(L.t[a].cw-L.t[a].cl)||(L.t[b].w-L.t[b].l)-(L.t[a].w-L.t[a].l))[0];
+ if(top===me)scAward("Conference champion",SC_CONF_NAMES[k]+" Conference");
+ const pos=L.rank.indexOf(me)+1;
+ if(pos<=4){
+  L.po={seeds:L.rank.slice(0,4),semis:[],log:[],champ:null};
+  L.po.semis=[[L.po.seeds[0],L.po.seeds[3]],[L.po.seeds[1],L.po.seeds[2]]];
+  const mine=L.po.semis.find(s=>s.includes(me)),opp=mine[0]===me?mine[1]:mine[0];
+  SC.sched.push({opp,home:L.po.seeds.indexOf(me)<L.po.seeds.indexOf(opp),po:true,label:"Semifinal",done:false});
+  scNews("Your team made the four-team playoff as No. "+pos+" in the national poll.");
+  return}
+ scCfbSimRest();
+ if(SC.rec.w>=6&&pos<=14){
+  const pool=L.rank.slice(4,20).filter(x=>x!==me),opp=scPick(pool);
+  SC.bowlName=scPick(SC_BOWLS);
+  SC.sched.push({opp,home:false,po:true,label:SC.bowlName,done:false});
+  scNews("Bowl bid: the "+SC.bowlName+" against "+SC.reg[opp].name+".")}
+ else scNews("No postseason this year. The playoff went on without your team.")}
+// after the user's playoff game: the other semifinal, and the final when the user is still alive
+function scCfbAfterPo(g,win){const L=SC.cfb,me=SC.team.key,P=L.po;
+ if(g.label==="Semifinal"){
+  const mine=P.semis.find(s=>s.includes(me)),other=P.semis.find(s=>s!==mine);
+  const oW=scCfbPlay(other[0],other[1],false,"Semifinal").w;
+  if(win){SC.sched.push({opp:oW,home:false,po:true,label:"National Championship",done:false})}
+  else{L.champ=P.champ=scCfbPlay(g.opp,oW,false,"National Championship").w}}
+ else if(g.label==="National Championship"){L.champ=P.champ=win?me:g.opp}
+ if(L.champ===me)scAward("National champion",SC.team.name)}
+// a transfer: three schools that rate above yours, with a read on your chance to start there
+function scTransferOffers(){const L=SC.cfb,me=SC.team.key,cur=L.t[me].ovr;
+ const cands=Object.keys(L.t).filter(k=>k!==me&&L.t[k].ovr>cur+2).sort((a,b)=>L.t[b].ovr-L.t[a].ovr).slice(0,10);
+ return scShuffle(cands).slice(0,3).map(k=>({key:k,ovr:L.t[k].ovr,chance:scClamp(0.55+(SC.ovr-L.t[k].ovr)/25,0.1,0.9)}))}
+function scTransferTo(key){const t=SC.reg[key];if(!t)return;
+ SC.team=scCollegeTeam({name:key,abbr:t.abbr,color:t.color,trim:t.trim,ovr:t.ovr});
+ scMatesSet();scNews("You transferred to "+key+".");scSave()}
+// ================= SUPERSTAR 2.0 (B): NFL league, playoffs, awards =================
+
+// ---------- NFL: all 32 teams play one game each week, so the standings and seeds are the whole league's ----------
+function scNflNew(){const t={};teams.forEach(k=>t[k]={w:0,l:0,t:0,pf:0,pa:0});SC.nfl={t,weeks:[],po:null}}
+function scNflSchedule(){const prev=SC.nfl?SC.nfl.t:null;scNflNew();SC.nfl.prev=prev;
+ const weeks=[];
+ for(let w=0;w<17;w++){const sh=scShuffle(teams),pairs=[];for(let i=0;i+1<sh.length;i+=2)pairs.push([sh[i],sh[i+1]]);weeks.push(pairs)}
+ SC.nfl.weeks=weeks;SC.nfl.po=null;
+ const n=SC.len==="short"?4:17,me=SC.team.key;
+ SC.sched=weeks.slice(0,n).map((pairs,i)=>{const p=pairs.find(x=>x.includes(me)),opp=p[0]===me?p[1]:p[0];
+  return{opp,home:p[0]===me,po:false,label:"",done:false,week:i+1}})}
+function scNflRecord(a,b,sa,sb){const N=SC.nfl,A=N.t[a],B=N.t[b];A.pf+=sa;A.pa+=sb;B.pf+=sb;B.pa+=sa;
+ if(sa===sb){A.t++;B.t++}else if(sa>sb){A.w++;B.l++}else{B.w++;A.l++}}
+function scNflPlay(a,b,rec){const[sa,sb]=scSimScore(INFO[a].ovr,INFO[b].ovr,12);
+ if(rec)scNflRecord(a,b,sa,sb);
+ return{a,b,sa,sb,w:sa>sb?a:b,l:sa>sb?b:a}}
+// the other games of the user's week, and an upset headline now and then
+function scNflWeek(w){const me=SC.team.key,pairs=SC.nfl.weeks[w-1]||[];
+ for(const[a,b]of pairs){if(a===me||b===me)continue;
+  const r=scNflPlay(a,b,true);
+  if(INFO[r.w].ovr+6<INFO[r.l].ovr&&Math.random()<.5)
+   scWNews("Week "+w+": upset. "+r.w+" beat "+r.l+" "+Math.max(r.sa,r.sb)+"-"+Math.min(r.sa,r.sb)+".")}}
+// seeds for one conference: the four division winners, then the three best of the rest
+function scNflSeeds(c){const N=SC.nfl,ts=teams.filter(k=>conf(k)===c);
+ const rec=k=>{const r=N.t[k];return(r.w-r.l)+(r.pf-r.pa)/1000};
+ const divs=[...new Set(ts.map(k=>INFO[k].division))];
+ const winners=divs.map(d=>ts.filter(k=>INFO[k].division===d).sort((a,b)=>rec(b)-rec(a))[0]).sort((a,b)=>rec(b)-rec(a));
+ const rest=ts.filter(k=>!winners.includes(k)).sort((a,b)=>rec(b)-rec(a));
+ return winners.concat(rest.slice(0,3))}
+// the bracket for the round it is on: seeds 2-7 play in the Wild Card, the Super Bowl pits the two conference winners
+function scNflGames(P){
+ if(P.r===3)return[[P.alive.AFC[0],P.alive.NFC[0],"SB"]].filter(g=>g[0]&&g[1]);
+ const out=[];
+ for(const c of["AFC","NFC"]){const a=P.alive[c];
+  if(P.r===0){out.push([a[1],a[6],c],[a[2],a[5],c],[a[3],a[4],c])}
+  else if(P.r===1){out.push([a[0],a[3],c],[a[1],a[2],c])}
+  else if(P.r===2){out.push([a[0],a[1],c])}}
+ return out.filter(g=>g[0]&&g[1])}
+// called after the regular season: seeds for both conferences, and the bracket starts
+function scNflStart(){const N=SC.nfl,me=SC.team.key;
+ const seeds={AFC:scNflSeeds("AFC"),NFC:scNflSeeds("NFC")},seedIdx={};
+ ["AFC","NFC"].forEach(c=>seeds[c].forEach((k,i)=>seedIdx[k]=i));
+ N.po={r:0,alive:{AFC:seeds.AFC.slice(),NFC:seeds.NFC.slice()},seedIdx,seeds,won:[],pend:null,out:seedIdx[me]===undefined,missed:seedIdx[me]===undefined,elim:null,champ:null,lostOpp:null,log:[]};
+ if(N.po.out)scNews("You missed the playoffs.");
+ else scNews("You made the playoffs as the No. "+(seedIdx[me]+1)+" seed in the "+conf(me)+".");
+ scNflRun()}
+// plays every CPU game of the round; stops when the user has a game to play
+function scNflRun(){const N=SC.nfl,P=N&&N.po,me=SC.team.key;
+ while(P&&!P.champ){
+  const games=scNflGames(P),mine=games.find(g=>g[0]===me||g[1]===me);
+  P.won=[];
+  for(const g of games){if(g===mine)continue;const r=scNflPlay(g[0],g[1],false);P.won.push([g[2],r.w]);P.log.push({label:SC_NFL_ROUND[P.r],a:g[0],b:g[1],w:r.w,sa:r.sa,sb:r.sb})}
+  if(mine&&!P.out){const opp=mine[0]===me?mine[1]:mine[0];P.pend={c:mine[2],opp};
+   SC.sched.push({opp,home:mine[0]===me,po:true,label:SC_NFL_ROUND[P.r],done:false});return}
+  scNflNextRound(null)}}
+// the round is over: the user's result (true, false, or null when he was not in it) feeds the next bracket
+function scNflNextRound(userWin){const N=SC.nfl,P=N.po,me=SC.team.key;
+ if(P.pend){
+  if(userWin)P.won.push([P.pend.c,me]);
+  else{P.out=true;P.elim=SC_NFL_ROUND[P.r];P.lostOpp=P.pend.opp}
+  P.pend=null}
+ if(P.r===3){P.champ=P.won.length?P.won[0][1]:P.lostOpp;if(P.champ===me)scAward("Super Bowl champion",SC.team.name);return}
+ const alive={AFC:[],NFC:[]};
+ if(P.r===0)["AFC","NFC"].forEach(c=>alive[c].push(P.alive[c][0]));
+ for(const[c,w]of P.won)alive[c].push(w);
+ ["AFC","NFC"].forEach(c=>alive[c].sort((a,b)=>P.seedIdx[a]-P.seedIdx[b]));
+ P.alive=alive;P.r++}
+// the user's playoff game is over: the bracket moves on, and the rest of it is played out
+function scNflAfterPo(win){const N=SC.nfl;if(!N||!N.po)return;
+ scNflNextRound(win);scNflRun()}
+
+// ---------- awards: the season is measured against a league pool, so the honors are earned, not guaranteed ----------
+const SC_AWARD_POOL={QB:[3700,650],RB:[1150,260],WR:[1000,230],TE:[1000,230],OL:[65,15],DL:[85,18],LB:[85,18],CB:[85,18],S:[85,18]};
+// this season's value for the career player's position, the same kind of number a box score gives
+function scSeasonValue(){const a=SC.agg,g=SC.grp;
+ if(g==="QB")return(a.yds||0)+25*(a.ptd||0)-40*(a.int||0);
+ if(g==="RB")return(a.rushYds||0)+0.5*(a.recYds||0)+20*(a.rtd||0);
+ if(g==="WR"||g==="TE")return(a.recYds||0)+25*(a.rectd||0);
+ if(g==="OL")return(SC.rec.w/Math.max(1,SC.rec.w+SC.rec.l))*100;
+ return(a.tkl||0)+8*(a.sacks||0)+15*(a.ints||0)}
+// the NFL season honors: Pro Bowl, MVP, Rookie of the Year, Super Bowl MVP. Called before the season resets.
+function scAwardsNfl(){const N=SC.nfl,me=SC.team.key,m=SC_AWARD_POOL[SC.grp];
+ const uz=(scSeasonValue()-m[0])/m[1]+(SC.rec.w-8.5)/10;
+ const posRank=1+[...Array(11)].map(()=>scGauss(0,1)).filter(v=>v>uz).length;
+ if(posRank<=2&&uz>.75){scAward("Pro Bowl","Selected to the Pro Bowl");scRep(6)}
+ const league=[...Array(24)].map(()=>scGauss(0,1));
+ if(uz>1&&league.every(v=>v<uz)){scAward("Most Valuable Player","The league's best season this year");scRep(10)}
+ const firstYear=!SC.hist.some(h=>h.stage==="nfl");
+ if(firstYear&&uz>1&&[...Array(9)].map(()=>scGauss(0,1)).every(v=>v<uz)){scAward("Rookie of the Year","Best first season in the league");scRep(5)}
+ if(N&&N.po&&N.po.champ===me){
+  if(posRank<=2){scAward("Super Bowl MVP","You, in the Super Bowl");scRep(6)}
+  else{const tm=fullRoster(me).find(p=>p.pos===SC.grp&&!p.career);scAward("Super Bowl MVP",(tm?tm.name:"a teammate")+" (Super Bowl)")}}}
+// ================= SUPERSTAR 2.0 (C): development =================
+// Each game week has one practice, applied once to that game (g.practice is the guard), so XP and gains never repeat.
+
+const SC_DRILL_POS={QB:["Footwork and throwing platform",["skl","awr"]],RB:["Cuts and ball security",["agi","skl"]],WR:["Route tree and hands",["skl","agi"]],TE:["Blocking and seam routes",["str","skl"]],OL:["Hand fighting and kick slides",["str","tgh"]],DL:["Pass-rush moves",["str","spd"]],LB:["Read and react",["awr","spd"]],CB:["Mirror and break",["spd","agi"]],S:["Angles and tackling",["awr","tgh"]]};
+const SC_WORKOUTS=[{k:"str",name:"Strength program",attr:"str"},{k:"spd",name:"Speed program",attr:"spd"},{k:"skl",name:"Position skill camp",attr:"skl"},{k:"awr",name:"Mental reps",attr:"awr"}];
+const scAttrName=k=>SC_ATTR.find(x=>x[0]===k)[1];
+
+// the next game still to be played, if any
+function scNextGame(){return SC&&SC.sched?SC.sched.find(g=>!g.done):null}
+
+// this week's practice choices for the career player's position
+function scPracticeOpts(){const d=SC_DRILL_POS[SC.grp]||SC_DRILL_POS.S;
+ return[
+  {k:"pos",name:d[0],attrs:d[1],txt:"Position work. Can improve "+d[1].map(scAttrName).join(" or ").toLowerCase()+"."},
+  {k:"speed",name:"Speed and strength",attrs:["spd","str"],txt:"Conditioning. Can improve speed or strength."},
+  {k:"film",name:"Film study",attrs:["awr"],txt:"Study the opponent. Can improve awareness."},
+  {k:"rest",name:"Recovery day",attrs:[],txt:"No drill. Morale up, and a fresher week."}]}
+
+// one practice per game week: a success roll (coach trust and morale help), and the depth battle for the week
+function scDoPractice(k){const g=scNextGame();
+ if(!g||g.practice||SC.phase!=="season")return;
+ const opt=scPracticeOpts().find(o=>o.k===k);if(!opt)return;
+ let ok=true,msg;
+ if(k==="rest"){SC.morale=scClamp(SC.morale+4,0,100);msg="You recover. Morale up."}
+ else{
+  ok=Math.random()<scClamp(0.45+(SC.coachTrust-50)/200+(SC.morale-50)/400,0.2,0.9);
+  if(ok){const a=scPick(opt.attrs),old=SC.attrs[a];scBump(a,1,"Practice: "+opt.name);msg=scAttrName(a)+" "+old+" to "+(old+1)+" in practice."}
+  else msg="The drill did not stick this week."}
+ SC.xp+=5;
+ g.practice={k,name:opt.name,ok,msg};
+ scDepthBattle(g);
+ scNews("Practice: "+opt.name+". "+msg);
+ scSave()}
+
+// the depth chart fight for the week: a backup challenges the last starter; a starter defends against the first backup
+function scDepthBattle(g){const d=scDepthIndex(),starters=DEPTH_NEED[SC.grp]||1;
+ const ros=fullRoster(SC.team.key).filter(p=>p.pos===SC.grp&&!p.career);
+ // without the career player in the list, the starter-or-backup boundary is the same index either way
+ const starter=d>=0&&d<starters,rival=ros[starters-1];
+ if(!rival||d<0){g.battle=null;return}
+ const p=scClamp(0.5+((SC.ovr+SC.battleBonus)-rival.ovr)/30+(SC.coachTrust-50)/300,0.1,0.9),won=Math.random()<p;
+ if(won)SC.battleBonus=Math.min(6,SC.battleBonus+2);
+ else if(starter)SC.battleBonus=Math.max(-4,SC.battleBonus-2);
+ g.battle={vs:rival.name,ovr:rival.ovr,won,starter};
+ scNews(won?"Depth chart: you won the battle with "+rival.name+".":"Depth chart: "+rival.name+" held his spot this week.")}
+
+// the offseason's choices: up to two workouts, each once
+function scOffState(){if(!SC.off||SC.off.season!==SC.season)SC.off={season:SC.season,picks:[]};return SC.off}
+function scDoWorkout(k){const O=scOffState();if(O.picks.length>=2||O.picks.includes(k))return;
+ const w=SC_WORKOUTS.find(x=>x.k===k);if(!w)return;
+ O.picks.push(k);
+ if(Math.random()<scClamp(0.55+(SC.coachTrust-50)/250,0.2,0.9))scBump(w.attr,1,"Offseason: "+w.name);
+ else scNews("Offseason: the "+w.name.toLowerCase()+" went nowhere this summer.");
+ scSave()}
+
+// the coach's read after a game: grade, a line of text, the weakest attribute to work on, and coach trust
+function scEvaluate(e){
+ const grade=e.win&&e.objDone===e.objN?"A":(e.win||e.objDone>=2)?"B":e.starter?"C":"D";
+ const w=Object.entries(SC_W[SC.grp]).filter(x=>x[1]>0).sort((a,b)=>SC.attrs[a[0]]-SC.attrs[b[0]])[0];
+ const focus=w?scAttrName(w[0]).toLowerCase():"your fundamentals";
+ const text={A:"Best game of the season. Keep doing exactly that.",B:"Solid work. Clean up the details before next week.",C:"Not good enough from the start. We need more from you.",D:"We need to see more in practice before you get more snaps."}[grade];
+ const trust={A:4,B:2,C:-2,D:-3}[grade];
+ SC.coachTrust=scClamp(SC.coachTrust+trust,0,100);
+ const ev={season:SC.season,grade,text,focus,opp:e.opp,score:e.my+"-"+e.their};
+ SC.evals.unshift(ev);if(SC.evals.length>8)SC.evals.length=8;
+ return ev}
+
+// performance-based progression: a good game can sharpen the attribute that matters most at your position
+function scPerfGain(e){if(!e.win||!e.starter)return;
+ const order=Object.entries(SC_W[SC.grp]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ if(e.objDone>=2&&Math.random()<.5)scBump(order[0],1,"Game film: a strong game");
+ if(e.objDone===e.objN&&e.objN>1&&Math.random()<.3)scBump(order[1],1,"Game film: an all-around game")}
+// ================= SUPERSTAR 2.0 (D): immersion and storylines =================
+// Every conversation is stored on its game (g.talk, g.press) or on the post-game entry (SC.last.iv), so it is asked once.
+
+// ---------- coach meetings: the question depends on how the last game went and where you stand ----------
+function scTalkFor(){const e=SC.last,starter=scIsStarter();
+ if(e&&!e.win&&!e.tie)return{q:"\"We lost that one. Where did we break down?\"",opts:[{t:"Own the mistakes",fx:{coachTrust:3,rep:1},r:"You own it. He respects that."},{t:"Point at the scheme",fx:{coachTrust:-3,morale:2},r:"He hears you, and he does not forget it."}]};
+ if(!starter)return{q:"\"You're not starting yet. What do you need from me?\"",opts:[{t:"More reps, please",fx:{coachTrust:2,morale:-1},r:"He notes the hunger."},{t:"I'll wait my turn",fx:{morale:2},r:"Patience buys you a little trust."}]};
+ if(e&&e.win)return{q:"\"Good week. Don't get comfortable.\"",opts:[{t:"Stay locked in",fx:{coachTrust:2},r:"Focus is the answer he wanted."},{t:"Enjoy the win",fx:{rep:2,coachTrust:-1},r:"Fun to watch, a little loose in the room."}]};
+ return{q:"\"What's your focus this week?\"",opts:[{t:"Study the opponent",fx:{coachTrust:2},r:"Film work gets noticed."},{t:"Work on my body",fx:{morale:2},r:"You look ready."}]}}
+// the coach meeting for the next game: built once, then kept
+function scTalkNow(g){if(!g.talkQ)g.talkQ=scTalkFor();return g.talkQ}
+function scTalkAnswer(g,i){const t=g.talkQ;if(!t||g.talk)return;const o=t.opts[i];if(!o)return;
+ g.talk={i,t:o.t,r:o.r};scApplyFx(o.fx);scNews("Coach meeting: "+o.t+". "+o.r);scSave()}
+
+// ---------- press conferences before a game: reporters, a question, three answers ----------
+const SC_PRESS=[
+ {q:"Reporters want to know how you prepared this week.",rep:{n:"Dana Reyes",o:"Gridline Network",t:"FRIENDLY"},opts:[{t:"Detailed answer on film and reps",fx:{rep:2,coachTrust:1}},{t:"Keep it short: it's a team sport",fx:{rep:1}},{t:"Talk about the opponent's weak spot",fx:{rep:-1,morale:1}}]},
+ {q:"Fans ask if you're ready for a bigger role.",rep:{n:"Marcus Hale",o:"Sideline Post",t:"AGGRESSIVE"},opts:[{t:"Yes, and I've earned it",fx:{rep:3,coachTrust:-1}},{t:"I'm ready when the coach says so",fx:{coachTrust:2}},{t:"Focus on this week only",fx:{rep:1}}]},
+ {q:"A rival said you were overrated. Your response?",rep:{n:"Priya Shah",o:"Metro Sports Radio",t:"NEUTRAL"},opts:[{t:"Let the film answer it",fx:{rep:2,morale:1}},{t:"Answer with a joke",fx:{rep:1,morale:2}},{t:"No comment",fx:{rep:-1}}]}];
+function scPressNow(g){if(!g.pressQ)g.pressQ=SC_PRESS[Math.max(0,SC.sched.indexOf(g))%SC_PRESS.length];return g.pressQ}
+function scPressAnswer(g,i){const q=g.pressQ;if(!q||g.press)return;const o=q.opts[i];if(!o)return;
+ g.press={i,t:o.t};scApplyFx(o.fx);scNews("Press conference: \""+o.t+"\"");scSave()}
+
+// ---------- teammates: three players at your position; relationships move with what you do together ----------
+function scMatesSet(){const old=SC.mates||[];
+ const ros=fullRoster(SC.team.key).filter(p=>p.pos===SC.grp&&!p.career).slice(0,3);
+ SC.mates=ros.map((p,i)=>({name:p.name,ovr:p.ovr,rel:(old[i]&&old[i].name===p.name)?old[i].rel:50}))}
+function scMateAct(i,k,g){const m=SC.mates&&SC.mates[i];if(!m||(g&&g.locker))return;
+ if(g)g.locker=k;
+ if(k==="train"){m.rel=scClamp(m.rel+6,0,100);SC.morale=scClamp(SC.morale+1,0,100);scNews("You worked out with "+m.name+".")}
+ else if(k==="advice"){m.rel=scClamp(m.rel+4,0,100);
+  if(Math.random()<.4)scBump("skl",1,"Advice from "+m.name);else scNews(m.name+" gave you advice. It helped a little.")}
+ else{m.rel=scClamp(m.rel-3,0,100);scNews("You kept your distance from "+m.name+".")}
+ scSave()}
+// the locker room's effect on morale each week: good relationships help, cold ones cost a little
+function scLockerBonus(){if(!SC.mates||!SC.mates.length)return 0;
+ const avg=SC.mates.reduce((a,m)=>a+m.rel,0)/SC.mates.length;return Math.round((avg-50)/25)}
+
+// ---------- rival players: the best at your position on the next opponent, tracked in the game ----------
+function scRivalNow(g){if(!g.rival){const r=fullRoster(g.opp).filter(p=>p.pos===SC.grp)[0];
+ g.rival=r?{name:r.name,ovr:r.ovr,team:g.opp}:{name:"",ovr:0,team:g.opp}}return g.rival}
+// the rival's own stat line from the game, read from the engine (CPU side)
+function scRivalLine(g){const r=g.rival;if(!r||!r.name||!G||!G.pst)return null;
+ const s=G.pst.get("cpu|"+r.name)||G.pst.get(r.team+"|"+r.name);if(!s)return null;
+ return{tkl:s.tkl||0,sacks:s.sacks||0,yds:(s.yds||0)+(s.rushYds||0)+(s.recYds||0),ints:s.ints||0,ptd:(s.ptd||0)+(s.rtd||0)+(s.rectd||0)}}
+function scRivalText(r,s){if(!s)return r.name+" did not play.";
+ const parts=[];if(s.tkl)parts.push(s.tkl+" tackles");if(s.sacks)parts.push(s.sacks+" sacks");if(s.yds)parts.push(s.yds+" yards");if(s.ptd)parts.push(s.ptd+" TD");if(s.ints)parts.push(s.ints+" INT");
+ return r.name+": "+(parts.join(", ")||"quiet day")}
+
+// ---------- post-game interview: one reporter, one question, answers that move reputation and the coach ----------
+function scPostIv(e){const w=e.win;
+ return{q:w?"\"How did it feel out there today?\"":"\"What went wrong today?\"",who:"Dana Reyes",o:"Gridline Network",
+  opts:w?[{t:"Credit the line and my teammates",fx:{rep:2,morale:1}},{t:"I just did my job",fx:{coachTrust:1}},{t:"I'm just getting started",fx:{rep:3,coachTrust:-1}}]
+   :[{t:"We have to be better",fx:{coachTrust:2,rep:1}},{t:"I have to be better",fx:{coachTrust:3}},{t:"No comment on that",fx:{rep:-2}}]}}
+function scPostAnswer(i){const e=SC.last;if(!e||!e.iv||e.ivDone!=null)return;const o=e.iv.opts[i];if(!o)return;
+ e.ivDone=i;scApplyFx(o.fx);scNews("Post-game interview: \""+o.t+"\"");scSave()}
+// halftime: the sideline reporter asks; the answer lifts morale or reputation before the second half
+const SC_HALF_Q={q:"\"How is the first half going for you?\"",who:"Sideline reporter",o:"Sideline Post",opts:[{t:"We're in this game. Let's go",fx:{morale:2}},{t:"We're getting our rhythm",fx:{rep:1}},{t:"No comment until the end",fx:{rep:-1}}]};
+function scHalfAnswer(i){const o=SC_HALF_Q.opts[i];if(!o)return;scApplyFx(o.fx);scNews("Halftime interview: \""+o.t+"\"");scSave()}
+
+// ---------- storylines: each runs once, as a cutscene the next time the career screen opens ----------
+const SC_STORY=[
+ {id:"hs_start",when:S=>S.stage==="hs"&&S.season===1&&!S.sched.some(g=>g.done),
+  lines:[{who:"Coach Mercer",t:"Welcome to Pine Harbor. Nobody here owes you a starting spot."},{who:"You",t:"Then I'll earn it."}],
+  choices:[{t:"Lead by example",fx:{rep:2,morale:2}},{t:"Let the film talk",fx:{coachTrust:2}}]},
+ {id:"scouts",when:S=>S.phase==="recruit"&&S.offers&&S.offers.length>0,
+  lines:[{who:"Recruiting scout",t:"Your tape got around. Several programs want to talk, and one of them may be your dream school."},{who:"You",t:"Let's see who wants me for real."}]},
+ {id:"first_start",when:S=>S.stage!=="hs"&&S.log.some(g=>g.starter&&g.stage!=="hs"),
+  lines:[{who:"Position coach",t:"You're on the field first. Don't waste it."},{who:"You",t:"Yes, coach."}],
+  choices:[{t:"Thank the coach",fx:{coachTrust:3}},{t:"Take it as my due",fx:{rep:3}}]},
+ {id:"benched",when:S=>S.streakBackup>=2&&S.stage!=="hs",
+  lines:[{who:"Teammate",t:"Tough stretch on the bench. You doing okay?"},{who:"You",t:"I'm getting there."}],
+  choices:[{t:"Ask for a bigger role",fx:{coachTrust:-1,morale:2}},{t:"Keep grinding quietly",fx:{coachTrust:2}}]},
+ {id:"rivalry",when:S=>{const g=S.sched.find(x=>!x.done);return!!(g&&g.rivalry)},
+  lines:[{who:"Sports radio host",t:"Rivalry week. The whole state is tuned in for this one."},{who:"You",t:"Good. Then they'll see it."}]},
+ {id:"playoffs",when:S=>!!(S.nfl&&S.nfl.po&&!S.nfl.po.out&&S.sched.some(g=>g.po&&!g.done)),
+  lines:[{who:"Beat writer",t:"Playoff football. Every snap counts from here."},{who:"You",t:"Then let's make every snap count."}],
+  choices:[{t:"Stay calm",fx:{morale:2}},{t:"Show a little swagger",fx:{rep:3}}]},
+ {id:"draft_night",when:S=>S.phase==="contract",
+  lines:[{who:"Commissioner",t:"With the pick, the team that just took you is making a bet on your future."},{who:"You",t:"I'll make it a good one."}]},
+ {id:"awards",key:S=>"awards_"+S.season,when:S=>S.phase==="offseason"&&S.lastAwards&&S.lastAwards.length>0,
+  lines:S=>[{who:"Awards host",t:"Tonight we honor the season's best."}].concat(S.lastAwards.map(a=>({who:"Awards host",t:a.label+": "+a.detail+"."}))).concat([{who:"You",t:"Thanks to everyone who helped me get here."}])},
+ {id:"transfer",when:S=>S.phase==="portal",
+  lines:[{who:"Agent",t:"Several schools are calling. Some want you to start now, and some want you to wait."},{who:"You",t:"I want the place where I can play."}]}];
+// the first storyline that is due and has not run yet, or null
+function scStoryDue(){if(!SC)return null;
+ for(const s of SC_STORY){const key=s.key?s.key(SC):s.id;
+  if(SC.flags[key])continue;
+  let ok=false;try{ok=!!s.when(SC)}catch(e){ok=false}
+  if(ok)return{s,key}}
+ return null}
+// ================= SUPERSTAR 2.0 (E): results, seasons and the league flow =================
+// Replaces the old result and season-end code in career.js. A game is read from the engine once (scResultFromG),
+// then applied (scApplyResult). Tests can apply a result without the engine, through scFastGame below.
+
+// the career's numbers from the finished engine game: the career player's own line, both team lines, the rival
+function scResultFromG(){
+ const row=(G.pst&&G.pst.get("home|"+scFull()))||{};
+ const stat={};SC_STAT_KEYS.forEach(k=>stat[k]=row[k]||0);
+ const g=SC.sched[G.careerIdx]||{};
+ return{my:G.score.home,their:G.score.cpu,stat,
+  tm:{py:G.stats.home.py||0,ry:G.stats.home.ry||0,to:G.stats.home.to||0,sk:G.stats.home.sk||0},
+  op:{py:G.stats.cpu.py||0,ry:G.stats.cpu.ry||0,to:G.stats.cpu.to||0,sk:G.stats.cpu.sk||0},
+  starter:scIsStarter(),rival:scRivalLine(g),objs:G.careerObj||[]}}
+
+// the one place a result changes the career: XP, playbook points, morale, records, stats, the league, the story
+function scApplyResult(g,R){
+ const st=R.stat,my=R.my,their=R.their,win=my>their,tie=my===their,me=SC.team.key;
+ const objs=(R.objs||[]).map(o=>({text:o.text,id:o.id,done:o.id==="win"?win:o.id==="team"?R.tm.ry>=o.need:(st[o.stat]||0)>=o.need}));
+ const objDone=objs.filter(o=>o.done).length;
+ const yds=st.yds+st.rushYds+st.recYds;
+ const rivalWin=!!(g.rivalry&&win);
+ const xp=10+(win?10:0)+objDone*15+Math.min(20,Math.floor(yds/10));
+ const pp=1+objDone+(win?1:0)+(rivalWin?1:0);
+ SC.xp+=xp;SC.pp+=pp;
+ SC.morale=scClamp(SC.morale+(win?3:tie?0:-3)+(R.starter?1:-1)+objDone+scLockerBonus(),0,100);
+ SC.streakBackup=R.starter?0:SC.streakBackup+1;
+ scApplyFx({rep:win?2:tie?0:-1});
+ if(!g.po&&!tie)SC.rec[win?"w":"l"]++;
+ if(!g.po){if(SC.stage==="col"&&SC.cfb&&!tie)scCfbRecord(me,g.opp,my,their);
+  if(SC.stage==="nfl"&&SC.nfl)scNflRecord(me,g.opp,my,their)}
+ const entry={season:SC.season,stage:SC.stage,team:SC.team.name,opp:g.opp,label:g.label||"",my,their,win,tie,starter:R.starter,yds,
+  ptd:st.ptd,rtd:st.rtd,rectd:st.rectd,tkl:st.tkl,sacks:st.sacks,ints:st.ints,intT:st.int,pY:st.yds,rushYds:st.rushYds,car:st.car,rec:st.rec,recYds:st.recYds,cmp:st.cmp,att:st.att,
+  xp,pp,objs,objDone,objN:objs.length,po:!!g.po,rivalry:!!g.rivalry,rivalWin,rival:R.rival,rivalText:R.rival&&g.rival?scRivalText(g.rival,R.rival):null,
+  tm:R.tm,op:R.op,week:g.week||0,rep:SC.rep};
+ g.done=true;g.res=entry;SC.last=entry;
+ SC.log.push(entry);if(SC.log.length>80)SC.log.shift();
+ for(const k of SC_STAT_KEYS){SC.agg[k]+=st[k];SC.career[k]+=st[k]}
+ SC.agg.games++;SC.career.games++;if(R.starter){SC.agg.starts++;SC.career.starts++}
+ const ev=scEvaluate(entry);entry.grade=ev.grade;
+ scPerfGain(entry);
+ entry.iv=scPostIv(entry);
+ if(g.po&&SC.stage==="nfl"&&SC.nfl&&SC.nfl.po)SC.nfl.po.log.push({label:g.label,a:me,b:g.opp,w:win?me:g.opp,sa:my,sb:their});
+ if(g.po&&SC.stage==="col"&&SC.cfb&&SC.cfb.po)SC.cfb.po.log.push({label:g.label,a:me,b:g.opp,w:win?me:g.opp,sa:my,sb:their});
+ scNews((win?"Win":tie?"Tie":"Loss")+" over "+g.opp+" "+my+"-"+their+(g.po?" in the "+g.label.toLowerCase():"")+". "+objDone+" of "+objs.length+" objectives met, +"+xp+" XP. Grade: "+ev.grade+".");
+ if(entry.rivalText)scNews("Rival: "+entry.rivalText+".");
+ scAfterGame(g,win);
+ if(SC.sched.every(x=>x.done))scSeasonEnd();
+ scCheckAch();scSave()}
+
+// the league's next step after a game: CPU weeks, the end of the regular season, the playoff bracket
+function scAfterGame(g,win){
+ if(g.po){
+  if(SC.stage==="nfl"&&SC.nfl&&SC.nfl.po)scNflAfterPo(win);
+  else if(SC.stage==="col"&&SC.cfb&&SC.cfb.po)scCfbAfterPo(g,win);
+  return}
+ if(SC.stage==="col"&&SC.cfb)scCfbWeek(g.opp,g.week||0);
+ if(SC.stage==="nfl"&&SC.nfl)scNflWeek(g.week||0);
+ if(SC.sched.filter(x=>!x.po).every(x=>x.done)){
+  if(SC.stage==="col"&&SC.cfb&&!SC.cfb.postDone){SC.cfb.postDone=true;scCfbAfterRegular()}
+  else if(SC.stage==="nfl"&&SC.nfl&&!SC.nfl.po)scNflStart()}}
+
+// the engine's end-of-game screen calls this: read the game, then apply it
+function scFinishGame(){const g=SC.sched[G.careerIdx];if(!g||g.done)return;scApplyResult(g,scResultFromG())}
+
+// the season's close: the record is kept, awards are decided, and the next step is an offseason (or the portal)
+function scSeasonEnd(){
+ const a=SC.agg;
+ SC.lastAwards=[];
+ if(SC.stage==="nfl")scAwardsNfl();
+ SC.hist.push({season:SC.season,stage:SC.stage,label:scSeasonLabel(),team:SC.team.name,rec:SC.rec.w+"-"+SC.rec.l,games:a.games,starts:a.starts,yds:scYds(a),ptd:a.ptd+a.rtd+a.rectd,tkl:a.tkl,sacks:a.sacks,ints:a.ints,rushYds:a.rushYds,recYds:a.recYds,passYds:a.yds,cmp:a.cmp||0,att:a.att||0,
+  lrec:SC.stage==="nfl"&&SC.nfl?SC.nfl.t[SC.team.key].w+"-"+SC.nfl.t[SC.team.key].l:(SC.stage==="col"&&SC.cfb?SC.cfb.t[SC.team.key].w+"-"+SC.cfb.t[SC.team.key].l:""),
+  playoff:SC.stage==="nfl"&&SC.nfl&&SC.nfl.po?(SC.nfl.po.missed?"Missed":SC.nfl.po.champ===SC.team.key?"Champion":SC.nfl.po.elim?"Lost in the "+SC.nfl.po.elim:"Playoffs"):(SC.stage==="col"&&SC.cfb&&SC.cfb.po?(SC.cfb.champ===SC.team.key?"National champion":"Postseason"):"")});
+ scNews("Season over: "+SC.team.name+" finished "+SC.rec.w+"-"+SC.rec.l+". You had "+scYds(a)+" yards and "+(a.ptd+a.rtd+a.rectd)+" touchdowns.");
+ SC.agg=scNewAgg();SC.rec={w:0,l:0};
+ SC.age++;scDevelop();
+ if(SC.stage==="hs"){if(SC.seasonInStage<2){SC.seasonInStage++;SC.season++;SC.phase="offseason"}else{SC.phase="recruit";SC.offers=scCollegeOffers()}}
+ else if(SC.stage==="col"){
+  if(SC.seasonInStage===1){SC.phase="portal";SC.seasonInStage=2;SC.season++}
+  else if(SC.seasonInStage===2)SC.phase="declare";
+  else SC.phase="comb"}
+ else scNflSeasonEnd();
+ scSyncInject()}
+
+// the next season begins: the schedule is made here, after any transfer or team change
+function scStartSeason(){if(!SC||(SC.phase!=="offseason"&&SC.phase!=="portal"))return;
+ SC.phase="season";scSchedule();scMatesSet();scSyncInject();scNews("A new season starts: "+SC.team.name+".");scSave();scRoute()}
+
+// test helper: plays a game with made-up numbers for the career player, through the same code the engine uses
+function scFastGame(my,their){const g=scNextGame();if(!g||!SC)return null;
+ if(!g.practice)g.practice={k:"film",name:"test",ok:true,msg:""};
+ if(!g.obj)g.obj=scObjectives();
+ const stat={};SC_STAT_KEYS.forEach(k=>stat[k]=0);
+ if(SC.grp==="QB"){stat.yds=scR(150,320);stat.cmp=scR(12,28);stat.att=stat.cmp+scR(2,10);stat.ptd=scR(0,3);stat.int=scR(0,2)}
+ else if(SC.grp==="RB"){stat.rushYds=scR(40,150);stat.car=scR(8,25);stat.rtd=scR(0,2)}
+ else if(SC.grp==="WR"||SC.grp==="TE"){stat.recYds=scR(20,130);stat.rec=scR(2,9);stat.rectd=scR(0,2)}
+ else if(SC.grp==="OL"){}
+ else{stat.tkl=scR(0,9);stat.sacks=scR(0,2);stat.ints=scR(0,1)}
+ const tm={py:scR(120,300),ry:scR(60,200),to:scR(0,2),sk:scR(0,4)},op={py:scR(120,300),ry:scR(60,200),to:scR(0,2),sk:scR(0,4)};
+ SC.gameIdx=SC.sched.indexOf(g);
+ scApplyResult(g,{my,their,stat,tm,op,starter:scIsStarter(),rival:null,objs:g.obj});
+ return g}
+// ================= SUPERSTAR 2.0 (UI A): the tabbed hub, portal, offseason, post-game interview =================
+
+let SC_HUB_TAB="game";
+const SC_TABS=[["game","GAME"],["player","PLAYER"],["team","TEAM"],["league","LEAGUE"],["news","NEWS"]];
+const scFxText=fx=>Object.entries(fx).map(([k,v])=>(v>0?"+":"")+v+" "+({rep:"REP",morale:"MORALE",coachTrust:"COACH",loyalty:"LOYALTY"}[k]||k)).join(" ");
+
+// ---------- the hub: the status bar, the player card, the next game, then five tabs ----------
+function scRenderHub(){const el=$("scHubBody");if(!el||!SC){scRenderMenu();return}
+ scSyncInject();
+ const next=scNextGame(),tab=SC_HUB_TAB,p=SC.p;
+ const cheapest=Math.min(...SC_ATTR.map(([k])=>scUpCost(SC.attrs[k])));
+ const d=scDepthIndex(),starters=DEPTH_NEED[SC.grp]||1;
+ const role=d<0?"Not on the depth chart":(d<starters?"Starter":"Backup")+" (#"+(d+1)+" at "+SC.grp+")";
+ el.innerHTML=`
+ <div class="scStatus"><span class="scStatusTeam">${scEsc(SC.team.name)}</span>${SC.xp>=cheapest?`<span class="upBadge">UPGRADE AVAILABLE</span>`:""}<span class="scCoin">XP <b>${SC.xp}</b></span><span class="scCoin">PLAYBOOK <b>${SC.pp}</b> PP</span><span class="moraleTxt">Morale <span class="bar"><i style="width:${SC.morale}%"></i></span> ${SC.morale}</span><span class="moraleTxt">Reputation: ${scRepLabel(SC.rep)}</span></div>
+ <div class="scHero">${scCard(p,{foot:SC.team.name,ovr:SC.ovr})}
+  <div class="scHeroInfo"><div class="tag">${scEsc(scSeasonLabel())}</div><h2>${scEsc(p.first)} ${scEsc(p.last)}</h2>
+   <p class="small muted">#${p.num} • ${scEsc(SC_POS_NAME[p.pos])} • ${scHt(p.h)} • ${p.w} lb • Age ${SC.age}</p>
+   <div class="scOvr"><b>${SC.ovr}</b><span>OVERALL</span></div>
+   <p class="small">Record ${SC.rec.w}-${SC.rec.l} • ${role}</p></div></div>
+ ${next&&SC.phase==="season"?scNextBox(next):`<div class="row"><button class="primary" data-sc="route">CONTINUE</button></div>`}
+ <div class="scTabs">${SC_TABS.map(([k,l])=>`<button data-sc="tab" data-t="${k}" class="${k===tab?"primary":""}">${l}</button>`).join("")}</div>
+ <div class="scTab" data-tab="game" ${tab==="game"?"":"hidden"}>${scTabGame(next)}</div>
+ <div class="scTab" data-tab="player" ${tab==="player"?"":"hidden"}>${scTabPlayer()}</div>
+ <div class="scTab" data-tab="team" ${tab==="team"?"":"hidden"}>${scTabTeam()}</div>
+ <div class="scTab" data-tab="league" ${tab==="league"?"":"hidden"}>${scTabLeague()}</div>
+ <div class="scTab" data-tab="news" ${tab==="news"?"":"hidden"}>${scTabNews()}</div>
+ <div class="row"><button data-sc="save">SAVE NOW</button><button data-sc="hist">HISTORY</button><button data-sc="menu">← MENU</button></div>`}
+
+function scNextBox(g){const nx=scTeamCol(g.opp),r=scRivalNow(g),ready=!!g.practice;
+ const tags=(g.po?scEsc(g.label).toUpperCase():"")+(g.rivalry?(g.po?" • ":"")+"RIVALRY":"");
+ return`<div class="scNext"><div class="scNextInfo"><span class="oppChip" style="--c:${nx.c};--ct:${scInk(nx.c)}">${scEsc(nx.ab)}</span><div><div class="tag">NEXT GAME${tags?" • "+tags:""}</div><b>${g.home?"vs ":"at "}${scEsc(g.opp)}</b><div class="small muted">${g.home?"Home":"Away"}${r&&r.name?" • Rival: "+scEsc(r.name)+" ("+r.ovr+")":""}</div></div></div>
+  <button class="primary" data-sc="play" ${ready?"":"disabled"}>${ready?"▶ PLAY NEXT GAME":"PRACTICE FIRST"}</button></div>`}
+
+// ---------- GAME tab: practice, the coach, the press, the objectives, the playbook ----------
+function scTabGame(g){if(!g||SC.phase!=="season")return`<div class="panel">${scHead("Season")}<p class="muted">No game to play this week.</p></div>`;
+ const obj=(g.obj||scObjectives()).map(o=>"<li>"+scEsc(o.text)+"</li>").join("");
+ return`${scPracticeHtml(g)}${scTalkHtml(g)}${scPressHtml(g)}
+  <div class="panel">${scHead("Objectives for this game")}<ul class="small">${obj}</ul></div>${scPlaybookHtml()}`}
+function scPracticeHtml(g){
+ if(g.practice)return`<div class="panel">${scHead("This week's practice")}<p><b>${scEsc(g.practice.name)}</b> ${g.practice.ok?"<span class='pOk'>DONE</span>":"<span class='pNo'>NO GAIN</span>"}</p><p class="small">${scEsc(g.practice.msg)}</p>${g.battle?`<p class="small"><b>Depth chart:</b> ${g.battle.won?"you won":"you lost"} the battle with ${scEsc(g.battle.vs)} (${g.battle.ovr} OVR).</p>`:""}</div>`;
+ return`<div class="panel">${scHead("Weekly practice")}<p class="small muted">Pick one before the game. It applies once, to this game.</p>
+  <div class="scPrac">${scPracticeOpts().map(o=>`<button class="scPracBtn" data-sc="practice" data-k="${o.k}"><b>${scEsc(o.name)}</b><span class="small muted">${scEsc(o.txt)}</span></button>`).join("")}</div></div>`}
+function scTalkHtml(g){
+ if(g.talk)return`<div class="panel">${scHead("Coach meeting")}<p class="small muted">You answered: ${scEsc(g.talk.t)}. ${scEsc(g.talk.r)}</p></div>`;
+ const t=scTalkNow(g);
+ return`<div class="panel">${scHead("Coach meeting")}<p class="qText">${scEsc(t.q)}</p><div class="pressAns">${t.opts.map((o,i)=>`<button class="scAns" data-sc="talk" data-i="${i}"><span class="ansTxt">${scEsc(o.t)}</span><span class="impact">${scFxText(o.fx)}</span></button>`).join("")}</div></div>`}
+function scPressHtml(g){
+ if(g.press)return`<div class="panel">${scHead("Press conference")}<p class="small muted">You said: “${scEsc(g.press.t)}”</p></div>`;
+ const q=scPressNow(g);
+ return`<div class="panel">${scHead("Press conference")}<div class="qHead"><b>${scEsc(q.rep.n)}</b><span class="small muted">${scEsc(q.rep.o)}</span><span class="toneBadge ${q.rep.t.toLowerCase()}">${q.rep.t}</span></div><p class="qText">${scEsc(q.q)}</p><div class="pressAns">${q.opts.map((o,i)=>`<button class="scAns" data-sc="press" data-i="${i}"><span class="ansTxt">${scEsc(o.t)}</span><span class="impact">${scFxText(o.fx)}</span></button>`).join("")}</div></div>`}
+
+// ---------- PLAYER tab: the coach's read, reputation, upgrades, the season ----------
+function scTabPlayer(){const a=SC.agg,ev=SC.evals[0],achs=SC.ach.length?SC.ach.map(x=>{const def=SC_ACH.find(z=>z.id===x.id);return"<li><b>"+scEsc(def.name)+"</b> <span class='small muted'>"+scEsc(def.desc)+"</span></li>"}).join(""):"<li class='muted'>None yet</li>";
+ const up=SC_ATTR.map(([k,l])=>{const c=scUpCost(SC.attrs[k]);return`<button data-sc="up" data-k="${k}" ${SC.xp<c||SC.attrs[k]>=99?"disabled":""}>${l} ${SC.attrs[k]} → ${SC.attrs[k]+1} <span class="small">(${c} XP)</span></button>`}).join("");
+ return`<div class="panel">${scHead("Coach evaluation")}${ev?`<div class="evalGrade g${ev.grade}">${ev.grade}</div><p class="small"><b>${scEsc(ev.score)}</b> vs ${scEsc(ev.opp)}. ${scEsc(ev.text)} Focus: ${scEsc(ev.focus)}.</p>`:`<p class="muted small">No evaluation yet. The coach grades every game.</p>`}
+  <div class="kv"><span>Coach trust</span><span><span class="bar"><i style="width:${SC.coachTrust}%"></i></span> ${SC.coachTrust}</span></div></div>
+ <div class="panel">${scHead("Reputation")}<div class="kv"><span>${scRepLabel(SC.rep)}</span><span><span class="bar"><i style="width:${SC.rep}%"></i></span> ${SC.rep}</span></div><p class="small muted">Reputation moves recruiting, free agency, and how the press treats you.</p></div>
+ <div class="panel">${scHead("Upgrade attributes")}<p class="small muted">Costs XP. Your overall moves with them.</p><div class="scUp">${up}</div></div>
+ <div class="panel">${scHead("This season")}
+  <div class="statgrid"><div class="stat"><b>${scYds(a)}</b><span class="small muted">YARDS</span></div><div class="stat"><b>${a.ptd+a.rtd+a.rectd}</b><span class="small muted">TOUCHDOWNS</span></div><div class="stat"><b>${a.tkl}</b><span class="small muted">TACKLES</span></div></div>
+  <div class="kv"><span>Games / starts</span><span>${a.games} / ${a.starts}</span></div>
+  <div class="kv"><span>Passing: completions / attempts</span><span>${a.cmp||0} / ${a.att||0}</span></div>
+  <div class="kv"><span>Yards: passing / rushing / receiving</span><span>${a.yds} / ${a.rushYds} / ${a.recYds}</span></div>
+  <div class="kv"><span>Sacks made / interceptions made</span><span>${a.sacks} / ${a.ints}</span></div>
+  <div class="kv"><span>Interceptions thrown</span><span>${a.int||0}</span></div></div>
+ <div class="panel">${scHead("Achievements")}<ul class="small">${achs}</ul></div>`}
+
+// ---------- TEAM tab: depth chart and battles, the locker room, the rival ----------
+function scTabTeam(){const d=scDepthIndex(),starters=DEPTH_NEED[SC.grp]||1,next=scNextGame();
+ const role=d<0?"Not on the depth chart":(d<starters?"Starter":"Backup")+" (#"+(d+1)+" at "+SC.grp+")";
+ const contract=SC.contract?scMoney(SC.contract.salary)+" a year, "+SC.contract.years+" year"+(SC.contract.years===1?"":"s")+" left":"Not signed yet";
+ const bg=SC.sched.slice().reverse().find(x=>x.battle);
+ const locked=!!(next&&next.locker);
+ const mates=(SC.mates||[]).map((m,i)=>`<div class="mateRow"><div><b>${scEsc(m.name)}</b> <span class="small muted">${m.ovr} OVR</span><span class="bar"><i style="width:${m.rel}%"></i></span></div><div class="mateBtns"><button data-sc="locker" data-i="${i}" data-k="train" ${locked?"disabled":""}>Work out</button><button data-sc="locker" data-i="${i}" data-k="advice" ${locked?"disabled":""}>Ask advice</button><button data-sc="locker" data-i="${i}" data-k="distance" ${locked?"disabled":""}>Keep distance</button></div></div>`).join("")||"<p class='muted small'>No teammates at your position yet.</p>";
+ const rv=next?scRivalNow(next):null;
+ const inSeason=SC.phase==="season"&&SC.stage==="nfl",canTrade=inSeason&&!SC.pendingTrade&&SC.morale<45&&(SC.streakBackup||0)>=2,canRetire=inSeason&&SC.age>=30;
+ return`<div class="panel">${scHead("Team")}
+  <div class="kv"><span>Team</span><span>${scEsc(SC.team.name)}</span></div>
+  <div class="kv"><span>Depth chart</span><span>${role}</span></div>
+  <div class="kv"><span>Contract</span><span>${contract}</span></div>
+  <div class="kv"><span>Team loyalty</span><span>${SC.loyalty}</span></div></div>
+ <div class="panel">${scHead("Depth chart battle")}${bg&&bg.battle?`<p class="small">${bg.battle.won?"You won":"You lost"} the battle with <b>${scEsc(bg.battle.vs)}</b> (${bg.battle.ovr} OVR). Battle bonus: ${SC.battleBonus>=0?"+":""}${SC.battleBonus}.</p>`:`<p class="small muted">Battles are fought with each practice. Battle bonus: ${SC.battleBonus>=0?"+":""}${SC.battleBonus}.</p>`}</div>
+ <div class="panel">${scHead("Locker room")}<p class="small muted">${locked?"You have had your conversation this week.":"One conversation per game week."}</p>${mates}</div>
+ <div class="panel">${scHead("Your future")}${SC.pendingTrade?`<p class="small">Trade accepted: you report to <b>${scEsc(SC.pendingTrade)}</b> next season.</p>`:""}
+  <div class="row">${canTrade?'<button data-sc="trade">REQUEST A TRADE</button>':""}${canRetire?'<button data-sc="retire-now">RETIRE NOW</button>':""}</div>
+  ${canTrade||canRetire?"":"<p class='small muted'>Nothing to decide right now. A trade request opens if you sit on the bench with low morale.</p>"}</div>
+ <div class="panel">${scHead("Rival")}${rv&&rv.name?`<p class="small"><b>${scEsc(rv.name)}</b> • ${scEsc(rv.team)} • ${rv.ovr} OVR. Your rival at ${scEsc(SC.grp)} in next week's game.</p>`:"<p class='muted small'>No rival for the next game.</p>"}${SC.log.length&&SC.log[SC.log.length-1].rivalText?`<p class="small muted">Last game: ${scEsc(SC.log[SC.log.length-1].rivalText)}</p>`:""}</div>`}
+
+// ---------- LEAGUE tab: standings, rankings, the playoff picture, brackets ----------
+function scTabLeague(){if(SC.stage==="col"&&SC.cfb)return scLeagueCfb();if(SC.stage==="nfl"&&SC.nfl)return scLeagueNfl();
+ return`<div class="panel">${scHead("League")}<p class="muted">Standings and rankings appear once you play college or NFL football.</p></div>`}
+function scLeagueCfb(){const L=SC.cfb,me=SC.team.key,k=L.of[me];
+ const w=x=>L.t[x].w+"-"+L.t[x].l,cw=x=>L.t[x].cw+"-"+L.t[x].cl;
+ const members=L.conf[k].slice().sort((a,b)=>(L.t[b].cw-L.t[b].cl)-(L.t[a].cw-L.t[a].cl)||(L.t[b].w-L.t[b].l)-(L.t[a].w-L.t[a].l));
+ const top=(L.rank||[]).slice(0,25);
+ return`<div class="panel">${scHead(SC_CONF_NAMES[k]+" Conference")}${members.map((x,i)=>`<div class="kv ${x===me?"me":""}"><span>${i+1}. ${scEsc(x)}</span><span>${cw(x)} conf • ${w(x)}</span></div>`).join("")}</div>
+ <div class="panel">${scHead("National rankings (this week)")}${top.map((x,i)=>`<div class="kv ${x===me?"me":""}"><span>${i+1}. ${scEsc(x)}</span><span>${w(x)}</span></div>`).join("")}</div>
+ ${scBracketHtml(L.po,"Playoff bracket")}`}
+function scLeagueNfl(){const me=SC.team.key,c=conf(me),N=SC.nfl;
+ const r=k=>N.t[k].w+"-"+N.t[k].l;
+ const seeds=scNflSeeds(c),divs=[...new Set(teams.filter(k=>conf(k)===c).map(k=>INFO[k].division))];
+ const divHtml=divs.map(dv=>`<p class="small"><b>${scEsc(dv)}</b></p>`+teams.filter(k=>INFO[k].division===dv).sort((a,b)=>(N.t[b].w-N.t[b].l)-(N.t[a].w-N.t[a].l)).map(k=>`<div class="kv ${k===me?"me":""}"><span>${scEsc(k)}</span><span>${r(k)}</span></div>`).join("")).join("");
+ return`<div class="panel">${scHead(c+" playoff picture")}${seeds.map((k,i)=>`<div class="kv ${k===me?"me":""}"><span>${i+1}. ${scEsc(k)}</span><span>${r(k)}</span></div>`).join("")}</div>
+ <div class="panel">${scHead(c+" divisions")}${divHtml}</div>
+ ${scBracketHtml(N.po,"Playoff bracket")}`}
+function scBracketHtml(P,title){if(!P)return"";
+ const rows=(P.log||[]).map(x=>`<div class="kv"><span>${scEsc(x.label)}</span><span>${scEsc(x.a)} ${x.sa}, ${scEsc(x.b)} ${x.sb}</span></div>`).join("")||"<p class='muted small'>Not played yet.</p>";
+ return`<div class="panel">${scHead(title)}${rows}${P.champ?`<p class="small"><b>Champion:</b> ${scEsc(P.champ)}</p>`:""}</div>`}
+
+// ---------- NEWS tab: the league's headlines, your news, your awards ----------
+function scTabNews(){return`<div class="panel">${scHead("Around the league")}<ul class="small">${SC.wnews.slice(0,12).map(n=>"<li>"+scEsc(n)+"</li>").join("")||"<li class='muted'>Nothing yet</li>"}</ul></div>
+ <div class="panel">${scHead("Your news")}<ul class="small">${SC.news.slice(0,12).map(n=>"<li>"+scEsc(n)+"</li>").join("")||"<li class='muted'>Nothing yet</li>"}</ul></div>
+ <div class="panel">${scHead("Awards")}<ul class="small">${SC.awards.slice().reverse().map(a=>`<li><b>${scEsc(a.label)}</b> <span class="small muted">${a.season} • ${scEsc(a.detail)}</span></li>`).join("")||"<li class='muted'>No awards yet</li>"}</ul></div>`}
+
+// ---------- stage screens: the transfer portal and the offseason ----------
+function scStageExtra(ph){
+ if(ph==="portal"){if(!SC.portal)SC.portal=scTransferOffers();
+  return`${scHead("Transfer portal")}<h2>Explore a transfer?</h2><p class="muted">Three schools rate above yours. The chance is a read on starting there, from your rating.</p>
+  ${SC.portal.map(o=>{const tc=scTeamCol(o.key);return`<div class="panel scChoice schoolCard" style="--c:${tc.c};--ct:${scInk(tc.c)}"><div class="schoolHead"><span class="schoolBadge">${scEsc(tc.ab)}</span><div><b>${scEsc(o.key)}</b><div class="small muted">Program rating ${o.ovr} • Starting chance ${Math.round(o.chance*100)}%</div></div></div><div class="row"><button class="primary" data-sc="portal-go" data-k="${scEsc(o.key)}">TRANSFER</button></div></div>`}).join("")}
+  <div class="row"><button data-sc="portal-stay">STAY AT ${scEsc(SC.team.name.toUpperCase())}</button></div>`}
+ const O=scOffState(),left=2-O.picks.length;
+ return`${scHead("Offseason • "+scSeasonLabel())}<h2>Summer work</h2><p class="muted">Pick up to two workouts. ${left>0?left+" left.":"That is all for this summer."}</p>
+  ${SC_WORKOUTS.map(w=>{const done=O.picks.includes(w.k);return`<div class="panel scChoice"><b>${scEsc(w.name)}</b> <span class="small muted">improves ${scEsc(scAttrName(w.attr))}</span><div class="row"><button class="primary" data-sc="workout" data-k="${w.k}" ${done||left<=0?"disabled":""}>${done?"DONE":"WORK OUT"}</button></div></div>`}).join("")}
+  ${SC.lastAwards&&SC.lastAwards.length?`${scHead("Season honors")}<ul class="small">${SC.lastAwards.map(a=>`<li><b>${scEsc(a.label)}</b>: ${scEsc(a.detail)}</li>`).join("")}</ul>`:""}
+  <div class="row"><button class="primary" data-sc="start-season">START THE SEASON</button></div>`}
+
+// ---------- the post-game interview: one reporter, one question; the answer is kept on the game ----------
+function scPostIvHtml(e){if(!e||!e.iv)return"";
+ const head=`${scHead("Post-game interview")}<p class="small muted">${scEsc(e.iv.who)} • ${scEsc(e.iv.o)}</p><p class="qText">${scEsc(e.iv.q)}</p>`;
+ if(e.ivDone!=null){const o=e.iv.opts[e.ivDone];return`<div class="panel">${head}<p class="small"><b>You:</b> “${scEsc(o.t)}”</p></div>`}
+ return`<div class="panel">${head}<div class="pressAns">${e.iv.opts.map((o,i)=>`<button class="scAns" data-sc="iv-post" data-i="${i}"><span class="ansTxt">${scEsc(o.t)}</span><span class="impact">${scFxText(o.fx)}</span></button>`).join("")}</div></div>`}
+// ================= SUPERSTAR 2.0 (UI B): cutscenes, first-person run-out, halftime interview, actions, styles =================
+
+// ---------- styles for the new screens (added once, so the head stylesheet stays as it was) ----------
+(function scStyles(){const st=document.createElement("style");st.id="scStyles2";
+ st.textContent=`
+ .scTabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}.scTabs button{flex:1 1 0;min-width:0;font-size:12px;padding:8px 4px}
+ .scTab[hidden]{display:none!important}
+ .scPrac{display:grid;grid-template-columns:1fr 1fr;gap:8px}.scPracBtn{text-align:left;display:flex;flex-direction:column;gap:4px;padding:10px;white-space:normal}
+ .kv.me{color:#ffe08a;font-weight:700}
+ .pOk{color:#7ee787;font-weight:700}.pNo{color:#f0a0a0;font-weight:700}
+ .evalGrade{display:inline-block;font-family:Oswald,system-ui,sans-serif;font-size:34px;font-weight:700;padding:2px 14px;border-radius:8px;margin-bottom:4px;background:#1b3f66;color:#fff}
+ .evalGrade.gA{background:#1f7a3e}.evalGrade.gB{background:#2a6f97}.evalGrade.gC{background:#8a6d1f}.evalGrade.gD{background:#8a2b2b}
+ .mateRow{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-bottom:1px solid #263c57}.mateRow .bar{display:block;margin-top:4px}
+ .mateBtns{display:flex;flex-wrap:wrap;gap:6px}.mateBtns button{font-size:12px;padding:6px 8px}
+ .scOverlay{position:fixed;inset:0;background:rgba(3,8,16,.94);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+ .cutBox{width:min(520px,100%);background:#0b1a2e;border:1px solid #263c57;border-left:4px solid var(--gold2,#ffc857);border-radius:12px;padding:16px}
+ .cutTop{display:flex;align-items:center;gap:12px;margin-bottom:10px}.cutTop small{display:block;color:#8ea4bf;letter-spacing:.08em;text-transform:uppercase}
+ .cutTop b{font-size:18px}.cutTop .portrait{width:64px;height:auto}
+ .cutAv{width:52px;height:52px;border-radius:50%;background:#1b3f66;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Oswald,system-ui,sans-serif;font-weight:700}
+ .cutText{font-size:17px;line-height:1.4;margin:6px 0 14px;color:#f1f5fb;min-height:48px}
+ .cutChoices{display:flex;flex-direction:column;gap:8px}.cutChoices button{width:100%}
+ .tnWrap{background:radial-gradient(ellipse at 50% 30%,#1b3f66 0%,#060d18 70%);overflow:hidden;flex-direction:column;justify-content:flex-start}
+ .tnWrap.out{opacity:0;transition:opacity .35s}
+ .tnTunnel{position:absolute;inset:0;perspective:420px;overflow:hidden}
+ .tnRing{position:absolute;left:12%;right:12%;top:18%;bottom:18%;border:3px solid var(--c);border-radius:6px;opacity:0;animation:tnZoom 2.8s linear infinite;box-shadow:0 0 18px var(--c)}
+ @keyframes tnZoom{0%{transform:scale(.15);opacity:0}15%{opacity:.9}100%{transform:scale(1.9);opacity:0}}
+ .tnTop{position:relative;text-align:center;padding:26px 16px 0;color:#fff}.tnTop small{letter-spacing:.2em;color:#8ea4bf}
+ .tnTop b{display:block;font-family:Oswald,system-ui,sans-serif;font-size:34px;letter-spacing:.04em;margin:6px 0}
+ .tnHelmet{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);width:min(340px,86vw);opacity:.95}
+ .tnHype{position:absolute;left:16px;right:16px;bottom:86px;color:#fff;font-size:12px;letter-spacing:.14em}.tnBar{margin-top:6px}
+ .tnHype .bar i{transition:width .7s ease;background:linear-gradient(90deg,var(--c),var(--ct,#fff))}
+ .tnSkip{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#8ea4bf;font-size:12px;letter-spacing:.14em}
+ @media (max-width:760px){.scPrac{grid-template-columns:1fr}.tnTop b{font-size:26px}}
+ `;
+ document.head.appendChild(st)})();
+
+// ---------- cutscenes: the storylines, one line at a time, then the choices ----------
+let SC_CUT=null;
+function scCutOpen(s,key){if(!SC||!s)return;SC.flags[key]=true;scSave();
+ const lines=typeof s.lines==="function"?s.lines(SC):s.lines;
+ SC_CUT={s,lines,i:0};scCutDraw()}
+function scCutDraw(){let el=$("scCut");
+ if(!SC_CUT){if(el)el.remove();return}
+ if(!el){el=document.createElement("div");el.id="scCut";el.className="scOverlay";document.body.appendChild(el)}
+ const c=SC_CUT,ln=c.lines[c.i],last=c.i>=c.lines.length-1,choices=c.s.choices;
+ const av=ln.who==="You"?scPortrait(SC.p):`<div class="cutAv">${scEsc(String(ln.who).split(" ").map(w=>w[0]).join("").slice(0,2))}</div>`;
+ el.innerHTML=`<div class="cutBox"><div class="cutTop">${av}<div><small>${scEsc(ln.who)}</small><b>${scEsc(SC.p.first)} ${scEsc(SC.p.last)}</b></div></div>
+  <p class="cutText">${scEsc(ln.t)}</p>
+  ${last&&choices?`<div class="cutChoices">${choices.map((o,i)=>`<button class="primary" data-sc="cut-choice" data-i="${i}">${scEsc(o.t)}</button>`).join("")}</div>`
+   :`<div class="row"><button class="primary" data-sc="cut-next">${last?"CONTINUE":"NEXT"}</button></div>`}</div>`}
+function scCutClose(){SC_CUT=null;const el=$("scCut");if(el)el.remove();scRoute()}
+
+// ---------- the first-person run-out: the helmet, the tunnel, the hype, then the team's run-out ----------
+function scHelmetSvg(tc){return`<svg viewBox="0 0 300 170" role="img" aria-label="Your helmet, seen from behind">
+ <path d="M30 150 Q30 20 150 14 Q270 20 270 150 Z" fill="${tc.c}" stroke="${tc.t}" stroke-width="5"/>
+ <path d="M150 14 L150 150" stroke="${tc.t}" stroke-width="12" opacity=".85"/>
+ <path d="M52 120 Q150 92 248 120" stroke="rgba(0,0,0,.35)" stroke-width="10" fill="none"/></svg>`}
+function scTunnel(homeKey,oppKey,done){
+ const old=$("scTun");if(old)old.remove();
+ const hc=scTeamCol(homeKey);
+ const el=document.createElement("div");el.id="scTun";el.className="scOverlay tnWrap";
+ el.style.setProperty("--c",hc.c);el.style.setProperty("--ct",scInk(hc.c));
+ el.innerHTML=`<div class="tnTunnel">${[...Array(8)].map((_,i)=>`<i class="tnRing" style="animation-delay:${(i*0.35).toFixed(2)}s"></i>`).join("")}</div>
+  <div class="tnTop"><small>FIRST PERSON • RUN-OUT</small><b id="tnLine">Stay locked in.</b><span>${scEsc(SC.p.first)} ${scEsc(SC.p.last)} • #${scEsc(SC.p.num)} • ${scEsc(hc.name)} vs ${scEsc(oppKey)}</span></div>
+  <div class="tnHelmet">${scHelmetSvg(hc)}</div>
+  <div class="tnHype"><span>HYPE</span><div class="bar tnBar"><i id="tnBar" style="width:0%"></i></div></div>
+  <div class="tnSkip">TAP TO SKIP</div>`;
+ document.body.appendChild(el);
+ const lines=["Stay locked in.","Feel the crowd.","Let's go.","Game time."];
+ let k=0,fin=false,tm=0,iv=0;
+ const end=()=>{if(fin)return;fin=true;clearInterval(iv);clearTimeout(tm);el.classList.add("out");setTimeout(()=>{el.remove();done()},350)};
+ iv=setInterval(()=>{k++;const bar=$("tnBar"),ln=$("tnLine");if(bar)bar.style.width=Math.min(100,k*25)+"%";if(ln&&k<lines.length)ln.textContent=lines[k]},800);
+ el.addEventListener("click",end);tm=setTimeout(end,3400)}
+
+// ---------- halftime: the sideline reporter asks; the answer comes before the second half ----------
+function scHalfIv(){if(!G||!G.career||$("scHalfIv"))return;
+ const el=document.createElement("div");el.id="scHalfIv";el.className="scOverlay";
+ el.innerHTML=`<div class="cutBox"><div class="cutTop"><div class="cutAv">SR</div><div><small>Halftime • ${scEsc(SC_HALF_Q.who)} • ${scEsc(SC_HALF_Q.o)}</small><b>${scEsc(SC.p.first)} ${scEsc(SC.p.last)}</b></div></div>
+  <p class="cutText">${scEsc(SC_HALF_Q.q)}</p><div class="cutChoices">${SC_HALF_Q.opts.map((o,i)=>`<button class="primary" data-sc="half-iv" data-i="${i}">${scEsc(o.t)}</button>`).join("")}</div></div>`;
+ document.body.appendChild(el)}
+
+// ---------- every button on the career screens goes through here (career.js's scAct handles the rest) ----------
+function scAct2(a,el){
+ const g=scNextGame();
+ if(a==="tab"){SC_HUB_TAB=el.dataset.t;scRenderHub()}
+ else if(a==="practice"){scDoPractice(el.dataset.k);scRenderHub()}
+ else if(a==="talk"){if(g)scTalkAnswer(g,+el.dataset.i);scRenderHub()}
+ else if(a==="press"){if(g)scPressAnswer(g,+el.dataset.i);scRenderHub()}
+ else if(a==="locker"){scMateAct(+el.dataset.i,el.dataset.k,g);scRenderHub()}
+ else if(a==="workout"){scDoWorkout(el.dataset.k);scRenderStage()}
+ else if(a==="start-season"){scStartSeason()}
+ else if(a==="portal-go"){scTransferTo(el.dataset.k);SC.portal=null;SC.phase="offseason";scSave();scRoute()}
+ else if(a==="portal-stay"){SC.portal=null;SC.phase="offseason";scSave();scRoute()}
+ else if(a==="iv-post"){scPostAnswer(+el.dataset.i);scRenderPost()}
+ else if(a==="half-iv"){scHalfAnswer(+el.dataset.i);const o=$("scHalfIv");if(o)o.remove();if($("htGo"))$("htGo").click()}
+ else if(a==="cut-next"){if(SC_CUT&&SC_CUT.i<SC_CUT.lines.length-1){SC_CUT.i++;scCutDraw()}else if(SC_CUT&&!SC_CUT.s.choices)scCutClose()}
+ else if(a==="cut-choice"){const c=SC_CUT,o=c&&c.s.choices[+el.dataset.i];if(o){scApplyFx(o.fx);scNews("You chose: "+o.t+".");scSave()}scCutClose()}
+ else return false;
+ return true}
+// ---------- Superstar: the coach calls the plays ----------
+// In a career game you do not call plays, audibles or defenses. The coach calls the offense from the plays you have
+// earned (offPlaybook() is the career playbook), changes the call at the line when the defense shows a look, and calls
+// the defense himself. The joystick and the TACKLE button only show when your player has the ball (and for kickoff aim):
+// never on defense, on punts or on punt returns.
+
+function ccVis(id,on){const e=$(id);if(e)e.style.display=on?"":"none"}
+function ccRun(seq){let n=0;for(let i=seq.length-1;i>=0&&seq[i]==="run";i--)n++;return n}
+function ccPick(list,avoid){const c=list.filter(k=>k!==avoid);return pick(c.length?c:list)}
+
+// the coach's offense. The first play of every game is Inside Zone. Third and long is always a pass. No more than three
+// runs in a row, ever. The pass rate is kept near half. Calls come only from the earned playbook.
+function ccPickOffense(){
+ const pb=offPlaybook(),S=gameSit("home"),toGo=G.lineToGain-G.spot,seq=G.careerSeq||[];
+ if(!seq.length&&pb.includes("inside"))return "inside";
+ const passes=pb.filter(isPass),runs=pb.filter(k=>!isPass(k));
+ const passRate=seq.length?seq.filter(x=>x==="pass").length/seq.length:.5;
+ let want;
+ if(S.goalLine&&toGo<=2)want="run";
+ else if(G.down>=3&&toGo>=7)want="pass";                                    // third and long (or later): never run
+ else if(S.twoMin&&S.trailing)want="pass";                                  // behind late: throw, and stop the clock
+ else if(S.twoMin&&S.leading&&!S.redZone)want=ccRun(seq)>=2?"pass":"run";  // ahead late: run the clock, throw when it runs long
+ else if(toGo<=2)want=(passRate>.6||Math.random()<.55)?"run":"pass";
+ else if(passRate<.45)want="pass";                                          // too few throws so far
+ else if(passRate>.6)want="run";
+ else want=Math.random()<.5?"run":"pass";
+ if(want==="run"&&ccRun(seq)>=3)want="pass";                                // never more than three runs in a row
+ let pool=want==="pass"?passes:runs;
+ if(!pool.length)pool=want==="pass"?runs:passes;                            // nothing earned on that side yet
+ let order;
+ if(want==="pass")order=(G.down>=3&&toGo>=7)?["verts","post","mesh","curl","slants"]:toGo>=3?["curl","mesh","slants","post","screen"]:["slants","screen","curl","mesh"];
+ else order=(toGo<=2||S.goalLine)?["power","inside","sweep","outside"]:["inside","outside","power","sweep"];
+ const best=order.filter(k=>pool.includes(k));
+ return ccPick(best.length?best:pool,G.careerLast)}
+
+// the coach's defense against whichever side has the ball, read from that side's score and clock
+function ccDefenseFor(team){
+ const S=gameSit(team),toGo=G.lineToGain-G.spot;
+ if(G.spot>=95)return "goalline";
+ if(S.endgame&&S.leading&&G.secs<60)return "prevent";                         // protect a late lead
+ if(S.twoMin&&S.trailing)return pick(["rund","man","nickel"]);                // they are ahead late: stop the run
+ if(S.redZone&&toGo<=4)return pick(["goalline","man","rund"]);
+ if(toGo<=2)return pick(["rund","goalline","man"]);
+ if(toGo>=9)return pick(["zone","zone","man","blitz","prevent","cover2","nickel"]);
+ return pick(["man","zone","man","blitz","rund","cover2","nickel"])}
+
+// puts the coach's call on the field the same way commitCall() does, without re-laying the formation mid-setup
+function ccSetCall(k){
+ userCall.fam=k;userCall.tw=tweakFor(k,userCall.tw);
+ const key=callKey();if(OFF_VARIANTS[key])curVar.home=key;
+ G.careerLast=k;return k}
+
+// the call shown to you before the snap
+function ccShowCall(){
+ const key=curVar.home,v=OFF_VARIANTS[key]||{name:OFF_PLAYS[offPlay][0],desc:OFF_PLAYS[offPlay][1]};
+ $("playInfo").textContent="COACH CALLS: "+v.name+" • "+v.desc;drawPlayDiagrams()}
+
+// at the line: a pass into a blitz becomes a quick throw, and a run into a stacked box becomes a pass while the pass rate is under 60%.
+// The snap is what counts for the run and pass record, so it is logged here.
+function ccAtLine(){
+ let k=offPlay;const d=G.cpuDef,pool=offPlaybook(),seq=G.careerSeq||[],pr=seq.length?seq.filter(x=>x==="pass").length/seq.length:.5;
+ if(isPass(k)&&d==="blitz"&&Math.random()<.5){const a=pool.filter(x=>["screen","slants","curl"].includes(x));if(a.length)k=pick(a)}
+ else if(!isPass(k)&&(d==="rund"||d==="goalline")&&pr<.6&&Math.random()<.5){const a=pool.filter(x=>["slants","mesh","curl","screen"].includes(x));if(a.length)k=pick(a)}
+ if(k!==offPlay){ccSetCall(k);offPlay=k;userOff=k;log("Coach changes the call to "+OFF_PLAYS[k][0]+" at the line.");ccShowCall()}
+ (G.careerSeq=G.careerSeq||[]).push(isPass(k)?"pass":"run")}
+
+// ---- hooks: the coach supplies the offense and defense that used to come from the player ----
+const _ccHumanPlay=humanPlay;
+humanPlay=function(t,kind){
+ if(G&&G.career&&t==="home"){
+  if(kind==="off"){const k=ccPickOffense();ccSetCall(k);userOff=k;return k}
+  if(kind==="def"){const d=ccDefenseFor("home");defChoice=d;return d}}
+ return _ccHumanPlay.apply(this,arguments)};
+
+const _ccSetup=setup;
+setup=function(){
+ const r=_ccSetup.apply(this,arguments);
+ if(G&&G.career){G.ccSnapped=false;if(G.poss==="cpu")user=null;if(G.poss==="home"&&G.state==="presnap"){ccShowCall();if(G.down===4)setTimeout(ccFourth,900)}}
+ return r};
+
+const _ccLineDefense=lineDefense;
+lineDefense=function(){const r=_ccLineDefense.apply(this,arguments);if(G&&G.career&&G.poss==="cpu")user=null;return r};
+
+const _ccSnap=snap;
+snap=function(){
+ if(G&&G.career&&G.state==="presnap"&&G.poss==="home"&&!G.ccSnapped){G.ccSnapped=true;ccAtLine()}
+ return _ccSnap.apply(this,arguments)};
+
+// the player does not set the offense: the call sheet and the play strip are hidden, and setOff is refused
+const _ccSetOff=setOff;
+setOff=function(p){if(G&&G.career&&G.poss==="home")return;return _ccSetOff.apply(this,arguments)};
+
+// your player is never handed to a defender: no tapping a defender to take control on defense
+const _ccPickHuman=pickHuman;
+pickHuman=function(p){if(G&&G.career&&G.poss==="cpu")return;return _ccPickHuman.apply(this,arguments)};
+
+// fourth down is the coach's call: a field goal inside the range, a punt from further out, and the offense goes for it
+// when the yards are short and the ball is across midfield (the snap is the call). The player does not punt or kick
+// the field goal from a button; the coach sends the unit on, and the player aims the field-goal kick like a kickoff.
+function ccFourth(){
+ if(!G||!G.career||G.state!=="presnap"||G.poss!=="home"||G.down!==4)return;
+ const toGo=G.lineToGain-G.spot;
+ if(fgDistance()<=62){if(toGo<=2&&G.spot>=85)return;log("Coach sends the field-goal unit on.");fieldGoal();return}
+ if(toGo<=2&&G.spot>=40)return;
+ log("Coach sends the punt team on.");punt()}
+
+// kick returns: on a punt return the CPU runs the returner and the coverage, so there is no joystick and no TACKLE.
+// Any return with the CPU in possession has no controlled player either. A kickoff you catch stays yours.
+function ccKoFix(punt){
+ if(!G||!G.career||G.state!=="live"||!G.live||G.live.type!=="return")return;
+ G.live.punt=!!punt;
+ if(punt||G.poss==="cpu")user=null;
+ ui()}
+const _ccFinishKo=finishKo;
+finishKo=function(){const pr=!!(G&&G.ko&&G.ko.punt),out=_ccFinishKo.apply(this,arguments);ccKoFix(pr);return out};
+const _ccBeginKoReturn=beginKoReturn;
+beginKoReturn=function(r){const out=_ccBeginKoReturn.apply(this,arguments);ccKoFix(!!(r&&r.punt));return out};
+
+// the other calls the player used to make: kneel, spike, fair catch, onside kick and the challenge are the coach's now.
+// uiRules() runs every frame and shows them again, so they are hidden after it runs.
+// the coach decides the fair catch when our punt is kicked: the same deep-in-our-end odds the CPU receiver uses
+function ccCoachFairCatch(){
+ const K=G&&G.ko;
+ if(!G||!G.career||!K||!K.punt||K.kicker!=="cpu"||K.coachFc!==undefined)return;
+ K.coachFc=spotOf("home",K.ey)<=12&&Math.random()<.35;
+ if(K.coachFc){K.fair=true;log("The coach signals for a fair catch.")}}
+const _ccPunt=punt;
+punt=function(){const out=_ccPunt.apply(this,arguments);ccCoachFairCatch();return out};
+const _ccUiRules=uiRules;
+uiRules=function(){const r=_ccUiRules.apply(this,arguments);
+ if(G&&G.career){ccVis("kneelBtn",false);ccVis("spikeBtn",false);ccVis("fcBtn",false);ccVis("onsideBtn",false);ccVis("challBtn",false)}
+ return r};
+
+// the joystick and the TACKLE button: offense only, and not on punts or punt returns
+function ccUi(){
+ if(!G||!G.career)return;
+ const pre=G.state==="presnap",live=G.state==="live",mine=G.poss==="home",L=G.live;
+ const kickAct=G.state==="kickmeter"&&!!G.kick;
+ const puntRet=live&&!!L&&L.type==="return"&&!!L.punt;
+ const puntCtx=(!!(G.ko&&G.ko.punt)&&["kick","kickmeter","kickrun","kickfly","koflight"].includes(G.state))||puntRet;
+ const joyOn=!puntCtx&&((live&&mine&&!!L&&(L.type==="scrim"||L.type==="return"))||kickAct);
+ ccVis("joy",joyOn);ccVis("joyZone",joyOn);
+ const canPass=live&&mine&&!!L&&L.type==="scrim"&&isPass(L.play)&&!L.thrown;
+ const carrying=live&&mine&&!!user&&ball.carrier===user;
+ ccVis("fieldAct",!puntCtx&&(kickAct||canPass||carrying));
+ ccVis("offBook",false);ccVis("defBook",false);ccVis("switchMan",false);
+ ccVis("kneelBtn",false);ccVis("spikeBtn",false);ccVis("punt",false);ccVis("fieldGoal",false);
+ const cs=$("callSheet");if(cs)cs.style.display="none";
+ if(pre&&mine)$("phaseHelp").textContent="Coach's call: "+((OFF_PLAYS[offPlay]||["",""])[0])+". Press SNAP when you're ready.";
+ else if(puntRet)$("phaseHelp").textContent="Punt return. Watch it play out.";
+ else if(puntCtx)$("phaseHelp").textContent="Punt. Watch it fly.";
+ else if(live&&!mine)$("phaseHelp").textContent="Your defense is set by the coach. Watch the play."}
+const _ccUi=ui;
+ui=function(){_ccUi.apply(this,arguments);ccUi()};
+// ---------- the team entrance: first-person tunnel, the run-out with teammates, then the player ----------
+// Each team has its own: tunnel shape and light colour from its stadium, mascot, chant, crowd tradition, announcer
+// intro, and an entrance loop built from its colours. The music, claps and horns are booked on the AudioContext clock
+// when the entrance starts; the picture and the crowd cues read that same clock, so they stay in step.
+// A tap skips to the game. Without audio the same timeline runs on the page clock.
+
+// abbr: [mascot, emoji, chant, crowd tradition, music style, bpm, root note, scale, flavour line]
+// traditions: towels, horns, drums, stomp, thunder, claps. Styles: drive, march, anthem, rock.
+const EN_TEAMS={
+ ARI:["Cardinal","🐦","HEAT IT UP!","towels","drive",138,57,"minor","Desert heat, red-hot stands"],
+ ATL:["Falcon","🪽","RISE UP, FLY!","horns","rock",150,55,"minor","Feathers up, sky-high noise"],
+ BAL:["Raven","🪶","BLACK WING, BIG NOISE!","drums","march",124,50,"dorian","Dark skies, loud drums"],
+ BUF:["Bison","🦬","CHARGE THE PLAINS!","stomp","anthem",96,52,"major","Stampede off the plains"],
+ CAR:["Panther","🐾","STRIKE FROM THE DARK!","thunder","drive",144,50,"minor","Blue night, black cats"],
+ CHI:["Bear","🐻","GROWL TOGETHER!","stomp","rock",128,45,"minor","Lake wind and a low growl"],
+ CIN:["Tiger","🐯","STRIPE THE NIGHT!","claps","drive",142,53,"mixo","Orange and black, hands high"],
+ CLE:["Dawg","🐕","DAWG DAYS, TAKE OVER!","horns","march",112,48,"major","Brown and orange, all the way"],
+ DAL:["Star","⭐","BIG TEXAS, BIG HEARTS!","claps","anthem",104,52,"major","Silver star, big blue sky"],
+ DEN:["Horse","🐎","HIGH COUNTRY RIDE!","thunder","drive",150,45,"minor","Thin air, big altitude"],
+ DET:["Lion","🦁","ROAR, PRIDE!","drums","march",118,50,"dorian","Blue steel, roaring pride"],
+ GB:["Green Hat","🧀","FROST AND FURY!","towels","rock",130,52,"minor","Frozen tundra, gold in the cold"],
+ HOU:["Steer","🐂","LONE STAR ROAR!","drums","anthem",100,50,"dorian","Big sky, bigger crowd"],
+ IND:["Colt","🐴","SWIFT AND STRONG!","claps","march",120,45,"major","White horses, blue night"],
+ JAX:["Jaguar","🐆","PAW IT UP, JAX!","thunder","drive",140,55,"mixo","Teal heat, river breeze"],
+ KC:["Red Shield","🛡️","FIRE AND FAITH!","towels","drive",132,55,"minor","Red fire, a sea of towels"],
+ LV:["Pirate","🏴","SILVER ON FIRE!","horns","rock",136,52,"minor","Black and silver, no surrender"],
+ LAC:["Bolt","⚡","CHARGE THE NIGHT!","thunder","drive",146,57,"major","Electric blue, lightning on the lights"],
+ LAR:["Ram","🐏","HORNS UP, RAM IT!","stomp","anthem",100,48,"major","Royal blue, sunshine gold"],
+ MIA:["Dolphin","🐬","SPLASH AND SMASH!","claps","drive",128,56,"mixo","Aqua surf, flashing fins"],
+ MIN:["Viking","🪓","RAISE THE HORNS!","horns","march",116,50,"dorian","Purple north, gold in the stands"],
+ NE:["Minuteman","🎖️","STAND YOUR GROUND!","drums","anthem",108,45,"major","Navy and red, stand tall"],
+ NO:["Fleur","⚜️","MARCH IN, GOLD!","horns","march",120,57,"major","Brass band and gold dust"],
+ NYG:["Giant","🗿","FIRST DOWN, NO FEAR!","stomp","anthem",98,45,"dorian","Blue thunder, big stone"],
+ NYJ:["Jet","✈️","TAKE FLIGHT, GREEN!","thunder","rock",140,55,"mixo","Green jets over the boroughs"],
+ PHI:["Eagle","🦅","SOARING ALL NIGHT!","claps","anthem",110,53,"mixo","Midnight green, wings wide"],
+ PIT:["Steel","⚙️","IRON WILL, GOLD AND BLACK!","drums","rock",124,45,"minor","Black and gold, steel mills of sound"],
+ SF:["Gold Miner","⛏️","GOLD RUSH, CHARGE!","claps","drive",136,53,"major","Red gold, bay wind"],
+ SEA:["Blue Wave","🌊","BLUE WAVE RISING!","towels","drive",146,52,"dorian","Waves of blue and green"],
+ TB:["Buccaneer","🦜","RAISE THE FLAG, FIRE!","claps","rock",132,55,"minor","Red flag, sunshine and sea"],
+ TEN:["Sword","🗡️","SWORD UP, WE RUN!","drums","anthem",102,52,"minor","Navy steel, southern night"],
+ WAS:["Warrior","🪖","CAPITAL CLAP, WE RISE!","claps","march",118,50,"mixo","Burgundy and gold, the capital crowd"]
+};
+const EN_SCALE={minor:[0,2,3,5,7,8,10],major:[0,2,4,5,7,9,11],dorian:[0,2,3,5,7,9,10],mixo:[0,2,4,5,7,9,10]};
+const EN_TRADS=["towels","horns","drums","stomp","thunder","claps"],EN_STYLES=["drive","march","anthem","rock"];
+const EN_T={tunnel:3.2,mates:4.5,gap:.25,star:6.7,fade:9.2,end:9.7}; // timeline, seconds
+let EN=null; // the entrance that is running, if any
+
+const enHz=m=>440*Math.pow(2,(m-69)/12);
+const enMidi=(P,d,oct)=>P.root+12+P.scale[d%7]+12*Math.floor(d/7)+12*oct;
+
+function enProfile(homeKey){
+ const info=INFO[homeKey]||{name:homeKey},abbr=String(info.abbr||homeKey||"NFL").toUpperCase();
+ let h=2166136261>>>0;for(let i=0;i<abbr.length;i++){h^=abbr.charCodeAt(i);h=Math.imul(h,16777619)>>>0}
+ const R=mulberry32(h),st=stadiumOf(info);
+ const parts=String(info.name||homeKey||"Team").split(" "),nick=parts[parts.length-1],city=parts.length>1?parts.slice(0,-1).join(" "):nick;
+ const pick=a=>a[Math.floor(R()*a.length)];
+ // teams without a hand-written entrance (teams a career adds) get one from their own hash: still distinct
+ // only the real NFL teams (they have a division) take the hand-written row: a league team can share an abbreviation
+ const nfl=!!(info.division&&EN_TEAMS[abbr]);
+ const row=nfl?EN_TEAMS[abbr]:[nick,"🏈",nick.toUpperCase()+" ON THE CHARGE, "+city.toUpperCase()+"!",pick(EN_TRADS),pick(EN_STYLES),108+Math.floor(R()*40),44+Math.floor(R()*14),pick(Object.keys(EN_SCALE)),city+" crowd on its feet"];
+ const c=info.color||"#1d3557",t=info.trim||"#ffffff";
+ return {abbr,mascot:row[0],emoji:row[1],chant:row[2],trad:row[3],style:row[4],bpm:row[5],root:row[6],
+  scale:EN_SCALE[row[7]]||EN_SCALE.major,flavor:row[8],
+  motif:[0,1,2,3].map(()=>Math.floor(R()*7)+(R()<.3?7:0)), // a four-note hook from the team's own hash
+  c,t,lt:st.lightTint,st,nick,city,stadium:st.name,pal:[c,t,st.lightTint,"#1c1f26","#e9e9ea"]}
+}
+
+// how loud the stands are: builds from the tunnel up to the player's name
+function enIntensity(s,n){const T=EN_T;
+ if(s<T.tunnel)return .15+.25*(s/T.tunnel);
+ if(s<T.mates)return .5;
+ if(s<T.star)return .55+.05*Math.min(n,Math.floor((s-T.mates)/T.gap)+1);
+ return Math.min(1,.9+.1*(s-T.star))}
+
+// ----- sound, booked on the AudioContext clock -----
+function enOsc(bus,t,dur,type,f0,f1,vol){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+Math.min(.02,dur*.2));g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+.05)}
+function enNoise(bus,t,dur,type,freq,vol,q,sweepTo){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noiseBuf();f.type=type;f.frequency.setValueAtTime(freq,t);if(sweepTo)f.frequency.exponentialRampToValueAtTime(sweepTo,t+dur);f.Q.value=q||.7;
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(bus);s.start(t,Math.random()*2);s.stop(t+dur+.05)}
+function enKick(bus,t,vol){const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(bus);o.start(t);o.stop(t+.32)}
+function enStab(bus,t,freqs,dur,vol){const lp=AC.createBiquadFilter(),g=AC.createGain();lp.type="lowpass";lp.frequency.setValueAtTime(2600,t);lp.frequency.exponentialRampToValueAtTime(600,t+dur);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);lp.connect(g);g.connect(bus);
+ freqs.forEach(f=>{const o=AC.createOscillator();o.type="sawtooth";o.frequency.value=f;o.connect(lp);o.start(t);o.stop(t+dur+.05)})}
+function enHorn(bus,t,dur){enOsc(bus,t,dur,"sawtooth",466,null,.06);enOsc(bus,t,dur,"sawtooth",470,null,.05);enOsc(bus,t,dur,"square",233,null,.02)}
+
+// every sound of the entrance: the tunnel roll, the opening, the teammates, then the team's loop with the crowd clapping on the beat
+function enBook(P,t0,mus,sfx,n){
+ const T=EN_T,beat=60/P.bpm,bar=4*beat,S=t0+T.star,B=t0+T.tunnel,tr=P.trad;
+ for(let t=0,g=beat/2;t<T.tunnel;t+=g,g=Math.max(beat/10,g*.93))enNoise(mus,t0+t,.09,"bandpass",1900,.05+.12*(t/T.tunnel),1.2);
+ enOsc(mus,t0,T.tunnel,"sawtooth",55,330,.035);
+ enNoise(sfx,B,1.6,"highpass",3000,.22,.7);enKick(sfx,B,.9);
+ if(tr==="horns")enHorn(sfx,B,.7);
+ else if(tr==="thunder")enNoise(sfx,B,1.5,"lowpass",260,.9,.7,40);
+ else if(tr==="drums")for(let k=0;k<6;k++)enNoise(sfx,B+.2+k*.09,.07,"bandpass",2200,.2,1.5);
+ else if(tr==="stomp")for(let k=0;k<4;k++)enKick(sfx,B+.3+k*.2,.5);
+ else enNoise(sfx,B,.8,"bandpass",1200,.22,.8);
+ const chord0=[0,2,4].map(d=>enHz(enMidi(P,d,0)));
+ for(let i=0;i<n;i++){const a=t0+T.mates+i*T.gap;enKick(sfx,a,.6);enStab(mus,a,chord0,.4,.05);
+  if(tr==="towels")enNoise(sfx,a-.12,.4,"highpass",1500,.18,.8);
+  if(tr==="claps")enNoise(sfx,a+.04,.05,"bandpass",2500,.25,1);
+  if(tr==="drums")enNoise(sfx,a+.12,.06,"bandpass",2000,.2,1.5)}
+ enKick(sfx,S,.9);enNoise(sfx,S,1,"highpass",3500,.2,.7);
+ if(tr==="horns")enHorn(sfx,S,.9);
+ if(tr==="thunder")enNoise(sfx,S,1.2,"lowpass",300,.9,.7,50);
+ const prog=[0,5,3,4],steps=Math.floor((T.fade-T.star)/beat);
+ for(let k=0;k<steps;k++){
+  const tb=S+k*beat,pos=k%4,deg=prog[Math.floor(k/4)%4],bass=enHz(P.root-12+P.scale[deg]),
+   ch=[deg,deg+2,deg+4].map(d=>enHz(enMidi(P,d,0))),lead=enHz(enMidi(P,P.motif[pos],0));
+  if(P.style==="drive"){enKick(mus,tb,.8);enNoise(mus,tb+beat/2,.05,"highpass",7000,.08,.7);enOsc(mus,tb,beat*.45,"triangle",bass,null,.12);enOsc(mus,tb+beat/2,beat*.45,"triangle",bass,null,.1);
+   if(pos%2)enStab(mus,tb,ch,beat*.9,.04);enOsc(mus,tb,beat*.8,"square",lead,null,.022)}
+  else if(P.style==="march"){if(pos%2===0)enKick(mus,tb,.8);else enNoise(mus,tb,.12,"bandpass",1800,.18,1);
+   enOsc(mus,tb,beat*.9,"square",lead,null,.03);if(pos===0)enOsc(mus,tb,bar,"triangle",bass,null,.08)}
+  else if(P.style==="anthem"){if(pos===0){ch.forEach(f=>enOsc(mus,tb,bar*.98,"triangle",f,null,.035));enNoise(mus,tb,1.2,"highpass",4000,.1,.7);enKick(mus,tb,.6)}
+   if(pos%2===0)enOsc(mus,tb,beat*1.8,"triangle",lead,null,.06)}
+  else{if(pos===0){enOsc(mus,tb,bar,"sawtooth",bass,null,.045);enOsc(mus,tb,bar,"sawtooth",bass*1.5,null,.03);enNoise(mus,tb,1.1,"highpass",4500,.12,.7)}
+   enKick(mus,tb,.55);if(pos%2===0)enKick(mus,tb+beat/2,.4);enOsc(mus,tb+beat/2,beat*.4,"square",lead,null,.02)}
+  crowdClap(tb,tr==="claps"?.2:(pos%2?.24:.1));
+ }
+}
+
+// ----- picture -----
+function enRing(c,vx,vy,w,h,shape,col,lw){
+ c.beginPath();
+ if(shape==="slab")c.rect(vx-w/2,vy-h/2,w,h);
+ else if(shape==="twin"){c.rect(vx-w/2,vy-h/2,w*.36,h);c.rect(vx+w/2-w*.36,vy-h/2,w*.36,h)}
+ else{c.moveTo(vx-w/2,vy+h/2);c.lineTo(vx-w/2,vy-h*.12);c.quadraticCurveTo(vx-w/2,vy-h/2,vx,vy-h/2);c.quadraticCurveTo(vx+w/2,vy-h/2,vx+w/2,vy-h*.12);c.lineTo(vx+w/2,vy+h/2)}
+ c.strokeStyle=col;c.lineWidth=lw;c.stroke()}
+function enTunnelDraw(c,E,s,vx,vy,W,H,k){
+ const P=E.P,N=12,spd=.35+s*.5,g=c.createRadialGradient(vx,vy,4,vx,vy,Math.max(W,H)*.7);
+ g.addColorStop(0,P.lt);g.addColorStop(.35,P.c);g.addColorStop(1,"#03060c");
+ c.globalAlpha=.9;c.fillStyle=g;c.fillRect(0,0,W,H);
+ const rings=[...Array(N)].map((_,j)=>({j,z:(j/N+s*spd)%1})).sort((a,b)=>a.z-b.z);
+ for(const {j,z} of rings){
+  const sc=Math.pow(z,2.3),w=W*(.06+sc*1.5),h=H*(.05+sc*1.1);
+  c.globalAlpha=Math.min(1,z*1.4);
+  enRing(c,vx,vy,w,h,P.st.tunnel,P.c,1.5+z*12*k);
+  for(let b=0;b<7;b++){const lit=((b+j+Math.floor(s*14))%3)===0,r=(1+z*4)*k,y=vy+h/2-b/6*h;
+   c.fillStyle=lit?P.lt:P.c;
+   c.beginPath();c.arc(vx-w/2,y,r,0,6.283);c.fill();
+   c.beginPath();c.arc(vx+w/2,y,r,0,6.283);c.fill()}
+ }
+ c.globalAlpha=1}
+function enFieldDraw(c,E,s,I,vx,vy,W,H,k){
+ const P=E.P,st=P.st;
+ // the stadium: skyline or hills, the seat blocks in its colours, then the crowd
+ if(st.skyline==="city"){for(let i=0;i<14;i++){const hh=H*(.03+E.rnd[(i*7)%512]*.07);c.fillStyle="#0a1222";c.fillRect(i*W/14,vy-H*.2-hh,W/14-2,hh+H*.2)}}
+ else if(st.skyline==="hills"){c.fillStyle="#0a1a14";c.beginPath();c.moveTo(0,vy-H*.16);c.quadraticCurveTo(W/2,vy-H*.3,W,vy-H*.16);c.lineTo(W,vy-H*.1);c.lineTo(0,vy-H*.1);c.fill()}
+ const sky=c.createLinearGradient(0,0,0,vy);sky.addColorStop(0,"#03060c");sky.addColorStop(1,P.lt);
+ c.globalAlpha=.3;c.fillStyle=sky;c.fillRect(0,0,W,vy);
+ const bw=W/12;
+ for(let r=0;r<4;r++)for(let b=0;b<12;b++){c.globalAlpha=.2+r*.06;c.fillStyle=(b+r)%2?st.seatA:st.seatB;c.fillRect(b*bw,vy-H*(.3-r*.075),bw-2,H*.06)}
+ c.globalAlpha=1;
+ const fg=c.createLinearGradient(0,vy,0,H);fg.addColorStop(0,"#0c2a16");fg.addColorStop(1,"#2c7a3a");c.fillStyle=fg;c.fillRect(0,vy,W,H-vy);
+ const ez=H*.035;
+ for(let x=0,i=0;x<W;x+=W/10,i++){c.globalAlpha=.9;c.fillStyle=(st.endZone==="solid"||i%2===0)?P.c:P.t;c.fillRect(x,vy,W/10,ez)}
+ c.globalAlpha=1;
+ c.strokeStyle="rgba(255,255,255,.18)";c.lineWidth=1.2*k;
+ for(let i=-6;i<=6;i++){c.beginPath();c.moveTo(vx+i*W*.02,vy);c.lineTo(vx+i*W*.2,H);c.stroke()}
+ enFans(c,E,s,I,vy,W,H,k)}
+function enFans(c,E,s,I,vy,W,H,k){
+ const P=E.P,rnd=E.rnd,beatHz=P.bpm/120;
+ for(let r=0;r<5;r++){
+  const sz=(2.1+r*.85)*k,yb=vy-H*(.3-r*.062),cols=Math.ceil(W/(sz*3.3));
+  for(let q=0;q<cols;q++){
+   const id=(r*97+q*31)%512,a=rnd[id],b=rnd[(id+101)%512],d=rnd[(id+211)%512];
+   if(a>.3+.7*I)continue; // the stands fill up as the team comes out
+   const x=(q+.5)*W/cols+(b-.5)*sz*1.2,bob=Math.abs(Math.sin(s*Math.PI*2*beatHz+d*6.28))*sz*(.6+.9*I)*(P.trad==="stomp"?1.5:1),y=yb-bob;
+   const col=(q+r)%4===0?P.pal[(q+r)%P.pal.length]:"#0d1320";
+   c.fillStyle=col;
+   c.fillRect(x-sz*.85,y-sz*2.4,sz*1.7,sz*2.1);
+   c.beginPath();c.arc(x,y-sz*2.9,sz*.7,0,6.283);c.fill();
+   if(d<I*.95){
+    c.strokeStyle=col;c.lineWidth=Math.max(1,sz*.42);c.beginPath();
+    c.moveTo(x-sz*.75,y-sz*2.1);c.lineTo(x-sz*1.25,y-sz*4.1);c.moveTo(x+sz*.75,y-sz*2.1);c.lineTo(x+sz*1.25,y-sz*4.1);c.stroke();
+    if(P.trad==="towels"&&b>.4){c.fillStyle=P.c;c.fillRect(x+sz*1.1,y-sz*5.4,sz*.8,sz*1.7)}
+    if(P.trad==="drums"){c.fillStyle=P.t;c.beginPath();c.arc(x-sz*1.35,y-sz*2,sz*.5,0,6.283);c.fill()}
+    if(P.trad==="claps"){c.fillStyle="#f2d6b0";c.beginPath();c.arc(x+sz*1.25,y-sz*4.2,sz*.3,0,6.283);c.fill()}
+   }
+  }
+ }}
+// one teammate, seen from the front: helmet and jersey in the team colour, facemask in the trim
+function enMan(c,x,y,h,P){
+ c.fillStyle="rgba(0,0,0,.35)";c.beginPath();c.ellipse(x,y,h*.22,h*.04,0,0,6.283);c.fill();
+ c.fillStyle="#e9e9ea";c.fillRect(x-h*.11,y-h*.22,h*.09,h*.22);c.fillRect(x+h*.02,y-h*.22,h*.09,h*.22);
+ c.fillStyle=P.c;c.fillRect(x-h*.12,y-h*.62,h*.24,h*.42);
+ c.fillRect(x-h*.21,y-h*.64,h*.42,h*.14);
+ c.fillStyle=P.t;c.fillRect(x-h*.12,y-h*.42,h*.24,h*.05);
+ c.fillStyle=P.c;c.beginPath();c.arc(x,y-h*.74,h*.13,0,6.283);c.fill();
+ c.strokeStyle=P.t;c.lineWidth=Math.max(1,h*.03);c.beginPath();c.moveTo(x-h*.12,y-h*.74);c.lineTo(x+h*.12,y-h*.74);c.stroke()}
+function enTeamDraw(c,E,s,vx,vy,W,H){
+ const T=EN_T,lanes=[-.82,.74,-.38,.42,-.14,.12];
+ for(let i=0;i<E.n;i++){const age=s-(T.mates+i*T.gap);if(age<0)continue;
+  const z=Math.min(1,age/.9),e=1-Math.pow(1-z,2);
+  enMan(c,vx+lanes[i]*W*.5*e,vy+H*.05+H*.38*e,(10+200*e)*(W/390),E.P)}}
+function enLightDraw(c,E,s,vx,vy,W,H,k){
+ const P=E.P,T=EN_T,sb=s-T.star,beat=60/P.bpm,fl=Math.max(0,1-((sb/beat)%1)*3),thund=P.trad==="thunder"||P.trad==="horns";
+ c.globalCompositeOperation="lighter";
+ for(let side=0;side<2;side++){ // two moving spotlights in the team's light colour
+  const ox=side?W*.92:W*.08,oy=-H*.02,tx=vx+Math.sin(s*1.6+side*2.4)*W*.38,ty=vy+H*.42;
+  const g=c.createLinearGradient(ox,oy,tx,ty);g.addColorStop(0,P.lt);g.addColorStop(1,"rgba(0,0,0,0)");
+  c.globalAlpha=.22+.1*fl;c.fillStyle=g;
+  c.beginPath();c.moveTo(ox-6*k,oy);c.lineTo(ox+6*k,oy);c.lineTo(tx+W*.16,ty);c.lineTo(tx-W*.16,ty);c.closePath();c.fill()}
+ for(let j=0;j<26;j++){ // smoke rising from the field edges: soft puffs that thin out as they climb
+  const life=((sb*.8)+j/26)%1,x=W*(j%2?.12:.88)+Math.sin(j*12.9+s*2)*W*.07,y=H*(.98-life*.62),r=(18+life*70)*k;
+  const col=j%3===0?P.c:P.lt,g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,"rgba(0,0,0,0)");
+  c.globalAlpha=(1-life)*.42*Math.min(1,sb*2);c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,6.283);c.fill()}
+ c.globalAlpha=(thund?.28:.18)*fl;c.fillStyle=thund?"#ffffff":P.c;c.fillRect(0,0,W,H);
+ c.globalCompositeOperation="source-over";c.globalAlpha=1}
+function enPaint(E,s){
+ const c=E.ctx,P=E.P,W=E.W,H=E.H,k=W/390,vx=W/2,vy=H*.44,T=EN_T,I=enIntensity(s,E.n),beat=60/P.bpm;
+ const ph=s<T.tunnel?"tunnel":s<T.mates?"emerge":s<T.star?"mates":s<T.fade?"star":"fade";
+ if(ph!==E.phase){E.phase=ph;E.log.push(ph)}
+ c.setTransform(E.dpr,0,0,E.dpr,0,0);c.globalAlpha=1;c.globalCompositeOperation="source-over";
+ c.fillStyle="#03060c";c.fillRect(0,0,W,H);
+ if(s<T.tunnel)enTunnelDraw(c,E,s,vx,vy,W,H,k);
+ else{enFieldDraw(c,E,s,I,vx,vy,W,H,k);if(s>=T.mates)enTeamDraw(c,E,s,vx,vy,W,H);if(s>=T.star)enLightDraw(c,E,s,vx,vy,W,H,k)}
+ if(s>=T.tunnel&&s<T.tunnel+.5){c.globalAlpha=1-(s-T.tunnel)/.5;c.fillStyle="#ffffff";c.fillRect(0,0,W,H);c.globalAlpha=1}
+ // chant: the crowd's call and the team's line, two beats each
+ if(s>=T.star+.7){const kk=Math.floor((s-T.star-.7)/(beat*2));
+  if(kk!==E.popK){E.popK=kk;E.chantEl.textContent=kk%2?P.chant:P.emoji+" "+P.mascot.toUpperCase()+"!";E.chantEl.classList.remove("st-pop");void E.chantEl.offsetWidth;E.chantEl.classList.add("st-pop")}}
+ if(E.mateAt&&s>E.mateAt+1.2){E.mateAt=0;E.mateEl.classList.remove("st-on")}
+ const flash=s>=T.star?Math.max(0,1-((s-T.star)/beat%1)*3):0;
+ // the crowd's volume follows the build
+ const vol=.3+.45*I;if(Math.abs(vol-E.lastVol)>.02){E.lastVol=vol;try{setCrowdLevel(vol)}catch(e){}}
+ // the floor shakes on the beat for stomp crowds (not when reduced motion is set)
+ if(P.trad==="stomp"&&s>=T.star&&!E.still)E.el.style.transform=`translate(${((Math.random()-.5)*6*flash).toFixed(1)}px,${(flash*3).toFixed(1)}px)`}
+
+// ----- the run: clock, cues, finish -----
+function enTick(E){
+ if(!E.run)return;
+ const s=E.clock();
+ while(E.ci<E.cues.length&&s>=E.cues[E.ci].at){const cu=E.cues[E.ci++];try{cu.fn(s)}catch(e){}}
+ enPaint(E,s);
+ if(s>=E.end){enFinish(E);return}
+ E.raf=requestAnimationFrame(()=>enTick(E))}
+function enFinish(E){
+ if(E.fin)return;E.fin=true;E.run=false;cancelAnimationFrame(E.raf);clearTimeout(E.safety);
+ try{cancelSpeech()}catch(e){}
+ try{const now=AC.currentTime;if(E.mus)E.mus.gain.setTargetAtTime(0,now,.06);if(E.sfx)E.sfx.gain.setTargetAtTime(0,now,.06)}catch(e){}
+ try{setCrowdLevel(.28)}catch(e){}
+ E.el.classList.add("st-out");
+ setTimeout(()=>{E.el.remove();try{if(E.mus)E.mus.disconnect();if(E.sfx)E.sfx.disconnect()}catch(e){}
+  if(EN===E)EN=null;E.done()},420)}
+
+function enCss(){if($("enCss"))return;const st=document.createElement("style");st.id="enCss";
+ st.textContent=`.enWrap{position:fixed;inset:0;z-index:96;background:#03060c;overflow:hidden;color:#fff;transition:opacity .45s;touch-action:none;user-select:none}
+.enWrap.st-out{opacity:0}
+.enWrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.enWrap .enScreen,.enWrap .enBanner,.enWrap .enChant,.enWrap .enStar,.enWrap .enPlate,.enWrap .enMate,.enWrap .enCap,.enWrap .enSkip{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
+.enScreen{top:3.5%;margin:0 auto;width:min(78%,300px);background:#05080f;border:2px solid var(--c);border-radius:8px;padding:6px 10px;box-shadow:0 0 22px var(--lt);opacity:0;transform:scale(.6);transition:opacity .35s,transform .35s}
+.enScreen small{display:block;font:700 10px/1.2 system-ui,sans-serif;letter-spacing:.18em;color:var(--lt)}
+.enScreen b{display:block;font:900 20px/1.2 system-ui,sans-serif;letter-spacing:.04em}
+.enScreen span{display:block;font:600 12px/1.3 system-ui,sans-serif;opacity:.85}
+.enScreen:after{content:"";position:absolute;inset:0;border-radius:8px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 3px);pointer-events:none}
+.enWrap.st-screen .enScreen{opacity:1;transform:none}
+.enBanner{top:17%;margin:0 auto;width:min(70%,280px);background:var(--c);color:var(--ct);padding:12px 10px 22px;border-bottom:4px solid var(--t);clip-path:polygon(0 0,100% 0,100% 84%,50% 100%,0 84%);opacity:0;transform:translateY(-140%)}
+.enBanner small{display:block;font:700 10px/1.2 system-ui,sans-serif;letter-spacing:.18em;opacity:.85}
+.enBanner b{display:block;font:900 22px/1.15 system-ui,sans-serif;text-transform:uppercase}
+.enBanner span{display:block;font:600 12px/1.3 system-ui,sans-serif;opacity:.9;margin-top:4px}
+.enWrap.st-banner .enBanner{animation:enDrop .75s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes enDrop{from{opacity:0;transform:translateY(-140%) rotate(-4deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+.enChant{top:40%;font:900 clamp(24px,8vw,38px)/1.05 system-ui,sans-serif;letter-spacing:.02em;text-shadow:0 2px 14px #000,0 0 22px var(--lt);padding:0 14px}
+.enChant.st-pop{animation:enPop .32s ease-out}
+@keyframes enPop{0%{transform:scale(1.45);opacity:0}40%{transform:scale(.97);opacity:1}100%{transform:scale(1)}}
+.enStar{bottom:0;top:auto;height:64%;transform:translateY(45%);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.enStar svg{height:100%;width:auto;max-width:92%;display:block;margin:0 auto}
+.enWrap.st-star .enStar{transform:none;opacity:1}
+.enPlate{bottom:5.5%;opacity:0;transition:opacity .4s}
+.enPlate span{display:block;font:800 13px/1.2 system-ui,sans-serif;color:var(--lt)}
+.enPlate b{display:block;font:900 24px/1.15 system-ui,sans-serif;text-shadow:0 2px 10px #000}
+.enPlate i{display:block;font:600 12px/1.3 system-ui,sans-serif;font-style:normal;opacity:.8}
+.enWrap.st-star .enPlate{opacity:1}
+.enMate{top:60%;font:800 16px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-shadow:0 2px 10px #000;opacity:0;transition:opacity .25s}
+.enMate.st-on{opacity:1}
+.enCap{bottom:20%;font:700 18px/1.25 system-ui,sans-serif;padding:0 22px;text-shadow:0 2px 10px #000;min-height:1.3em}
+.enSkip{bottom:.6%;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.14em;opacity:.55}`;
+ document.head.appendChild(st)}
+
+// the entrance: called from the career when the game is about to start; done() starts the game
+function scEntrance(homeKey,oppKey,done){
+ if(EN&&EN.raf)cancelAnimationFrame(EN.raf);
+ const old=$("scEnt");if(old)old.remove();
+ enCss();
+ try{ensureAudio()}catch(e){}
+ const P=enProfile(homeKey),oc=scTeamCol(oppKey),hc=scTeamCol(homeKey);
+ const names=(SC.mates||[]).slice(0,6).map(m=>String(m.name||"Teammate"));
+ const n=Math.max(3,names.length);
+ const el=document.createElement("div");el.id="scEnt";el.className="enWrap";
+ el.setAttribute("role","dialog");el.setAttribute("aria-label","Team entrance");
+ el.style.setProperty("--c",P.c);el.style.setProperty("--t",P.t);el.style.setProperty("--lt",P.lt);el.style.setProperty("--ct",scInk(P.c));
+ el.innerHTML=`<canvas aria-hidden="true"></canvas>
+  <div class="enScreen"><small>STADIUM SCREEN</small><b></b><span></span></div>
+  <div class="enBanner"><small>NOW ENTERING</small><b></b><span></span></div>
+  <div class="enChant"></div>
+  <div class="enStar">${scPortrait(SC.p)}</div>
+  <div class="enPlate"><span>#${scEsc(SC.p.num)}</span><b>${scEsc(SC.p.first)} ${scEsc(SC.p.last)}</b><i>vs ${scEsc(oc.name)}</i></div>
+  <div class="enMate"></div>
+  <div class="enCap" aria-live="polite"></div>
+  <div class="enSkip">TAP TO SKIP</div>`;
+ const q=(sel)=>el.querySelector(sel);
+ q(".enScreen b").textContent=P.emoji+" "+P.mascot.toUpperCase();
+ q(".enScreen span").textContent=P.stadium;
+ q(".enBanner small").textContent="NOW ENTERING";
+ q(".enBanner b").textContent=hc.name;
+ q(".enBanner span").textContent=P.flavor;
+ document.body.appendChild(el);
+ const cv=q("canvas"),dpr=Math.min(2,window.devicePixelRatio||1),W=window.innerWidth,H=window.innerHeight;
+ cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+"px";cv.style.height=H+"px";
+ // sound: the buses come up when the audio clock is running; otherwise the picture runs alone on the page clock
+ const live=!!(AC&&AC.state==="running");
+ let t0=0,mus=null,sfx=null;
+ if(live){try{
+   mus=AC.createGain();mus.gain.value=settings.music?1:0;mus.connect(AC.destination);
+   sfx=AC.createGain();sfx.gain.value=settings.sound?1:0;sfx.connect(AC.destination);
+   t0=AC.currentTime+.12;enBook(P,t0,mus,sfx,n);
+  }catch(e){mus=null;sfx=null}}
+ const useAC=!!mus,p0=performance.now();
+ const rnd=new Float32Array(512),rr=mulberry32(P.abbr.length*7919+P.bpm);for(let i=0;i<512;i++)rnd[i]=rr();
+ const E={el,cv,ctx:cv.getContext("2d"),dpr,W,H,P,n,mates:[...Array(n)].map((_,i)=>names[i]||"Teammate"),
+  rnd,clock:()=>useAC&&AC.state==="running"?Math.max(0,AC.currentTime-t0):(performance.now()-p0)/1000,
+  cues:[],ci:0,end:EN_T.end,run:true,fin:false,raf:0,safety:0,done,mus,sfx,
+  chantEl:q(".enChant"),mateEl:q(".enMate"),cap:q(".enCap"),popK:-1,lastVol:-1,mateAt:0,phase:"",log:[],
+  still:!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)};
+ const at=(t,fn)=>E.cues.push({at:t,fn});
+ const say=(txt)=>{E.cap.textContent=txt;try{speak(txt,true)}catch(e){}};
+ const roar=(lvl,secs,con)=>{try{crowdRoar(lvl,secs,con)}catch(e){}};
+ at(.2,()=>say(`From the ${P.city} ${P.nick} tunnel: ${P.stadium}!`));
+ at(1.5,()=>{E.cap.textContent=P.flavor});
+ at(2.6,()=>{E.cap.textContent="Stay locked in."});
+ at(EN_T.tunnel,()=>{say(`And here they come, the ${P.city} ${P.nick}!`);roar(.9,2.4,"cheer")});
+ for(let i=0;i<n;i++){const t=EN_T.mates+i*EN_T.gap;
+  at(t,()=>{roar(.55+.6*enIntensity(t,n),1.3,i%2?"ooh":"cheer");
+   E.mateEl.textContent=E.mates[i];E.mateEl.classList.remove("st-on");void E.mateEl.offsetWidth;E.mateEl.classList.add("st-on");E.mateAt=t;
+   if(i===0)E.cap.textContent="Teammates pouring out!"})}
+ at(EN_T.star+.15,()=>el.classList.add("st-banner"));
+ at(EN_T.star,()=>{say(`Number ${SC.p.num}, ${SC.p.first} ${SC.p.last}!`);roar(1.3,3,"cheer");el.classList.add("st-star")});
+ at(EN_T.star+.35,()=>el.classList.add("st-screen"));
+ at(EN_T.star+.7,()=>roar(.9,1.5,"ooh"));
+ at(EN_T.fade-.9,()=>{roar(1.1,1.4,"cheer");E.cap.textContent=`Let's go, ${P.city} ${P.nick}!`;try{speak(P.chant,true)}catch(e){}});
+ at(EN_T.fade,()=>{E.cap.textContent="";el.classList.add("st-out")});
+ el.addEventListener("click",()=>enFinish(E));
+ E.cues.sort((a,b)=>a.at-b.at); // cues run in time order, whatever order they were written in
+ setCrowdLevel(.3);
+ EN=E;
+ E.safety=setTimeout(()=>enFinish(E),(EN_T.end+.8)*1000);
+ E.raf=requestAnimationFrame(()=>enTick(E))}
 </script></body></html>
