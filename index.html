@@ -444,7 +444,8 @@ body.career-live #defBook{display:none!important}
 <section id="scPost" class="screen"><div class="panel" id="scPostBody"></div></section>
 <section id="scHist" class="screen"><h2>Career history</h2><div id="scHistBody"></div><div class="row"><button data-sc="hist-back">← BACK</button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 2.02 · Dec 24, 2026</summary><ul class="small"><li><b>Realistic facemasks.</b> The facemask is a thin steel cage that follows the curve of the face: a top bar above the eyes, a nose bar, a jaw bar, three verticals, and a clip on each side that hooks onto the helmet. The bars are round rather than square, so they catch the light like real steel.</li><li><b>Checked.</b> Flow, halftime, camp and run-out tests pass with no page errors, and the body build keeps within its buffers.</li></ul></details>
+<details open><summary>HIT STICK BUILD 2.03 · Dec 24, 2026</summary><ul class="small"><li><b>Less bulk.</b> Every player's body is about 10% slimmer: narrower chest, hips, arms and legs, and smaller shoulder pads and joints. Linemen are still the biggest, and quarterbacks, receivers and defensive backs are the slimmest.</li><li><b>Checked.</b> Flow, halftime, entrance, camp and run-out tests pass with no page errors, and the body build keeps within its buffers.</li></ul></details>
+<details><summary>HIT STICK BUILD 2.02 · Dec 24, 2026</summary><ul class="small"><li><b>Realistic facemasks.</b> The facemask is a thin steel cage that follows the curve of the face: a top bar above the eyes, a nose bar, a jaw bar, three verticals, and a clip on each side that hooks onto the helmet. The bars are round rather than square, so they catch the light like real steel.</li><li><b>Checked.</b> Flow, halftime, camp and run-out tests pass with no page errors, and the body build keeps within its buffers.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.01 · Dec 24, 2026</summary><ul class="small"><li><b>Connected bodies.</b> Shoulders, elbows, wrists, hips, knees and ankles are joined, so the arms and legs no longer float or leave gaps. The neck joins into the shoulders, and the hands sit on the wrists.</li><li><b>Smoother legs.</b> Calves no longer pinch into beads at the knee.</li><li><b>Checked.</b> Flow, halftime, entrance, camp and run-out tests pass with no page errors, and the body build keeps within its buffers.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.00 · Dec 24, 2026</summary><ul class="small"><li><b>Real builds, not bulky ones.</b> Quarterbacks, receivers, running backs and defensive backs are slimmer, with narrower shoulders and arms. Linemen are still the biggest, but less boxy.</li><li><b>Smoother legs and hips.</b> Thighs and calves taper into the knee and ankle, and the hips and pants no longer flare out.</li><li><b>Smaller shoulder pads.</b> The pads and deltoids sit closer to the body, so the shoulders no longer look oversized.</li><li><b>Checked.</b> Flow, halftime, entrance, camp and run-out tests pass with no page errors.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.99 · Dec 24, 2026</summary><ul class="small"><li><b>Players look more realistic.</b> Light now wraps round the shoulders, chest and legs, with a soft rim along the edges and a sheen on the jerseys. Helmets catch a gloss highlight.</li><li><b>Rounder bodies.</b> Shoulders, arms, thighs and hands are smoother, and the gloves have rounded palms.</li><li><b>Numbers stay bright.</b> Jersey numbers read clearly in the shade and at night.</li><li><b>Still a stylised model.</b> Faces show mainly up close, through the facemask. The stadium and field are unchanged.</li><li><b>Checked.</b> Flow, halftime, entrance, camp and run-out tests pass with no page errors, and the body build keeps within its buffers.</li></ul></details>
@@ -833,7 +834,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= BUILD TAG + UPDATE DOT =================
-const BUILD_ID="2.02";
+const BUILD_ID="2.03";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 function seenBuild(){try{return localStorage.getItem("hitstick_seen_build")}catch(e){return null}}
@@ -2336,7 +2337,7 @@ function figure(b,x,z,ang,pose,col){
  bdE(C,up,0,.56,0,sw*.84,.3*br,dep*.96,jc);
  bdE(C,up,0,.7,0,sw*.98,.1,dep*.98,jc);
  for(const s of[-1,1])bdE(C,up,s*sw*.5,.8,0,sw*.5,.09,dep*.8,jc,BD.sphL);   // trapezius: joins the neck to each shoulder
- for(const s of[-1,1])bdE(C,up,s*sw*.9,.75,0,.14,.13,.14,jc);
+ for(const s of[-1,1])bdE(C,up,s*sw*.9,.75,0,.12,.11,.12,jc);
  // neck, head
  bake(b,BD.neck,leafM(up,0,.7,0,0,0,nk,.3,nk),sk);
  bdE(b,up,0,1.0,0,.165,.19,.172,sk);
@@ -2366,7 +2367,7 @@ function figure(b,x,z,ang,pose,col){
  // arms: jersey sleeves with trim cuffs, skin forearms, gloved hands with four fingers and a thumb
  for(const s of[-1,1]){const a=s<0?(ps.armL||0):(ps.armR||0),fa=s<0?ps.foreL:ps.foreR;
   const sh=mul(up,mtx(s*(sw*.94-(ps.tuck||0)*.3),.78,0,a,0,1,1,1));
-  bdE(C,sh,0,0,0,ar*1.1,ar*1.1,ar*1.1,sl);                      // shoulder joint
+  bdE(C,sh,0,0,0,ar*1.02,ar*1.02,ar*1.02,sl);                   // shoulder joint
   bake(C,BD.arm,leafM(sh,0,-.6,0,0,0,ar,.6,ar),sl);
   if(!LOD)bake(C,BD.sleeve,leafM(sh,0,-.6,0,0,0,ar*1.08,.05,ar*1.08),tc);
   const el=mul(sh,mtx(0,-.6,0,fa!==undefined?fa-a:(ps.straightArm===s?0:Math.max(0,a)*.5+.12),0,1,1,1));
@@ -2391,11 +2392,13 @@ function figure(b,x,z,ang,pose,col){
   if(!LOD)bake(C,BD.sock,leafM(an,0,-.07,0,0,0,ca*.92,.2,ca*.92),so);
   bake(H,GCUBE,leafM(an,0,-.07,.08,0,0,.15,.07,.3),cl)}
 }
+// one knob for overall build: every player's widths are scaled by this (lower is slimmer)
+const BODY_SLIM=.9;
 // the player's body: his position's preset, varied per player (the same every time, so a player always looks the same)
 function bodyFor(p){const role=(p&&p.role)||"lb",base=BODY_PRESET[role]||BODY_DEF,rnd=mulberry32(hashStr("body"+((p&&p.team)||"")+((p&&p.label)||"")+role));
- const sz=()=>.94+.12*rnd();
- return{sw:base.sw*(.97+.06*rnd()),dep:base.dep*(.96+.08*rnd()),wa:base.wa*(.96+.08*rnd()),th:base.th*sz(),ca:base.ca*sz(),ar:base.ar*sz(),
-  nk:base.nk*(.94+.12*rnd()),hg:base.hg*(.98+.04*rnd()),skin:SKINS[Math.floor(rnd()*SKINS.length)],hair:HAIRS[Math.floor(rnd()*HAIRS.length)],hairLen:[0,0,1,1.4][Math.floor(rnd()*4)]}}
+ const sz=()=>(.94+.12*rnd())*BODY_SLIM;
+ return{sw:base.sw*BODY_SLIM*(.97+.06*rnd()),dep:base.dep*BODY_SLIM*(.96+.08*rnd()),wa:base.wa*BODY_SLIM*(.96+.08*rnd()),th:base.th*sz(),ca:base.ca*sz(),ar:base.ar*sz(),
+  nk:base.nk*BODY_SLIM*(.94+.12*rnd()),hg:base.hg*(.98+.04*rnd()),skin:SKINS[Math.floor(rnd()*SKINS.length)],hair:HAIRS[Math.floor(rnd()*HAIRS.length)],hairLen:[0,0,1,1.4][Math.floor(rnd()*4)]}}
 // the jersey number: from his position's range, the same for the same player every time
 function numberFor(p){const r=NUM_RANGE[(p&&p.role)||"lb"]||[1,99];return r[0]+Math.floor(mulberry32(hashStr("#"+((p&&p.team)||"")+((p&&p.label)||"")))()*(r[1]-r[0]+1))}
 // the kit for one player, with his body and number attached
