@@ -444,7 +444,8 @@ body.career-live #defBook{display:none!important}
 <section id="scPost" class="screen"><div class="panel" id="scPostBody"></div></section>
 <section id="scHist" class="screen"><h2>Career history</h2><div id="scHistBody"></div><div class="row"><button data-sc="hist-back">← BACK</button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 1.97 · Dec 24, 2026</summary><ul class="small"><li><b>Player models rebuilt.</b> Players have real body shapes: shoulders, chest, arms, legs and hands with fingers. Each position is built differently. Quarterbacks, running backs, receivers, linebackers, linemen and kickers each have their own frame, and every player has his own skin tone, hair and build.</li><li><b>Helmets and uniforms.</b> Helmets have a facemask cage and a centre stripe. Shoulder pads show under the jersey, and pants, socks, gloves and cleats are in the team colours. Jersey numbers show on the front and back.</li><li><b>Movement.</b> Players breathe at rest, lean into turns and twist a little as they run. Arms follow the body, gloves stay on the hands, and cleats stay on the turf.</li><li><b>Limits.</b> Faces show mainly up close, through the facemask. Team logos are colour panels, not logo art. Feet do not yet adjust to the ground on uneven steps.</li><li><b>Checked.</b> The regression suite passes: sim, camp, run-out, flow, coach, halftime and entrance tests, with no page errors.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.98 · Dec 24, 2026</summary><ul class="small"><li><b>One career record.</b> Superstar saves now keep league stats, transactions and league awards in a single shared record. Nothing you see changes yet. Saves from earlier builds load as before, with the new record added.</li><li><b>Checked.</b> Reference saves from High School, College and the NFL load with every field unchanged, play on, and keep their new records through a save and reload.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.97 · Dec 24, 2026</summary><ul class="small"><li><b>Player models rebuilt.</b> Players have real body shapes: shoulders, chest, arms, legs and hands with fingers. Each position is built differently. Quarterbacks, running backs, receivers, linebackers, linemen and kickers each have their own frame, and every player has his own skin tone, hair and build.</li><li><b>Helmets and uniforms.</b> Helmets have a facemask cage and a centre stripe. Shoulder pads show under the jersey, and pants, socks, gloves and cleats are in the team colours. Jersey numbers show on the front and back.</li><li><b>Movement.</b> Players breathe at rest, lean into turns and twist a little as they run. Arms follow the body, gloves stay on the hands, and cleats stay on the turf.</li><li><b>Limits.</b> Faces show mainly up close, through the facemask. Team logos are colour panels, not logo art. Feet do not yet adjust to the ground on uneven steps.</li><li><b>Checked.</b> The regression suite passes: sim, camp, run-out, flow, coach, halftime and entrance tests, with no page errors.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.96 · Dec 23, 2026</summary><ul class="small"><li><b>Sim to My Appearance.</b> When your player is hurt or not in the starting group, the hub button simulates the weeks until he is healthy and starting again, then stops before that game. Weeks you miss are simulated at team level: no snaps or stats for him. A progress screen lists the results and updates, and you can cancel.</li><li><b>Injuries.</b> Your player can be hurt in a game and miss a few games. League players can be hurt too, and an injured starter costs his team rating.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.95 · Dec 23, 2026</summary><ul class="small"><li><b>Run-out in Superstar.</b> Sometimes the team waits behind a closed tunnel door: teammates slap helmets, you smack your own helmet with both hands, and after about seven seconds the door rolls up. The home crowd gets loud. Then the opponent runs out.</li><li><b>Captains and the coin toss.</b> Both captains walk to midfield in your helmet view for the toss. They shake hands after it, except in a rivalry game (college rivals, and each NFL team's closest division rival). The toss decides the kickoff.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.94 · Dec 23, 2026</summary><ul class="small"><li><b>Training camp in Superstar.</b> Every NFL season opens with four camp days. Each day you pick a drill (position reps, installing the playbook, film and meetings, or conditioning), and the coach grades the day.</li><li><b>Position battles.</b> The depth chart board shows you against the rest of the team's players at your position, with your rating and theirs. A good camp moves you up the board; a bad one lets someone pass you.</li><li><b>Roster cuts.</b> At the end of camp the team keeps as many players at each position as it has roster spots. If you are last on a full group, you are released and can sign with one of the teams that would give you a job.</li><li><b>Weekly depth chart.</b> Every practice week re-sorts the board, and the news tells you when you win or lose the starting job. The game starts the top of the board, so performance decides who plays.</li></ul></details>
@@ -828,7 +829,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= BUILD TAG + UPDATE DOT =================
-const BUILD_ID="1.97";
+const BUILD_ID="1.98";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 function seenBuild(){try{return localStorage.getItem("hitstick_seen_build")}catch(e){return null}}
@@ -5588,6 +5589,7 @@ function scMigrate(d){
  for(const k of SC_STAT_KEYS){if(d.agg[k]==null)d.agg[k]=0;if(d.career[k]==null)d.career[k]=0}
  for(const o of[d.agg,d.career]){if(o.games==null)o.games=0;if(o.starts==null)o.starts=0}
  if(d.morale==null)d.morale=60;if(d.loyalty==null)d.loyalty=50;if(d.streakBackup==null)d.streakBackup=0;if(d.draftBonus==null)d.draftBonus=0;
+ scDbEnsure(d);
  return d}
 
 // ---------- small shared helpers ----------
@@ -6051,6 +6053,32 @@ function scFastGame(my,their){const g=scNextGame();if(!g||!SC)return null;
  SC.gameIdx=SC.sched.indexOf(g);
  scApplyResult(g,{my,their,stat,tm,op,starter:scIsStarter(),rival:null,objs:g.obj});
  return g}
+// ================= SUPERSTAR: the shared career database =================
+// One record inside each save. Every career feature writes league player stats, transactions and
+// league awards through these functions. Older records (SC.nfl, SC.cfb, SC.hist, SC.awards, SC.agg,
+// SC.career) stay where they are. Saves from older builds get the record from scMigrate.
+const SC_DB_VER=1;
+function scDbNew(){return{ver:SC_DB_VER,players:{},tx:[],leagueAwards:[]}}
+// makes sure a save has the record, filling anything missing; nothing already saved is changed
+function scDbEnsure(d){
+ if(!d.db||typeof d.db!=="object")d.db=scDbNew();
+ const x=d.db;x.ver=SC_DB_VER;
+ x.players=x.players||{};x.tx=x.tx||[];x.leagueAwards=x.leagueAwards||[];
+ return x}
+// adds one season's numbers for one player: who is {name, team, pos}; line is a stat object
+function scDbLine(pid,season,who,line){
+ if(!SC)return null;
+ const P=scDbEnsure(SC).players;
+ const row=P[pid]||(P[pid]={n:who.name,t:who.team,p:who.pos,s:{}});
+ row.t=who.team;
+ const s=row.s[season]||(row.s[season]={});
+ for(const k in line)s[k]=(s[k]||0)+(line[k]||0);
+ return row}
+// records one transaction (trade, signing, release, draft pick, tag) with the season and stage it happened in
+function scDbTx(entry){
+ if(!SC)return null;
+ const e=Object.assign({season:SC.season,stage:SC.stage},entry);
+ scDbEnsure(SC).tx.push(e);return e}
 // ================= SUPERSTAR 2.0 (UI A): the tabbed hub, portal, offseason, post-game interview =================
 
 let SC_HUB_TAB="game";
