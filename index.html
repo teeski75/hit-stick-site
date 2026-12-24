@@ -444,7 +444,8 @@ body.career-live #defBook{display:none!important}
 <section id="scPost" class="screen"><div class="panel" id="scPostBody"></div></section>
 <section id="scHist" class="screen"><h2>Career history</h2><div id="scHistBody"></div><div class="row"><button data-sc="hist-back">← BACK</button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 2.00 · Dec 24, 2026</summary><ul class="small"><li><b>Real builds, not bulky ones.</b> Quarterbacks, receivers, running backs and defensive backs are slimmer, with narrower shoulders and arms. Linemen are still the biggest, but less boxy.</li><li><b>Smoother legs and hips.</b> Thighs and calves taper into the knee and ankle, and the hips and pants no longer flare out.</li><li><b>Smaller shoulder pads.</b> The pads and deltoids sit closer to the body, so the shoulders no longer look oversized.</li><li><b>Checked.</b> Flow, halftime, entrance, camp and run-out tests pass with no page errors.</li></ul></details>
+<details open><summary>HIT STICK BUILD 2.01 · Dec 24, 2026</summary><ul class="small"><li><b>Connected bodies.</b> Shoulders, elbows, wrists, hips, knees and ankles are joined, so the arms and legs no longer float or leave gaps. The neck joins into the shoulders, and the hands sit on the wrists.</li><li><b>Smoother legs.</b> Calves no longer pinch into beads at the knee.</li><li><b>Checked.</b> Flow, halftime, entrance, camp and run-out tests pass with no page errors, and the body build keeps within its buffers.</li></ul></details>
+<details><summary>HIT STICK BUILD 2.00 · Dec 24, 2026</summary><ul class="small"><li><b>Real builds, not bulky ones.</b> Quarterbacks, receivers, running backs and defensive backs are slimmer, with narrower shoulders and arms. Linemen are still the biggest, but less boxy.</li><li><b>Smoother legs and hips.</b> Thighs and calves taper into the knee and ankle, and the hips and pants no longer flare out.</li><li><b>Smaller shoulder pads.</b> The pads and deltoids sit closer to the body, so the shoulders no longer look oversized.</li><li><b>Checked.</b> Flow, halftime, entrance, camp and run-out tests pass with no page errors.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.99 · Dec 24, 2026</summary><ul class="small"><li><b>Players look more realistic.</b> Light now wraps round the shoulders, chest and legs, with a soft rim along the edges and a sheen on the jerseys. Helmets catch a gloss highlight.</li><li><b>Rounder bodies.</b> Shoulders, arms, thighs and hands are smoother, and the gloves have rounded palms.</li><li><b>Numbers stay bright.</b> Jersey numbers read clearly in the shade and at night.</li><li><b>Still a stylised model.</b> Faces show mainly up close, through the facemask. The stadium and field are unchanged.</li><li><b>Checked.</b> Flow, halftime, entrance, camp and run-out tests pass with no page errors, and the body build keeps within its buffers.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.98 · Dec 24, 2026</summary><ul class="small"><li><b>One career record.</b> Superstar saves now keep league stats, transactions and league awards in a single shared record. Nothing you see changes yet. Saves from earlier builds load as before, with the new record added.</li><li><b>Checked.</b> Reference saves from High School, College and the NFL load with every field unchanged, play on, and keep their new records through a save and reload.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.97 · Dec 24, 2026</summary><ul class="small"><li><b>Player models rebuilt.</b> Players have real body shapes: shoulders, chest, arms, legs and hands with fingers. Each position is built differently. Quarterbacks, running backs, receivers, linebackers, linemen and kickers each have their own frame, and every player has his own skin tone, hair and build.</li><li><b>Helmets and uniforms.</b> Helmets have a facemask cage and a centre stripe. Shoulder pads show under the jersey, and pants, socks, gloves and cleats are in the team colours. Jersey numbers show on the front and back.</li><li><b>Movement.</b> Players breathe at rest, lean into turns and twist a little as they run. Arms follow the body, gloves stay on the hands, and cleats stay on the turf.</li><li><b>Limits.</b> Faces show mainly up close, through the facemask. Team logos are colour panels, not logo art. Feet do not yet adjust to the ground on uneven steps.</li><li><b>Checked.</b> The regression suite passes: sim, camp, run-out, flow, coach, halftime and entrance tests, with no page errors.</li></ul></details>
@@ -831,7 +832,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= BUILD TAG + UPDATE DOT =================
-const BUILD_ID="2.00";
+const BUILD_ID="2.01";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 function seenBuild(){try{return localStorage.getItem("hitstick_seen_build")}catch(e){return null}}
@@ -2279,7 +2280,7 @@ const BODY_PRESET={qb:{sw:.44,dep:.23,wa:.31,th:.17,ca:.12,ar:.11,nk:.11,hg:1},r
 const BODY_DEF=BODY_PRESET.lb;
 const NUM_RANGE={qb:[1,19],k:[1,19],p:[1,19],rb:[20,39],db:[20,39],wr:[80,89],te:[80,89],ol:[60,79],dl:[90,99],lb:[40,59]};
 // a tube along +Y from its bottom ring (0) to its top ring (1); the radius profile runs bottom to top, and both ends close
-const BD_PRO={thigh:[0,.55,.78,.92,1,.9,.6,0],calf:[0,.55,.85,1,.8,.5,0],arm:[0,.9,1,.96,.78,0],fore:[0,.7,1,.9,.6,0],
+const BD_PRO={thigh:[0,.55,.78,.92,1,.9,.6,0],calf:[0,.6,.9,1,.9,.7,.55],arm:[0,.9,1,.96,.78,0],fore:[0,.7,1,.9,.6,0],
  neck:[0,1,1,0],finger:[0,1,1,0],sleeve:[0,1,1,0]};
 function bdTube(prof,S){const R=prof.length-1,P=[],N=[],T=[],I=[];
  for(let j=0;j<=R;j++){const t=j/R;let dr;
@@ -2333,6 +2334,7 @@ function figure(b,x,z,ang,pose,col){
  bdE(C,up,0,.18,0,wa*.94,.22,dep*.9,jc);
  bdE(C,up,0,.56,0,sw*.84,.3*br,dep*.96,jc);
  bdE(C,up,0,.7,0,sw*.98,.1,dep*.98,jc);
+ for(const s of[-1,1])bdE(C,up,s*sw*.5,.8,0,sw*.5,.09,dep*.8,jc,BD.sphL);   // trapezius: joins the neck to each shoulder
  for(const s of[-1,1])bdE(C,up,s*sw*.9,.75,0,.14,.13,.14,jc);
  // neck, head
  bake(b,BD.neck,leafM(up,0,.7,0,0,0,nk,.3,nk),sk);
@@ -2359,22 +2361,28 @@ function figure(b,x,z,ang,pose,col){
  // arms: jersey sleeves with trim cuffs, skin forearms, gloved hands with four fingers and a thumb
  for(const s of[-1,1]){const a=s<0?(ps.armL||0):(ps.armR||0),fa=s<0?ps.foreL:ps.foreR;
   const sh=mul(up,mtx(s*(sw*.94-(ps.tuck||0)*.3),.78,0,a,0,1,1,1));
+  bdE(C,sh,0,0,0,ar*1.1,ar*1.1,ar*1.1,sl);                      // shoulder joint
   bake(C,BD.arm,leafM(sh,0,-.6,0,0,0,ar,.6,ar),sl);
   if(!LOD)bake(C,BD.sleeve,leafM(sh,0,-.6,0,0,0,ar*1.08,.05,ar*1.08),tc);
   const el=mul(sh,mtx(0,-.6,0,fa!==undefined?fa-a:(ps.straightArm===s?0:Math.max(0,a)*.5+.12),0,1,1,1));
+  bdE(C,el,0,0,0,ar*.92,ar*.92,ar*.92,sl,BD.sphL);              // elbow joint
   bake(b,BD.fore,leafM(el,0,-.5,0,0,0,ar*.9,.5,ar*.9),sk);
   const hf=mul(el,mtx(0,-.5,0,0,0,1,1,1));
-  bdE(b,hf,0,-.1,0,.072,.09,.05,gl);
+  bdE(b,hf,0,0,0,ar*.78,ar*.7,ar*.78,sk,BD.sphL);               // wrist joint
+  bdE(b,hf,0,-.08,0,.072,.09,.05,gl);
   if(!LOD){for(const xo of[-.056,-.019,.019,.056])bake(b,BD.finger,leafM(hf,xo,-.27,0,0,0,.02,.1,.02),gl);
    bake(b,BD.finger,leafM(hf,s*.085,-.2,0,0,0,.024,.08,.024),gl)}}
  // legs: pants with a trim stripe, socks, cleats; the soles sit on the ground when standing
  for(const s of[-1,1]){const a=s<0?(ps.legL||0):(ps.legR||0);
   const thF=mul(R,mtx(s*hw,1,0,a,0,1,1,1));
+  bdE(C,thF,0,0,0,th*1.02,th*1.02,th*1.02,pc);                  // hip joint
   bake(C,BD.thigh,leafM(thF,0,-.5,0,0,0,th*1.08,.5,th*1.08),pc);
   if(!LOD)bake(C,BD.sleeve,leafM(thF,0,-.34,0,0,0,th*1.12,.05,th*1.12),tc);
   const kn=mul(thF,mtx(0,-.5,0,Math.max(0,a)*.9,0,1,1,1));
+  bdE(C,kn,0,0,0,th*.62,th*.62,th*.62,pc,BD.sphL);              // knee joint
   bake(C,BD.calf,leafM(kn,0,-.31,0,0,0,ca*1.06,.31,ca*1.06),pc);
   const an=mul(kn,mtx(0,-.43,0,0,0,1,1,1));
+  bdE(C,an,0,0,0,ca*.8,ca*.8,ca*.8,so,BD.sphL);                 // ankle joint
   if(!LOD)bake(C,BD.sock,leafM(an,0,-.07,0,0,0,ca*.92,.2,ca*.92),so);
   bake(H,GCUBE,leafM(an,0,-.07,.08,0,0,.15,.07,.3),cl)}
 }
@@ -2402,7 +2410,7 @@ let CLVB=null,CLIB=null,HRVB=null,HRIB=null,NUVB=null,NUIB=null,WEAVE=null,NUMTE
 function bodyBuf(b){const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,b.v.byteLength,gl.DYNAMIC_DRAW);
  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,b.i.byteLength,gl.DYNAMIC_DRAW);return[vb,ib]}
 function initBodyGL(){
- DYNB.cloth=bld(90000,320000);DYNB.hard=bld(40000,120000);DYNB.num=bld(4000,12000);
+ DYNB.cloth=bld(90000,420000);DYNB.hard=bld(40000,120000);DYNB.num=bld(4000,12000);
  [CLVB,CLIB]=bodyBuf(DYNB.cloth);[HRVB,HRIB]=bodyBuf(DYNB.hard);[NUVB,NUIB]=bodyBuf(DYNB.num);
  WEAVE=tex(weaveCanvas());NUMTEX=tex(numberAtlas());
  U.k=gl.getUniformLocation(prog,"uK");U.b=gl.getUniformLocation(prog,"uB");U.mat=gl.getUniformLocation(prog,"uMat");U.eye=gl.getUniformLocation(prog,"uEye")}
