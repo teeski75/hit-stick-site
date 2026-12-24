@@ -444,7 +444,8 @@ body.career-live #defBook{display:none!important}
 <section id="scPost" class="screen"><div class="panel" id="scPostBody"></div></section>
 <section id="scHist" class="screen"><h2>Career history</h2><div id="scHistBody"></div><div class="row"><button data-sc="hist-back">← BACK</button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 1.98 · Dec 24, 2026</summary><ul class="small"><li><b>One career record.</b> Superstar saves now keep league stats, transactions and league awards in a single shared record. Nothing you see changes yet. Saves from earlier builds load as before, with the new record added.</li><li><b>Checked.</b> Reference saves from High School, College and the NFL load with every field unchanged, play on, and keep their new records through a save and reload.</li></ul></details>
+<details open><summary>HIT STICK BUILD 1.99 · Dec 24, 2026</summary><ul class="small"><li><b>Players look more realistic.</b> Light now wraps round the shoulders, chest and legs, with a soft rim along the edges and a sheen on the jerseys. Helmets catch a gloss highlight.</li><li><b>Rounder bodies.</b> Shoulders, arms, thighs and hands are smoother, and the gloves have rounded palms.</li><li><b>Numbers stay bright.</b> Jersey numbers read clearly in the shade and at night.</li><li><b>Still a stylised model.</b> Faces show mainly up close, through the facemask. The stadium and field are unchanged.</li><li><b>Checked.</b> Flow, halftime, entrance, camp and run-out tests pass with no page errors, and the body build keeps within its buffers.</li></ul></details>
+<details><summary>HIT STICK BUILD 1.98 · Dec 24, 2026</summary><ul class="small"><li><b>One career record.</b> Superstar saves now keep league stats, transactions and league awards in a single shared record. Nothing you see changes yet. Saves from earlier builds load as before, with the new record added.</li><li><b>Checked.</b> Reference saves from High School, College and the NFL load with every field unchanged, play on, and keep their new records through a save and reload.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.97 · Dec 24, 2026</summary><ul class="small"><li><b>Player models rebuilt.</b> Players have real body shapes: shoulders, chest, arms, legs and hands with fingers. Each position is built differently. Quarterbacks, running backs, receivers, linebackers, linemen and kickers each have their own frame, and every player has his own skin tone, hair and build.</li><li><b>Helmets and uniforms.</b> Helmets have a facemask cage and a centre stripe. Shoulder pads show under the jersey, and pants, socks, gloves and cleats are in the team colours. Jersey numbers show on the front and back.</li><li><b>Movement.</b> Players breathe at rest, lean into turns and twist a little as they run. Arms follow the body, gloves stay on the hands, and cleats stay on the turf.</li><li><b>Limits.</b> Faces show mainly up close, through the facemask. Team logos are colour panels, not logo art. Feet do not yet adjust to the ground on uneven steps.</li><li><b>Checked.</b> The regression suite passes: sim, camp, run-out, flow, coach, halftime and entrance tests, with no page errors.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.96 · Dec 23, 2026</summary><ul class="small"><li><b>Sim to My Appearance.</b> When your player is hurt or not in the starting group, the hub button simulates the weeks until he is healthy and starting again, then stops before that game. Weeks you miss are simulated at team level: no snaps or stats for him. A progress screen lists the results and updates, and you can cancel.</li><li><b>Injuries.</b> Your player can be hurt in a game and miss a few games. League players can be hurt too, and an injured starter costs his team rating.</li></ul></details>
 <details><summary>HIT STICK BUILD 1.95 · Dec 23, 2026</summary><ul class="small"><li><b>Run-out in Superstar.</b> Sometimes the team waits behind a closed tunnel door: teammates slap helmets, you smack your own helmet with both hands, and after about seven seconds the door rolls up. The home crowd gets loud. Then the opponent runs out.</li><li><b>Captains and the coin toss.</b> Both captains walk to midfield in your helmet view for the toss. They shake hands after it, except in a rivalry game (college rivals, and each NFL team's closest division rival). The toss decides the kickoff.</li></ul></details>
@@ -829,7 +830,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= BUILD TAG + UPDATE DOT =================
-const BUILD_ID="1.98";
+const BUILD_ID="1.99";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 function seenBuild(){try{return localStorage.getItem("hitstick_seen_build")}catch(e){return null}}
@@ -2289,9 +2290,9 @@ function bdSph(LA,LO){const P=[],N=[],T=[],I=[];
  for(let i=0;i<=LA;i++){const th=i/LA*Math.PI;for(let j=0;j<=LO;j++){const ph=j/LO*Math.PI*2,x=Math.sin(th)*Math.cos(ph),y=Math.cos(th),z=Math.sin(th)*Math.sin(ph);P.push(x,y,z);N.push(x,y,z);T.push(j/LO,i/LA)}}
  for(let i=0;i<LA;i++)for(let j=0;j<LO;j++){const a=i*(LO+1)+j,b=a+LO+1;I.push(a,b,a+1,a+1,b,b+1)}
  return geo(P,N,T,I)}
-const BD={thigh:bdTube(BD_PRO.thigh,8),calf:bdTube(BD_PRO.calf,8),arm:bdTube(BD_PRO.arm,8),fore:bdTube(BD_PRO.fore,8),
- neck:bdTube(BD_PRO.neck,6),finger:bdTube(BD_PRO.finger,3),sleeve:bdTube(BD_PRO.sleeve,6),bar:bdTube([1,1],3),sock:bdTube([1,1],6),
- sphM:bdSph(5,8),sphL:bdSph(2,5)};
+const BD={thigh:bdTube(BD_PRO.thigh,12),calf:bdTube(BD_PRO.calf,12),arm:bdTube(BD_PRO.arm,12),fore:bdTube(BD_PRO.fore,12),
+ neck:bdTube(BD_PRO.neck,10),finger:bdTube(BD_PRO.finger,4),sleeve:bdTube(BD_PRO.sleeve,10),bar:bdTube([1,1],3),sock:bdTube([1,1],8),
+ sphM:bdSph(8,12),sphL:bdSph(3,6)};
 // the transform M * (translate, rotate, scale) written into a scratch matrix: the same maths as mtx() then mul(), with no allocation.
 // Leaf parts are used at once by bake(), so one scratch matrix serves every leaf.
 const LEAF_A=new Float32Array(16),LEAF_B=new Float32Array(16);
@@ -2361,7 +2362,7 @@ function figure(b,x,z,ang,pose,col){
   const el=mul(sh,mtx(0,-.6,0,fa!==undefined?fa-a:(ps.straightArm===s?0:Math.max(0,a)*.5+.12),0,1,1,1));
   bake(b,BD.fore,leafM(el,0,-.5,0,0,0,ar*.9,.5,ar*.9),sk);
   const hf=mul(el,mtx(0,-.5,0,0,0,1,1,1));
-  bake(b,GCUBE,leafM(hf,0,-.17,0,0,0,.15,.17,.09),gl);
+  bdE(b,hf,0,-.1,0,.072,.09,.05,gl);
   if(!LOD){for(const xo of[-.056,-.019,.019,.056])bake(b,BD.finger,leafM(hf,xo,-.27,0,0,0,.02,.1,.02),gl);
    bake(b,BD.finger,leafM(hf,s*.085,-.2,0,0,0,.024,.08,.024),gl)}}
  // legs: pants with a trim stripe, socks, cleats; the soles sit on the ground when standing
@@ -2399,15 +2400,17 @@ let CLVB=null,CLIB=null,HRVB=null,HRIB=null,NUVB=null,NUIB=null,WEAVE=null,NUMTE
 function bodyBuf(b){const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,b.v.byteLength,gl.DYNAMIC_DRAW);
  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,b.i.byteLength,gl.DYNAMIC_DRAW);return[vb,ib]}
 function initBodyGL(){
- DYNB.cloth=bld(70000,200000);DYNB.hard=bld(40000,120000);DYNB.num=bld(4000,12000);
+ DYNB.cloth=bld(90000,320000);DYNB.hard=bld(40000,120000);DYNB.num=bld(4000,12000);
  [CLVB,CLIB]=bodyBuf(DYNB.cloth);[HRVB,HRIB]=bodyBuf(DYNB.hard);[NUVB,NUIB]=bodyBuf(DYNB.num);
  WEAVE=tex(weaveCanvas());NUMTEX=tex(numberAtlas());
- U.k=gl.getUniformLocation(prog,"uK");U.sp=gl.getUniformLocation(prog,"uSp")}
-// the cloth, the helmets and the numbers are drawn after the skin: cloth with the weave, helmets with a gloss, numbers cut out
+ U.k=gl.getUniformLocation(prog,"uK");U.b=gl.getUniformLocation(prog,"uB");U.mat=gl.getUniformLocation(prog,"uMat");U.eye=gl.getUniformLocation(prog,"uEye")}
+// the cloth, the helmets and the numbers are drawn after the skin: cloth with the weave and a sheen, helmets with a gloss, numbers cut out
 function drawBodyExtras(){
- uploadDraw(DYNB.cloth,CLVB,CLIB,WEAVE);
- gl.uniform1f(U.sp,1);uploadDraw(DYNB.hard,HRVB,HRIB,0);gl.uniform1f(U.sp,0);
- gl.uniform1f(U.k,1);uploadDraw(DYNB.num,NUVB,NUIB,NUMTEX);gl.uniform1f(U.k,0)}
+ gl.uniform1f(U.b,1);
+ gl.uniform1f(U.mat,1);uploadDraw(DYNB.cloth,CLVB,CLIB,WEAVE);
+ gl.uniform1f(U.mat,2);uploadDraw(DYNB.hard,HRVB,HRIB,0);
+ gl.uniform1f(U.mat,3);gl.uniform1f(U.k,1);uploadDraw(DYNB.num,NUVB,NUIB,NUMTEX);gl.uniform1f(U.k,0);
+ gl.uniform1f(U.b,0)}
 
 function ballMesh(b,x,h,z,ang,tilt){bake(b,GSPHERE,mtx(x,h,z,tilt,ang,.2,.2,.3),rgb("#8a451f"))}
 function shadow(s,x,z,r){bake(s,GQUAD,mtx(x,.03,z,0,0,r*2,1,r*2),[0,0,0])}
@@ -2497,14 +2500,25 @@ function buildWorldGL(){
  buildStadium(b);posts(b);WORLDSET=upload(b,WORLDSET);const sb=bld(4,6);bake(sb,GQUAD,mtx(MID,.04,60,0,0,W,1,120),[1,1,1]);SNOWSET=upload(sb,SNOWSET)}
 
 // ---------- GL plumbing ----------
-const VS="attribute vec3 aP;attribute vec3 aN;attribute vec2 aT;attribute vec3 aC;uniform mat4 uVP;varying vec3 vN;varying vec2 vT;varying vec3 vC;"+
- "void main(){gl_Position=uVP*vec4(aP,1.0);vN=aN;vT=aT;vC=aC;}";
-const FS="precision mediump float;varying vec3 vN;varying vec2 vT;varying vec3 vC;uniform sampler2D uS;uniform float uTx;uniform float uA;uniform float uL;uniform float uK;uniform float uSp;"+
+const VS="attribute vec3 aP;attribute vec3 aN;attribute vec2 aT;attribute vec3 aC;uniform mat4 uVP;varying vec3 vN;varying vec2 vT;varying vec3 vC;varying vec3 vW;"+
+ "void main(){gl_Position=uVP*vec4(aP,1.0);vN=aN;vT=aT;vC=aC;vW=aP;}";
+// uB=1 shades the players: a soft key light that wraps round the body, sky and ground light, a rim on the edges,
+// and a material term (uMat: 0 skin, 1 fabric sheen, 2 helmet gloss). Everything else keeps the old flat-diffuse path.
+const FS="precision mediump float;varying vec3 vN;varying vec2 vT;varying vec3 vC;varying vec3 vW;uniform sampler2D uS;uniform float uTx;uniform float uA;uniform float uL;uniform float uK;uniform float uB;uniform float uMat;uniform vec3 uEye;"+
  "void main(){vec3 n=normalize(vN);float d=max(dot(n,normalize(vec3(0.5,1.0,0.35))),0.0);float l=0.42+0.66*d;vec4 c=vec4(vC,1.0);"+
  "if(uTx>0.5){c=texture2D(uS,vT)*vec4(vC,1.0);}"+
  "if(uK>0.5&&c.a<0.5)discard;"+
- "if(uSp>0.5){float hs=pow(max(dot(n,normalize(vec3(0.3,0.85,0.6))),0.0),12.0);c.rgb+=vec3(0.3*hs);}"+
- "gl_FragColor=vec4(c.rgb*l*uL,c.a*uA);}";
+ "vec3 col=c.rgb*l;"+
+ "if(uB>0.5){vec3 L=normalize(vec3(0.5,1.0,0.35));vec3 V=normalize(uEye-vW);vec3 H=normalize(L+V);"+
+ "float wrap=clamp((dot(n,L)+0.4)/1.4,0.0,1.0);"+
+ "vec3 amb=mix(vec3(0.30,0.34,0.26),vec3(0.60,0.66,0.80),n.y*0.5+0.5)*0.55;"+
+ "float ao=0.80+0.20*(n.y*0.5+0.5);"+
+ "float rim=pow(1.0-max(dot(n,V),0.0),3.0)*0.22;"+
+ "float ndh=max(dot(n,H),0.0);"+
+ "float sp=uMat<0.5?0.05*pow(ndh,18.0):(uMat<1.5?0.12*pow(ndh,12.0):0.8*pow(ndh,40.0));"+
+ "vec3 lk=uMat>2.5?vec3(1.0):(amb+0.78*wrap)*ao;"+
+ "col=c.rgb*lk+vec3(rim)*vec3(0.55,0.62,0.72)+vec3(sp)*vec3(1.0,0.97,0.92);}"+
+ "gl_FragColor=vec4(col*uL,c.a*uA);}";
 function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s}
 function initGL(){if(!gl)return false;
  try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
@@ -2550,7 +2564,7 @@ function renderScene(dt){
  gl.useProgram(prog);gl.uniformMatrix4fv(U.vp,false,VIEW.vp);gl.uniform1f(U.a,1);gl.uniform1f(U.l,lightLevel());
  refreshFieldTex();drawSet(FIELDSET,fieldTex);drawSet(WORLDSET,0);drawCrowd(dt);weatherFx(dt);if(G.lightOn){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1f(U.a,.06);drawSet(POOLSET,0);gl.uniform1f(U.a,.32);drawSet(LAMPSET,0);gl.uniform1f(U.a,1);gl.depthMask(true);gl.disable(gl.BLEND)}
  if(G.weather==="Snow"&&(G.snowDepth||0)>0){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1f(U.a,Math.min(.55,(G.snowDepth||0)*.6));drawSet(SNOWSET,0);gl.uniform1f(U.a,1);gl.depthMask(true);gl.disable(gl.BLEND)}
- buildDynamic(dt);uploadDraw(DYNB,DYNVB,DYNIB,0);drawBodyExtras();
+ buildDynamic(dt);gl.uniform1f(U.b,1);gl.uniform1f(U.mat,0);gl.uniform3fv(U.eye,VIEW.eye);uploadDraw(DYNB,DYNVB,DYNIB,0);drawBodyExtras();
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
  uploadDraw(SHB,SHVB,SHIB,shadowTex);
  gl.depthMask(true);gl.disable(gl.BLEND)}
