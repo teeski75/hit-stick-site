@@ -444,7 +444,7 @@ body.career-live #defBook{display:none!important}
 <section id="scPost" class="screen"><div class="panel" id="scPostBody"></div></section>
 <section id="scHist" class="screen"><h2>Career history</h2><div id="scHistBody"></div><div class="row"><button data-sc="hist-back">← BACK</button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 2.03 · Dec 24, 2026</summary><ul class="small"><li><b>Less bulk.</b> Every player's body is about 10% slimmer: narrower chest, hips, arms and legs, and smaller shoulder pads and joints. Linemen are still the biggest, and quarterbacks, receivers and defensive backs are the slimmest.</li><li><b>Checked.</b> Flow, halftime, entrance, camp and run-out tests pass with no page errors, and the body build keeps within its buffers.</li></ul></details>
+<details open><summary>HIT STICK BUILD 2.04 · Dec 24, 2026</summary><ul class="small"><li><b>The career hub is a weekly dashboard.</b> Ten tiles: This week, Matchup, Player goals, Depth chart, Schedule, Standings, Player stats, Coach trust, News and Career progression. Tap a tile to open it. One stays open at a time.</li><li><b>Every tile does something.</b> Pick a game on the schedule to see its result, or a preview of the next one. Pick a team in the standings to see its points. Switch stats between this season and career, and news between yours and the league's. Spend XP and request a trade from the progression tile. Practice, the coach meeting, the press and the locker room stay under This week.</li><li><b>It remembers your view.</b> The open tile, the stats and news views, and the game or team you picked are saved with the career, so a reload brings you back to the same place.</li><li><b>Checked.</b> A new dashboard test covers each tile, each saved choice, a reload and the phone width. The career, migration, coach, sweep and camp tests all pass, and the three reference saves load with no field changed.</li></ul></details><details><summary>HIT STICK BUILD 2.03 · Dec 24, 2026</summary><ul class="small"><li><b>Less bulk.</b> Every player's body is about 10% slimmer: narrower chest, hips, arms and legs, and smaller shoulder pads and joints. Linemen are still the biggest, and quarterbacks, receivers and defensive backs are the slimmest.</li><li><b>Checked.</b> Flow, halftime, entrance, camp and run-out tests pass with no page errors, and the body build keeps within its buffers.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.02 · Dec 24, 2026</summary><ul class="small"><li><b>Realistic facemasks.</b> The facemask is a thin steel cage that follows the curve of the face: a top bar above the eyes, a nose bar, a jaw bar, three verticals, and a clip on each side that hooks onto the helmet. The bars are round rather than square, so they catch the light like real steel.</li><li><b>Checked.</b> Flow, halftime, camp and run-out tests pass with no page errors, and the body build keeps within its buffers.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.01 · Dec 24, 2026</summary><ul class="small"><li><b>Connected bodies.</b> Shoulders, elbows, wrists, hips, knees and ankles are joined, so the arms and legs no longer float or leave gaps. The neck joins into the shoulders, and the hands sit on the wrists.</li><li><b>Smoother legs.</b> Calves no longer pinch into beads at the knee.</li><li><b>Checked.</b> Flow, halftime, entrance, camp and run-out tests pass with no page errors, and the body build keeps within its buffers.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.00 · Dec 24, 2026</summary><ul class="small"><li><b>Real builds, not bulky ones.</b> Quarterbacks, receivers, running backs and defensive backs are slimmer, with narrower shoulders and arms. Linemen are still the biggest, but less boxy.</li><li><b>Smoother legs and hips.</b> Thighs and calves taper into the knee and ankle, and the hips and pants no longer flare out.</li><li><b>Smaller shoulder pads.</b> The pads and deltoids sit closer to the body, so the shoulders no longer look oversized.</li><li><b>Checked.</b> Flow, halftime, entrance, camp and run-out tests pass with no page errors.</li></ul></details>
@@ -834,7 +834,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= BUILD TAG + UPDATE DOT =================
-const BUILD_ID="2.03";
+const BUILD_ID="2.04";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 function seenBuild(){try{return localStorage.getItem("hitstick_seen_build")}catch(e){return null}}
@@ -5614,7 +5614,7 @@ const SC_NFL_ROUND=["Wild Card","Divisional","Conference Championship","Super Bo
 
 // older saves gain every new field; nothing that was already saved is changed
 function scMigrate(d){
- const defs={cfb:null,nfl:null,awards:[],lastAwards:[],rep:50,mates:null,coachTrust:50,evals:[],battleBonus:0,off:null,flags:{},wnews:[],rivalKey:null,rivalLog:[],inj:null,leagueInj:[]};
+ const defs={cfb:null,nfl:null,awards:[],lastAwards:[],rep:50,mates:null,coachTrust:50,evals:[],battleBonus:0,off:null,flags:{},wnews:[],rivalKey:null,rivalLog:[],inj:null,leagueInj:[],dash:{open:"plan",stats:"season",news:"own",game:null,team:null}};
  for(const k in defs)if(d[k]===undefined)d[k]=JSON.parse(JSON.stringify(defs[k]));
  d.agg=d.agg||{};d.career=d.career||{};d.rec=d.rec||{w:0,l:0};d.sched=d.sched||[];d.log=d.log||[];d.news=d.news||[];
  d.hist=d.hist||[];d.ach=d.ach||[];d.iLog=d.iLog||[];d.pool=d.pool||[];d.picks=d.picks||[];d.offers=d.offers||[];d.fa=d.fa||[];
@@ -6113,43 +6113,13 @@ function scDbTx(entry){
  scDbEnsure(SC).tx.push(e);return e}
 // ================= SUPERSTAR 2.0 (UI A): the tabbed hub, portal, offseason, post-game interview =================
 
-let SC_HUB_TAB="game";
-const SC_TABS=[["game","GAME"],["player","PLAYER"],["team","TEAM"],["league","LEAGUE"],["news","NEWS"]];
 const scFxText=fx=>Object.entries(fx).map(([k,v])=>(v>0?"+":"")+v+" "+({rep:"REP",morale:"MORALE",coachTrust:"COACH",loyalty:"LOYALTY"}[k]||k)).join(" ");
-
-// ---------- the hub: the status bar, the player card, the next game, then five tabs ----------
-function scRenderHub(){const el=$("scHubBody");if(!el||!SC){scRenderMenu();return}
- scSyncInject();
- const next=scNextGame(),tab=SC_HUB_TAB,p=SC.p;
- const cheapest=Math.min(...SC_ATTR.map(([k])=>scUpCost(SC.attrs[k])));
- const d=scDepthIndex(),starters=DEPTH_NEED[SC.grp]||1;
- const role=d<0?"Not on the depth chart":(d<starters?"Starter":"Backup")+" (#"+(d+1)+" at "+SC.grp+")";
- el.innerHTML=`
- <div class="scStatus"><span class="scStatusTeam">${scEsc(SC.team.name)}</span>${SC.xp>=cheapest?`<span class="upBadge">UPGRADE AVAILABLE</span>`:""}<span class="scCoin">XP <b>${SC.xp}</b></span><span class="scCoin">PLAYBOOK <b>${SC.pp}</b> PP</span><span class="moraleTxt">Morale <span class="bar"><i style="width:${SC.morale}%"></i></span> ${SC.morale}</span><span class="moraleTxt">Reputation: ${scRepLabel(SC.rep)}</span></div>
- <div class="scHero">${scCard(p,{foot:SC.team.name,ovr:SC.ovr})}
-  <div class="scHeroInfo"><div class="tag">${scEsc(scSeasonLabel())}</div><h2>${scEsc(p.first)} ${scEsc(p.last)}</h2>
-   <p class="small muted">#${p.num} • ${scEsc(SC_POS_NAME[p.pos])} • ${scHt(p.h)} • ${p.w} lb • Age ${SC.age}</p>
-   <div class="scOvr"><b>${SC.ovr}</b><span>OVERALL</span></div>
-   <p class="small">Record ${SC.rec.w}-${SC.rec.l} • ${role}</p></div></div>
- ${next&&SC.phase==="season"?scNextBox(next):`<div class="row"><button class="primary" data-sc="route">CONTINUE</button></div>`}
- <div class="scTabs">${SC_TABS.map(([k,l])=>`<button data-sc="tab" data-t="${k}" class="${k===tab?"primary":""}">${l}</button>`).join("")}</div>
- <div class="scTab" data-tab="game" ${tab==="game"?"":"hidden"}>${scTabGame(next)}</div>
- <div class="scTab" data-tab="player" ${tab==="player"?"":"hidden"}>${scTabPlayer()}</div>
- <div class="scTab" data-tab="team" ${tab==="team"?"":"hidden"}>${scTabTeam()}</div>
- <div class="scTab" data-tab="league" ${tab==="league"?"":"hidden"}>${scTabLeague()}</div>
- <div class="scTab" data-tab="news" ${tab==="news"?"":"hidden"}>${scTabNews()}</div>
- <div class="row"><button data-sc="save">SAVE NOW</button><button data-sc="hist">HISTORY</button><button data-sc="menu">← MENU</button></div>`}
 
 function scNextBox(g){const nx=scTeamCol(g.opp),r=scRivalNow(g),out=scOut(),avail=scAvailable(),ready=!!g.practice&&!out;
  const tags=(g.po?scEsc(g.label).toUpperCase():"")+(scIsRivalry(g)?(g.po?" • ":"")+"RIVALRY":"");
  return`<div class="scNext"><div class="scNextInfo"><span class="oppChip" style="--c:${nx.c};--ct:${scInk(nx.c)}">${scEsc(nx.ab)}</span><div><div class="tag">NEXT GAME${tags?" • "+tags:""}</div><b>${g.home?"vs ":"at "}${scEsc(g.opp)}</b><div class="small muted">${g.home?"Home":"Away"}${r&&r.name?" • Rival: "+scEsc(r.name)+" ("+r.ovr+")":""}${out?" • OUT "+SC.inj.weeks+" GAME"+(SC.inj.weeks>1?"S":""):(avail?"":" • NOT IN THE STARTING GROUP")}</div></div></div>
   <button class="primary" data-sc="play" ${ready?"":"disabled"}>${out?"OUT WITH "+scEsc(SC.inj.kind).toUpperCase():(g.practice?"▶ PLAY NEXT GAME":"PRACTICE FIRST")}</button>${avail?"":`<button data-sc="sim-appear">SIM TO MY APPEARANCE</button>`}</div>`}
 
-// ---------- GAME tab: practice, the coach, the press, the objectives, the playbook ----------
-function scTabGame(g){if(!g||SC.phase!=="season")return`<div class="panel">${scHead("Season")}<p class="muted">No game to play this week.</p></div>`;
- const obj=(g.obj||scObjectives()).map(o=>"<li>"+scEsc(o.text)+"</li>").join("");
- return`${scPracticeHtml(g)}${scTalkHtml(g)}${scPressHtml(g)}
-  <div class="panel">${scHead("Objectives for this game")}<ul class="small">${obj}</ul></div>${scPlaybookHtml()}`}
 function scPracticeHtml(g){
  if(g.practice)return`<div class="panel">${scHead("This week's practice")}<p><b>${scEsc(g.practice.name)}</b> ${g.practice.ok?"<span class='pOk'>DONE</span>":"<span class='pNo'>NO GAIN</span>"}</p><p class="small">${scEsc(g.practice.msg)}</p>${g.battle?`<p class="small"><b>Depth chart:</b> ${g.battle.won?"you won":"you lost"} the battle with ${scEsc(g.battle.vs)} (${g.battle.ovr} OVR).</p>`:""}</div>`;
  return`<div class="panel">${scHead("Weekly practice")}<p class="small muted">Pick one before the game. It applies once, to this game.</p>
@@ -6163,68 +6133,9 @@ function scPressHtml(g){
  const q=scPressNow(g);
  return`<div class="panel">${scHead("Press conference")}<div class="qHead"><b>${scEsc(q.rep.n)}</b><span class="small muted">${scEsc(q.rep.o)}</span><span class="toneBadge ${q.rep.t.toLowerCase()}">${q.rep.t}</span></div><p class="qText">${scEsc(q.q)}</p><div class="pressAns">${q.opts.map((o,i)=>`<button class="scAns" data-sc="press" data-i="${i}"><span class="ansTxt">${scEsc(o.t)}</span><span class="impact">${scFxText(o.fx)}</span></button>`).join("")}</div></div>`}
 
-// ---------- PLAYER tab: the coach's read, reputation, upgrades, the season ----------
-function scTabPlayer(){const a=SC.agg,ev=SC.evals[0],achs=SC.ach.length?SC.ach.map(x=>{const def=SC_ACH.find(z=>z.id===x.id);return"<li><b>"+scEsc(def.name)+"</b> <span class='small muted'>"+scEsc(def.desc)+"</span></li>"}).join(""):"<li class='muted'>None yet</li>";
- const up=SC_ATTR.map(([k,l])=>{const c=scUpCost(SC.attrs[k]);return`<button data-sc="up" data-k="${k}" ${SC.xp<c||SC.attrs[k]>=99?"disabled":""}>${l} ${SC.attrs[k]} → ${SC.attrs[k]+1} <span class="small">(${c} XP)</span></button>`}).join("");
- return`<div class="panel">${scHead("Coach evaluation")}${ev?`<div class="evalGrade g${ev.grade}">${ev.grade}</div><p class="small"><b>${scEsc(ev.score)}</b> vs ${scEsc(ev.opp)}. ${scEsc(ev.text)} Focus: ${scEsc(ev.focus)}.</p>`:`<p class="muted small">No evaluation yet. The coach grades every game.</p>`}
-  <div class="kv"><span>Coach trust</span><span><span class="bar"><i style="width:${SC.coachTrust}%"></i></span> ${SC.coachTrust}</span></div></div>
- <div class="panel">${scHead("Reputation")}<div class="kv"><span>${scRepLabel(SC.rep)}</span><span><span class="bar"><i style="width:${SC.rep}%"></i></span> ${SC.rep}</span></div><p class="small muted">Reputation moves recruiting, free agency, and how the press treats you.</p></div>
- <div class="panel">${scHead("Upgrade attributes")}<p class="small muted">Costs XP. Your overall moves with them.</p><div class="scUp">${up}</div></div>
- <div class="panel">${scHead("This season")}
-  <div class="statgrid"><div class="stat"><b>${scYds(a)}</b><span class="small muted">YARDS</span></div><div class="stat"><b>${a.ptd+a.rtd+a.rectd}</b><span class="small muted">TOUCHDOWNS</span></div><div class="stat"><b>${a.tkl}</b><span class="small muted">TACKLES</span></div></div>
-  <div class="kv"><span>Games / starts</span><span>${a.games} / ${a.starts}</span></div>
-  <div class="kv"><span>Passing: completions / attempts</span><span>${a.cmp||0} / ${a.att||0}</span></div>
-  <div class="kv"><span>Yards: passing / rushing / receiving</span><span>${a.yds} / ${a.rushYds} / ${a.recYds}</span></div>
-  <div class="kv"><span>Sacks made / interceptions made</span><span>${a.sacks} / ${a.ints}</span></div>
-  <div class="kv"><span>Interceptions thrown</span><span>${a.int||0}</span></div></div>
- <div class="panel">${scHead("Achievements")}<ul class="small">${achs}</ul></div>`}
-
-// ---------- TEAM tab: depth chart and battles, the locker room, the rival ----------
-function scTabTeam(){const d=scDepthIndex(),starters=DEPTH_NEED[SC.grp]||1,next=scNextGame();
- const role=d<0?"Not on the depth chart":(d<starters?"Starter":"Backup")+" (#"+(d+1)+" at "+SC.grp+")";
- const contract=SC.contract?scMoney(SC.contract.salary)+" a year, "+SC.contract.years+" year"+(SC.contract.years===1?"":"s")+" left":"Not signed yet";
- const bg=SC.sched.slice().reverse().find(x=>x.battle);
- const locked=!!(next&&next.locker);
- const mates=(SC.mates||[]).map((m,i)=>`<div class="mateRow"><div><b>${scEsc(m.name)}</b> <span class="small muted">${m.ovr} OVR</span><span class="bar"><i style="width:${m.rel}%"></i></span></div><div class="mateBtns"><button data-sc="locker" data-i="${i}" data-k="train" ${locked?"disabled":""}>Work out</button><button data-sc="locker" data-i="${i}" data-k="advice" ${locked?"disabled":""}>Ask advice</button><button data-sc="locker" data-i="${i}" data-k="distance" ${locked?"disabled":""}>Keep distance</button></div></div>`).join("")||"<p class='muted small'>No teammates at your position yet.</p>";
- const rv=next?scRivalNow(next):null;
- const inSeason=SC.phase==="season"&&SC.stage==="nfl",canTrade=inSeason&&!SC.pendingTrade&&SC.morale<45&&(SC.streakBackup||0)>=2,canRetire=inSeason&&SC.age>=30;
- return`<div class="panel">${scHead("Team")}
-  <div class="kv"><span>Team</span><span>${scEsc(SC.team.name)}</span></div>
-  <div class="kv"><span>Depth chart</span><span>${role}</span></div>
-  <div class="kv"><span>Contract</span><span>${contract}</span></div>
-  <div class="kv"><span>Team loyalty</span><span>${SC.loyalty}</span></div></div>
- <div class="panel">${scHead("Depth chart battle")}${bg&&bg.battle?`<p class="small">${bg.battle.won?"You won":"You lost"} the battle with <b>${scEsc(bg.battle.vs)}</b> (${bg.battle.ovr} OVR). Battle bonus: ${SC.battleBonus>=0?"+":""}${SC.battleBonus}.</p>`:`<p class="small muted">Battles are fought with each practice. Battle bonus: ${SC.battleBonus>=0?"+":""}${SC.battleBonus}.</p>`}</div>
- <div class="panel">${scHead("Locker room")}<p class="small muted">${locked?"You have had your conversation this week.":"One conversation per game week."}</p>${mates}</div>
- <div class="panel">${scHead("Your future")}${SC.pendingTrade?`<p class="small">Trade accepted: you report to <b>${scEsc(SC.pendingTrade)}</b> next season.</p>`:""}
-  <div class="row">${canTrade?'<button data-sc="trade">REQUEST A TRADE</button>':""}${canRetire?'<button data-sc="retire-now">RETIRE NOW</button>':""}</div>
-  ${canTrade||canRetire?"":"<p class='small muted'>Nothing to decide right now. A trade request opens if you sit on the bench with low morale.</p>"}</div>
- <div class="panel">${scHead("Rival")}${rv&&rv.name?`<p class="small"><b>${scEsc(rv.name)}</b> • ${scEsc(rv.team)} • ${rv.ovr} OVR. Your rival at ${scEsc(SC.grp)} in next week's game.</p>`:"<p class='muted small'>No rival for the next game.</p>"}${SC.log.length&&SC.log[SC.log.length-1].rivalText?`<p class="small muted">Last game: ${scEsc(SC.log[SC.log.length-1].rivalText)}</p>`:""}</div>`}
-
-// ---------- LEAGUE tab: standings, rankings, the playoff picture, brackets ----------
-function scTabLeague(){if(SC.stage==="col"&&SC.cfb)return scLeagueCfb();if(SC.stage==="nfl"&&SC.nfl)return scLeagueNfl();
- return`<div class="panel">${scHead("League")}<p class="muted">Standings and rankings appear once you play college or NFL football.</p></div>`}
-function scLeagueCfb(){const L=SC.cfb,me=SC.team.key,k=L.of[me];
- const w=x=>L.t[x].w+"-"+L.t[x].l,cw=x=>L.t[x].cw+"-"+L.t[x].cl;
- const members=L.conf[k].slice().sort((a,b)=>(L.t[b].cw-L.t[b].cl)-(L.t[a].cw-L.t[a].cl)||(L.t[b].w-L.t[b].l)-(L.t[a].w-L.t[a].l));
- const top=(L.rank||[]).slice(0,25);
- return`<div class="panel">${scHead(SC_CONF_NAMES[k]+" Conference")}${members.map((x,i)=>`<div class="kv ${x===me?"me":""}"><span>${i+1}. ${scEsc(x)}</span><span>${cw(x)} conf • ${w(x)}</span></div>`).join("")}</div>
- <div class="panel">${scHead("National rankings (this week)")}${top.map((x,i)=>`<div class="kv ${x===me?"me":""}"><span>${i+1}. ${scEsc(x)}</span><span>${w(x)}</span></div>`).join("")}</div>
- ${scBracketHtml(L.po,"Playoff bracket")}`}
-function scLeagueNfl(){const me=SC.team.key,c=conf(me),N=SC.nfl;
- const r=k=>N.t[k].w+"-"+N.t[k].l;
- const seeds=scNflSeeds(c),divs=[...new Set(teams.filter(k=>conf(k)===c).map(k=>INFO[k].division))];
- const divHtml=divs.map(dv=>`<p class="small"><b>${scEsc(dv)}</b></p>`+teams.filter(k=>INFO[k].division===dv).sort((a,b)=>(N.t[b].w-N.t[b].l)-(N.t[a].w-N.t[a].l)).map(k=>`<div class="kv ${k===me?"me":""}"><span>${scEsc(k)}</span><span>${r(k)}</span></div>`).join("")).join("");
- return`<div class="panel">${scHead(c+" playoff picture")}${seeds.map((k,i)=>`<div class="kv ${k===me?"me":""}"><span>${i+1}. ${scEsc(k)}</span><span>${r(k)}</span></div>`).join("")}</div>
- <div class="panel">${scHead(c+" divisions")}${divHtml}</div>
- ${scBracketHtml(N.po,"Playoff bracket")}`}
 function scBracketHtml(P,title){if(!P)return"";
  const rows=(P.log||[]).map(x=>`<div class="kv"><span>${scEsc(x.label)}</span><span>${scEsc(x.a)} ${x.sa}, ${scEsc(x.b)} ${x.sb}</span></div>`).join("")||"<p class='muted small'>Not played yet.</p>";
  return`<div class="panel">${scHead(title)}${rows}${P.champ?`<p class="small"><b>Champion:</b> ${scEsc(P.champ)}</p>`:""}</div>`}
-
-// ---------- NEWS tab: the league's headlines, your news, your awards ----------
-function scTabNews(){return`<div class="panel">${scHead("Around the league")}<ul class="small">${SC.wnews.slice(0,12).map(n=>"<li>"+scEsc(n)+"</li>").join("")||"<li class='muted'>Nothing yet</li>"}</ul></div>
- <div class="panel">${scHead("Your news")}<ul class="small">${SC.news.slice(0,12).map(n=>"<li>"+scEsc(n)+"</li>").join("")||"<li class='muted'>Nothing yet</li>"}</ul></div>
- <div class="panel">${scHead("Awards")}<ul class="small">${SC.awards.slice().reverse().map(a=>`<li><b>${scEsc(a.label)}</b> <span class="small muted">${a.season} • ${scEsc(a.detail)}</span></li>`).join("")||"<li class='muted'>No awards yet</li>"}</ul></div>`}
 
 // ---------- stage screens: the transfer portal and the offseason ----------
 function scStageExtra(ph){
@@ -6327,7 +6238,7 @@ function scHalfIv(){if(!G||!G.career||$("scHalfIv"))return;
 // ---------- every button on the career screens goes through here (career.js's scAct handles the rest) ----------
 function scAct2(a,el){
  const g=scNextGame();
- if(a==="tab"){SC_HUB_TAB=el.dataset.t;scRenderHub()}
+ if(a.startsWith("dash-")){scDashAct(a,el)}
  else if(a==="practice"){scDoPractice(el.dataset.k);scRenderHub()}
  else if(a==="talk"){if(g)scTalkAnswer(g,+el.dataset.i);scRenderHub()}
  else if(a==="press"){if(g)scPressAnswer(g,+el.dataset.i);scRenderHub()}
@@ -6342,6 +6253,242 @@ function scAct2(a,el){
  else if(a==="cut-choice"){const c=SC_CUT,o=c&&c.s.choices[+el.dataset.i];if(o){scApplyFx(o.fx);scNews("You chose: "+o.t+".");scSave()}scCutClose()}
  else return false;
  return true}
+// ================= SUPERSTAR: the weekly dashboard (build 2.04) =================
+// The hub is one dashboard of tiles. A tile shows a summary until it is opened, and an open tile shows
+// the detail with its buttons. The open tile, the stats view, the news feed and the game or team picked
+// on a list are kept on the save (SC.dash), so a reload comes back to the same view.
+
+const SC_DASH_TILES=[["plan","This week"],["matchup","Matchup"],["goals","Player goals"],["depth","Depth chart"],["sched","Schedule"],["standings","Standings"],["stats","Player stats"],["coach","Coach trust"],["news","News"],["progress","Career progression"]];
+
+// the dashboard's saved view; older saves get the default through scMigrate, and this covers any save that missed it
+function scDash(){if(!SC.dash)SC.dash={open:"plan",stats:"season",news:"own",game:null,team:null};return SC.dash}
+
+// ---------- reads: every number on the dashboard comes from the save ----------
+const scOrd=n=>n+((n%100>=11&&n%100<=13)?"th":(["th","st","nd","rd"][n%10]||"th"));
+const scPctOf=v=>Math.round(Math.max(0,Math.min(100,v)));
+const scTrustTier=v=>v>=75?"Trusted":v>=50?"Steady":v>=30?"Doubtful":"On thin ice";
+function scPName(p){return p.name||((p.first||"")+" "+(p.last||"")).trim()}
+function scRoleText(d,starters){return d<0?"Not on the depth chart":(d<starters?"Starter":"Backup")+" (#"+(d+1)+" at "+SC.grp+")"}
+function scRecOf(k){const N=SC.stage==="nfl"?SC.nfl:null,L=SC.stage==="col"?SC.cfb:null;
+ const r=(N&&N.t[k])||(L&&L.t[k]);if(!r)return"";const tie=r.t||r.tie;return r.w+"-"+r.l+(tie?"-"+tie:"")}
+const scNflRk=k=>{const r=SC.nfl.t[k];return(r.w-r.l)+(r.pf-r.pa)/1000};
+// the college conference, in standings order
+function scCfbOrder(k){const L=SC.cfb;return L.conf[k].slice().sort((a,b)=>(L.t[b].cw-L.t[b].cl)-(L.t[a].cw-L.t[a].cl)||(L.t[b].w-L.t[b].l)-(L.t[a].w-L.t[a].l))}
+// this season's finished games in the career log (the game log is shared, so filter it)
+function scSeasonLog(){return SC.log.filter(e=>e.season===SC.season&&e.stage===SC.stage)}
+// the season goals: each one has a count so far and the target for the season
+function scSeasonGoals(){const log=scSeasonLog(),reg=SC.sched.filter(x=>!x.po).length||1;
+ return[
+  {text:"Grade A or B in half the regular season",n:log.filter(e=>!e.po&&(e.grade==="A"||e.grade==="B")).length,t:Math.max(1,Math.ceil(reg/2))},
+  {text:"Meet every weekly goal in two games",n:log.filter(e=>e.objN&&e.objDone===e.objN).length,t:2},
+  {text:"Win 60% of regular-season games",n:SC.rec.w,t:Math.max(1,Math.ceil(reg*.6))}]}
+// this game's goals, with what happened once it is played
+function scWeekGoals(g){if(!g)return[];const obj=g.obj||scObjectives(),done=g.res?g.res.objs||[]:null;
+ return obj.map((o,i)=>({text:o.text,st:done?(done[i]&&done[i].done?"met":"missed"):"todo"}))}
+// the coach's card for this week: practice, the coach meeting, the press and the locker room
+function scPlanRows(g){return[
+ ["Practice",g.practice?g.practice.name:"Pick one",g.practice?"dDone":"dTodo"],
+ ["Coach meeting",g.talk?"Answered":"To do",g.talk?"dDone":"dTodo"],
+ ["Press conference",g.press?"Answered":"To do",g.press?"dDone":"dTodo"],
+ ["Locker room",g.locker?"Done":"Optional",g.locker?"dDone":"dMuted"]]}
+
+// ---------- the tiles: a summary when closed, the detail when open ----------
+function scTileSum(k,g,D){const me=SC.team.key,d=scDepthIndex(),starters=DEPTH_NEED[SC.grp]||1;
+ const kv=(a,b)=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`;
+ if(k==="plan")return g?scPlanRows(g).map(([n,v,c])=>`<div class="kv"><span>${n}</span><span class="${c}">${scEsc(v)}</span></div>`).join(""):"<p class='small muted'>No game to play this week.</p>";
+ if(k==="matchup")return g?kv(g.home?"Home vs":"Away at","<b>"+scEsc(g.opp)+"</b>")+kv("Rating",scEffOvr(me)+" vs "+scEffOvr(g.opp))+kv("Rival",(scRivalNow(g)||{}).name?scEsc(scRivalNow(g).name):"None"):"<p class='small muted'>No game this week.</p>";
+ if(k==="goals"){const wk=scWeekGoals(g),met=wk.filter(x=>x.st==="met").length,sg=scSeasonGoals();
+  return kv("This game",g?(g.res?met+" of "+wk.length+" met":wk.length+" to play"):"No game")+kv("Season goals",sg.filter(x=>x.n>=x.t).length+" of "+sg.length+" met")}
+ if(k==="depth"){const bat=g&&g.practice?(g.battle?"Battle: "+(g.battle.won?"won":"lost")+" vs "+scEsc(g.battle.vs):"No battle this week"):"Battle after practice";
+  return kv("Position",scEsc(SC.grp))+kv("Role",scRoleText(d,starters))+kv("This week",bat)}
+ if(k==="sched"){const left=SC.sched.filter(x=>!x.done).length;
+  return kv("Record",SC.rec.w+"-"+SC.rec.l)+kv("Games left",left+" of "+SC.sched.length)+kv("Next",g?(g.home?"vs ":"at ")+scEsc(g.opp):"Season complete")}
+ if(k==="standings")return scStandSum();
+ if(k==="stats"){const a=SC.agg;return`<p class="small">${scYds(a)} yards • ${a.ptd+a.rtd+a.rectd} TD • ${a.tkl} tackles • ${a.games} games</p>`}
+ if(k==="coach"){const ev=SC.evals[0];return`<div class="kv"><span>Coach trust</span><span><span class="bar"><i style="width:${SC.coachTrust}%"></i></span> ${SC.coachTrust}</span></div>`+kv("Tier",scTrustTier(SC.coachTrust))+kv("Last grade",ev?ev.grade:"None yet")}
+ if(k==="news"){const list=D.news==="league"?SC.wnews:SC.news;return`<ul class="small newsList">${list.slice(0,2).map(n=>"<li>"+scEsc(n)+"</li>").join("")||"<li class='muted'>Nothing yet</li>"}</ul>`}
+ if(k==="progress")return kv("Overall",SC.ovr)+kv("XP",SC.xp)+kv("Playbook",SC.pp+" PP")+kv("Achievements",SC.ach.length);
+ return""}
+
+function scTileBody(k,g,D){
+ if(k==="plan")return g?scPracticeHtml(g)+scTalkHtml(g)+scPressHtml(g)+scMatesHtml(g)+scPlaybookHtml():"<p class='muted small'>No game to play this week.</p>";
+ if(k==="matchup")return g?scMatchBody(g):"<p class='muted small'>No game this week.</p>";
+ if(k==="goals")return scGoalsBody(g);
+ if(k==="depth")return scDepthBody(g);
+ if(k==="sched")return scSchedBody(g,D);
+ if(k==="standings")return scStandBody(D);
+ if(k==="stats")return scStatsBody(D);
+ if(k==="coach")return scCoachBody(g);
+ if(k==="news")return scNewsBody(D);
+ if(k==="progress")return scProgBody();
+ return""}
+
+function scTile(k,title,g,D){const open=D.open===k;
+ return`<section class="dashTile${open?" open":""}" data-tile="${k}"><button class="dashHead" data-sc="dash-open" data-k="${k}" aria-expanded="${open}"><span>${scEsc(title)}</span><span class="dashChev">${open?"CLOSE":"OPEN"}</span></button>${open?`<div class="dashBody">${scTileBody(k,g,D)}</div>`:`<div class="dashSum">${scTileSum(k,g,D)}</div>`}</section>`}
+
+// matchup: both sides, the rating edge, and the rival in this game
+function scMatchBody(g){const me=SC.team.key,mine=scTeamCol(me),opp=scTeamCol(g.opp),a=scEffOvr(me),b=scEffOvr(g.opp),e=a-b,r=scRivalNow(g);
+ return`<div class="matchVs"><div class="matchSide"><span class="oppChip" style="--c:${mine.c};--ct:${scInk(mine.c)}">${scEsc(mine.ab)}</span><b>${scEsc(SC.team.name)}</b><span class="small muted">${scRecOf(me)||"Your team"}</span></div><span class="matchAt">${g.home?"HOME":"AWAY"}</span><div class="matchSide"><span class="oppChip" style="--c:${opp.c};--ct:${scInk(opp.c)}">${scEsc(opp.ab)}</span><b>${scEsc(g.opp)}</b><span class="small muted">${scRecOf(g.opp)||"Opponent"}</span></div></div>
+ <div class="kv"><span>${scEsc(SC.team.name)} rating</span><span><span class="bar"><i style="width:${scPctOf(a)}%"></i></span> ${a}</span></div>
+ <div class="kv"><span>${scEsc(g.opp)} rating</span><span><span class="bar"><i style="width:${scPctOf(b)}%"></i></span> ${b}</span></div>
+ <p class="small">${e>=0?"You have the edge by "+e+".":"They have the edge by "+(-e)+"."}${g.po?" This is a "+scEsc(g.label||"playoff")+" game.":""}</p>
+ ${r&&r.name?`<p class="small">Your rival at ${scEsc(SC.grp)} is <b>${scEsc(r.name)}</b> (${r.ovr} OVR).</p>`:""}`}
+
+// goals: this game's goals, the season goals, and the last few games
+function scGoalsBody(g){const wk=scWeekGoals(g),sg=scSeasonGoals(),log=scSeasonLog().slice(-4).reverse();
+ const idxOf=e=>SC.sched.findIndex(x=>x.res&&x.res.season===e.season&&x.res.opp===e.opp&&x.res.week===e.week);
+ return`<p class="small muted">${g?"Goals for the game vs "+scEsc(g.opp)+". Meeting them adds XP and playbook points.":"No game this week."}</p>
+ <div class="panel">${scHead(g?"This game":"No game")}${wk.map(x=>`<div class="kv"><span>${scEsc(x.text)}</span><span class="${x.st==="met"?"dDone":x.st==="missed"?"dMiss":"dMuted"}">${x.st==="met"?"MET":x.st==="missed"?"MISSED":"TO PLAY"}</span></div>`).join("")}</div>
+ <div class="panel">${scHead("Season goals")}${sg.map(x=>`<div class="kv"><span>${scEsc(x.text)}</span><span><span class="bar"><i style="width:${Math.min(100,Math.round(x.n/x.t*100))}%"></i></span> ${Math.min(x.n,x.t)}/${x.t}</span></div>`).join("")}</div>
+ <div class="panel">${scHead("Last games")}${log.map(e=>{const i=idxOf(e);return`<button class="standRow" data-sc="dash-game" data-i="${i}" data-open="sched" ${i<0?"disabled":""}><span>${e.win?"W":e.tie?"T":"L"} ${e.my}-${e.their} vs ${scEsc(e.opp)}</span><span>${e.objDone}/${e.objN} goals${e.grade?" • "+scEsc(e.grade):""}</span></button>`}).join("")||"<p class='muted small'>No games yet.</p>"}</div>`}
+
+// depth: the position group in depth order, with you marked
+function scDepthBody(g){const starters=DEPTH_NEED[SC.grp]||1,camp=campDepthPanel();
+ if(camp)return camp+(g&&!g.practice?`<div class="row"><button data-sc="dash-open" data-k="plan">PICK THIS WEEK'S PRACTICE</button></div>`:"");
+ const grp=fullRoster(SC.team.key).filter(p=>p.pos===SC.grp).slice(0,8);
+ return`<p class="small muted">${scEsc(SC.grp)} depth. The top ${starters} start. A battle is fought with each practice.</p>
+ <div class="panel">${scHead("Depth at "+SC.grp)}${grp.map((p,i)=>`<div class="kv ${p.career?"me":""}"><span>${i+1}. ${scEsc(scPName(p))}${p.career?" (you)":""}</span><span>${i<starters?"Starter":"Backup"} • ${p.ovr}</span></div>`).join("")}</div>
+ ${g&&!g.practice?`<div class="row"><button data-sc="dash-open" data-k="plan">PICK THIS WEEK'S PRACTICE</button></div>`:""}`}
+
+// schedule: every game, and the one picked (a finished game shows its line; the next one shows a preview)
+function scSchedBody(g,D){const rows=SC.sched.map((x,i)=>{const r=x.res,cls=r?(r.win?"pOk":r.tie?"":"pNo"):"";
+ return`<button class="schedRow${x===g?" next":""}${D.game===i?" on":""}" data-sc="dash-game" data-i="${i}"><span class="schedWk">${i+1}</span><span class="schedOpp">${x.home?"vs":"at"} ${scEsc(x.opp)}</span><span class="schedTag">${x.po?scEsc(x.label||"PLAYOFFS"):x.rivalry?"RIVAL":""}</span><span class="schedRes ${cls}">${r?(r.win?"W":r.tie?"T":"L")+" "+r.my+"-"+r.their:(x===g?"NEXT":"")}</span></button>`}).join("");
+ const x=D.game!=null?SC.sched[D.game]:null;
+ return`<div class="schedList">${rows}</div>${x?scGameDetail(x):""}`}
+function scGameDetail(x){const r=x.res;
+ if(!r){const rc=scRecOf(x.opp);return`<div class="panel">${scHead("Preview: "+(x.home?"vs ":"at ")+scEsc(x.opp))}<p class="small">${scEsc(x.opp)} rates ${scEffOvr(x.opp)}.${rc?" Their record is "+rc+".":""}</p></div>`}
+ const objs=(r.objs||[]).map(o=>`<li>${o.done?"✓":"✗"} ${scEsc(o.text)}</li>`).join("");
+ const iv=r.iv&&r.ivDone!=null&&r.iv.opts[r.ivDone]?`<p class="small"><b>Post-game:</b> You said “${scEsc(r.iv.opts[r.ivDone].t)}”.</p>`:"";
+ return`<div class="panel">${scHead((r.win?"Win":r.tie?"Tie":"Loss")+" over "+scEsc(x.opp)+" "+r.my+"-"+r.their+(x.po?" • "+scEsc(x.label||"playoffs"):""))}
+  <div class="statgrid"><div class="stat"><b>${r.yds}</b><span class="small muted">YARDS</span></div><div class="stat"><b>${r.ptd+r.rtd+r.rectd}</b><span class="small muted">TOUCHDOWNS</span></div><div class="stat"><b>${r.tkl}</b><span class="small muted">TACKLES</span></div></div>
+  <div class="kv"><span>Coach's grade</span><span>${scEsc(r.grade||"-")}</span></div><div class="kv"><span>XP earned</span><span>+${r.xp}</span></div>
+  <ul class="small">${objs}</ul>${r.rivalText?`<p class="small muted">Rival: ${scEsc(r.rivalText)}</p>`:""}${iv}</div>`}
+
+// standings: the division (NFL) or the conference (college), with the playoff picture and any team picked
+function scStandRow(k,i,me,D,rec){return`<button class="standRow${k===me?" me":""}${D.team===k?" on":""}" data-sc="dash-team" data-k="${scEsc(k)}"><span>${i+1}. ${scEsc(k)}</span><span>${rec}</span></button>`}
+function scStandSum(){const me=SC.team.key;
+ if(SC.stage==="nfl"&&SC.nfl){const dv=INFO[me].division,div=teams.filter(k=>INFO[k].division===dv).sort((a,b)=>scNflRk(b)-scNflRk(a));
+  return`<div class="kv"><span>${scEsc(dv)}</span><span>${scOrd(div.indexOf(me)+1)} • ${scRecOf(me)}</span></div>`}
+ if(SC.stage==="col"&&SC.cfb){const L=SC.cfb,k=L.of[me],pos=scCfbOrder(k).indexOf(me)+1;
+  return`<div class="kv"><span>${scEsc(SC_CONF_NAMES[k])} Conference</span><span>${scOrd(pos)} • ${scRecOf(me)}</span></div>`}
+ return"<p class='small muted'>League standings start once you reach college.</p>"}
+function scTeamDetail(k){if(!k)return"";const N=SC.nfl,L=SC.cfb;let r=null;
+ if(SC.stage==="nfl"&&N&&N.t[k])r=N.t[k];else if(SC.stage==="col"&&L&&L.t[k])r=L.t[k];
+ if(!r)return"";const diff=r.pf-r.pa;
+ return`<div class="panel">${scHead(scEsc(k))}<div class="kv"><span>Record</span><span>${scRecOf(k)}</span></div><div class="kv"><span>Points for / against</span><span>${r.pf} / ${r.pa}</span></div><div class="kv"><span>Point difference</span><span>${(diff>0?"+":"")+diff}</span></div><div class="kv"><span>Rating</span><span>${scEffOvr(k)}</span></div></div>`}
+function scStandBody(D){const me=SC.team.key;
+ if(SC.stage==="nfl"&&SC.nfl){const N=SC.nfl,dv=INFO[me].division,c=conf(me),div=teams.filter(k=>INFO[k].division===dv).sort((a,b)=>scNflRk(b)-scNflRk(a)),seeds=scNflSeeds(c);
+  return`<div class="panel">${scHead(scEsc(dv)+" division")}${div.map((k,i)=>scStandRow(k,i,me,D,scRecOf(k))).join("")}</div>
+  <div class="panel">${scHead(scEsc(c)+" playoff picture")}${seeds.map((k,i)=>`<div class="kv ${k===me?"me":""}"><span>${i+1}. ${scEsc(k)}</span><span>${scRecOf(k)}</span></div>`).join("")}</div>
+  ${scTeamDetail(D.team)}${scBracketHtml(N.po,"Playoff bracket")}`}
+ if(SC.stage==="col"&&SC.cfb){const L=SC.cfb,k=L.of[me];
+  return`<div class="panel">${scHead(SC_CONF_NAMES[k]+" Conference")}${scCfbOrder(k).map((x,i)=>scStandRow(x,i,me,D,scRecOf(x))).join("")}</div>${scTeamDetail(D.team)}${scBracketHtml(L.po,"Playoff bracket")}`}
+ return"<p class='small muted'>League standings start once you reach college.</p>"}
+
+// stats: this season or the career, with yards per game
+function scStatsBody(D){const career=D.stats==="career",a=career?SC.career:SC.agg,gm=Math.max(1,a.games||0),y=scYds(a);
+ return`<div class="segBtns"><button data-sc="dash-stats" data-k="season" class="${career?"":"primary"}">THIS SEASON</button><button data-sc="dash-stats" data-k="career" class="${career?"primary":""}">CAREER</button></div>
+ <div class="statgrid"><div class="stat"><b>${y}</b><span class="small muted">YARDS</span></div><div class="stat"><b>${a.ptd+a.rtd+a.rectd}</b><span class="small muted">TOUCHDOWNS</span></div><div class="stat"><b>${a.tkl}</b><span class="small muted">TACKLES</span></div></div>
+ <div class="kv"><span>Games / starts</span><span>${a.games} / ${a.starts}</span></div>
+ <div class="kv"><span>Yards per game</span><span>${(y/gm).toFixed(1)}</span></div>
+ <div class="kv"><span>Passing: completions / attempts</span><span>${a.cmp||0} / ${a.att||0}</span></div>
+ <div class="kv"><span>Yards: passing / rushing / receiving</span><span>${a.yds} / ${a.rushYds} / ${a.recYds}</span></div>
+ <div class="kv"><span>Sacks made / interceptions made</span><span>${a.sacks} / ${a.ints}</span></div>
+ <div class="kv"><span>Interceptions thrown</span><span>${a.int||0}</span></div>`}
+
+// coach trust: the meter, what it does, and the coach's last evaluations
+function scCoachBody(g){const ev=SC.evals;
+ return`<div class="kv"><span>Coach trust</span><span><span class="bar"><i style="width:${SC.coachTrust}%"></i></span> ${SC.coachTrust} • ${scTrustTier(SC.coachTrust)}</span></div>
+ <p class="small muted">Trust decides how often a practice sticks, how depth battles go and how the coach reads your games.</p>
+ ${ev.map(e=>`<div class="evalRow"><span class="evalGrade evalSm g${e.grade}">${e.grade}</span><div><b>${scEsc(e.score)} vs ${scEsc(e.opp)}</b><p class="small">${scEsc(e.text)} Focus: ${scEsc(e.focus)}.</p></div></div>`).join("")||"<p class='muted small'>No evaluation yet. The coach grades every game.</p>"}
+ ${g&&!g.talk?`<div class="row"><button data-sc="dash-open" data-k="plan">GO TO COACH MEETING</button></div>`:""}`}
+
+// news: your news or the league's, one feed at a time
+function scNewsBody(D){const league=D.news==="league",list=league?SC.wnews:SC.news;
+ return`<div class="segBtns"><button data-sc="dash-news" data-k="own" class="${league?"":"primary"}">YOUR NEWS</button><button data-sc="dash-news" data-k="league" class="${league?"primary":""}">AROUND THE LEAGUE</button></div>
+ <ul class="small newsList">${list.slice(0,12).map(n=>"<li>"+scEsc(n)+"</li>").join("")||"<li class='muted'>Nothing yet</li>"}</ul>`}
+
+// career progression: attributes to spend XP on, the contract and any trade or retirement, achievements and awards
+function scProgBody(){const up=SC_ATTR.map(([k,l])=>{const c=scUpCost(SC.attrs[k]);return`<button data-sc="up" data-k="${k}" ${SC.xp<c||SC.attrs[k]>=99?"disabled":""}>${l} ${SC.attrs[k]} → ${SC.attrs[k]+1} <span class="small">(${c} XP)</span></button>`}).join("");
+ const inSeason=SC.phase==="season"&&SC.stage==="nfl",canTrade=inSeason&&!SC.pendingTrade&&SC.morale<45&&(SC.streakBackup||0)>=2,canRetire=inSeason&&SC.age>=30;
+ const contract=SC.contract?scMoney(SC.contract.salary)+" a year, "+SC.contract.years+" year"+(SC.contract.years===1?"":"s")+" left":"Not signed yet";
+ const achs=SC.ach.map(x=>{const def=SC_ACH.find(z=>z.id===x.id);return def?"<li><b>"+scEsc(def.name)+"</b> <span class='small muted'>"+scEsc(def.desc)+"</span></li>":""}).join("")||"<li class='muted'>None yet</li>";
+ const awards=SC.awards.slice().reverse().slice(0,4).map(a=>`<li><b>${scEsc(a.label)}</b> <span class="small muted">${a.season}</span></li>`).join("")||"<li class='muted'>No awards yet</li>";
+ return`<p class="small muted">Overall ${SC.ovr} • XP ${SC.xp} • ${SC.pp} PP. Costs XP. Your overall moves with the attributes.</p>
+ <div class="panel">${scHead("Attributes")}<div class="scUp">${up}</div></div>
+ <div class="panel">${scHead("Contract and future")}<div class="kv"><span>Contract</span><span>${contract}</span></div><div class="kv"><span>Team loyalty</span><span>${SC.loyalty}</span></div>
+  ${SC.pendingTrade?`<p class="small">Trade accepted: you report to <b>${scEsc(SC.pendingTrade)}</b> next season.</p>`:""}
+  <div class="row">${canTrade?'<button data-sc="trade">REQUEST A TRADE</button>':""}${canRetire?'<button data-sc="retire-now">RETIRE NOW</button>':""}</div>
+  ${canTrade||canRetire?"":"<p class='small muted'>Nothing to decide right now. A trade request opens if you sit on the bench with low morale.</p>"}</div>
+ <div class="panel">${scHead("Achievements")}<ul class="small">${achs}</ul></div>
+ <div class="panel">${scHead("Recent awards")}<ul class="small">${awards}</ul></div>`}
+
+// the week's action strip above the tiles: the next game and its PLAY button (scNextBox), with the game count
+function scWeekBox(g){const n=SC.sched.indexOf(g)+1;
+ return`<div class="dashWeek">Game ${n} of ${SC.sched.length}</div>${scNextBox(g)}`}
+
+function scRenderHub(){const el=$("scHubBody");if(!el||!SC){scRenderMenu();return}
+ scSyncInject();
+ const next=scNextGame(),D=scDash(),p=SC.p,me=scTeamCol(SC.team.key),d=scDepthIndex(),starters=DEPTH_NEED[SC.grp]||1;
+ const cheapest=Math.min(...SC_ATTR.map(([k])=>scUpCost(SC.attrs[k])));
+ el.innerHTML=`<div class="dashRoot" style="--c:${me.c};--ct:${scInk(me.c)}">
+ <div class="scStatus"><span class="scStatusTeam">${scEsc(SC.team.name)}</span>${SC.xp>=cheapest?`<span class="upBadge">UPGRADE AVAILABLE</span>`:""}<span class="scCoin">XP <b>${SC.xp}</b></span><span class="scCoin">PLAYBOOK <b>${SC.pp}</b> PP</span><span class="moraleTxt">Morale <span class="bar"><i style="width:${SC.morale}%"></i></span> ${SC.morale}</span><span class="moraleTxt">Reputation: ${scRepLabel(SC.rep)}</span></div>
+ <div class="scHero">${scCard(p,{foot:SC.team.name,ovr:SC.ovr})}
+  <div class="scHeroInfo"><div class="tag">${scEsc(scSeasonLabel())}</div><h2>${scEsc(p.first)} ${scEsc(p.last)}</h2>
+   <p class="small muted">#${p.num} • ${scEsc(SC_POS_NAME[p.pos])} • ${scHt(p.h)} • ${p.w} lb • Age ${SC.age}</p>
+   <div class="scOvr"><b>${SC.ovr}</b><span>OVERALL</span></div>
+   <p class="small">Record ${SC.rec.w}-${SC.rec.l} • ${scRoleText(d,starters)}</p></div></div>
+ ${next&&SC.phase==="season"?scWeekBox(next):`<div class="row"><button class="primary" data-sc="route">CONTINUE</button></div>`}
+ <div class="dashGrid">${SC_DASH_TILES.map(([k,t])=>scTile(k,t,next,D)).join("")}</div>
+ <div class="row"><button data-sc="save">SAVE NOW</button><button data-sc="hist">HISTORY</button><button data-sc="menu">← MENU</button></div></div>`}
+
+// the dashboard's clicks: open a tile, pick a stats or news view, pick a game or a team. Each one is saved.
+function scDashAct(a,el){const D=scDash();
+ if(a==="dash-open"){const k=el.dataset.k;D.open=D.open===k?null:k}
+ else if(a==="dash-stats"){D.stats=el.dataset.k}
+ else if(a==="dash-news"){D.news=el.dataset.k}
+ else if(a==="dash-game"){const i=+el.dataset.i;if(el.dataset.open){D.open=el.dataset.open;D.game=i}else D.game=D.game===i?null:i}
+ else if(a==="dash-team"){const k=el.dataset.k;D.team=D.team===k?null:k}
+ else return false;
+ scSave();scRenderHub();return true}
+
+// the dashboard's styles (added once)
+(function scDashStyles(){const st=document.createElement("style");st.id="scDashStyles";
+ st.textContent=`
+ .dashWeek{font-family:Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--c,#ffc857);margin-top:10px}
+ .dashGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+ .dashTile{min-width:0;background:linear-gradient(160deg,#16314f,#0b1828);border:1px solid #1f3a58;border-top:3px solid var(--c,#ffc857);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px #0006}
+ .dashTile.open{grid-column:1/-1}
+ .dashHead{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin:0;border:0;border-radius:0;background:#07111fd9;padding:10px 12px;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-align:left;cursor:pointer}
+ .dashHead:hover{background:#0b1a2e}
+ .dashChev{font-size:11px;letter-spacing:.14em;color:var(--c,#ffc857);flex:none}
+ .dashSum{padding:8px 12px 10px;font-size:13px}
+ .dashSum .kv{padding:5px 0}
+ .dashBody{padding:10px 12px 14px}
+ .dashBody .panel{margin:8px 0;padding:10px}
+ .dTodo{color:#ffd27a;font-weight:700}.dDone{color:#7ee787;font-weight:700}.dMiss{color:#f0a0a0;font-weight:700}.dMuted{color:#8ea4bf}
+ .segBtns{display:flex;gap:6px;margin:4px 0 10px}.segBtns button{flex:1;font-size:12px;padding:7px 6px}
+ .matchVs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;margin:6px 0 10px}
+ .matchSide{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+ .matchAt{font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.14em;color:#8ea4bf}
+ .schedList{display:flex;flex-direction:column;gap:6px}
+ .schedRow{display:grid;grid-template-columns:28px 1fr auto auto;gap:8px;align-items:center;text-align:left;padding:8px 10px;background:#091727;border:1px solid #1f3a58;border-radius:10px;color:#fff;font-size:13px}
+ .schedRow.next{border-color:#2fcf74}.schedRow.on{outline:2px solid #ffc857}
+ .schedWk{font-family:Oswald,sans-serif;color:#8ea4bf}.schedTag{font-size:10px;letter-spacing:.12em;color:#ffc857}.schedRes{font-family:Oswald,sans-serif;min-width:64px;text-align:right}
+ .standRow{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:7px 10px;margin:3px 0;background:#091727;border:1px solid #1f3a58;border-radius:8px;color:#fff;font-size:13px}
+ .standRow.me{color:#ffe08a;font-weight:700}.standRow.on{outline:2px solid #ffc857}
+ .evalRow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #263c57}
+ .evalSm{font-size:18px;padding:2px 8px;flex:none}
+ .newsList li{margin:6px 0}
+ .dashTile .kv{flex-wrap:wrap}
+ @media (max-width:760px){.dashGrid{grid-template-columns:1fr}.matchVs{grid-template-columns:1fr}}
+ `;
+ document.head.appendChild(st)})();
+
+// the locker room: one conversation per game week, with each teammate at your position
+function scMatesHtml(g){const locked=!!(g&&g.locker);
+ const mates=(SC.mates||[]).map((m,i)=>`<div class="mateRow"><div><b>${scEsc(m.name)}</b> <span class="small muted">${m.ovr} OVR</span><span class="bar"><i style="width:${m.rel}%"></i></span></div><div class="mateBtns"><button data-sc="locker" data-i="${i}" data-k="train" ${locked?"disabled":""}>Work out</button><button data-sc="locker" data-i="${i}" data-k="advice" ${locked?"disabled":""}>Ask advice</button><button data-sc="locker" data-i="${i}" data-k="distance" ${locked?"disabled":""}>Keep distance</button></div></div>`).join("")||"<p class='muted small'>No teammates at your position yet.</p>";
+ return`<div class="panel">${scHead("Locker room")}<p class="small muted">${locked?"You have had your conversation this week.":"One conversation per game week."}</p>${mates}</div>`}
 // ---------- Superstar: the coach calls the plays ----------
 // In a career game you do not call plays, audibles or defenses. The coach calls the offense from the plays you have
 // earned (offPlaybook() is the career playbook), changes the call at the line when the defense shows a look, and calls
@@ -7618,8 +7765,6 @@ function campDepthPanel(){if(!SC||SC.stage!=="nfl"||!SC.team||!SC.grp)return"";
   <p class="small muted">Re-sorted every practice week. The top ${n} start. Your rating includes your battle and camp bonuses.</p>
   ${campBoardHtml(b,n)}
   <p class="small">${rank>0&&rank<=n?"You are in the starting group.":"You are a backup right now."}${last?" Last camp: #"+last.rank+" at "+scEsc(last.grp)+(last.claimed?", signed in camp":"")+".":""}</p></div>`}
-const _campTeam=scTabTeam;
-scTabTeam=function(){return campDepthPanel()+_campTeam()};
 
 // ---------- actions: every camp button goes through the one action switch in career.js ----------
 const _campAct2=scAct2;
