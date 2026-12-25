@@ -444,7 +444,7 @@ body.career-live #defBook{display:none!important}
 <section id="scPost" class="screen"><div class="panel" id="scPostBody"></div></section>
 <section id="scHist" class="screen"><h2>Career history</h2><div id="scHistBody"></div><div class="row"><button data-sc="hist-back">← BACK</button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 2.04 · Dec 24, 2026</summary><ul class="small"><li><b>The career hub is a weekly dashboard.</b> Ten tiles: This week, Matchup, Player goals, Depth chart, Schedule, Standings, Player stats, Coach trust, News and Career progression. Tap a tile to open it. One stays open at a time.</li><li><b>Every tile does something.</b> Pick a game on the schedule to see its result, or a preview of the next one. Pick a team in the standings to see its points. Switch stats between this season and career, and news between yours and the league's. Spend XP and request a trade from the progression tile. Practice, the coach meeting, the press and the locker room stay under This week.</li><li><b>It remembers your view.</b> The open tile, the stats and news views, and the game or team you picked are saved with the career, so a reload brings you back to the same place.</li><li><b>Checked.</b> A new dashboard test covers each tile, each saved choice, a reload and the phone width. The career, migration, coach, sweep and camp tests all pass, and the three reference saves load with no field changed.</li></ul></details><details><summary>HIT STICK BUILD 2.03 · Dec 24, 2026</summary><ul class="small"><li><b>Less bulk.</b> Every player's body is about 10% slimmer: narrower chest, hips, arms and legs, and smaller shoulder pads and joints. Linemen are still the biggest, and quarterbacks, receivers and defensive backs are the slimmest.</li><li><b>Checked.</b> Flow, halftime, entrance, camp and run-out tests pass with no page errors, and the body build keeps within its buffers.</li></ul></details>
+<details open><summary>HIT STICK BUILD 2.05 · Dec 24, 2026</summary><ul class="small"><li><b>Weekly preparation.</b> Each game week has preparation points: three, or four once coach trust reaches 70. Study the opponent for one point to see the full film breakdown, your matchup against the unit that faces you, and the coach's tendencies. Run up to two position drills for one point each: each position has its own three drills.</li><li><b>Practice focus.</b> The week's practice is still the choice you make before you can play. It now sits under a Practice focus heading with the preparation panel above it.</li><li><b>Game-day boost.</b> Preparation builds a score out of 100: study, a good practice, the matchup edge once you have studied, and each good drill. The score gives up to +3 overall for the game. It is locked when you play, and the boost is shown in the schedule afterwards.</li><li><b>Opponent scouting.</b> The matchup shows the opponent's strengths and weaknesses, and its defensive tendencies (how often it blitzes, and how it plays on defense), before every game.</li><li><b>Checked.</b> A new preparation test covers the study, the drills, the point limits, the score, a reload mid-week, the boost locked at kickoff, and the boost reaching the engine. The dashboard, sweep, coach, camp and migration tests all pass.</li></ul></details><details><summary>HIT STICK BUILD 2.04 · Dec 24, 2026</summary><ul class="small"><li><b>The career hub is a weekly dashboard.</b> Ten tiles: This week, Matchup, Player goals, Depth chart, Schedule, Standings, Player stats, Coach trust, News and Career progression. Tap a tile to open it. One stays open at a time.</li><li><b>Every tile does something.</b> Pick a game on the schedule to see its result, or a preview of the next one. Pick a team in the standings to see its points. Switch stats between this season and career, and news between yours and the league's. Spend XP and request a trade from the progression tile. Practice, the coach meeting, the press and the locker room stay under This week.</li><li><b>It remembers your view.</b> The open tile, the stats and news views, and the game or team you picked are saved with the career, so a reload brings you back to the same place.</li><li><b>Checked.</b> A new dashboard test covers each tile, each saved choice, a reload and the phone width. The career, migration, coach, sweep and camp tests all pass, and the three reference saves load with no field changed.</li></ul></details><details><summary>HIT STICK BUILD 2.03 · Dec 24, 2026</summary><ul class="small"><li><b>Less bulk.</b> Every player's body is about 10% slimmer: narrower chest, hips, arms and legs, and smaller shoulder pads and joints. Linemen are still the biggest, and quarterbacks, receivers and defensive backs are the slimmest.</li><li><b>Checked.</b> Flow, halftime, entrance, camp and run-out tests pass with no page errors, and the body build keeps within its buffers.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.02 · Dec 24, 2026</summary><ul class="small"><li><b>Realistic facemasks.</b> The facemask is a thin steel cage that follows the curve of the face: a top bar above the eyes, a nose bar, a jaw bar, three verticals, and a clip on each side that hooks onto the helmet. The bars are round rather than square, so they catch the light like real steel.</li><li><b>Checked.</b> Flow, halftime, camp and run-out tests pass with no page errors, and the body build keeps within its buffers.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.01 · Dec 24, 2026</summary><ul class="small"><li><b>Connected bodies.</b> Shoulders, elbows, wrists, hips, knees and ankles are joined, so the arms and legs no longer float or leave gaps. The neck joins into the shoulders, and the hands sit on the wrists.</li><li><b>Smoother legs.</b> Calves no longer pinch into beads at the knee.</li><li><b>Checked.</b> Flow, halftime, entrance, camp and run-out tests pass with no page errors, and the body build keeps within its buffers.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.00 · Dec 24, 2026</summary><ul class="small"><li><b>Real builds, not bulky ones.</b> Quarterbacks, receivers, running backs and defensive backs are slimmer, with narrower shoulders and arms. Linemen are still the biggest, but less boxy.</li><li><b>Smoother legs and hips.</b> Thighs and calves taper into the knee and ankle, and the hips and pants no longer flare out.</li><li><b>Smaller shoulder pads.</b> The pads and deltoids sit closer to the body, so the shoulders no longer look oversized.</li><li><b>Checked.</b> Flow, halftime, entrance, camp and run-out tests pass with no page errors.</li></ul></details>
@@ -834,7 +834,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= BUILD TAG + UPDATE DOT =================
-const BUILD_ID="2.04";
+const BUILD_ID="2.05";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 function seenBuild(){try{return localStorage.getItem("hitstick_seen_build")}catch(e){return null}}
@@ -6122,7 +6122,7 @@ function scNextBox(g){const nx=scTeamCol(g.opp),r=scRivalNow(g),out=scOut(),avai
 
 function scPracticeHtml(g){
  if(g.practice)return`<div class="panel">${scHead("This week's practice")}<p><b>${scEsc(g.practice.name)}</b> ${g.practice.ok?"<span class='pOk'>DONE</span>":"<span class='pNo'>NO GAIN</span>"}</p><p class="small">${scEsc(g.practice.msg)}</p>${g.battle?`<p class="small"><b>Depth chart:</b> ${g.battle.won?"you won":"you lost"} the battle with ${scEsc(g.battle.vs)} (${g.battle.ovr} OVR).</p>`:""}</div>`;
- return`<div class="panel">${scHead("Weekly practice")}<p class="small muted">Pick one before the game. It applies once, to this game.</p>
+ return`<div class="panel">${scHead("Practice focus")}<p class="small muted">Pick one before the game. It applies once, to this game.</p>
   <div class="scPrac">${scPracticeOpts().map(o=>`<button class="scPracBtn" data-sc="practice" data-k="${o.k}"><b>${scEsc(o.name)}</b><span class="small muted">${scEsc(o.txt)}</span></button>`).join("")}</div></div>`}
 function scTalkHtml(g){
  if(g.talk)return`<div class="panel">${scHead("Coach meeting")}<p class="small muted">You answered: ${scEsc(g.talk.t)}. ${scEsc(g.talk.r)}</p></div>`;
@@ -6295,8 +6295,8 @@ function scPlanRows(g){return[
 // ---------- the tiles: a summary when closed, the detail when open ----------
 function scTileSum(k,g,D){const me=SC.team.key,d=scDepthIndex(),starters=DEPTH_NEED[SC.grp]||1;
  const kv=(a,b)=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`;
- if(k==="plan")return g?scPlanRows(g).map(([n,v,c])=>`<div class="kv"><span>${n}</span><span class="${c}">${scEsc(v)}</span></div>`).join(""):"<p class='small muted'>No game to play this week.</p>";
- if(k==="matchup")return g?kv(g.home?"Home vs":"Away at","<b>"+scEsc(g.opp)+"</b>")+kv("Rating",scEffOvr(me)+" vs "+scEffOvr(g.opp))+kv("Rival",(scRivalNow(g)||{}).name?scEsc(scRivalNow(g).name):"None"):"<p class='small muted'>No game this week.</p>";
+ if(k==="plan")return g?kv("Preparation",scPrepSum(g))+scPlanRows(g).map(([n,v,c])=>`<div class="kv"><span>${n}</span><span class="${c}">${scEsc(v)}</span></div>`).join(""):"<p class='small muted'>No game to play this week.</p>";
+ if(k==="matchup")return g?kv(g.home?"Home vs":"Away at","<b>"+scEsc(g.opp)+"</b>")+kv("Rating",scEffOvr(me)+" vs "+scEffOvr(g.opp))+kv("Rival",(scRivalNow(g)||{}).name?scEsc(scRivalNow(g).name):"None")+scScoutSum(g):"<p class='small muted'>No game this week.</p>";
  if(k==="goals"){const wk=scWeekGoals(g),met=wk.filter(x=>x.st==="met").length,sg=scSeasonGoals();
   return kv("This game",g?(g.res?met+" of "+wk.length+" met":wk.length+" to play"):"No game")+kv("Season goals",sg.filter(x=>x.n>=x.t).length+" of "+sg.length+" met")}
  if(k==="depth"){const bat=g&&g.practice?(g.battle?"Battle: "+(g.battle.won?"won":"lost")+" vs "+scEsc(g.battle.vs):"No battle this week"):"Battle after practice";
@@ -6311,8 +6311,8 @@ function scTileSum(k,g,D){const me=SC.team.key,d=scDepthIndex(),starters=DEPTH_N
  return""}
 
 function scTileBody(k,g,D){
- if(k==="plan")return g?scPracticeHtml(g)+scTalkHtml(g)+scPressHtml(g)+scMatesHtml(g)+scPlaybookHtml():"<p class='muted small'>No game to play this week.</p>";
- if(k==="matchup")return g?scMatchBody(g):"<p class='muted small'>No game this week.</p>";
+ if(k==="plan")return g?scPrepHtml(g)+scPracticeHtml(g)+scTalkHtml(g)+scPressHtml(g)+scMatesHtml(g)+scPlaybookHtml():"<p class='muted small'>No game to play this week.</p>";
+ if(k==="matchup")return g?scMatchBody(g)+scScoutHtml(g):"<p class='muted small'>No game this week.</p>";
  if(k==="goals")return scGoalsBody(g);
  if(k==="depth")return scDepthBody(g);
  if(k==="sched")return scSchedBody(g,D);
@@ -6362,7 +6362,7 @@ function scGameDetail(x){const r=x.res;
  return`<div class="panel">${scHead((r.win?"Win":r.tie?"Tie":"Loss")+" over "+scEsc(x.opp)+" "+r.my+"-"+r.their+(x.po?" • "+scEsc(x.label||"playoffs"):""))}
   <div class="statgrid"><div class="stat"><b>${r.yds}</b><span class="small muted">YARDS</span></div><div class="stat"><b>${r.ptd+r.rtd+r.rectd}</b><span class="small muted">TOUCHDOWNS</span></div><div class="stat"><b>${r.tkl}</b><span class="small muted">TACKLES</span></div></div>
   <div class="kv"><span>Coach's grade</span><span>${scEsc(r.grade||"-")}</span></div><div class="kv"><span>XP earned</span><span>+${r.xp}</span></div>
-  <ul class="small">${objs}</ul>${r.rivalText?`<p class="small muted">Rival: ${scEsc(r.rivalText)}</p>`:""}${iv}</div>`}
+  <ul class="small">${objs}</ul>${x.prep&&x.prep.locked?"<p class='small'>Preparation boost: +"+x.prep.boost+" overall.</p>":""}${r.rivalText?`<p class="small muted">Rival: ${scEsc(r.rivalText)}</p>`:""}${iv}</div>`}
 
 // standings: the division (NFL) or the conference (college), with the playoff picture and any team picked
 function scStandRow(k,i,me,D,rec){return`<button class="standRow${k===me?" me":""}${D.team===k?" on":""}" data-sc="dash-team" data-k="${scEsc(k)}"><span>${i+1}. ${scEsc(k)}</span><span>${rec}</span></button>`}
@@ -8143,4 +8143,129 @@ scDepthBattle=function(g){if(g&&g.battle!==undefined)return;return _simDepthBatt
 // a new season starts healthy, with a fresh league injury list
 const _simStartSeason=scStartSeason;
 scStartSeason=function(){if(SC&&(SC.phase==="offseason"||SC.phase==="portal")){SC.inj=null;SC.leagueInj=[]}return _simStartSeason()};
+// ================= SUPERSTAR: weekly preparation (build 2.05) =================
+// Each game week has preparation points. Study the opponent (1 point) and run up to two position drills (1 point each).
+// The practice focus stays the gate for the week. The preparation score (0 to 100) sets a game-day boost to your overall.
+// The boost is locked when you play and reaches the engine through the overall it reads, so it is applied at kickoff.
+
+const SC_PREP_UNITS=["QB","RB","WR","TE","OL","DL","LB","CB","S"];
+const SC_PREP_UNIT_NAME={QB:"Quarterbacks",RB:"Running backs",WR:"Receivers",TE:"Tight ends",OL:"Offensive line",DL:"Defensive line",LB:"Linebackers",CB:"Cornerbacks",S:"Safeties"};
+// the unit you matchup against at your position: the edge in that matchup counts in the study
+const SC_PREP_MATCH={QB:"CB",RB:"LB",WR:"CB",TE:"S",OL:"DL",DL:"OL",LB:"RB",CB:"WR",S:"TE"};
+const SC_PREP_MAX_DRILLS=2;
+const SC_PREP_DRILLS={
+ QB:[{k:"pocket",name:"Pocket footwork",attrs:["skl","awr"],txt:"Feet and throwing platform."},{k:"reads",name:"Pre-snap reads",attrs:["awr"],txt:"Find the open man faster."},{k:"release",name:"Quick release",attrs:["skl","agi"],txt:"Get it out under pressure."}],
+ RB:[{k:"cuts",name:"Cut-back reads",attrs:["agi","awr"],txt:"Read the hole and go."},{k:"ball",name:"Ball security",attrs:["str","tgh"],txt:"Protect it in traffic."},{k:"passpro",name:"Pass protection",attrs:["str","awr"],txt:"Pick up the blitz."}],
+ WR:[{k:"release",name:"Release package",attrs:["agi","spd"],txt:"Beat the jam at the line."},{k:"routes",name:"Route stems",attrs:["skl","agi"],txt:"Sell the route, then break."},{k:"hands",name:"Hands and catch point",attrs:["skl","awr"],txt:"Catch it in traffic."}],
+ TE:[{k:"block",name:"Blocking sets",attrs:["str","tgh"],txt:"Hold the point."},{k:"seam",name:"Seam routes",attrs:["skl","spd"],txt:"Find the soft spot."},{k:"release",name:"Release off the line",attrs:["agi","spd"],txt:"Beat the linebacker."}],
+ OL:[{k:"hands",name:"Hand fighting",attrs:["str","tgh"],txt:"Keep your hands inside."},{k:"slide",name:"Kick slides",attrs:["agi","str"],txt:"Stay in front of the rusher."},{k:"combo",name:"Combo blocks",attrs:["str","awr"],txt:"Two on one, then climb."}],
+ DL:[{k:"rush",name:"Pass-rush moves",attrs:["str","spd"],txt:"Swim, rip and bull."},{k:"gap",name:"Gap control",attrs:["str","awr"],txt:"Hold your lane."},{k:"burst",name:"First step",attrs:["spd","agi"],txt:"Explode off the snap."}],
+ LB:[{k:"read",name:"Read and react",attrs:["awr","spd"],txt:"Diagnose the play."},{k:"fits",name:"Gap fits",attrs:["awr","str"],txt:"Fill your gap every time."},{k:"cover",name:"Drop and cover",attrs:["agi","awr"],txt:"Find the ball in coverage."}],
+ CB:[{k:"mirror",name:"Mirror and break",attrs:["spd","agi"],txt:"Stay on the hip."},{k:"press",name:"Press technique",attrs:["str","agi"],txt:"Jam at the line."},{k:"ballskl",name:"Ball skills",attrs:["skl","awr"],txt:"Find the ball and attack it."}],
+ S:[{k:"angles",name:"Angles and tackling",attrs:["awr","tgh"],txt:"Take the right line to the ball."},{k:"range",name:"Deep range",attrs:["spd","awr"],txt:"Cover the middle of the field."},{k:"eyes",name:"Read the quarterback",attrs:["skl","awr"],txt:"Break on the throw."}]};
+
+// ---------- the week's preparation (kept on the game: g.prep, made the first time it is used) ----------
+function scPrepPoints(){return 3+(SC.coachTrust>=70?1:0)}
+function scPrepOf(g){if(!g.prep)g.prep={max:scPrepPoints(),pts:scPrepPoints(),scouted:false,drills:[],locked:false,boost:0,score:0};return g.prep}
+// the week as it reads now, without writing to the game (a save changes only when the player acts)
+function scPrepRead(g){return g.prep||{max:scPrepPoints(),pts:scPrepPoints(),scouted:false,drills:[],locked:false,boost:0,score:0}}
+function scPrepDrills(){return SC_PREP_DRILLS[SC.grp]||SC_PREP_DRILLS.S}
+
+// the opponent's coach style: the same hash the game uses for the CPU coach, so this report matches the pregame one
+function scPrepStyle(team){let h=0;const nm=String(team)+"cpu";for(let i=0;i<nm.length;i++)h=(h*31+nm.charCodeAt(i))>>>0;
+ const keys=Object.keys(STYLES);return keys[h%keys.length]}
+
+// the average overall of each unit's starters on the opponent
+function scGroupRatings(team){const all=fullRoster(team),out={};
+ for(const pos of SC_PREP_UNITS){const list=all.filter(p=>p.pos===pos).sort((a,b)=>b.ovr-a.ovr).slice(0,DEPTH_NEED[pos]||1);
+  out[pos]=list.length?Math.round(list.reduce((s,p)=>s+p.ovr,0)/list.length):0}
+ return out}
+
+// the report for the next opponent: strengths, weaknesses and the tendencies, all from the same numbers the game uses
+function scScoutReport(g){const ratings=scGroupRatings(g.opp),ranked=SC_PREP_UNITS.slice().sort((a,b)=>ratings[b]-ratings[a]);
+ const style=scPrepStyle(g.opp),st=STYLES[style],blitz=st.blitz;
+ return{ratings,strong:ranked.slice(0,2),weak:ranked.slice(-2).reverse(),coach:st.name,blitz:st.blitz,run:st.run,deep:st.deep,
+  defense:blitz>=.4?"Sends extra rushers often.":blitz<=.2?"Drops into coverage and rarely blitzes.":"Mixes pressure with coverage."}}
+
+// your edge in the matchup that your position fights: your overall against their unit at the other end
+function scMatchEdge(g,rep){const opp=SC_PREP_MATCH[SC.grp];if(!opp)return null;
+ const mine=SC.ovr+(SC.battleBonus||0),theirs=rep.ratings[opp];return{mine,opp,theirs,edge:mine-theirs}}
+
+// the preparation score: study 30, a practice that went well 15, the matchup edge 10 once studied, each good drill 15
+function scPrepScore(g){const P=scPrepRead(g),rep=P.scouted?scScoutReport(g):null,ed=rep?scMatchEdge(g,rep):null;
+ let s=0;if(P.scouted)s+=30;
+ if(g.practice&&g.practice.ok)s+=15;
+ if(ed&&ed.edge>0)s+=10;
+ s+=15*P.drills.filter(d=>d.ok).length;
+ return Math.min(100,s)}
+function scPrepBoostFromScore(s){return Math.min(3,Math.floor(s/25))}
+// the boost for the game: frozen once the game is played, live before that
+function scPrepBoost(g){if(!g)return 0;const P=g.prep;if(P&&P.locked)return P.boost||0;return scPrepBoostFromScore(scPrepScore(g))}
+
+// ---------- the game: the boost is locked when you play, and added to the overall the engine reads ----------
+const _prepPlay=scPlayNext;
+scPlayNext=function(){const g=scNextGame();
+ if(SC&&SC.phase==="season"&&g&&g.practice&&!scOut()&&!(g.prep&&g.prep.locked)){const P=scPrepOf(g),s=scPrepScore(g);
+  P.locked=true;P.score=s;P.boost=scPrepBoostFromScore(s);
+  if(P.boost)scNews("Preparation: +"+P.boost+" overall for this game ("+s+" of 100).")}
+ return _prepPlay()};
+const _prepSync=scSyncInject;
+scSyncInject=function(){_prepSync();if(SC_INJECT&&SC){const g=scNextGame();if(g)SC_INJECT.me.ovr+=scPrepBoost(g)}};
+
+// ---------- actions: study the opponent, run a drill ----------
+function scPrepAct(a,el){const g=scNextGame();if(!g||SC.phase!=="season")return true;
+ const P=scPrepOf(g);
+ if(a==="prep-study"){if(P.locked||P.scouted||P.pts<1)return true;
+  P.pts--;P.scouted=true;scNews("Film session: you studied "+g.opp+". The report is on the matchup.");scSave();scRenderHub();return true}
+ if(a==="prep-drill"){const k=el.dataset.k,opt=scPrepDrills().find(x=>x.k===k);
+  if(P.locked||!opt||P.pts<1||P.drills.length>=SC_PREP_MAX_DRILLS||P.drills.some(d=>d.k===k))return true;
+  P.pts--;
+  const ok=Math.random()<scClamp(0.5+(SC.coachTrust-50)/200+(SC.morale-50)/400,0.2,0.9);
+  if(ok){SC.xp+=3;if(Math.random()<.25)scBump(scPick(opt.attrs),1,"Drill: "+opt.name);else scNews("Drill: "+opt.name+" done. +3 XP.")}
+  else scNews("Drill: "+opt.name+" did not come together.");
+  P.drills.push({k,name:opt.name,ok});scSave();scRenderHub();return true}
+ return true}
+const _prepAct2=scAct2;
+scAct2=function(a,el){if(a==="prep-study"||a==="prep-drill")return scPrepAct(a,el);return _prepAct2(a,el)};
+
+// ---------- the screens: the preparation panel (This week) and the scouting report (Matchup) ----------
+function scPrepSum(g){const P=scPrepRead(g);return P.pts+" of "+P.max+" points left • +"+scPrepBoost(g)+" overall"}
+function scScoutSum(g){const rep=scScoutReport(g);
+ return`<div class="kv"><span>Strengths</span><span>${rep.strong.map(k=>scEsc(SC_PREP_UNIT_NAME[k])).join(", ")}</span></div><div class="kv"><span>Weak spot</span><span>${rep.weak.map(k=>scEsc(SC_PREP_UNIT_NAME[k])).join(", ")}</span></div>`}
+function scPrepHtml(g){const P=scPrepRead(g),s=scPrepScore(g),b=scPrepBoost(g),left=P.pts,locked=!!P.locked;
+ const drills=scPrepDrills().map(d=>{const done=P.drills.find(x=>x.k===d.k),dis=locked||!!done||left<1||P.drills.length>=SC_PREP_MAX_DRILLS;
+  return`<button class="prepBtn${done?(done.ok?" ok":" miss"):""}" data-sc="prep-drill" data-k="${d.k}" ${dis?"disabled":""}><b>${scEsc(d.name)}</b><span class="small muted">${scEsc(d.txt)}</span><span class="small">${done?(done.ok?"DONE":"MISSED"):"1 point"}</span></button>`}).join("");
+ const study=P.scouted?`<span class="pOk">OPPONENT SCOUTED</span>`:`<button data-sc="prep-study" ${locked||left<1?"disabled":""}>STUDY OPPONENT (1 PT)</button>`;
+ return`<div class="panel prepPanel">${scHead("Preparation")}
+  <div class="prepTop"><div><b>${left}</b> of ${P.max} points left</div><div class="prepMeter"><span class="bar"><i style="width:${s}%"></i></span> ${s}/100</div><span class="prepBoost">+${b} overall</span></div>
+  <p class="small muted">Study the opponent for 1 point. Each drill costs 1 point, and you can run two. A good practice, the matchup edge and each good drill raise the score. Unspent points are lost when you play.</p>
+  <div class="row">${study}</div>
+  <div class="prepDrills">${drills}</div>
+  <p class="small muted">${locked?"Locked for this game. The boost was applied at kickoff.":"Practice focus is below. It is the one choice the week needs before you can play."}</p></div>`}
+function scScoutHtml(g){const rep=scScoutReport(g),P=scPrepRead(g),pct=n=>Math.round(n*100)+"%",ed=scMatchEdge(g,rep),s=scPrepScore(g),b=scPrepBoost(g);
+ const names=ks=>ks.map(k=>scEsc(SC_PREP_UNIT_NAME[k])+" "+rep.ratings[k]).join(", ");
+ const detail=P.scouted?`<div class="panel">${scHead("Film breakdown")}${SC_PREP_UNITS.map(k=>`<div class="kv"><span>${scEsc(SC_PREP_UNIT_NAME[k])}</span><span><span class="bar"><i style="width:${scPctOf(rep.ratings[k])}%"></i></span> ${rep.ratings[k]}</span></div>`).join("")}
+  ${ed?`<p class="small"><b>Your matchup:</b> your ${scEsc(SC.grp)} (${ed.mine}) against their ${scEsc(SC_PREP_UNIT_NAME[ed.opp])} (${ed.theirs}). ${ed.edge>0?"You have the edge. The study pays off: +10 preparation.":ed.edge<0?"They have the edge there. Drills can help close it.":"An even matchup."}</p>`:""}</div>`:"";
+ return`<div class="panel scoutPanel">${scHead("Scouting report: "+scEsc(g.opp))}
+  <div class="kv"><span>Strengths</span><span>${names(rep.strong)}</span></div>
+  <div class="kv"><span>Weaknesses</span><span>${names(rep.weak)}</span></div>
+  <div class="kv"><span>Defensive tendencies</span><span>Blitz rate about ${pct(rep.blitz)}</span></div>
+  <p class="small">${scEsc(rep.defense)} Coach: ${scEsc(rep.coach)}. On offense they lean ${pct(rep.run)} run and ${pct(rep.deep)} deep.</p>
+  ${detail}
+  ${P.scouted?"":`<div class="row"><button data-sc="prep-study" ${P.locked||P.pts<1?"disabled":""}>STUDY OPPONENT (1 PT)</button></div>`}
+  <p class="small muted">Game-day boost: +${b} overall (preparation ${s} of 100).${P.locked?" Locked for this game.":""}</p></div>`}
+
+(function scPrepStyles(){const st=document.createElement("style");st.id="scPrepStyles";
+ st.textContent=`
+ .prepPanel{border-top:2px solid #2fcf74}
+ .prepTop{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:4px 0 8px}
+ .prepMeter{display:flex;align-items:center;gap:8px;font-family:Oswald,sans-serif}.prepMeter .bar{width:110px}
+ .prepBoost{font-family:Oswald,sans-serif;font-size:18px;letter-spacing:.06em;color:#ffe08a}
+ .prepDrills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+ .prepBtn{display:flex;flex-direction:column;gap:4px;text-align:left;white-space:normal;padding:10px;min-height:86px}
+ .prepBtn.ok{border-color:#2fcf74}.prepBtn.miss{border-color:#f0a0a0}
+ .scoutPanel{border-top:2px solid #ffc857}
+ @media (max-width:760px){.prepDrills{grid-template-columns:1fr}}
+ `;
+ document.head.appendChild(st)})();
 </script></body></html>
