@@ -525,7 +525,8 @@ body.career-live #defBook{display:none!important}
 <section id="scPost" class="screen"><div class="panel" id="scPostBody"></div></section>
 <section id="scHist" class="screen"><h2>Career history</h2><div id="scHistBody"></div><div class="row"><button data-sc="hist-back">← BACK</button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 2.13 · Dec 29, 2026</summary><ul class="small"><li><b>Cinematic pregame intro.</b> Before the lineups, about 20 seconds in the 3D view. The visitors run out of their tunnel, then the home team, then the QB gets a close-up with his name on screen.</li><li><b>Every team has its own entrance.</b> Each team has a flourish (smoke, strobe, sparks, beams, ripples, confetti, bolt or pulse) and a camera style (push, sweep, crane or track). No two of the 32 teams share a pair.</li><li><b>Lights and crowd.</b> Two stadium light beams sweep the screen, and the crowd builds through the intro. The menu beat plays under it when music is on. The crowd follows the Crowd noise setting.</li><li><b>Skip any time.</b> Tap the screen, or press Enter, Space or Escape, to go straight to the lineups.</li><li><b>Checked.</b> Intro tests, the live quick game, model, route and menu tests all pass. Vertices drawn per frame are unchanged from 2.12.</li></ul></details>
+<details open><summary>HIT STICK BUILD 2.14 · Dec 29, 2026</summary><ul class="small"><li><b>Planted feet.</b> While running, each foot locks to the turf where it lands and the legs bend to keep it there, so feet no longer slide. The swing foot lifts clear. Runners crouch a little more the faster they go.</li><li><b>Backpedal and shuffle.</b> Corners and linebackers keep their face on the ball while they backpedal or shuffle, and turn to run once they head at it. Backpedalling takes shorter steps with the hands up. Receivers face their direction of travel.</li><li><b>QB dropback.</b> The QB leans back on his dropback with the ball cradled.</li><li><b>Ball security.</b> A carrier with a tackler closing covers the ball tighter.</li><li><b>Hands to the ball.</b> On a pass, the receiver reaches with both arms as the ball arrives (one arm on a one-hand catch).</li><li><b>Players look like themselves.</b> Each player has a steady seed that varies stride length, cadence and arm carry, combined with his speed rating. A throw follows his arm rating, and each player keeps his celebration style.</li></ul></details>
+<details><summary>HIT STICK BUILD 2.13 · Dec 29, 2026</summary><ul class="small"><li><b>Cinematic pregame intro.</b> Before the lineups, about 20 seconds in the 3D view. The visitors run out of their tunnel, then the home team, then the QB gets a close-up with his name on screen.</li><li><b>Every team has its own entrance.</b> Each team has a flourish (smoke, strobe, sparks, beams, ripples, confetti, bolt or pulse) and a camera style (push, sweep, crane or track). No two of the 32 teams share a pair.</li><li><b>Lights and crowd.</b> Two stadium light beams sweep the screen, and the crowd builds through the intro. The menu beat plays under it when music is on. The crowd follows the Crowd noise setting.</li><li><b>Skip any time.</b> Tap the screen, or press Enter, Space or Escape, to go straight to the lineups.</li><li><b>Checked.</b> Intro tests, the live quick game, model, route and menu tests all pass. Vertices drawn per frame are unchanged from 2.12.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.12 · Dec 28, 2026</summary><ul class="small"><li><b>Bigger linemen.</b> Offensive and defensive linemen are about 40% wider through the chest than receivers, with bigger thighs. Skill players stay the slimmest group.</li><li><b>Thigh pads.</b> Linemen, linebackers, tight ends and running backs wear thigh pads under their pants.</li><li><b>Momentum.</b> A burst leans the body into it, and the first strides are longer. Braking rocks the body back.</li><li><b>Cuts.</b> A sharp cut plants the lead leg. Heavier players settle into new poses more slowly than receivers do.</li><li><b>Distance detail.</b> Players far from the camera drop the finest detail, such as the face, fingers, sleeves and socks. The number of vertices drawn per frame on a phone is the same as before.</li><li><b>Checked.</b> Model and animation tests, route test, a live quick game, and the menu tests all pass.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.11 · Dec 28, 2026</summary><ul class="small"><li><b>New main menu.</b> The title screen is a stadium at night with a player figure drawn for HIT STICK. Franchise, Superstar, Quick Game and Practice are large tiles, and Online Room sits beside them. Settings, How to play and Update notes are slim buttons under the tiles. Every button goes where it always did.</li><li><b>Team select with ratings.</b> All 32 teams are in one grid. Each tile shows the badge, overall, offense and defense bars, and a featured player. Each team has its own colour stripe.</li><li><b>Featured player on every team.</b> The team page opens with a card for the team's featured player, above the team ratings and the full roster.</li><li><b>Smoother screens.</b> Screens fade in, and the team tiles arrive one after another. If your device asks for reduced motion, these effects turn off.</li><li><b>Phone layout.</b> The menu and team select were checked at phone width, with no sideways scrolling. Team tiles sit two to a row on phones.</li><li><b>Original art only.</b> The badges, player figures and stadium are drawn for HIT STICK. No NFL logos, Madden artwork or photos are used.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.10 · Dec 28, 2026</summary><ul class="small"><li><b>Three new routes.</b> Comeback runs to the sticks, then sits down and turns back to the QB. Corner runs vertical, then breaks hard to the sideline. Streak runs straight down the lane to the back of the zone. All three are in the playbook, and existing saved playbooks gain them automatically.</li><li><b>Acceleration out of breaks.</b> After each break a receiver builds from the plant to full speed. Quick feet get there sooner, so a fast receiver separates more than a slow one.</li><li><b>Running down the ball.</b> A receiver running for a pass sprints for the spot, and the faster he is, the more deep balls he reaches.</li><li><b>Checked.</b> The route and playbook checks pass, and a live quick game runs all three new plays with no page errors.</li></ul></details>
@@ -946,7 +947,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= BUILD TAG + UPDATE DOT =================
-const BUILD_ID="2.13";
+const BUILD_ID="2.14";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 function seenBuild(){try{return localStorage.getItem("hitstick_seen_build")}catch(e){return null}}
@@ -2394,8 +2395,8 @@ function uiRepAngle(){const b=$("repAngle");if(!b)return;const on=REP.on;b.style
 $("repAngle").onclick=()=>{REP.angle=(REP.angle+1)%3;uiRepAngle()};
 
 // touchdown celebration: the scorer and teammates near him celebrate, each in one of three styles
-function celebrateTD(team){const c=ball.carrier;if(!c)return;const st=Math.floor(Math.random()*5);
- players.forEach(p=>{if(p.team!==team)return;if(p===c){p.celebrate=2.6;p.celStyle=st}else if(dist(p,c)<7){p.celebrate=2;p.celStyle=Math.floor(Math.random()*5)}})}
+function celebrateTD(team){const c=ball.carrier;if(!c)return;const st=celStyleFor(c);
+ players.forEach(p=>{if(p.team!==team)return;if(p===c){p.celebrate=2.6;p.celStyle=st}else if(dist(p,c)<7){p.celebrate=2;p.celStyle=celStyleFor(p)}})}
 
 // ---------- title screen decoration: string lights and snow ----------
 function buildTitleXmas(){const t=document.getElementById("title");if(!t||t.dataset.xmas)return;t.dataset.xmas="1";const box=t.querySelector(".tBox");
@@ -2619,7 +2620,7 @@ function figure(b,x,z,ang,pose,col){
   bake(C,BD.thigh,leafM(thF,0,-.5,0,0,0,th*1.08,.5,th*1.08),pc);
   if(!LOD)bake(C,BD.sleeve,leafM(thF,0,-.34,0,0,0,th*1.12,.05,th*1.12),tc);
   if(B.tp)bdE(C,thF,0,-.24,0,th*1.32,.24,th*1.32,pc);      // thigh pads: a bulge over the pants on the big positions
-  const kn=mul(thF,mtx(0,-.5,0,Math.max(0,a)*.9,0,1,1,1));
+  const kn=mul(thF,mtx(0,-.5,0,ps[s<0?"kneeL":"kneeR"]!==undefined?ps[s<0?"kneeL":"kneeR"]:Math.max(0,a)*.9,0,1,1,1));
   bdE(C,kn,0,0,0,th*.62,th*.62,th*.62,pc,BD.sphL);              // knee joint
   bake(C,BD.calf,leafM(kn,0,-.31,0,0,0,ca*1.06,.31,ca*1.06),pc);
   const an=mul(kn,mtx(0,-.43,0,0,0,1,1,1));
@@ -2687,15 +2688,101 @@ function easePose(g,pose,dt,rate){const k=1-Math.exp(-dt*(rate||20)),prev=g.pz||
  for(const key in pose){const t=pose[key];if(!EASE_KEYS.includes(key)){out[key]=t;continue}
   const c=prev[key];out[key]=(t===undefined||c===undefined)?t:c+(t-c)*k}
  g.pz=out;return out}
-function poseOf(p,dt,face){const g=p.gfx||(p.gfx={ph:rand(0,6.28),spd:0,ang:idleAng(p)});
+// ---------- movement (build 2.14): planted feet, two-bone limbs, backpedal and facing, and per-player variation ----------
+const LEG_L1=.5,LEG_L2=.43,ARM_L1=.6,ARM_L2=.5,FOOT_GY=.07;   // thigh and shin, upper arm and forearm (figure units), and the ankle's height above the turf when standing
+// a stable seed per player (the same every game), used for stride, arm carry, cadence and celebration style
+function seedOf(p){if(p.seed===undefined)p.seed=(hashStr("seed"+(p.team||"")+(p.label||"")+(p.name||""))%10000)/10000;return p.seed}
+// stride length: the seed varies it a little, speed raises it
+function strideOf(p){return(.92+.16*seedOf(p))*(.94+.12*rate65(p.attr&&p.attr.spd))}
+// a teammate's or scorer's celebration style: fixed for each player
+function celStyleFor(p){return Math.floor(seedOf(p)*5)%5}
+// the figure's root transform, built exactly as figure() builds it (so world points match what is drawn)
+function rootOf(p,pz,ang){const B=p.bdBody||BODY_DEF,S=.92*B.hg;const R0=mtx(p.x,pz.lift||0,p.y,pz.fall||0,ang,S,S,S);return pz.roll?mul(R0,mtxRz(-pz.roll*(Math.cos(ang)<0?-1:1))):R0}
+// world point to local point for a rigid transform with uniform scale (the transpose gives the inverse)
+function toLocal(M,W){const dx=W[0]-M[12],dy=W[1]-M[13],dz=W[2]-M[14],s2=(M[0]*M[0]+M[1]*M[1]+M[2]*M[2])||1;
+ return[(M[0]*dx+M[1]*dy+M[2]*dz)/s2,(M[4]*dx+M[5]*dy+M[6]*dz)/s2,(M[8]*dx+M[9]*dy+M[10]*dz)/s2]}
+function toWorld(M,v){return[M[0]*v[0]+M[4]*v[1]+M[8]*v[2]+M[12],M[1]*v[0]+M[5]*v[1]+M[9]*v[2]+M[13],M[2]*v[0]+M[6]*v[1]+M[10]*v[2]+M[14]]}
+// a two-bone limb in its own plane: u = down and w = back from the joint. Returns the first bone's angle a and the bend e.
+// sgn -1 bends the knee forward; sgn +1 bends the elbow down. The angles use the figure's convention (a > 0 swings back).
+function twoBone(u,w,L1,L2,sgn){const D=Math.max(.02,Math.min(L1+L2-.002,Math.hypot(u,w)));
+ const tv=Math.atan2(w,u),al=Math.acos(clamp((L1*L1+D*D-L2*L2)/(2*L1*D),-1,1)),be=Math.acos(clamp((L1*L1+L2*L2-D*D)/(2*L1*L2),-1,1));
+ return{a:tv+sgn*al,e:Math.PI-be}}
+// the ankle of a leg in the root's frame, for the leg angles the figure draws (the same maths as figure())
+function legAnkle(s,hw,a,k){return[s*hw,1-LEG_L1*Math.cos(a)-LEG_L2*Math.cos(a+k),-LEG_L1*Math.sin(a)-LEG_L2*Math.sin(a+k)]}
+// write one leg's IK angles into the pose, blended with the gait by w (0 = gait, 1 = IK)
+function blendLeg(pz,i,ik,w){const K=i?"R":"L",gA=pz["leg"+K]||0,gk=Math.max(0,gA)*.9;pz["leg"+K]=gA+(ik.a-gA)*w;pz["knee"+K]=gk+(ik.k-gk)*w}
+// a foot's swing from (x0,z0) to a point ahead of the hip: (ux,uz) is the facing, d the distance along it
+function swingFrom(x0,z0,hip,ux,uz,d,dur){return{st:1,t:0,dur,fx:x0,fz:z0,tx:hip[0]+ux*d,tz:hip[2]+uz*d}}
+// facing: a player turns toward his direction of travel. A defensive back or linebacker in coverage keeps his face on the ball:
+// running away from it he backpedals, running across it he shuffles, and he only turns to run once he is heading at it.
+function facePlayer(p,g,dt){
+ const vx=p.vx||0,vy=p.vy||0,sp=Math.hypot(vx,vy);
+ if(p.spinT>0){g.ang+=Math.PI*2*dt/.55;return}
+ const cover=!!G&&p.team!==G.poss&&(p.role==="db"||p.role==="lb")&&G.state==="live"&&!(p.down>0)&&!(p.tk&&p.tk.t>0)&&ball.carrier!==p;
+ if(cover&&g.spd>.5){const dx=ball.x-p.x,dy=ball.y-p.y,d=Math.hypot(dx,dy);
+  if(d>2.5&&d<14){const focus=Math.atan2(dx,dy),vel=Math.atan2(vx,vy),a=(vx*dx+vy*dy)/((sp*d)||1);   // a: +1 straight at the ball, -1 straight away
+   const k=clamp((.25-a)/.6,0,1);   // 0 running at the ball, 1 running away from it
+   g.ang+=angDiff(vel+angDiff(focus,vel)*k,g.ang)*Math.min(1,dt*8);return}}
+ if(g.spd>.5&&!(p.role==="qb"&&ball.carrier===p&&!(G.live&&G.live.scrambled)))g.ang+=angDiff(Math.atan2(vx,vy),g.ang)*Math.min(1,dt*8);
+ else if(!(p.down>0))g.ang+=angDiff(idleAng(p),g.ang)*Math.min(1,dt*6);
+}
+// how hard a ball carrier is being hit up: 0 clear, 1 a defender right on him
+function pressureOn(p){let best=0;for(const q of players){if(q.team===p.team||q.down>0)continue;const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<3.5)best=Math.max(best,1-d/3.5)}return best}
+// planted feet: while running, each foot is locked to the turf where it lands and the leg is solved to keep it there.
+// A stance foot is released once the hip has carried past it, then swings forward to a point ahead of the hip (the hip's
+// travel during the swing is allowed for), so the foot never slides. Standing and special moves keep the gait poses.
+function footPlant(p,g,pz,dt){
+ const B=p.bdBody;if(!B)return;
+ const S=.92*B.hg,hw=B.wa*.5,Rm=rootOf(p,pz,g.ang),fx=Math.sin(g.ang),fy=Math.cos(g.ang);
+ const vx=p.vx||0,vy=p.vy||0,sp=Math.hypot(vx,vy),vF=vx*fx+vy*fy;
+ const on=!!G&&G.state==="live"&&g.spd>1&&Math.abs(vF)>=.5*sp&&!(p.down>0||p.spinT>0||p.truck>0||p.dive>0||p.jump>0||p.hurdleT>0||p.celebrate>0||p.stun>0||p.hitR||(p.tk&&p.tk.t>0));
+ const W=g.fw,I=g.ik;
+ if(!on){g.feet=null;for(let i=0;i<2;i++){W[i]+=(0-W[i])*Math.min(1,dt*30);if(W[i]>.002)blendLeg(pz,i,I[i],W[i])}return}
+ const K=strideOf(p),frontOff=Math.min(.42,.4*K),dirS=vF<0?-1:1,dur=Math.PI/(2.4*Math.max(1,g.spd));   // dur: half a stride
+ const dsp=dirS*frontOff+vF*dur;   // where a foot lands relative to the hip now, allowing for the hip's travel during its swing
+ const hipAt=i=>toWorld(Rm,[(i?1:-1)*hw,1,0]);
+ if(!g.feet){g.feet=[null,null];
+  for(let i=0;i<2;i++){const s=i?1:-1,a=pz[i?"legR":"legL"]||0,k=Math.max(0,a)*.9,c=toWorld(Rm,legAnkle(s,hw,a,k));
+   const stance=i?Math.cos(g.ph)<0:Math.cos(g.ph)>0;   // the leg the gait is pushing with starts planted
+   g.feet[i]=stance?{st:0,ax:c[0],az:c[2]}:swingFrom(c[0],c[2],hipAt(i),fx,fy,dsp,dur)}}
+ for(let i=0;i<2;i++){const s=i?1:-1,hip=hipAt(i);let f=g.feet[i];
+  if(f.st===0){const T=toLocal(Rm,[f.ax,S*FOOT_GY,f.az]),lat=T[0]-s*hw,rel=dirS*T[2];
+   if(rel<=-frontOff||Math.abs(lat)>.25)g.feet[i]=f=swingFrom(f.ax,f.az,hip,fx,fy,dsp,dur)}
+  else{f.t+=dt;if(f.t>=f.dur)g.feet[i]=f={st:0,ax:f.tx,az:f.tz}}
+  let Wd;
+  if(f.st===0)Wd=[f.ax,S*FOOT_GY,f.az];
+  else{const u=Math.min(1,f.t/f.dur),e=u*u*(3-2*u);Wd=[f.fx+(f.tx-f.fx)*e,S*(FOOT_GY+.22*Math.sin(Math.PI*u)),f.fz+(f.tz-f.fz)*e]}
+  const T=toLocal(Rm,Wd),r=twoBone(1-T[1],-T[2],LEG_L1,LEG_L2,-1);
+  I[i].a=r.a;I[i].k=r.e;
+  W[i]+=(1-W[i])*Math.min(1,dt*30);
+  blendLeg(pz,i,I[i],W[i]);
+ }
+}
+// the hands go to the ball on a pass to this player: a two-bone reach for each arm (one arm for a one-hand catch), blended in near the ball
+function armReach(p,g,pz,dt){
+ const want=!!G&&G.state==="live"&&!!pass&&pass.target===p&&!(p.down>0)?clamp((4.2-Math.hypot(ball.x-p.x,ball.y-p.y,ball.z||0))/2.2,0,1):0;
+ g.aw+=(want-g.aw)*Math.min(1,dt*14);
+ if(g.aw<.002||!p.bdBody)return;
+ const Up=mul(rootOf(p,pz,g.ang),mtx(0,1,0,pz.lean||0,pz.twist||0,1,1,1)),T=toLocal(Up,[ball.x,ball.z||0,ball.y]);
+ for(const s of p.catchStyle==="one"?[1]:[-1,1]){const K=s<0?"L":"R",w=g.aw;
+  const r=twoBone(.78-T[1],-T[2],ARM_L1,ARM_L2,1),f=r.a-r.e;   // the shoulder sits at (0.78, 0) in the torso's frame
+  const ca=pz["arm"+K]||0,cf=pz["fore"+K]!==undefined?pz["fore"+K]:ca+Math.max(0,ca)*.5+.12;
+  pz["arm"+K]=ca+(r.a-ca)*w;pz["fore"+K]=cf+(f-cf)*w}
+}
+function poseOf(p,dt,face){const g=p.gfx||(p.gfx={ph:rand(0,6.28),spd:0,ang:idleAng(p),back:0,lat:0,aw:0,fw:[0,0],ik:[{a:0,k:0},{a:0,k:0}],feet:null});
+ if(g.back===undefined){g.back=0;g.lat=0;g.aw=0;g.fw=[0,0];g.ik=[{a:0,k:0},{a:0,k:0}];g.feet=null}   // a gait record made elsewhere gets the movement fields too
  const sp=Math.min(10,Math.hypot(p.vx||0,p.vy||0)),sp0=g.spd;g.spd+=(sp-g.spd)*Math.min(1,dt*8);
  const dv=(g.spd-sp0)/Math.max(dt,1e-3);g.acc=(g.acc||0)+(dv-(g.acc||0))*Math.min(1,dt*10);   // yards per second, per second
- g.ph+=g.spd*dt*2.4;
- const sm=p.style==="power"?.8:p.style==="elusive"?1.2:1,amp=g.spd>.35?Math.min(.8,g.spd*.095)*sm:0,sw=Math.sin(g.ph)*amp;
- if(p.spinT>0)g.ang+=Math.PI*2*dt/.55;else if(g.spd>.5&&!(p.role==="qb"&&ball.carrier===p&&!(G.live&&G.live.scrambled)))g.ang+=angDiff(Math.atan2(p.vx||0,p.vy||0),g.ang)*Math.min(1,dt*8);
- else if(!(p.down>0))g.ang+=angDiff(idleAng(p),g.ang)*Math.min(1,dt*6);
+ facePlayer(p,g,dt);
+ // how the body moves against the way it faces: cs = 1 running forward, -1 backpedalling; g.lat is the sideways share of a shuffle
+ const fx=Math.sin(g.ang),fy=Math.cos(g.ang),cs=sp>.3?clamp(((p.vx||0)*fx+(p.vy||0)*fy)/sp,-1,1):1;
+ g.back+=(Math.max(0,-cs)-g.back)*Math.min(1,dt*6);g.lat+=(Math.sqrt(Math.max(0,1-cs*cs))-g.lat)*Math.min(1,dt*6);
+ const K=strideOf(p),armK=.85+.3*seedOf(p);   // this player's stride and arm carry
+ g.ph+=g.spd*dt*2.4*(1+.2*g.lat)*(.97+.06*seedOf(p));
+ const sm=p.style==="power"?.8:p.style==="elusive"?1.2:1,amp=(g.spd>.35?Math.min(.8,g.spd*.095)*sm*K:0)*(1-.3*g.back),sw=Math.sin(g.ph)*amp;   // backpedalling takes shorter steps
  const run=Math.min(1,g.spd/4.5);   // 0 standing, 1 at full sprint
- const pose={lean:Math.min(.2,g.spd*.022)+.05*run,legL:sw,legR:-sw,armL:-sw*.9,armR:sw*.9,lift:.045*run*(1-Math.cos(2*g.ph))/2};   // the body bobs once per step
+ const pose={lean:Math.min(.2,g.spd*.022)+.05*run+.06*g.lat*run-.14*g.back,legL:sw,legR:-sw,armL:-sw*.9*armK,armR:sw*.9*armK,lift:.045*run*(1-Math.cos(2*g.ph))/2-.12*run};   // the body bobs once per step, and crouches more the faster it runs
+ if(g.back>0){pose.armL=pose.armL*(1-.6*g.back)-.45*g.back;pose.armR=pose.armR*(1-.6*g.back)-.45*g.back}   // backpedalling: hands up in front
  // the elbows bend into the pump while running and relax to the figure's default when standing
  pose.foreL=pose.armL+(-1.25*run+(1-run)*(Math.max(0,pose.armL)*.5+.12));
  pose.foreR=pose.armR+(-1.25*run+(1-run)*(Math.max(0,pose.armR)*.5+.12));
@@ -2730,12 +2817,12 @@ function poseOf(p,dt,face){const g=p.gfx||(p.gfx={ph:rand(0,6.28),spd:0,ang:idle
  if(p.arm>0&&!(p.stiffT>0))pose.armR=-1.5;
  if(p.hitR)hitPose52(p,pose);
  if(p.down>0){const el=(p.downMax||1.2)-p.down,ft=Math.min(1,el/.4),gu=Math.min(1,p.down/.45);pose.fall=(p.fallFwd||1)*1.45*Math.min(ft,gu);pose.lift=.12;pose.armL=pose.armR=el<.4?-.9:.3}
- if(carrying(p))carryPose(pose,g.ph,g.spd);
+ if(carrying(p))carryPose(pose,g.ph,g.spd,pressureOn(p));
  pose.twist=Math.sin(g.ph)*.1*run;const turn=angDiff(g.ang,g.lastAng===undefined?g.ang:g.lastAng)/Math.max(dt,1e-3);g.lastAng=g.ang;pose.roll=(pose.roll||0)+Math.max(-.22,Math.min(.22,turn*.05*run));// a sharp cut plants the lead leg and sinks the hips; a slow turn does nothing
  const cut=Math.min(1,Math.abs(turn)*.3)*Math.min(1,run*1.5);
  if(cut>0){pose.legL+=-.3*cut;pose.legR+=.22*cut;pose.lean+=.06*cut}
  const rate=p.bdBody?20*(.44/Math.max(.3,p.bdBody.sw)):20;   // heavier bodies settle into a new pose more slowly
- const eased=easePose(g,pose,dt,rate);if(p.cz)catchPose53(p,eased);g.lastPose=eased;return{ang:g.ang,pose:eased}}   // the catch is timed by its own clock, so it is drawn after the easing, not smoothed by it
+ const eased=easePose(g,pose,dt,rate);if(p.cz)catchPose53(p,eased);const out=Object.assign({},eased);footPlant(p,g,out,dt);armReach(p,g,out,dt);g.lastPose=out;return{ang:g.ang,pose:out}}   // the catch is timed by its own clock, so it is drawn after the easing, not smoothed by it
 
 // ---------- textures ----------
 function shadowCanvas(){const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d"),gr=g.createRadialGradient(32,32,2,32,32,32);
@@ -2991,7 +3078,7 @@ function throwPose(p,pose){const st=throwStyle(p),D=p.throwD||.5,u=1-p.throwT/D,
  if(u<rel)q=lerp(READY,st.W,Math.min(1,u/rel));
  else if(u<rel+.22)q=lerp(st.W,st.R,Math.min(1,(u-rel)/.22));
  else q=lerp(st.R,st.F,Math.min(1,(u-rel-.22)/Math.max(.05,1-rel-.22)));
- pose.armR=q.armR;pose.foreR=q.foreR;pose.armL=q.armL;pose.foreL=undefined;pose.lean=q.lean;pose.legL=-.4;pose.legR=.3}
+ const ak=1+.08*(rate65(p.attr&&p.attr.arm)-.5)*2;pose.armR=q.armR*ak;pose.foreR=q.foreR*ak;pose.armL=q.armL;pose.foreL=undefined;pose.lean=q.lean;pose.legL=-.4;pose.legR=.3}
 // where a hand is in the world, from the last drawn pose (the same arm math as figure())
 function handPt(p,s){const g=p.gfx;if(!g||!g.lastPose)return null;const pz=g.lastPose,B=p.bdBody||BODY_DEF;
  const a=s<0?(pz.armL||0):(pz.armR||0),abs=s<0?pz.foreL:pz.foreR;
@@ -3006,8 +3093,8 @@ function handsOf(p){if(p.throwT>0)return handPt(p,1);const a=handPt(p,-1),b=hand
 function carrying(p){if(ball.carrier!==p||!G||(G.state!=="live"&&G.state!=="dead"))return false;
  const busy=p.throwT>0||p.catchT>0||p.handT>0||p.down>0||p.stiffT>0||p.jukeT>0||p.spinT>0||p.hurdleT>0||p.dive>0||p.jump>0||p.arm>0||p.truck>0||p.celebrate>0||p.shakeT>0||p.fight>0||p.moveT>0||p.blk>0||p.pancake>0||p.flail>0||!!(p.tk&&p.tk.t>0);
  return!busy}
-function carryPose(pose,ph,spd){const bob=Math.sin(ph*2)*Math.min(.07,spd*.01);
- pose.tuck=1;pose.armL=pose.armR=.35;pose.foreL=pose.foreR=-1.57+bob}
+function carryPose(pose,ph,spd,cov){const bob=Math.sin(ph*2)*Math.min(.07,spd*.01),c=cov||0;   // cov: how hard he is being hit up; he covers the ball tighter
+ pose.tuck=1+.25*c;pose.armL=pose.armR=.35-.3*c;pose.foreL=pose.foreR=-1.57-.6*c+bob;pose.lean+=.12*c}
 function movePose(p,pose){
  if(p.throwT>0){throwPose(p,pose)}
   if(p.catchT>0){const u=1-p.catchT/.42;pose.armL=pose.armR=-.5-2.3*Math.min(1,u*2.5);pose.lean=-.05}
@@ -3027,7 +3114,7 @@ function movePose(p,pose){
  if(p.pancake>0){pose.armL=pose.armR=-1.6;pose.lean=.7}
  if(p.shakeT>0){pose.armR=-1.5;pose.lean=.1}
  if(p.role==="qb"&&p.handT>0){const u=1-p.handT/.5;pose.armR=-1.5+.4*Math.min(1,u*2);pose.armL=-1.2;pose.lean=.12}  // handoff: the QB reaches the ball out to the back
- if(p.role==="qb"&&ball.carrier===p&&!(p.throwT>0)&&!(p.handT>0)){pose.armR=pose.armL=.7;pose.foreR=pose.foreL=-1.57;pose.lean=.12}  // tuck: the ball cradled against his body when he keeps it
+ if(p.role==="qb"&&ball.carrier===p&&!(p.throwT>0)&&!(p.handT>0)){pose.armR=pose.armL=.7;pose.foreR=pose.foreL=-1.57;pose.lean=.12-.2*((p.gfx&&p.gfx.back)||0)}   // on a dropback he leans back, the ball still cradled  // tuck: the ball cradled against his body when he keeps it
   if(p.jukeT>0){const u=1-p.jukeT/.4,sw=Math.sin(Math.PI*Math.min(1,u)),s=p.jukeSide||1;pose.lean=.1+.25*sw;pose.armL=s>0?-.4:-1.8;pose.armR=s>0?-1.8:-.4;pose.legL=-.6*sw;pose.legR=.5*sw}  // juke: the arms go out and the legs split as he sidesteps
  if(p.route&&p.cut!==undefined&&G.t>=p.cut&&G.t-p.cut<.28&&!(p.catchT>0)){const k=1-(G.t-p.cut)/.28;pose.lean=-.2*k+.1;pose.armL=-.5*k-.2;pose.armR=.9*k}  // a cut: the body leans into the break and the arms swing across
  if(p.flail>0){const w=Math.sin(performance.now()/55);pose.armL=-.9+.8*w;pose.armR=-.9-.8*w;pose.lean=-.22}}
@@ -3526,8 +3613,8 @@ const _setDef=setDef;
 setDef=function(p){_setDef(p);if(G&&G.state==="presnap"&&G.poss==="cpu"&&DEF_PLAYS[p])callout("DEFENSE: "+DEF_PLAYS[p][0],2000)};
 
 // celebrations: the player at the center celebrates, and teammates within a few yards join in
-function celebrateGroup(c,team,t){if(!c)return;const st=Math.floor(Math.random()*5);
- players.forEach(p=>{if(p.team!==team)return;if(p===c){p.celebrate=t;p.celStyle=st}else if(dist(p,c)<7){p.celebrate=t*.8;p.celStyle=Math.floor(Math.random()*5)}})}
+function celebrateGroup(c,team,t){if(!c)return;const st=celStyleFor(c);
+ players.forEach(p=>{if(p.team!==team)return;if(p===c){p.celebrate=t;p.celStyle=st}else if(dist(p,c)<7){p.celebrate=t*.8;p.celStyle=celStyleFor(p)}})}
 function nearestOn(team){return players.filter(p=>p.team===team&&!isDown(p)).sort((a,b)=>dist(a,ball)-dist(b,ball))[0]}
 
 // the play result: the same play can cheer one crowd and groan the other
