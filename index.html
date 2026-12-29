@@ -487,6 +487,19 @@ body.career-live #defBook{display:none!important}
 .fTxt span{color:#d6e4f5}
 @media (max-width:640px){.mTiles>.mTile:last-child:nth-child(odd){grid-column:1/-1}.mArt{width:60%;right:-8%;opacity:.5}.mCopy{max-width:70%;left:5%;bottom:10%}.mHero{height:clamp(300px,52vh,380px)}.mTile{min-height:104px;padding:12px}.mTile b{font-size:19px}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.team-card{padding:10px}.tName{font-size:14px}.fArt{width:84px;height:122px}}
 @media (prefers-reduced-motion:reduce){.screen.active,.mTile,.team-card{animation:none!important}.mTile,.team-card{transition:none}}
+
+/* ---- build 2.13: cinematic pregame intro ---- */
+.introLayer{position:fixed;inset:0;z-index:40;display:none;cursor:pointer;touch-action:none;--c:#ffffff}
+.introLayer.show{display:block}
+.inBar{position:absolute;left:0;right:0;background:#000}
+.inTop{top:0;height:var(--fy,12vh)}.inBot{top:calc(var(--fy,12vh) + var(--fh,76vh));bottom:0}.inL{top:var(--fy,12vh);height:var(--fh,76vh);left:0;width:var(--fx,0px)}.inR{top:var(--fy,12vh);height:var(--fh,76vh);left:calc(var(--fx,0px) + var(--fw,0px));right:0}
+.inBanner{position:absolute;left:0;right:0;top:var(--by,20px);text-align:center;color:#fff;pointer-events:none}
+.inBanner small{display:block;font-size:clamp(11px,2.2vw,14px);letter-spacing:.3em;color:var(--c);font-weight:700;text-shadow:0 2px 10px #000}
+.inBanner b{display:block;font-family:Oswald,system-ui,sans-serif;font-size:clamp(34px,8vw,78px);line-height:1;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 24px var(--c),0 4px 18px #000;min-height:1em}
+.inBanner.go small,.inBanner.go b{animation:inIn .7s ease both}
+.inSkip{position:absolute;right:12px;bottom:12px;font-size:11px;letter-spacing:.2em;color:#ffffffb0;pointer-events:none}
+@keyframes inIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.inBanner.go small,.inBanner.go b{animation:none}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet"></head>
 <body>
 <header><div><div class="logo">HIT <span>STICK</span></div><div class="tag" id="buildTag">BUILD 1.89</div></div><button id="fsBtn" aria-label="Full screen" style="min-height:40px;padding:8px 10px">⛶</button><button id="homeBtn">HOME</button></header>
@@ -512,7 +525,8 @@ body.career-live #defBook{display:none!important}
 <section id="scPost" class="screen"><div class="panel" id="scPostBody"></div></section>
 <section id="scHist" class="screen"><h2>Career history</h2><div id="scHistBody"></div><div class="row"><button data-sc="hist-back">← BACK</button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 2.12 · Dec 28, 2026</summary><ul class="small"><li><b>Bigger linemen.</b> Offensive and defensive linemen are about 40% wider through the chest than receivers, with bigger thighs. Skill players stay the slimmest group.</li><li><b>Thigh pads.</b> Linemen, linebackers, tight ends and running backs wear thigh pads under their pants.</li><li><b>Momentum.</b> A burst leans the body into it, and the first strides are longer. Braking rocks the body back.</li><li><b>Cuts.</b> A sharp cut plants the lead leg. Heavier players settle into new poses more slowly than receivers do.</li><li><b>Distance detail.</b> Players far from the camera drop the finest detail, such as the face, fingers, sleeves and socks. The number of vertices drawn per frame on a phone is the same as before.</li><li><b>Checked.</b> Model and animation tests, route test, a live quick game, and the menu tests all pass.</li></ul></details>
+<details open><summary>HIT STICK BUILD 2.13 · Dec 29, 2026</summary><ul class="small"><li><b>Cinematic pregame intro.</b> Before the lineups, about 20 seconds in the 3D view. The visitors run out of their tunnel, then the home team, then the QB gets a close-up with his name on screen.</li><li><b>Every team has its own entrance.</b> Each team has a flourish (smoke, strobe, sparks, beams, ripples, confetti, bolt or pulse) and a camera style (push, sweep, crane or track). No two of the 32 teams share a pair.</li><li><b>Lights and crowd.</b> Two stadium light beams sweep the screen, and the crowd builds through the intro. The menu beat plays under it when music is on. The crowd follows the Crowd noise setting.</li><li><b>Skip any time.</b> Tap the screen, or press Enter, Space or Escape, to go straight to the lineups.</li><li><b>Checked.</b> Intro tests, the live quick game, model, route and menu tests all pass. Vertices drawn per frame are unchanged from 2.12.</li></ul></details>
+<details><summary>HIT STICK BUILD 2.12 · Dec 28, 2026</summary><ul class="small"><li><b>Bigger linemen.</b> Offensive and defensive linemen are about 40% wider through the chest than receivers, with bigger thighs. Skill players stay the slimmest group.</li><li><b>Thigh pads.</b> Linemen, linebackers, tight ends and running backs wear thigh pads under their pants.</li><li><b>Momentum.</b> A burst leans the body into it, and the first strides are longer. Braking rocks the body back.</li><li><b>Cuts.</b> A sharp cut plants the lead leg. Heavier players settle into new poses more slowly than receivers do.</li><li><b>Distance detail.</b> Players far from the camera drop the finest detail, such as the face, fingers, sleeves and socks. The number of vertices drawn per frame on a phone is the same as before.</li><li><b>Checked.</b> Model and animation tests, route test, a live quick game, and the menu tests all pass.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.11 · Dec 28, 2026</summary><ul class="small"><li><b>New main menu.</b> The title screen is a stadium at night with a player figure drawn for HIT STICK. Franchise, Superstar, Quick Game and Practice are large tiles, and Online Room sits beside them. Settings, How to play and Update notes are slim buttons under the tiles. Every button goes where it always did.</li><li><b>Team select with ratings.</b> All 32 teams are in one grid. Each tile shows the badge, overall, offense and defense bars, and a featured player. Each team has its own colour stripe.</li><li><b>Featured player on every team.</b> The team page opens with a card for the team's featured player, above the team ratings and the full roster.</li><li><b>Smoother screens.</b> Screens fade in, and the team tiles arrive one after another. If your device asks for reduced motion, these effects turn off.</li><li><b>Phone layout.</b> The menu and team select were checked at phone width, with no sideways scrolling. Team tiles sit two to a row on phones.</li><li><b>Original art only.</b> The badges, player figures and stadium are drawn for HIT STICK. No NFL logos, Madden artwork or photos are used.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.10 · Dec 28, 2026</summary><ul class="small"><li><b>Three new routes.</b> Comeback runs to the sticks, then sits down and turns back to the QB. Corner runs vertical, then breaks hard to the sideline. Streak runs straight down the lane to the back of the zone. All three are in the playbook, and existing saved playbooks gain them automatically.</li><li><b>Acceleration out of breaks.</b> After each break a receiver builds from the plant to full speed. Quick feet get there sooner, so a fast receiver separates more than a slow one.</li><li><b>Running down the ball.</b> A receiver running for a pass sprints for the spot, and the faster he is, the more deep balls he reaches.</li><li><b>Checked.</b> The route and playbook checks pass, and a live quick game runs all three new plays with no page errors.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.09 · Dec 27, 2026</summary><ul class="small"><li><b>Catching ratings matter.</b> The outcome of a catch now reads the receiver's hands, leaping and instincts. Good hands drop fewer passes. In a jump ball, the receiver's hands and leaping compete with the defender's, so the better player wins more often.</li><li><b>Traffic and reaching.</b> A catch with a defender close is dropped more often, and so is a catch where the ball arrives while the receiver is still reaching for it.</li><li><b>Consistent ratings.</b> The catch animations now read the same rating scale as the rest of the game, so a receiver with high hands looks like one.</li><li><b>Checked.</b> The catching suite passes, and the simulation, flow, depth, card, dashboard, preparation, sweep, coach, camp, migration and abilities suites pass with no page errors.</li></ul></details>
@@ -611,6 +625,7 @@ body.career-live #defBook{display:none!important}
 <div class="panel"><b>PLAY-BY-PLAY</b><div id="gameLog" class="log"></div><div class="small muted" id="timeoutsLabel"></div><div class="small muted" id="playInfo"></div></div>
 <div class="row"><button id="newGame">RESTART GAME</button><button id="leaveGame">QUIT GAME</button></div></div></div></section>
 <div id="confirmBox" class="modal"><div class="mBox"><h3>Are you sure?</h3><p class="muted">This permanently deletes this franchise save. It can't be undone.</p><div class="row"><button id="delNo">NO</button><button id="delYes" class="danger">YES</button></div></div></div>
+<div id="introLayer" class="introLayer" aria-hidden="true"><div class="inBar inTop"></div><div class="inBar inBot"></div><div class="inBar inL"></div><div class="inBar inR"></div><div class="inBanner" id="inBanner"><small id="inTag"></small><b id="inName"></b></div><div class="inSkip">TAP TO SKIP</div></div>
 <div id="pregameModal" class="modal"><div class="mBox preBox"><div class="tag">PRE-GAME</div><h3>Starting lineups</h3><div id="pregameBody" class="preBody"></div><div class="row"><button id="pregameGo" class="primary">🪙 COIN TOSS</button></div></div></div>
 <div id="postgameModal" class="modal"><div class="mBox"><div class="tag">FINAL</div><h3 id="pgTitle">Final</h3><div id="postgameBody"></div><div class="row"><button id="pgClose" class="primary">CONTINUE</button></div><div class="row" id="pgWinRow" style="display:none"><button id="pgHighlights">VIEW HIGHLIGHTS</button><button id="pgFranchise" class="primary">BACK TO FRANCHISE</button></div></div></div><div id="halftimeModal" class="modal"><div class="mBox"><div class="tag">HALFTIME</div><h3 id="htTitle">Halftime</h3><div id="halftimeBody"></div><div class="row"><button id="htGo" class="primary">BACK TO THE FIELD</button></div></div></div>
 <div id="subModal" class="modal"><div class="mBox"><div class="tag">SUBSTITUTIONS</div><h3>Depth chart</h3><div id="subBody"></div><div class="row"><button id="subClose" class="primary">DONE</button></div></div></div><div id="pauseModal" class="modal"><div class="mBox"><div class="tag">GAME PAUSED</div><h3>Paused</h3><p class="muted">The clock and the CPU are stopped.</p><div class="small muted" id="pauseTO"></div><div class="small" id="pauseNote" style="min-height:1.2em"></div><div class="row"><button id="subsBtn">SUBSTITUTIONS</button><button id="pTimeout">⏱️ TIMEOUT</button></div><div class="row"><button id="quitBtn" class="danger">QUIT</button><button id="resumeBtn" class="primary">▶ RESUME</button></div></div></div><div id="quitModal" class="modal"><div class="mBox"><div class="tag">QUIT GAME</div><h3>Are you sure?</h3><p class="muted" id="quitText"></p><div class="row"><button id="quitNo">NO</button><button id="quitYes" class="danger">YES</button></div></div></div>
@@ -931,7 +946,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= BUILD TAG + UPDATE DOT =================
-const BUILD_ID="2.12";
+const BUILD_ID="2.13";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 function seenBuild(){try{return localStorage.getItem("hitstick_seen_build")}catch(e){return null}}
@@ -1079,7 +1094,7 @@ function startGame(home,cpu,isFranchise,practice){stopMusic();PAUSED=false;clear
  $("homeBadge").innerHTML=badge(home);$("cpuBadge").innerHTML=badge(cpu);$("homeSide").style.setProperty("--c",home.color||"#1d3557");$("homeSide").style.setProperty("--c2",home.trim||"#ffffff");$("cpuSide").style.setProperty("--c",cpu.color||"#1d3557");$("cpuSide").style.setProperty("--c2",cpu.trim||"#ffffff");$("homeName").textContent=nickOf(home);$("cpuName").textContent=nickOf(cpu);
  $("wxLabel").textContent=G.wx.icon+" "+G.weather;
  setOff("inside");setDef("man");cam.x=MID;cam.y=null;players=[];pass=null;moveTarget=null;
- log(`${home.name} vs ${cpu.name}. Coin toss!`);ui();showPregame(startToss)}
+ log(`${home.name} vs ${cpu.name}. Coin toss!`);ui();startIntro(()=>showPregame(startToss))}
 function newSeries(team,spot){G.lastCall=null;G.poss=team;G.spot=clamp(Math.round(spot),1,99);G.down=1;G.lineToGain=Math.min(100,G.spot+10);setup()}
 // line everybody up for the next scrimmage play
 // the back's depth for this play: a run play lines him up half as deep (so he is near the line when the ball is snapped)
@@ -1593,7 +1608,7 @@ function drawHud(){if(!G)return;drawDrive();bugState();const o=G.poss,sp=Math.ro
 // ---------- drawing + camera ----------
 let last=null,uiKey="";
 function loop(now){const dt=last===null?.016:Math.min(.05,(now-last)/1000);last=now;
- if(G&&$("quick").classList.contains("active")&&!document.hidden){tick(dt);const k=G.state+G.poss+(G.offSet?"o":"")+(G.defSet?"d":"")+(G.live?G.live.type+!!G.live.thrown+!!G.live.caught:"")+(ball.carrier===user);if(k!==uiKey){uiKey=k;ui()}drawHud();drawStamina();draw(dt);if(G.state==="kickmeter")drawKickMeter()}
+ if(G&&$("quick").classList.contains("active")&&!document.hidden){if(CINE.on)introTick(dt);else tick(dt);const k=G.state+G.poss+(G.offSet?"o":"")+(G.defSet?"d":"")+(G.live?G.live.type+!!G.live.thrown+!!G.live.caught:"")+(ball.carrier===user);if(k!==uiKey){uiKey=k;ui()}drawHud();drawStamina();draw(dt);if(G.state==="kickmeter")drawKickMeter()}
  requestAnimationFrame(loop)}
 // ---------- joystick ----------
 // Floating stick: touch anywhere in the joystick corner and the ring appears under your thumb.
@@ -1727,7 +1742,7 @@ $("leaveGame").onclick=()=>{if(!G)return;const quit=()=>{const f=G.franchise;G=n
 $("zoomBtn").onclick=()=>{zoom=(zoom+1)%ZOOMS.length;$("zoomBtn").textContent="🔍 "+ZOOMS[zoom][0]};
 document.querySelectorAll("[data-dir]").forEach(b=>{const d=b.dataset.dir;b.addEventListener("pointerdown",e=>{e.preventDefault();held.add(d)});["pointerup","pointercancel","pointerleave"].forEach(n=>b.addEventListener(n,()=>held.delete(d)));b.addEventListener("contextmenu",e=>e.preventDefault())});
 const KEYS={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};
-addEventListener("keydown",e=>{if(!$("quick").classList.contains("active")||PAUSED)return;if(KEYS[e.key]){e.preventDefault();held.add(KEYS[e.key])}else if(e.key===" "){e.preventDefault();action()}else if(e.key==="Enter"){e.preventDefault();snap()}else if(e.key==="p"||e.key==="P"){if(G&&G.state==="live")throwTo(bestTarget())}else if(e.key==="s"||e.key==="S")switchDefender();else if(e.key==="h"||e.key==="H")hitAction();else if(e.key==="t"||e.key==="T")truckAction();else if(e.key==="q"||e.key==="Q")spinUser();else if(e.key==="j"||e.key==="J")hurdleUser()});
+addEventListener("keydown",e=>{if(!$("quick").classList.contains("active")||PAUSED||CINE.on)return;if(KEYS[e.key]){e.preventDefault();held.add(KEYS[e.key])}else if(e.key===" "){e.preventDefault();action()}else if(e.key==="Enter"){e.preventDefault();snap()}else if(e.key==="p"||e.key==="P"){if(G&&G.state==="live")throwTo(bestTarget())}else if(e.key==="s"||e.key==="S")switchDefender();else if(e.key==="h"||e.key==="H")hitAction();else if(e.key==="t"||e.key==="T")truckAction();else if(e.key==="q"||e.key==="Q")spinUser();else if(e.key==="j"||e.key==="J")hurdleUser()});
 addEventListener("keyup",e=>{if(KEYS[e.key])held.delete(KEYS[e.key])});addEventListener("blur",()=>held.clear());
 refreshSettings();renderSlots();requestAnimationFrame(loop);
 // ================= BUILD 0.9: MOTION, CONTACT, TACKLES, FUMBLES, STAMINA =================
@@ -2015,7 +2030,7 @@ let PAUSED=false;
 function setPaused(v){if(!G||G.state==="over")v=false;PAUSED=v;if(v)cancelSpeech();setCrowdLevel(v?0:crowdLevel());held.clear();joy.x=joy.y=0;$("pauseModal").classList.toggle("show",v);if(v)refreshPauseMenu()}
 $("pauseBtn").onclick=()=>setPaused(!PAUSED);
 $("resumeBtn").onclick=()=>setPaused(false);
-addEventListener("keydown",e=>{if(e.key==="Escape"&&$("quick").classList.contains("active"))setPaused(!PAUSED)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("quick").classList.contains("active")&&!CINE.on)setPaused(!PAUSED)});
 // ================= BUILD 1.0: PURSUIT, STATS, COMMENTARY, CROWD, PRESENTATION =================
 // ---------- pursuit: a defender runs to where the carrier will be, not to where he is ----------
 function intercept(d,c){const s=Math.max(.5,speedOf(d)*staOf(d)*.95),vx=c.vx,vy=c.vy,rx=c.x-d.x,ry=c.y-d.y;
@@ -2237,6 +2252,118 @@ function startMusic(){if(MUSIC.on||!MUSIC_ARMED||!settings.music)return;try{ensu
 function stopMusic(fade=.4){if(!MUSIC.on)return;MUSIC.on=false;clearInterval(MUSIC.timer);MUSIC.timer=null;try{const bus=MUSIC.bus,now=AC.currentTime;bus.gain.cancelScheduledValues(now);bus.gain.setValueAtTime(bus.gain.value,now);bus.gain.linearRampToValueAtTime(0,now+fade)}catch(e){}}
 function musicOnMenu(){try{if(MUSIC_ARMED&&settings.music&&!gameLive())startMusic()}catch(e){}}
 
+// ---------- cinematic pregame intro (build 2.13) ----------
+// About 20 seconds in the 3D view, before the lineups. The visitors run out of their tunnel, then the home team, then the QB gets a close-up.
+// The crowd builds and the stadium lights sweep. Every team has a flourish and a camera style: 8 flourishes and 4 camera styles give
+// 32 different pairs, one for each team in the team list. Tap, Enter, Space or Escape skips to the lineups.
+const CINE_LEN=20,CINE_RUN=2.4,CINE_GAP=.12;
+const CINE_PHASES=[{name:"stadium",a:0,b:3},{name:"visitors",a:3,b:8.5},{name:"home",a:8.5,b:14},{name:"closeup",a:14,b:18},{name:"fade",a:18,b:20}];
+const CINE_FLOURISH=["SMOKE","STROBE","SPARKS","BEAMS","RIPPLES","CONFETTI","BOLT","PULSE"];
+const CINE_CAM=["PUSH","SWEEP","CRANE","TRACK"];
+const CINE_ROLES=["qb","rb","wr","wr","te","ol","ol","ol","ol","ol","dl"];
+const CINE_TAG={stadium:"WELCOME TO THE STADIUM",visitors:"VISITORS",home:"HOME",closeup:"CLOSE-UP",fade:""};
+const CINE={on:false,t:0,u:0,phase:"",next:null,prev:null,plan:{},runners:[],qbName:"",homeName:"",cpuName:""};
+function cinePlan(team){const i=Math.max(0,teams.indexOf(team));return{idx:i,flourish:CINE_FLOURISH[i%8],cam:CINE_CAM[Math.floor(i/8)%4]}}
+function cinePhase(t){for(const p of CINE_PHASES)if(t>=p.a&&t<p.b)return{name:p.name,u:(t-p.a)/(p.b-p.a)};return{name:"fade",u:1}}
+function cineNick(name){const w=String(name||"").trim().split(/\s+/);return w[w.length-1]||""}
+function hexA(h,a){const m=/^#?([0-9a-f]{6})/i.exec(h||"");const n=m?parseInt(m[1],16):0xffffff;return"rgba("+(n>>16&255)+","+(n>>8&255)+","+(n&255)+","+Math.max(0,Math.min(1,a))+")"}
+// the runners: visitors first, then home. Each starts inside its tunnel and runs out to a spot on the field
+function cineRunners(){const out=[];
+ for(const side of["cpu","home"]){const home=side==="home",mx=home?-12:W+12,t0=home?8.5:3;
+  CINE_ROLES.forEach((role,i)=>{const my=50+(i%2?-2:2),sx=home?6+(i%3)*2.4:W-6-(i%3)*2.4,sy=42+Math.floor(i/3)*4.2+(i%2)*1.4;
+   out.push({team:side,role,label:"C"+i,x:mx,y:my,vx:0,vy:0,gfx:{ph:rand(0,6.28),spd:0,ang:0},m:{x:mx,y:my},s:{x:sx,y:sy},t0:t0+i*CINE_GAP,shown:false})})}
+ return out}
+// where a runner is tau seconds after his start: he eases out of the tunnel and slows onto his spot
+function cineAt(r,tau){const s=Math.min(1,Math.max(0,tau/CINE_RUN)),e=1-(1-s)*(1-s);return{x:r.m.x+(r.s.x-r.m.x)*e,y:r.m.y+(r.s.y-r.m.y)*e}}
+// a tunnel: concrete walls and roof, open toward the field, with the team's colour at the back once its team has run out
+function cineTunnel(side,lit){const home=side==="home",inner=home?-6:W+6,outer=home?-14:W+14,z0=44,z1=56,H=5.6,len=Math.abs(inner-outer),cx=(inner+outer)/2,cz=(z0+z1)/2,c=teamCol(side);
+ const wall=[.14,.15,.17],roof=[.09,.1,.12],glow=lit?rgb(c.jer):[.1,.11,.13];
+ bake(DYNB,GCUBE,mtx(cx,0,z0,0,0,len,H,.5),wall);
+ bake(DYNB,GCUBE,mtx(cx,0,z1,0,0,len,H,.5),wall);
+ bake(DYNB,GCUBE,mtx(cx,H,cz,0,0,len,.5,z1-z0),roof);
+ bake(DYNB,GCUBE,mtx(outer,0,cz,0,0,.5,H,z1-z0),glow)}
+function introBuild(dt){const I=CINE;
+ cineTunnel("cpu",I.t>=3);cineTunnel("home",I.t>=8.5);
+ for(const r of I.runners){if(!r.shown)continue;const q=poseOf(r,dt,null);figure(DYNB,r.x,r.y,q.ang,q.pose,figKit(r));shadow(SHB,r.x,r.y,1.1)}}
+function introTick(dt){const I=CINE;if(!I.on)return;I.t=Math.min(CINE_LEN,I.t+dt);cineLayout();
+ const ph=cinePhase(I.t);I.u=ph.u;if(ph.name!==I.phase)cinePhaseStart(ph);
+ for(const r of I.runners){const tau=I.t-r.t0;r.shown=tau>=0;if(!r.shown)continue;const a=cineAt(r,tau),b=cineAt(r,tau+.02);r.x=a.x;r.y=a.y;r.vx=(b.x-a.x)/.02;r.vy=(b.y-a.y)/.02}
+ const pr=I.t/CINE_LEN;setCrowdLevel(.3+.5*pr);crowdHype=Math.max(crowdHype,.25+.6*pr)}
+function cinePhaseStart(ph){const I=CINE;I.phase=ph.name;
+ const L=$("introLayer"),tag=$("inTag"),name=$("inName"),bn=$("inBanner");if(!L||!tag||!name||!bn)return;
+ const side=ph.name==="visitors"?"cpu":ph.name==="home"?"home":null;
+ const pl=side?I.plan[side]:null;
+ tag.textContent=(CINE_TAG[ph.name]||"")+(pl?" · "+pl.flourish:"");
+ name.textContent=ph.name==="visitors"?cineNick(I.cpuName).toUpperCase():ph.name==="home"?cineNick(I.homeName).toUpperCase():ph.name==="closeup"?I.qbName.toUpperCase():ph.name==="stadium"?"HIT STICK":"";
+ L.style.setProperty("--c",side?teamCol(side).jer:"#ffffff");
+ bn.classList.remove("go");void bn.offsetWidth;bn.classList.add("go")}
+// the centre of a team's runners on the field, or its tunnel before anyone has run out
+function cineCentre(side){const rs=CINE.runners.filter(r=>r.team===side&&r.shown);if(!rs.length)return[side==="home"?-6:W+6,0,50];
+ let x=0,z=0;for(const r of rs){x+=r.x;z+=r.y}return[x/rs.length,0,z/rs.length]}
+// the camera. The stadium shot, a team's run-out from the far sideline in its own style, then the QB close-up
+function cineCam(eye,tgt){const I=CINE;if(!I.on)return;const u=I.u,ph=I.phase;
+ const put=(e,t)=>{eye[0]=e[0];eye[1]=e[1];eye[2]=e[2];tgt[0]=t[0];tgt[1]=t[1];tgt[2]=t[2]};
+ if(ph==="stadium"){put([MID+10,18-7*u,132-22*u],[MID,1,56]);return}
+ if(ph==="visitors"||ph==="home"){const side=ph==="home"?"home":"cpu",home=side==="home",pl=I.plan[side],T=cineCentre(side),look=[T[0],1.2,T[2]];
+  const cx=home?22:30,toward=home?-1:1;   // the camera stands on the field, so the team runs at it
+  if(pl.cam==="PUSH")put([cx+toward*10*u,3+1.5*(1-u),T[2]+4],look);
+  else if(pl.cam==="SWEEP"){const a=-.8+1.6*u;put([T[0]-toward*(12+4*Math.sin(a)),4,T[2]+Math.cos(a)*12],look)}
+  else if(pl.cam==="CRANE")put([cx,1.4+15*u,T[2]+4],look);
+  else put([cx,2.4,T[2]+(u-.5)*12],look);
+  return}
+ const qb=I.runners.find(r=>r.team==="home"&&r.role==="qb"),q=qb?[qb.x,0,qb.y]:[MID,0,50];
+ put([q[0],2.1,q[2]+6-2.5*u],[q[0],1.6,q[2]])}
+// the 2D overlay: stadium light beams all show, then the team's flourish at its tunnel, a flare on the QB, and the fade to black
+function drawIntroFx(dt){const I=CINE,c=ctx,t=I.t,u=I.u,ph=I.phase;
+ const lv=.35+.65*(t/CINE_LEN);c.save();c.globalCompositeOperation="lighter";
+ for(const sd of[0,1]){const x0=sd?cw:0,a=(sd?-1:1)*(.55+.28*Math.sin(t*.9+sd*2)),tx=x0+Math.sin(a)*cw*.9,ty=ch*.75;
+  const g=c.createLinearGradient(x0,0,tx,ty);g.addColorStop(0,"rgba(214,232,255,"+(.16*lv)+")");g.addColorStop(1,"rgba(214,232,255,0)");
+  c.fillStyle=g;c.beginPath();c.moveTo(x0,0);c.lineTo(tx-cw*.07,ty);c.lineTo(tx+cw*.07,ty);c.closePath();c.fill()}
+ c.restore();
+ if(ph==="visitors"||ph==="home"){const side=ph==="home"?"home":"cpu",pl=I.plan[side],col=teamCol(side),q=proj(side==="home"?-6:W+6,1.5,50);
+  if(q)cineFlourish(c,pl.flourish,q,u,t,col.jer,col.trim)}
+ if(ph==="closeup"){const qb=I.runners.find(r=>r.team==="home"&&r.role==="qb"),q=qb&&proj(qb.x,1.5,qb.y);
+  if(q){c.save();const g=c.createRadialGradient(q.x,q.y,0,q.x,q.y,Math.min(cw,ch)*.35);g.addColorStop(0,"rgba(255,246,220,"+(.35*Math.min(1,u*3))+")");g.addColorStop(1,"rgba(255,246,220,0)");c.fillStyle=g;c.fillRect(0,0,cw,ch);c.restore()}}
+ if(ph==="fade"){c.fillStyle="rgba(0,0,0,"+Math.min(1,(t-18)/2)+")";c.fillRect(0,0,cw,ch)}}
+// the team flourishes. Each one is drawn from the tunnel mouth, screen position q, over the length of the team's run-out
+function cineFlourish(c,kind,q,u,t,col,trim){const env=Math.sin(Math.PI*Math.min(1,u));
+ c.save();
+ if(kind==="SMOKE"){for(let k=0;k<14;k++){const y=q.y-((u*180+k*19)%200),x=q.x+Math.sin(k*1.7+t*.8)*(20+k*2.2),r=20+k*2.4,g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,hexA(col,.34*env));g.addColorStop(1,hexA(col,0));c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,6.2832);c.fill()}}
+ else if(kind==="STROBE"){if(Math.floor(t*14)%2===0){c.fillStyle="rgba(255,255,255,"+(.22*env)+")";c.fillRect(0,0,cw,ch)}}
+ else if(kind==="SPARKS"){c.strokeStyle=hexA(trim,.85*env);c.lineWidth=2;for(let k=0;k<22;k++){const a=k/22*6.2832+t*.6,L=(40+130*u)*(.6+.4*((k*13)%7)/7);c.beginPath();c.moveTo(q.x,q.y);c.lineTo(q.x+Math.cos(a)*L,q.y+Math.sin(a)*L*.6-20*u);c.stroke()}}
+ else if(kind==="BEAMS"){for(const s of[-1,1]){const g=c.createLinearGradient(q.x,q.y,q.x+s*160,0);g.addColorStop(0,hexA(trim,.3*env));g.addColorStop(1,hexA(trim,0));c.fillStyle=g;c.beginPath();c.moveTo(q.x-10,q.y);c.lineTo(q.x+s*160,0);c.lineTo(q.x+s*60,0);c.lineTo(q.x+10,q.y);c.closePath();c.fill()}}
+ else if(kind==="RIPPLES"){c.lineWidth=3;for(let k=0;k<3;k++){const f=(u*2+k/3)%1,rad=f*150;c.strokeStyle=hexA(col,(1-f)*.7*env);c.beginPath();c.ellipse(q.x,q.y,rad,rad*.35,0,0,6.2832);c.stroke()}}
+ else if(kind==="CONFETTI"){for(let k=0;k<40;k++){const x=(k*97+t*(60+(k%3)*30))%cw,y=(k*53+t*90)%ch;c.fillStyle=hexA(k%2?col:trim,.9*env);c.fillRect(x,y,6,3)}}
+ else if(kind==="BOLT"){if((t%1.3)<.12){c.fillStyle="rgba(255,255,255,"+(.3*env)+")";c.fillRect(0,0,cw,ch);c.strokeStyle="rgba(255,255,255,.87)";c.lineWidth=2;c.beginPath();c.moveTo(q.x,0);for(let k=1;k<=6;k++)c.lineTo(q.x+((k%2)?14:-12)*(1-k/7),(q.y/6)*k);c.stroke()}}
+ else{const g=c.createRadialGradient(q.x,q.y,0,q.x,q.y,120+40*Math.sin(t*6));g.addColorStop(0,hexA(col,.4*env));g.addColorStop(1,hexA(col,0));c.fillStyle=g;c.fillRect(0,0,cw,ch)}
+ c.restore()}
+// the black panels sit around the 3D frame, so the game's own panels and scorebug are covered; the banner goes in the top panel
+function cineLayout(){const L=$("introLayer");if(!L||!wcv)return;const r=wcv.getBoundingClientRect();if(r.width<2)return;
+ L.style.setProperty("--fx",r.left+"px");L.style.setProperty("--fy",r.top+"px");L.style.setProperty("--fw",r.width+"px");L.style.setProperty("--fh",r.height+"px");
+ L.style.setProperty("--by",Math.max(6,r.top/2-40)+"px")}
+// the buttons and bars inside the 3D frame (PAUSE, NORMAL, stamina) are hidden for the intro and shown again after it
+function cineHideHud(on){const q=$("quick");if(!q)return;
+ if(on){CINE.hid=[];const fr=wcv.getBoundingClientRect();
+  for(const el of q.querySelectorAll("*")){if(el===wcv||el.tagName==="CANVAS"||el.contains(wcv))continue;
+   const r=el.getBoundingClientRect();if(r.width<1||r.height<1)continue;
+   if(r.left<fr.right&&r.right>fr.left&&r.top<fr.bottom&&r.bottom>fr.top&&el.style.visibility!=="hidden"){CINE.hid.push(el);el.style.visibility="hidden"}}}
+ else{for(const el of CINE.hid||[])el.style.visibility="";CINE.hid=[]}}
+function cineKey(e){if(!CINE.on)return;if(e.key==="Enter"||e.key===" "||e.key==="Escape"){e.preventDefault();endIntro()}}
+// start the intro before the lineups. It uses the menu beat and the crowd settings; anything else in the game waits for it.
+function startIntro(next){ensureAudio();if(!G||CINE.on){if(next)next();return}
+ const I=CINE;I.on=true;I.t=0;I.u=0;I.phase="";I.next=next;I.prev=G.state;G.state="intro";
+ I.homeName=G.home.name;I.cpuName=G.cpu.name;I.plan={home:cinePlan(G.home.name),cpu:cinePlan(G.cpu.name)};
+ I.qbName=(teamNames[G.home.name]||[])[0]||"";I.runners=cineRunners();
+ const L=$("introLayer");if(L){L.classList.add("show");L.onclick=()=>endIntro()}
+ cineLayout();cineHideHud(true);
+ document.addEventListener("keydown",cineKey);
+ startMusic();setCrowdLevel(.3);cinePhaseStart(cinePhase(0))}
+// end the intro: restore the game state, stop the beat, and show the lineups
+function endIntro(){const I=CINE;if(!I.on)return;I.on=false;document.removeEventListener("keydown",cineKey);
+ const L=$("introLayer");if(L){L.classList.remove("show");L.onclick=null}
+ cineHideHud(false);
+ if(G&&I.prev)G.state=I.prev;stopMusic(.6);setCrowdLevel(crowdLevel());
+ const n=I.next;I.next=null;I.runners=[];if(n)n()}
 // ---------- pre-game introductions ----------
 function showPregame(next){ensureAudio();const m=$("pregameModal"),box=$("pregameBody");if(!m||!box)return;
  const side=t=>{const names=teamNames[t.team]||[],pos=(INFO[t.team]||{}).pos||[];
@@ -2680,7 +2807,7 @@ function uploadDraw(b,vb,ib,t){if(!b.ni)return;gl.bindBuffer(gl.ARRAY_BUFFER,vb)
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER,0,b.i.subarray(0,b.ni));setPtr();bindTex(t);gl.drawElements(gl.TRIANGLES,b.ni,gl.UNSIGNED_INT,0)}
 
 // ---------- per-frame: people, ball, shadows ----------
-function buildDynamic(dt){DYNB.nv=0;DYNB.ni=0;SHB.nv=0;SHB.ni=0;bodyReset();const face=dirOf(G.poss);
+function buildDynamic(dt){DYNB.nv=0;DYNB.ni=0;SHB.nv=0;SHB.ni=0;bodyReset();if(CINE.on){introBuild(dt);return}const face=dirOf(G.poss);
  players.forEach(p=>{const q=poseOf(p,dt,face);figure(DYNB,p.x,p.y,q.ang,q.pose,figKit(p));shadow(SHB,p.x,p.y,1.1)});
  officials.forEach(r=>{const q=poseOf(r,dt,face);figure(DYNB,r.x,r.y,q.ang,q.pose,REF);shadow(SHB,r.x,r.y,1)});
  sidelineFigures(dt);
@@ -2732,7 +2859,7 @@ function updateCamera(dt){
  if(cam.y===null){cam.x=fx;cam.y=fy}else{cam.x+=(fx-cam.x)*k;cam.y+=(fy-cam.y)*k}
  cam.dir=dir;
  const back=cam.back,eye=[cam.x,Math.max(8,back*.52),cam.y-dir*back],tgt=[cam.x,.6,cam.y+dir*(back*.12+4)];
- if(!REP.on&&typeof clutchCamOffset==="function")clutchCamOffset(eye,tgt,dir,dt);if(!REP.on&&typeof impactCamOffset==="function")impactCamOffset(eye,tgt,dir,dt);if(REP.on)replayCam(eye,tgt,dir);const V=lookAt(eye,tgt,[0,1,0]),P=persp(fovy,aspect,.5,1200);
+ if(CINE.on)cineCam(eye,tgt);if(!REP.on&&typeof clutchCamOffset==="function")clutchCamOffset(eye,tgt,dir,dt);if(!REP.on&&typeof impactCamOffset==="function")impactCamOffset(eye,tgt,dir,dt);if(REP.on)replayCam(eye,tgt,dir);const V=lookAt(eye,tgt,[0,1,0]),P=persp(fovy,aspect,.5,1200);
  let fl=[tgt[0]-eye[0],tgt[1]-eye[1],tgt[2]-eye[2]];let l=Math.hypot(fl[0],fl[1],fl[2]);fl=fl.map(v=>v/l);
  // right = forward x up (= (-f.z, 0, f.x)), up = right x forward
  const rl=Math.hypot(fl[2],fl[0]),r=[-fl[2]/rl,0,fl[0]/rl];
@@ -2825,7 +2952,7 @@ function draw(dt){if(!G)return;updateCamera(dt);
  if(!GLOK){ctx.fillStyle="#12482d";ctx.fillRect(0,0,cw,ch);ctx.fillStyle="#fff";ctx.font="700 14px system-ui";ctx.textAlign="center";ctx.fillText("3D view needs WebGL",cw/2,ch/2);return}
  if(players.length)refreshRefs(dt);
  renderScene(dt);
- ctx.setTransform(dpr,0,0,dpr,0,0);overlay(dt);drawConfetti(dt);drawImpacts(dt);drawWeather(dt)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);if(CINE.on){drawIntroFx(dt)}else{overlay(dt);drawConfetti(dt);drawImpacts(dt);drawWeather(dt)}}
 // taps: throw to a receiver, switch players on defense, or move the ball carrier toward a point
 function screenDist(p,sx,sy){const q=proj(p.x,1.1,p.y);return q?Math.hypot(q.x-sx,q.y-sy):1e9}
 canvas.addEventListener("pointerdown",e=>{if(!G||!players.length||!VIEW)return;const r=canvas.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top;
