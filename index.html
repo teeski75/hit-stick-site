@@ -111,7 +111,7 @@ footer{text-align:center;color:#7890a9;font-size:11px;padding:18px}
 .preBox{max-width:460px}.preBody{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;margin-top:8px}.preTeam{background:#ffffff0d;border-radius:12px;padding:8px;border-top:4px solid var(--c,#fff)}.preHd{display:flex;align-items:center;gap:6px;margin-bottom:4px}.preHd b{font-size:14px}
 .pl{display:flex;justify-content:space-between;gap:6px;font-size:13px;padding:4px 0;opacity:0;animation:preIn .45s ease forwards}@keyframes preIn{to{opacity:1}}
 .stats{margin-top:8px}.srow{display:grid;grid-template-columns:1fr 1.6fr 1fr;text-align:center;padding:7px 0;border-bottom:1px solid #ffffff1a;font-weight:700}.srow.hd{color:var(--gold)}.sl{font-weight:500;color:#cfd8e3;font-size:13px}
-.repAngle{top:84px}
+.repAngle{top:84px}.repSpeed{top:122px}#repFade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:25}.repItem{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;margin-top:8px;text-align:left}
 /* During a live play on a short landscape screen (phone sideways), pin the field to the whole screen so the
    HIT STICK / DIVE, TRUCK and joystick controls are always on screen instead of scrolled below it. */
 body.live-field{overflow:hidden}body.live-field .field-wrap{position:fixed;inset:4px;height:auto;min-height:0;width:auto;z-index:20;border-radius:12px}body.live-field .bug{position:fixed;top:var(--hdrB,64px);left:50%;transform:translateX(-50%);width:min(calc(100vw - 20px),360px);margin:0;z-index:21;border-radius:12px}body.live-field .gPts{font-size:20px}body.live-field .gName{font-size:12px}body.live-field .gName .badge{width:22px;height:22px;font-size:9px}body.live-field .gDisc{width:52px;height:52px}body.live-field .gDisc #clockLabel{font-size:11px}body.live-field .gDisc #pclock{font-size:10px}body.live-field .gInfo{padding:1px 4px}body.live-field .gInfo .small{font-size:11px}body.live-field .gTO i{width:8px}body.live-field .gTeam{padding:2px 6px}body.live-field .gTeam.l{padding-right:24px}body.live-field .gTeam.r{padding-left:24px}body.live-field .pauseBtn,body.live-field #zoomBtn{top:calc(var(--bugB,66px) + 16px)}body.live-field .staBar{top:110px}body.live-field main{visibility:visible}body.live-field.live-play main{visibility:hidden}body.live-field .field-wrap,body.live-field .bug{visibility:visible}body.live-field .game-layout>div:not(.field-wrap){position:fixed;left:4px;right:4px;bottom:4px;height:40vh;overflow:auto;z-index:22;background:#071122f2;border:1px solid #ffffff22;border-radius:12px;padding:8px;box-sizing:border-box}body.live-field.live-play .game-layout>div:not(.field-wrap){display:none}body.live-field .field-wrap{bottom:calc(40vh + 12px)}body.live-field.live-play .field-wrap{bottom:4px}
@@ -525,7 +525,7 @@ body.career-live #defBook{display:none!important}
 <section id="scPost" class="screen"><div class="panel" id="scPostBody"></div></section>
 <section id="scHist" class="screen"><h2>Career history</h2><div id="scHistBody"></div><div class="row"><button data-sc="hist-back">← BACK</button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 2.15 · Dec 29, 2026</summary><ul class="small"><li><b>Alive on the sideline.</b> Each bench now has real people: a head coach who paces the line, two assistants, three backups on the line who warm up between plays (arm circles, lunges, high knees), and three backups on the bench.</li><li><b>Reactions.</b> A hype play (a touchdown, a first down, a big gain, a turnover or sack for your side) makes your coaches fist-pump and clap, your backups jump, and your bench stand and cheer. The other side goes to its head. The coach stops pacing while he reacts and goes back to it afterwards.</li><li><b>Referees signal.</b> The sideline referee on the offence's side raises both arms for a touchdown, points toward the offence for a first down, and waves his arms out for an incomplete pass.</li><li><b>Camera operators and chain crew.</b> A camera operator on each sideline slides along the line to keep the ball in frame. The chain crew marks the line to gain and the spot of the ball.</li><li><b>Benches and equipment.</b> Each bench has a team-colour cushion, a water cooler, and a helmet bag.</li><li><b>Lighter build.</b> The old sideline drew 24 standing figures every frame. Those are gone, which cuts the sideline's drawn geometry sharply on phones.</li></ul></details>
+<details open><summary>HIT STICK BUILD 2.16 · Dec 29, 2026</summary><ul class="small"><li><b>Instant replay.</b> Touchdowns, interceptions, fumbles, sacks, big hits, spectacular catches, turnovers on downs and 20-yard gains are kept automatically. Each one replays in shots: a wide angle, then a close-up or an aerial view, in slow motion, with a dip to black and a camera glide between shots. The REPLAY button opens the Replay Center, which lists the last eight key moments and the last play, and sets the angle, the speed and whether big plays replay on their own.</li></ul></details><details><summary>HIT STICK BUILD 2.15 · Dec 29, 2026</summary><ul class="small"><li><b>Alive on the sideline.</b> Each bench now has real people: a head coach who paces the line, two assistants, three backups on the line who warm up between plays (arm circles, lunges, high knees), and three backups on the bench.</li><li><b>Reactions.</b> A hype play (a touchdown, a first down, a big gain, a turnover or sack for your side) makes your coaches fist-pump and clap, your backups jump, and your bench stand and cheer. The other side goes to its head. The coach stops pacing while he reacts and goes back to it afterwards.</li><li><b>Referees signal.</b> The sideline referee on the offence's side raises both arms for a touchdown, points toward the offence for a first down, and waves his arms out for an incomplete pass.</li><li><b>Camera operators and chain crew.</b> A camera operator on each sideline slides along the line to keep the ball in frame. The chain crew marks the line to gain and the spot of the ball.</li><li><b>Benches and equipment.</b> Each bench has a team-colour cushion, a water cooler, and a helmet bag.</li><li><b>Lighter build.</b> The old sideline drew 24 standing figures every frame. Those are gone, which cuts the sideline's drawn geometry sharply on phones.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.14 · Dec 29, 2026</summary><ul class="small"><li><b>Planted feet.</b> While running, each foot locks to the turf where it lands and the legs bend to keep it there, so feet no longer slide. The swing foot lifts clear. Runners crouch a little more the faster they go.</li><li><b>Backpedal and shuffle.</b> Corners and linebackers keep their face on the ball while they backpedal or shuffle, and turn to run once they head at it. Backpedalling takes shorter steps with the hands up. Receivers face their direction of travel.</li><li><b>QB dropback.</b> The QB leans back on his dropback with the ball cradled.</li><li><b>Ball security.</b> A carrier with a tackler closing covers the ball tighter.</li><li><b>Hands to the ball.</b> On a pass, the receiver reaches with both arms as the ball arrives (one arm on a one-hand catch).</li><li><b>Players look like themselves.</b> Each player has a steady seed that varies stride length, cadence and arm carry, combined with his speed rating. A throw follows his arm rating, and each player keeps his celebration style.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.13 · Dec 29, 2026</summary><ul class="small"><li><b>Cinematic pregame intro.</b> Before the lineups, about 20 seconds in the 3D view. The visitors run out of their tunnel, then the home team, then the QB gets a close-up with his name on screen.</li><li><b>Every team has its own entrance.</b> Each team has a flourish (smoke, strobe, sparks, beams, ripples, confetti, bolt or pulse) and a camera style (push, sweep, crane or track). No two of the 32 teams share a pair.</li><li><b>Lights and crowd.</b> Two stadium light beams sweep the screen, and the crowd builds through the intro. The menu beat plays under it when music is on. The crowd follows the Crowd noise setting.</li><li><b>Skip any time.</b> Tap the screen, or press Enter, Space or Escape, to go straight to the lineups.</li><li><b>Checked.</b> Intro tests, the live quick game, model, route and menu tests all pass. Vertices drawn per frame are unchanged from 2.12.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.12 · Dec 28, 2026</summary><ul class="small"><li><b>Bigger linemen.</b> Offensive and defensive linemen are about 40% wider through the chest than receivers, with bigger thighs. Skill players stay the slimmest group.</li><li><b>Thigh pads.</b> Linemen, linebackers, tight ends and running backs wear thigh pads under their pants.</li><li><b>Momentum.</b> A burst leans the body into it, and the first strides are longer. Braking rocks the body back.</li><li><b>Cuts.</b> A sharp cut plants the lead leg. Heavier players settle into new poses more slowly than receivers do.</li><li><b>Distance detail.</b> Players far from the camera drop the finest detail, such as the face, fingers, sleeves and socks. The number of vertices drawn per frame on a phone is the same as before.</li><li><b>Checked.</b> Model and animation tests, route test, a live quick game, and the menu tests all pass.</li></ul></details>
@@ -618,7 +618,7 @@ body.career-live #defBook{display:none!important}
 <section id="dashboard" class="screen"><div class="row"><div class="team-head"><span id="dashBadge"></span><div><div class="tag">FRANCHISE HQ</div><h2 id="dashTeam">Team</h2></div></div></div><div class="statgrid"><div class="stat"><b id="record">0-0</b><span class="small muted">RECORD</span></div><div class="stat"><b id="week">1</b><span class="small muted">WEEK</span></div><div class="stat"><b id="rating">75</b><span class="small muted">TEAM OVR</span></div></div><div class="tabs"><button class="active" data-tab="overview">Overview</button><button data-tab="roster">Roster</button><button data-tab="schedule">Schedule</button><button data-tab="standings">Standings</button><button data-tab="playoffs">Playoffs</button><button data-tab="trade">Trade Center</button></div><div id="tabContent" class="panel"></div><div class="row"><button data-go="franchise">SAVE SLOTS</button><button id="playFranchise" class="primary">PLAY NEXT GAME</button></div><div class="row"><button id="delFranchise" class="danger">🗑️ DELETE FRANCHISE</button></div></section>
 <section id="quick" class="screen">
 <div class="bug"><div class="tdCover" id="tdCover" aria-hidden="true"></div><div class="gTeam l" id="homeSide"><span class="gName"><span id="homeBadge"></span><span id="homeName"></span></span><span class="gPts" id="homePts">0</span><span class="gTO" id="homeTO" aria-hidden="true"></span></div><div class="gDisc"><div id="clockLabel"></div><div id="pclock"></div></div><div class="gTeam r" id="cpuSide"><span class="gName"><span id="cpuName"></span><span id="cpuBadge"></span></span><span class="gPts" id="cpuPts">0</span><span class="gTO" id="cpuTO" aria-hidden="true"></span></div><div class="gInfo"><div class="small" id="downLabel"></div><div class="small" id="wxLabel"></div><div class="small driveLine" id="driveBar"></div><span class="pkgTag" id="pkgTag"></span></div></div>
-<div class="game-layout"><div class="field-wrap"><canvas id="world" aria-hidden="true"></canvas><canvas id="field" aria-label="Football field gameplay"></canvas><div id="callout" class="callout" aria-live="polite"></div><button id="zoomBtn">🔍 NORMAL</button><div class="playbook" id="offBook"></div><div class="playbook" id="defBook"></div><button id="repAngle" class="repBtn repAngle" style="display:none">📷 BEHIND</button><button id="repBtn" class="repBtn" style="display:none">⏪ REPLAY</button><button id="pauseBtn" class="pauseBtn" aria-label="Pause game">⏸ PAUSE</button><div id="staBar" class="staBar"><span>STAMINA</span><div class="staTrack"><div class="staFill" id="staFill"></div></div></div><div id="banner" class="banner"><div class="bTitle" id="bTitle"></div><div class="bSub" id="bSub"></div></div><div id="joyZone" class="joyZone" aria-label="Movement joystick: touch and drag in this corner"></div><div id="joy" class="joy" aria-hidden="true"><div id="joyKnob" class="joyKnob"></div></div><div id="kickMeter" class="kickMeter"><div class="kmTitle" id="kmTitle">AIM</div><div class="kmBar"><div class="kmZone" id="kmZone"></div><div class="kmMark" id="kmMark"></div></div><div class="small muted" id="kmHelp"></div></div><button id="hitBtn" class="hitBtn">🎯 HIT STICK</button><button id="truckBtn" class="truckBtn" style="display:none">🚜 TRUCK</button><button id="interceptBtn" class="interceptBtn" style="display:none">🙌 INTERCEPT</button><button id="fcBtn" class="interceptBtn" style="display:none">🙌 FAIR CATCH</button><button id="onsideBtn" class="interceptBtn" style="display:none">ONSIDE</button><button id="spinBtn" class="spinBtn" style="display:none">🌀 SPIN<br>Q</button><button id="slideBtn" class="hurdleBtn" style="display:none;right:12px;bottom:256px">🛝 SLIDE</button><button id="hurdleBtn" class="hurdleBtn" style="display:none">🏃 HURDLE<br>J</button><button id="fieldAct" class="actBtn">TACKLE</button><button id="snapBall" class="snapBall" aria-label="Snap the ball" style="display:none"><svg viewBox="0 0 40 24" aria-hidden="true"><ellipse cx="20" cy="12" rx="18" ry="10" fill="#9a5424" stroke="#4a2410" stroke-width="1.5"/><path d="M11 12h18M14.5 9.2l2 5.6M18.5 9.2l2 5.6M22.5 9.2l2 5.6" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg><span>SNAP<br>BALL</span></button></div>
+<div class="game-layout"><div class="field-wrap"><canvas id="world" aria-hidden="true"></canvas><canvas id="field" aria-label="Football field gameplay"></canvas><div id="callout" class="callout" aria-live="polite"></div><button id="zoomBtn">🔍 NORMAL</button><div class="playbook" id="offBook"></div><div class="playbook" id="defBook"></div><button id="repAngle" class="repBtn repAngle" style="display:none">📷 BEHIND</button><button id="repSpeed" class="repBtn repSpeed" style="display:none">⏱ SLOW MO</button><button id="repBtn" class="repBtn" style="display:none">⏪ REPLAY</button><button id="pauseBtn" class="pauseBtn" aria-label="Pause game">⏸ PAUSE</button><div id="staBar" class="staBar"><span>STAMINA</span><div class="staTrack"><div class="staFill" id="staFill"></div></div></div><div id="banner" class="banner"><div class="bTitle" id="bTitle"></div><div class="bSub" id="bSub"></div></div><div id="joyZone" class="joyZone" aria-label="Movement joystick: touch and drag in this corner"></div><div id="joy" class="joy" aria-hidden="true"><div id="joyKnob" class="joyKnob"></div></div><div id="kickMeter" class="kickMeter"><div class="kmTitle" id="kmTitle">AIM</div><div class="kmBar"><div class="kmZone" id="kmZone"></div><div class="kmMark" id="kmMark"></div></div><div class="small muted" id="kmHelp"></div></div><button id="hitBtn" class="hitBtn">🎯 HIT STICK</button><button id="truckBtn" class="truckBtn" style="display:none">🚜 TRUCK</button><button id="interceptBtn" class="interceptBtn" style="display:none">🙌 INTERCEPT</button><button id="fcBtn" class="interceptBtn" style="display:none">🙌 FAIR CATCH</button><button id="onsideBtn" class="interceptBtn" style="display:none">ONSIDE</button><button id="spinBtn" class="spinBtn" style="display:none">🌀 SPIN<br>Q</button><button id="slideBtn" class="hurdleBtn" style="display:none;right:12px;bottom:256px">🛝 SLIDE</button><button id="hurdleBtn" class="hurdleBtn" style="display:none">🏃 HURDLE<br>J</button><button id="fieldAct" class="actBtn">TACKLE</button><button id="snapBall" class="snapBall" aria-label="Snap the ball" style="display:none"><svg viewBox="0 0 40 24" aria-hidden="true"><ellipse cx="20" cy="12" rx="18" ry="10" fill="#9a5424" stroke="#4a2410" stroke-width="1.5"/><path d="M11 12h18M14.5 9.2l2 5.6M18.5 9.2l2 5.6M22.5 9.2l2 5.6" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg><span>SNAP<br>BALL</span></button></div>
 <div><div class="panel" style="margin-top:0"><b id="phaseTitle"></b><div class="small muted" id="phaseHelp"></div><div id="callSheet" class="callSheet" style="display:none"></div>
 <div class="panel" id="diagPanel"><b>PLAY DIAGRAMS</b><div class="diagRow"><div class="diagCol"><div class="small muted" id="offDiagTitle"></div><canvas class="diagCv" id="offDiag"></canvas></div><div class="diagCol"><div class="small muted" id="defDiagTitle"></div><canvas class="diagCv" id="defDiag"></canvas></div></div><div class="small muted">Gold: receiver routes. White: the runner's path. Red dashed: man coverage. Red shading: zones. Orange: the rush.</div></div>
 <div class="controls"><div class="row" style="margin-top:6px"><button id="kneelBtn" style="display:none">🧎 KNEEL</button><button id="spikeBtn" style="display:none">⏱ SPIKE</button><button id="challBtn" style="display:none">🚩 CHALLENGE <span id="chalCount"></span></button></div><button id="switchMan" class="wide">🔄 SWITCH DEFENDER</button><button id="kickoff" class="wide primary">🏈 KICK OFF</button><button id="extraPoint" class="wide primary">➕ EXTRA POINT</button></div>
@@ -630,7 +630,7 @@ body.career-live #defBook{display:none!important}
 <div id="introLayer" class="introLayer" aria-hidden="true"><div class="inBar inTop"></div><div class="inBar inBot"></div><div class="inBar inL"></div><div class="inBar inR"></div><div class="inBanner" id="inBanner"><small id="inTag"></small><b id="inName"></b></div><div class="inSkip">TAP TO SKIP</div></div>
 <div id="pregameModal" class="modal"><div class="mBox preBox"><div class="tag">PRE-GAME</div><h3>Starting lineups</h3><div id="pregameBody" class="preBody"></div><div class="row"><button id="pregameGo" class="primary">🪙 COIN TOSS</button></div></div></div>
 <div id="postgameModal" class="modal"><div class="mBox"><div class="tag">FINAL</div><h3 id="pgTitle">Final</h3><div id="postgameBody"></div><div class="row"><button id="pgClose" class="primary">CONTINUE</button></div><div class="row" id="pgWinRow" style="display:none"><button id="pgHighlights">VIEW HIGHLIGHTS</button><button id="pgFranchise" class="primary">BACK TO FRANCHISE</button></div></div></div><div id="halftimeModal" class="modal"><div class="mBox"><div class="tag">HALFTIME</div><h3 id="htTitle">Halftime</h3><div id="halftimeBody"></div><div class="row"><button id="htGo" class="primary">BACK TO THE FIELD</button></div></div></div>
-<div id="subModal" class="modal"><div class="mBox"><div class="tag">SUBSTITUTIONS</div><h3>Depth chart</h3><div id="subBody"></div><div class="row"><button id="subClose" class="primary">DONE</button></div></div></div><div id="pauseModal" class="modal"><div class="mBox"><div class="tag">GAME PAUSED</div><h3>Paused</h3><p class="muted">The clock and the CPU are stopped.</p><div class="small muted" id="pauseTO"></div><div class="small" id="pauseNote" style="min-height:1.2em"></div><div class="row"><button id="subsBtn">SUBSTITUTIONS</button><button id="pTimeout">⏱️ TIMEOUT</button></div><div class="row"><button id="quitBtn" class="danger">QUIT</button><button id="resumeBtn" class="primary">▶ RESUME</button></div></div></div><div id="quitModal" class="modal"><div class="mBox"><div class="tag">QUIT GAME</div><h3>Are you sure?</h3><p class="muted" id="quitText"></p><div class="row"><button id="quitNo">NO</button><button id="quitYes" class="danger">YES</button></div></div></div>
+<div id="repModal" class="modal"><div class="mBox"><div class="tag">INSTANT REPLAY</div><h3>Key moments</h3><div id="repList"></div><div class="row"><button id="repAngleSet">ANGLE: AUTO</button><button id="repSpeedSet">SPEED: SLOW MO</button><button id="repAutoBtn">AUTO REPLAY: ON</button><button id="repClose" class="primary">CLOSE</button></div></div></div><div id="subModal" class="modal"><div class="mBox"><div class="tag">SUBSTITUTIONS</div><h3>Depth chart</h3><div id="subBody"></div><div class="row"><button id="subClose" class="primary">DONE</button></div></div></div><div id="pauseModal" class="modal"><div class="mBox"><div class="tag">GAME PAUSED</div><h3>Paused</h3><p class="muted">The clock and the CPU are stopped.</p><div class="small muted" id="pauseTO"></div><div class="small" id="pauseNote" style="min-height:1.2em"></div><div class="row"><button id="subsBtn">SUBSTITUTIONS</button><button id="pTimeout">⏱️ TIMEOUT</button></div><div class="row"><button id="quitBtn" class="danger">QUIT</button><button id="resumeBtn" class="primary">▶ RESUME</button></div></div></div><div id="quitModal" class="modal"><div class="mBox"><div class="tag">QUIT GAME</div><h3>Are you sure?</h3><p class="muted" id="quitText"></p><div class="row"><button id="quitNo">NO</button><button id="quitYes" class="danger">YES</button></div></div></div>
 <div id="tossModal" class="modal"><div class="mBox"><div class="tag">COIN TOSS</div><h3 id="tossTitle">COIN TOSS</h3><div class="coinWrap"><div id="coin" class="coin">$</div></div><p id="tossMsg" class="muted"></p><div class="row" id="tossBtns"></div></div></div>
 
 <section id="how" class="screen"><h2>🎮 How to Play</h2><div class="panel"><h3>Offense</h3><p>Pick a play and tap SNAP before the play clock hits zero. Touch and drag in the bottom-left corner to run. The stick appears under your thumb. Push farther to go faster; small nudges give slow, precise steps. Tap a receiver to throw to him, or press PASS (bottom right) to throw to the best open man. When you hold the ball as QB, SLIDE (bottom right) drops you to the ground.</p><h3>Defense</h3><p>Pick a defense before the CPU hikes. You control the highlighted player. You can move him before the snap too. Move him, SWITCH DEFENDER to take the man nearest the ball, and press TACKLE (bottom right) when close.</p><h3>Coin toss and weather</h3><p>Before each game, call the coin toss, then choose to receive or kick off. The weather is random every game: clear, cloudy, rain or snow. Rain and snow make passes and kicks less accurate.</p><h3>Special teams</h3><p>Kickoffs and extra points use the kick meter. FIELD GOAL and PUNT appear before the snap when they make sense. After a touchdown, press EXTRA POINT. Press KICK to lock each meter: aim with the joystick, stop the power marker in the green zone, then stop the accuracy marker near the middle.</p><h3>Keyboard</h3><p>Arrows move · Enter snaps · P passes · Space tackles/jukes · S switches defender · H hit stick · T truck · Q spin · J hurdle · Escape pauses.</p></div><button data-go="home">← BACK</button></section>
@@ -948,7 +948,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= BUILD TAG + UPDATE DOT =================
-const BUILD_ID="2.15";
+const BUILD_ID="2.16";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 function seenBuild(){try{return localStorage.getItem("hitstick_seen_build")}catch(e){return null}}
@@ -1998,34 +1998,129 @@ $("hitBtn").onclick=()=>{pressFx($("hitBtn"));hitAction()};$("truckBtn").onclick
 
 // ---------- replays: a snapshot every 0.1 s of play; big plays replay in slow motion ----------
 let REC=[],recT=0,LASTPLAY=null,SNOWSET=null;
-const REP={on:false,frames:null,t:0,speed:.55,pl:[],ballObj:null,savePl:null,saveBall:null,angle:0};
+const REP={on:false,frames:null,pl:[],ballObj:null,savePl:null,saveBall:null,g:null,shots:null,si:0,pos:0,phase:"play",ft:0,alpha:0,nextSi:0,angle:0,lock:null,spIdx:0,mult:1,auto:true,camFrom:null,camLast:null,glide:1,info:null};
+// instant replay (build 2.16): six camera angles, three speeds, the shots of each kind of moment, and the timing of the cuts
+const REP_ANGLES=["BEHIND","SIDE","HIGH","IMPACT","WIDE","CLOSE"];
+const REP_SPEEDS=[{n:"SLOW MO",m:1},{n:"SUPER SLOW",m:.55},{n:"FULL SPEED",m:1.7}];
+const REP_FADE={out:.2,in:.26,end:.3,glide:.5};
+const REP_LABEL={TD:"TOUCHDOWN",CLUTCH:"LAST-SECOND TOUCHDOWN",INT:"INTERCEPTION",FUMBLE:"FUMBLE",SACK:"SACK",HIT:"BIG HIT",CATCH:"SPECTACULAR CATCH",DOWNS:"TURNOVER ON DOWNS",GAIN:"BIG GAIN",LAST:"LAST PLAY"};
+// each shot: the angle (an index into REP_ANGLES), the seconds of play before the finish that it covers (b), and its speed (sp)
+const REP_PLANS={
+ TD:[{a:4,b:2.4,sp:.6},{a:5,b:1.2,sp:.34}],
+ CLUTCH:[{a:2,b:2.6,sp:.5},{a:5,b:1.4,sp:.32}],
+ INT:[{a:2,b:2.6,sp:.55},{a:5,b:1.2,sp:.34}],
+ FUMBLE:[{a:4,b:2.2,sp:.6},{a:3,b:1.4,sp:.34}],
+ SACK:[{a:0,b:2.4,sp:.6},{a:3,b:1.2,sp:.36}],
+ HIT:[{a:1,b:1.8,sp:.5},{a:3,b:1.6,sp:.3}],
+ CATCH:[{a:4,b:2.2,sp:.6},{a:5,b:1.3,sp:.34}],
+ DOWNS:[{a:1,b:2.2,sp:.6},{a:2,b:1.2,sp:.4}],
+ GAIN:[{a:4,b:2.4,sp:.6},{a:5,b:1.2,sp:.34}],
+ LAST:[{a:4,b:6,sp:.75}]};
+let REC_FRESH=false,MOMENTS=[],MOMENTS_G=null;
+const MOMENT_MAX=8;
 function recordFrame(dt){if(G.t<dt*.5){REC=[];recT=0}
  recT+=dt;if(recT<.1)return;recT=0;
  REC.push({t:G.t,hb:ball.carrier?players.indexOf(ball.carrier):-1,b:{x:ball.x,y:ball.y,z:ball.z||0},
   pl:players.map(p=>({x:p.x,y:p.y,vx:p.vx,vy:p.vy,role:p.role,team:p.team,label:p.label,down:p.down,downMax:p.downMax,fallFwd:p.fallFwd,stun:p.stun,arm:p.arm,style:p.style,sta:p.sta,celebrate:p.celebrate,tk:p.tk?{k:p.tk.k,t:p.tk.t}:null,throwT:p.throwT,catchT:p.catchT,dive:p.dive,jump:p.jump,stiffT:p.stiffT,hurdleT:p.hurdleT,spinT:p.spinT,blk:p.blk,pancake:p.pancake,flail:p.flail,truck:p.truck,hitR:p.hitR?{kind:p.hitR.kind,t:p.hitR.t,dur:p.hitR.dur,lean:p.hitR.lean,roll:p.hitR.roll,power:p.hitR.power,side:p.hitR.side}:null}))});
  if(REC.length>120)REC.shift()}
-// called when a play ends: keep it for the REPLAY button, and replay big plays before the next snap
-function autoReplay(msg){onPlayEnd(msg);if(/TOUCHDOWN|FIELD GOAL GOOD|INTERCEPTED|FUMBLE|SACKED|Gain of (2\d|[3-9]\d)\./.test(msg))addHighlight(msg);if(REC.length<8)return;LASTPLAY=REC;
- if(/TOUCHDOWN|INTERCEPTED|FUMBLE|Turnover|SACKED|Gain of (2\d|[3-9]\d)\./.test(msg))startReplay(REC.slice(-36))}
-function startReplay(frames){if(!frames||frames.length<2||!G)return;
- REP.frames=frames;REP.t=0;REP.on=true;REP.savePl=players;REP.saveBall=ball;
+// a finished play becomes a moment when it is an important one; the moment plays back as shots, and it stays in the Replay Center
+function momentKind(msg,big,catchAt,clutch){
+ if(/TOUCHDOWN/.test(msg))return clutch?"CLUTCH":"TD";
+ if(/INTERCEPTED/.test(msg))return "INT";
+ if(/fumble/i.test(msg))return "FUMBLE";
+ if(/SACKED/.test(msg))return "SACK";
+ if(catchAt)return "CATCH";
+ if(big)return "HIT";
+ if(/TURNOVER ON DOWNS/.test(msg))return "DOWNS";
+ if(/Gain of (2\d|[3-9]\d)\./.test(msg))return "GAIN";
+ return null}
+// the moments belong to one game: a new game starts with an empty list and no last play
+function momentList(){if(MOMENTS_G!==G){MOMENTS=[];LASTPLAY=null;MOMENTS_G=G}return MOMENTS}
+const repEsc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+// called when a play ends: the play is kept, an important play becomes a moment, and the moment plays if auto replay is on
+function autoReplay(msg){
+ msg=String(msg);
+ const fresh=REC_FRESH;REC_FRESH=false;
+ const big=IMP.bigPlay,catchAt=CATCH53.at,S=CLU&&CLU.g===G?CLU:null,clutch=!!(S&&S.replayPlan);
+ IMP.bigPlay=false;CATCH53.at=null;if(S)S.replayPlan=null;
+ const list=momentList();
+ onPlayEnd(msg);
+ if(/TOUCHDOWN|FIELD GOAL GOOD|INTERCEPTED|FUMBLE|SACKED|Gain of (2\d|[3-9]\d)\./.test(msg))addHighlight(msg);
+ // kicks and extra points are not recorded, so a dead ball that did not come from a live play has no clip to keep
+ if(!fresh||REC.length<8)return;
+ LASTPLAY=REC;
+ const kind=momentKind(msg,big,catchAt,clutch);if(!kind)return;
+ const gm=msg.match(/Gain of (\d+)\./);
+ const m={kind,label:kind==="GAIN"&&gm?"BIG GAIN · "+gm[1]+" YDS":REP_LABEL[kind],sub:"Q"+G.quarter+" "+fmtClock(G.secs)+" · "+msg.replace(/\s+/g," ").slice(0,90),frames:REC.slice(-100),plan:REP_PLANS[kind]};
+ list.push(m);if(list.length>MOMENT_MAX)list.shift();
+ if(REP.auto)playMoment(m)}
+// plays a moment: its shots run in order, each from its own angle and speed, and every shot ends on the finish
+function playMoment(m){if(!m||!G||!m.frames||m.frames.length<8)return false;if(REP.on)stopReplay();startReplay(m.frames,m.plan,m);return REP.on}
+function lastPlayMoment(){return{kind:"LAST",label:REP_LABEL.LAST,sub:"The play that just ended",frames:LASTPLAY?LASTPLAY.slice(-60):[],plan:REP_PLANS.LAST}}
+function startReplay(frames,plan,info){
+ if(!frames||frames.length<8||!G)return;
+ const n=frames.length;
+ REP.frames=frames;REP.g=G;REP.on=true;REP.savePl=players;REP.saveBall=ball;
  REP.pl=frames[0].pl.map(p=>Object.assign({},p));REP.ballObj={x:0,y:0,z:0,carrier:null};
- showBanner("REPLAY","Slow motion","#7fd4ff");$("repBtn").textContent="⏹ SKIP REPLAY"}
-function stopReplay(){if(!REP.on)return;REP.on=false;players=REP.savePl||[];ball=REP.saveBall||ball;REP.pl=[];REP.frames=null;$("repBtn").textContent="⏪ REPLAY"}
-// steps the replay: interpolates every player and the ball between two snapshots
-function replayTick(dt){const F=REP.frames;REP.t+=dt*REP.speed;const idx=REP.t/.1;
- if(idx>=F.length-1){stopReplay();return}
- const i=Math.floor(idx),f=idx-i,a=F[i],b=F[i+1];
+ REP.shots=(plan||[{a:4,b:n/10,sp:.6}]).map(s=>({a:s.a,sp:s.sp,from:Math.max(0,n-1-Math.round(s.b*10))}));
+ REP.info=info||null;REP.si=0;REP.pos=REP.shots[0].from;REP.phase="in";REP.ft=0;REP.alpha=1;REP.nextSi=0;
+ REP.camFrom=null;REP.camLast=null;REP.glide=1;
+ REP.angle=repAngleOf(REP.shots[0]);
+ setRepFade(1,false);
+ showBanner(REP.info?REP.info.label:"REPLAY",REP.info?"Instant replay":"Slow motion","#7fd4ff");
+ repShotCallout();
+ $("repBtn").textContent="⏹ SKIP REPLAY";uiRepAngle()}
+function repAngleOf(shot){return REP.lock!==null?REP.lock:shot.a}
+function repShotCallout(){callout((REP.info?REP.info.label:"REPLAY")+" · "+REP_ANGLES[REP.angle]+" · "+REP_SPEEDS[REP.spIdx].n,1500)}
+// the playhead moves to the next shot: the picture comes back up from black and the camera glides from where it was
+function repShotTo(i){REP.si=i;const s=REP.shots[i];REP.pos=s.from;REP.phase="in";REP.ft=0;REP.alpha=1;REP.camFrom=REP.camLast;REP.glide=0;REP.angle=repAngleOf(s);repShotCallout()}
+function setRepFade(a,smooth){const el=$("repFade");if(!el)return;el.style.transition=smooth?"opacity .35s ease-out":"none";el.style.opacity=String(Math.max(0,Math.min(1,a)))}
+// steps the replay: the playhead moves through a shot, a cut dips to black, the next shot comes up, and the replay ends on a fade
+function replayTick(dt){
+ if(REP.g!==G){stopReplay();return}
+ const F=REP.frames,n=F.length;
+ REP.glide=Math.min(1,REP.glide+dt/REP_FADE.glide);
+ if(REP.phase==="play"||REP.phase==="in"){
+  REP.pos+=dt*10*REP.shots[REP.si].sp*REP.mult;
+  if(REP.phase==="in"){REP.ft+=dt;REP.alpha=Math.max(0,1-REP.ft/REP_FADE.in);if(REP.ft>=REP_FADE.in){REP.phase="play";REP.ft=0;REP.alpha=0}}
+  if(REP.pos>=n-1){if(REP.si<REP.shots.length-1){REP.phase="out";REP.ft=0;REP.nextSi=REP.si+1}else{REP.phase="end";REP.ft=0}}
+ }else if(REP.phase==="out"){REP.ft+=dt;REP.alpha=Math.min(1,REP.ft/REP_FADE.out);if(REP.ft>=REP_FADE.out)repShotTo(REP.nextSi)}
+ else{REP.ft+=dt;REP.alpha=Math.min(1,REP.ft/REP_FADE.end);if(REP.ft>=REP_FADE.end){stopReplay();return}}
+ const idx=Math.min(REP.pos,n-1),i=Math.min(Math.floor(idx),n-2),f=idx-i,a=F[i],b=F[i+1];
  REP.pl.length=a.pl.length;
  for(let k=0;k<a.pl.length;k++){const pa=a.pl[k],pb=b.pl[k]||pa,o=REP.pl[k]||(REP.pl[k]={});
   Object.assign(o,pa);o.x=pa.x+(pb.x-pa.x)*f;o.y=pa.y+(pb.y-pa.y)*f;o.vx=pa.vx+(pb.vx-pa.vx)*f;o.vy=pa.vy+(pb.vy-pa.vy)*f;o.mv=false}
  const ba=a.b,bb=b.b,bo=REP.ballObj;
  bo.x=ba.x+(bb.x-ba.x)*f;bo.y=ba.y+(bb.y-ba.y)*f;bo.z=ba.z+(bb.z-ba.z)*f;
  bo.carrier=a.hb>=0?REP.pl[a.hb]||null:null;
- players=REP.pl;ball=bo}
+ players=REP.pl;ball=bo;
+ setRepFade(REP.alpha,false)}
+function stopReplay(){if(!REP.on)return;REP.on=false;
+ if(REP.g===G){players=REP.savePl||players;ball=REP.saveBall||ball}
+ REP.pl=[];REP.frames=null;REP.shots=null;REP.camFrom=null;REP.camLast=null;REP.g=null;
+ setRepFade(0,true);$("repBtn").textContent="⏪ REPLAY";uiRepAngle();uiRep()}
+// the SKIP button: the replay fades out, then the game goes on
+function skipReplay(){if(!REP.on||REP.phase==="end")return;REP.phase="end";REP.ft=REP_FADE.end*REP.alpha}
 function uiRep(){const b=$("repBtn");if(!b||!G)return;
- const can=!REP.on&&!!LASTPLAY&&(G.state==="presnap"||G.state==="dead");b.style.display=(REP.on||can)?"":"none"}
-$("repBtn").onclick=()=>{if(REP.on)stopReplay();else if(LASTPLAY)startReplay(LASTPLAY.slice(-60))};
+ const can=!REP.on&&(!!LASTPLAY||momentList().length>0)&&(G.state==="presnap"||G.state==="dead");b.style.display=(REP.on||can)?"":"none"}
+// the Replay Center: it freezes the game while it is open, lists the saved moments and the last play, and plays the one picked
+function openRepCenter(){
+ if(!G||REP.on||G.state==="over"||!(G.state==="presnap"||G.state==="dead"))return;
+ renderRepCenter();PAUSED=true;held.clear();$("repModal").classList.add("show")}
+function closeRepCenter(){const m=$("repModal");if(!m||!m.classList.contains("show"))return;m.classList.remove("show");PAUSED=false}
+function renderRepCenter(){
+ const moments=momentList();let html="";
+ for(let i=moments.length-1;i>=0;i--)html+='<button class="repItem" data-m="'+i+'"><b>'+repEsc(moments[i].label)+'</b><span class="small muted">'+repEsc(moments[i].sub)+'</span></button>';
+ if(LASTPLAY&&LASTPLAY.length>=8)html+='<button class="repItem" data-m="last"><b>LAST PLAY</b><span class="small muted">The play that just ended</span></button>';
+ $("repList").innerHTML=html||'<p class="muted">Big plays are saved here automatically: touchdowns, interceptions, fumbles, sacks, big hits, spectacular catches, turnovers on downs and 20-yard gains.</p>';
+ uiRepAngle()}
+$("repBtn").onclick=()=>{if(REP.on)skipReplay();else openRepCenter()};
+$("repAngle").onclick=cycleRepAngle;$("repSpeed").onclick=cycleRepSpeed;
+$("repAngleSet").onclick=cycleRepAngle;$("repSpeedSet").onclick=cycleRepSpeed;
+$("repAutoBtn").onclick=()=>{REP.auto=!REP.auto;uiRepAngle()};
+$("repClose").onclick=closeRepCenter;
+$("repList").onclick=e=>{const b=e.target.closest&&e.target.closest("[data-m]");if(!b)return;const k=b.dataset.m,m=k==="last"?lastPlayMoment():momentList()[+k];closeRepCenter();playMoment(m)};
+(function(){const f=document.createElement("div");f.id="repFade";document.body.appendChild(f)})();
 
 // ---------- pause ----------
 let PAUSED=false;
@@ -2386,14 +2481,35 @@ function showPostgame(){const m=$("postgameModal"),box=$("postgameBody");if(!m||
  box.innerHTML+=leadersHtml();$("pgClose").textContent="CONTINUE";$("pgWinRow").style.display=G.score.home>G.score.cpu?"":"none";$("pgFranchise").textContent=G.franchise?"BACK TO FRANCHISE":"BACK TO MENU";$("pgClose").onclick=()=>m.classList.remove("show");
  m.classList.add("show")}
 
-// ---------- replay camera angles: 0 behind, 1 side, 2 high ----------
-const REP_ANGLES=["BEHIND","SIDE","HIGH"];
-function replayCam(eye,tgt,dir){const bx=ball.x,by=ball.y,a=REP.angle;
- if(a===0){eye[0]=bx;eye[1]=7;eye[2]=by-dir*15;tgt[0]=bx;tgt[1]=1;tgt[2]=by+dir*4}
- else if(a===1){eye[0]=bx+(bx>MID?-18:18);eye[1]=5;eye[2]=by;tgt[0]=bx;tgt[1]=1.2;tgt[2]=by}
- else{eye[0]=bx;eye[1]=42;eye[2]=by-dir*4;tgt[0]=bx;tgt[1]=0;tgt[2]=by+dir*2}}
-function uiRepAngle(){const b=$("repAngle");if(!b)return;const on=REP.on;b.style.display=on?"":"none";if(on)b.textContent="📷 "+REP_ANGLES[REP.angle]}
-$("repAngle").onclick=()=>{REP.angle=(REP.angle+1)%3;uiRepAngle()};
+// ---------- replay cameras: six angles, eased between shots ----------
+// 0 behind the play, 1 side, 2 high, 3 impact (low, beside the contact), 4 wide (a broadcast angle from the side and behind),
+// 5 close (a low follow shot behind the ball). A cut or an angle change glides from where the camera was, so nothing jumps.
+function replayCam(eye,tgt,dir){
+ const bx=ball.x,by=ball.y,a=REP.angle,k=bx>MID?-1:1,te=[0,0,0],tt=[0,0,0];
+ if(a===0){te[0]=bx;te[1]=7;te[2]=by-dir*15;tt[0]=bx;tt[1]=1;tt[2]=by+dir*4}
+ else if(a===1){te[0]=bx+k*18;te[1]=5;te[2]=by;tt[0]=bx;tt[1]=1.2;tt[2]=by}
+ else if(a===2){te[0]=bx;te[1]=42;te[2]=by-dir*4;tt[0]=bx;tt[1]=0;tt[2]=by+dir*2}
+ else if(a===3){te[0]=bx+k*3.6;te[1]=1.25;te[2]=by-dir*2.4;tt[0]=bx;tt[1]=1.05;tt[2]=by+dir*.6}
+ else if(a===4){te[0]=bx+k*22;te[1]=13;te[2]=by-dir*14;tt[0]=bx;tt[1]=1.2;tt[2]=by+dir*3}
+ else{te[0]=bx+k*2.4;te[1]=1.8;te[2]=by-dir*6;tt[0]=bx;tt[1]=1.1;tt[2]=by+dir*1.5}
+ const x=Math.min(1,REP.glide),g=x*x*(3-2*x),f=REP.camFrom;
+ for(let i=0;i<3;i++){const fe=f?f.e[i]:te[i],ft=f?f.t[i]:tt[i];eye[i]=fe+(te[i]-fe)*g;tgt[i]=ft+(tt[i]-ft)*g}
+ REP.camLast={e:[eye[0],eye[1],eye[2]],t:[tgt[0],tgt[1],tgt[2]]};
+ if(REP.glide>=1)REP.camFrom=null}
+// the labels of the replay controls: the angle (AUTO lets each shot choose), the speed, and whether big plays replay on their own
+function uiRepAngle(){
+ const on=REP.on,a=$("repAngle"),s=$("repSpeed"),sa=$("repAngleSet"),ss=$("repSpeedSet"),au=$("repAutoBtn");
+ if(a){a.style.display=on?"":"none";a.textContent="📷 "+(REP.lock===null?"AUTO · ":"")+REP_ANGLES[REP.angle]}
+ if(s){s.style.display=on?"":"none";s.textContent="⏱ "+REP_SPEEDS[REP.spIdx].n}
+ if(sa)sa.textContent="ANGLE: "+(REP.lock===null?"AUTO":REP_ANGLES[REP.lock]);
+ if(ss)ss.textContent="SPEED: "+REP_SPEEDS[REP.spIdx].n;
+ if(au)au.textContent="AUTO REPLAY: "+(REP.auto?"ON":"OFF")}
+// AUTO (each shot picks its own angle), then each angle in turn; a change while playing glides to the new angle
+function cycleRepAngle(){
+ REP.lock=REP.lock===null?0:REP.lock===REP_ANGLES.length-1?null:REP.lock+1;
+ if(REP.on&&REP.shots){const to=repAngleOf(REP.shots[REP.si]);if(to!==REP.angle){REP.angle=to;REP.camFrom=REP.camLast;REP.glide=0}}
+ uiRepAngle()}
+function cycleRepSpeed(){REP.spIdx=(REP.spIdx+1)%REP_SPEEDS.length;REP.mult=REP_SPEEDS[REP.spIdx].m;uiRepAngle()}
 
 // touchdown celebration: the scorer and teammates near him celebrate, each in one of three styles
 function celebrateTD(team){const c=ball.carrier;if(!c)return;const st=celStyleFor(c);
@@ -7710,10 +7826,7 @@ touchdown=function(team){
   try{crowdRoar(1,4.2)}catch(e){}}
  return r};
 
-const _cluStartReplay0=startReplay;
-startReplay=function(frames){const S=CLU,plan=S&&S.replayPlan;if(S)S.replayPlan=null;
- _cluStartReplay0.apply(this,[plan&&frames?frames.slice(-24):frames]);
- if(plan&&REP.on){REP.angle=plan.angle;REP.speed=plan.speed;uiRepAngle()}};
+// the clutch replay is a shot plan now: autoReplay reads the clutch flag that touchdown() sets
 
 const _cluFinish0=finishKick;
 finishKick=function(){
@@ -7886,24 +7999,7 @@ tick=function(dt){
  if(!REP.on)players.forEach(p=>{if(p.hitR){p.hitR.t+=d;if(p.hitR.t>=p.hitR.dur)p.hitR=null}});
  return _tick52(d)};
 
-// the impact replay: a low side angle that stays on the contact
-REP_ANGLES.push("IMPACT");
-replayCam=(function(_rc){return function(eye,tgt,dir){if(REP.angle!==3)return _rc(eye,tgt,dir);
- const bx=ball.x,by=ball.y,side=bx>MID?-1:1;
- eye[0]=bx+side*3.6;eye[1]=1.25;eye[2]=by-dir*2.4;tgt[0]=bx;tgt[1]=1.05;tgt[2]=by+dir*.6}})(replayCam);
-$("repAngle").onclick=()=>{REP.angle=(REP.angle+1)%REP_ANGLES.length;uiRepAngle()};
-
-// big defensive plays get the impact replay, in slow motion, whether or not the play already had a replay
-const _ar52=autoReplay;
-autoReplay=function(msg){const big=IMP.bigPlay;IMP.bigPlay=false;_ar52(msg);
- if(!big||REC.length<8||!G)return;
- if(REP.on)stopReplay();
- startReplay(REC.slice(-18));
- if(REP.on){REP.angle=3;REP.speed=.4;uiRepAngle()}};
-
-// leaving a replay puts the speed back for the REPLAY button
-const _sr52=stopReplay;
-stopReplay=function(){const was=REP.on;_sr52();if(was){REP.speed=.55;if(REP.angle===3)REP.angle=1;uiRepAngle()}};
+// the replay director (above) chooses the shots and angles of every replay
 // SPECTACULAR CATCHES (1.93). The play decides the kind of catch (a sideline toe tap, a contested jump ball, a dive,
 // a falling catch on a deep ball, a one-handed grab, or a clean catch), and the receiver's ratings, his position and the
 // timing of the ball decide how it looks: how high he leaps and when the jump peaks, how far he reaches, how far he dives,
@@ -8019,13 +8115,9 @@ tick=function(dt){if(G&&!PAUSED&&!REP.on){const k=IMP.hold>0?.18:IMP.slow>0?.45:
 
 const _rf53=recordFrame;
 recordFrame=function(dt){const last=REC[REC.length-1];_rf53(dt);const f=REC[REC.length-1];
- if(f&&f!==last)f.pl.forEach((e,i)=>{const p=players[i];if(p&&p.cz)e.cz=Object.assign({},p.cz)})};
+ if(f&&f!==last){REC_FRESH=true}if(f&&f!==last)f.pl.forEach((e,i)=>{const p=players[i];if(p&&p.cz)e.cz=Object.assign({},p.cz)})};
 
-// the catch replay: the spectacular catch replays from just before it, from a low side angle in slow motion
-const _ar53=autoReplay;
-autoReplay=function(msg){const C=CATCH53.at;CATCH53.at=null;_ar53(msg);
- if(C&&REP.on&&REC.length>=8){const i=REC.findIndex(f=>f.t>=C.t-.6);const from=i<0?Math.max(0,REC.length-18):i;const frames=REC.slice(from,from+24);
-  if(frames.length>=8){stopReplay();startReplay(frames);REP.angle=3;REP.speed=.4;uiRepAngle()}}};
+
 // ================= SUPERSTAR 2.1: NFL training camp, position battles, roster cuts, weekly depth chart =================
 // Every NFL season opens with training camp (phase "camp") between the offseason and the first game. Camp is four
 // practice days. Each day the career player picks one drill, the coach grades the day, and the depth chart board
