@@ -502,6 +502,13 @@ body.career-live #defBook{display:none!important}
 .siScore{position:absolute;left:calc(var(--fx,0px) + 14px);top:calc(var(--fy,0px) + var(--fh,0px) - 78px);display:none;height:58px;min-width:min(330px,62vw);color:#fff;font-family:Oswald,system-ui,sans-serif;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px #000a;pointer-events:none;background:#0b1220}
 .siScore.show{display:flex}
 .siScore.go{animation:inIn .6s ease both}
+.sbTitle{position:absolute;left:50%;top:calc(var(--fy,0px) + var(--fh,0px)*.28);transform:translate(-50%,-50%);text-align:center;color:#fff;font-family:Oswald,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .7s ease;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.sbTitle small{display:block;font-size:clamp(11px,1.6vw,16px);letter-spacing:.32em;color:#ffd978;font-weight:700}
+.sbTitle b{display:block;font-size:clamp(26px,5.2vw,64px);font-weight:900;letter-spacing:.06em;background:linear-gradient(180deg,#fff6d6,#ffc857 55%,#c98a18);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(255,200,87,.45))}
+.sbTitle.show{opacity:1}
+.sbWipe{position:absolute;inset:-20%;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 42%,#ffe9a6 50%,#ffc857 53%,transparent 58%);transform:translateX(-120%)}
+.sbWipe.go{animation:sbWipeGo 1.6s ease-in forwards}
+@keyframes sbWipeGo{0%{opacity:1;transform:translateX(-120%)}100%{opacity:1;transform:translateX(120%)}}
 .siTeam{flex:1;display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--c,#1d3557);color:var(--c2,#fff)}
 .siTeam.r{flex-direction:row-reverse}
 .siAbbr{font-size:18px;letter-spacing:.08em;font-weight:700}
@@ -535,7 +542,7 @@ body.career-live #defBook{display:none!important}
 <section id="scPost" class="screen"><div class="panel" id="scPostBody"></div></section>
 <section id="scHist" class="screen"><h2>Career history</h2><div id="scHistBody"></div><div class="row"><button data-sc="hist-back">← BACK</button></div></section>
 <section id="updates" class="screen"><h2>📰 Update History</h2><div class="panel">
-<details open><summary>HIT STICK BUILD 2.25 · Jan 1, 2027</summary><ul class="small"><li><b>Second-half introduction.</b> When the teams come back from halftime, they run back onto the field. The visitors come out first, then the home team, each from its own tunnel, lit in its own colours and with its own flourish. The stadium gets louder through the intro, and the score graphic shows both scores with the margin beside the team that trails.</li><li><b>Close-ups and kickoff.</b> The trailing team's quarterback is shown in close-up first, then the leader's. The camera then climbs from the close-up to a high view of the kickoff, and the game picks up from the kick.</li><li><b>Announcers.</b> The lines come from the score and the first-half stats, so a comeback is called a comeback and a blowout is not.</li><li><b>Comeback drama.</b> A team that trails by one to sixteen points is shown with more noise and more light, and a tie is dramatic too. The intro only reads the score: it never changes the score, the possession or who kicks.</li><li><b>Skip.</b> Press Enter, Space or Escape, or click the frame, to go straight to the kickoff. Skipping the halftime show goes straight to the kickoff too. Online games keep the halftime panel and have no intro.</li><li><b>Checked.</b> A new second-half test covers the handover from the halftime show, the phases in order, the runners, the score graphic, the crowd, the announcer lines, the drama, the camera move, both skips and a frame check with no geometry lost. The halftime, locker room and regression suites pass.</li></ul></details><details><summary>HIT STICK BUILD 2.24 · Jan 1, 2027</summary><ul class="small"><li><b>Halftime locker room.</b> Between the first-half plays and the third quarter, the show now visits the locker rooms for 36 seconds. The players file in through the doors, the head coach talks to the team, the players go over the first half, the visiting team's room gets its own scene with its coach, the home team tapes up and gets ready for the second half, and the show ends with a motivational speech.</li><li><b>Team designs.</b> Each team has its own locker room in its colours, in one of three layouts: stripe, panel or crest. The lockers have name plates and the room carries the team trim.</li><li><b>Reactions and lines.</b> The players lean in and listen, point and talk, tape their hands, stretch, and cheer when their team leads or fold their arms when it trails. The lines in each scene come from the first half's score and stats.</li><li><b>Skip.</b> The button reads BACK TO THE GAME › in the locker room. Press it, or Escape, Enter or Space, and the game goes straight back to the third quarter kickoff.</li><li><b>Checked.</b> A new locker room test covers the order and length of the scenes, the players of each team, the room colours and designs, the captions, the skip button, Escape, and a full show through to the third quarter, with no page or console errors. The halftime, commentary and regression suites pass.</li></ul></details><details><summary>HIT STICK BUILD 2.23 · Dec 31, 2026</summary><ul class="small"><li><b>Dynamic halftime commentary.</b> The announcer talks about the first half as it happened. The lines come from the real stats and plays: the quarterback's passing line, the defender with the most sacks and picks, the top rusher and receiver, the turnovers, the score margin, the time of possession, and an offence that has struggled.</li><li><b>Each play is called in its replay.</b> A touchdown, interception, fumble, sack or big gain gets its own line as it plays, with the surname and the yards from the play. Play recaps wait for the last segment, so a play is not called twice.</li><li><b>Nothing is repeated.</b> Each topic is said once in a show, and every line is chosen from the first half's numbers, so a different game sounds different.</li><li><b>Checked.</b> A new commentary test runs three first halves (a lopsided half with plays, a tied half with nothing to report, and a close half with different stats). It checks the facts, the play lines, the names and yards, and that no line is said twice. The halftime test and the regression suites pass.</li></ul></details><details><summary>HIT STICK BUILD 2.22 · Dec 31, 2026</summary><ul class="small"><li><b>The pregame follows the matchup.</b> A division rivalry (two teams from one division) gets DIVISION RIVALRY over the opening stadium shot, a matchup line from the commentary, and a louder crowd. Playoff games, the Super Bowl and Thursday and Sunday night games each have their own title and crowd level.</li><li><b>Night games in Franchise.</b> Each new league has two Thursday night weeks and four Sunday night weeks for your game. Those weeks use a primetime scorebug package, named THURSDAY NIGHT or SUNDAY NIGHT. Saves already in progress have no night weeks, so they keep their schedule.</li><li><b>Lineups card.</b> The card header names the matchup, and the broadcast line opens the card.</li><li><b>Checked.</b> A new matchup test covers rivalries, regular games, night weeks, playoffs, the Super Bowl, old saves, new league slots, the intro title and the lineups card. The regression suites pass.</li></ul></details><details><summary>HIT STICK BUILD 2.21 · Dec 31, 2026</summary><ul class="small"><li><b>The clock stops blinking.</b> The game clock no longer flickers in the two-minute warning, and the clutch clock holds steady in the final seconds. Both keep their colour.</li><li><b>Every key play at halftime.</b> The halftime show replays every touchdown, interception, fumble, sack and big gain from the first half, in the order they happened. A field goal gets a caption, since kicks are not recorded as replays. With five key plays the show runs about 90 seconds before the third quarter; SKIP ends it at once.</li><li><b>HALF on the scorebug.</b> While the show runs, the scorebug reads HALF instead of the quarter and clock.</li><li><b>Checked.</b> The halftime test covers the six first-half plays, their order, the HALF label and the phases. A new clock test checks that neither clock blinks. The regression suites pass.</li></ul></details><details><summary>HIT STICK BUILD 2.20 · Dec 31, 2026</summary><ul class="small"><li><b>A halftime show.</b> When the second quarter ends, the game goes into a televised-style halftime instead of the old panel. The show runs in order: a stadium shot, both teams walking toward the tunnels, the head coaches meeting at midfield, the scoreboard counting up quarter by quarter to the total, the first-half team comparison, and replays of the touchdown and the interception. THIRD QUARTER then takes over and the game resumes at the kickoff.</li><li><b>Commentary and crowd.</b> The announcer's lines are the same spoken commentary used in the game. The crowd roars as the show starts, for each replay, and as the third quarter begins.</li><li><b>Skip.</b> Press SKIP, or Enter, Space or Escape, to end the show early. Escape does not open the pause panel.</li><li><b>Stats.</b> The team comparison uses the stats the engine already tracks: passing and rushing yards, turnovers, sacks, touchdowns and time of possession. Possession is worked out from the clock on each play.</li><li><b>Online games.</b> Online games keep the old halftime panel for now.</li><li><b>Length.</b> With no skip, the show runs about a minute before the third quarter.</li><li><b>Checked.</b> A new halftime test covers the quarter end, the walk and huddle, the scoreboard count-up, the stats, the two replays, the hand-back to the third quarter, Escape and the skip button, with no page or console errors. The atmosphere, crowd, celebration, replay, animation, sideline, 3D, route, live, intro and redesign tests all pass.</li></ul></details><details><summary>HIT STICK BUILD 2.19 · Dec 31, 2026</summary><ul class="small"><li><b>Living weather and light.</b> Each stadium has its own climate and sky tint, so every venue has its own mix of weather and its own atmosphere. Clear, cloudy, rain, snow and fog now move during the game: the weather can change at a quarter, and its strength eases in and out. Rain is falling streaks near the camera, and snow is falling flakes; the ground goes wet and darker, with puddles, and the ball darkens when wet and whitens with snow. Fog thickens the distance into the sky. Games can start at day, at sunset (warm light, the sky goes orange), at dusk, or at night under the floodlights. Hard cuts on wet or snowy ground can make a player slip and lose speed. Domes never have weather.</li></ul></details><details><summary>HIT STICK BUILD 2.18 · Dec 30, 2026</summary><ul class="small"><li><b>Player celebrations.</b> Touchdowns, sacks, interceptions, turnovers on downs, first downs and 20-yard gains each get a routine on the players who made the play. The scorer, the sacker or the interceptor each have their own move, picked from their seed, so no two look the same. Teammates join in a beat later with jumps, bumps or pats. Players who lose the play react: the quarterback drops his head after a turnover, the line hangs its hands on its knees after a sack. The bigger the play (a close fourth-quarter touchdown is the biggest), the longer the routine, the more teammates join in, and the bolder the moves. The dead ball is held until the routine ends, so nobody is cut off at the snap.</li></ul></details><details><summary>HIT STICK BUILD 2.17 · Dec 30, 2026</summary><ul class="small"><li><b>A louder stadium.</b> The stands are full of people now: more than two thousand spectators in the home team's colours, with arms that wave, towels that flap, and caps and hair. The crowd cheers and waves, groans with heads down, claps on third downs and in close games, and jumps together when a team scores or makes a big stop. The visitors sit in one corner of the south end. The crowd is louder on touchdowns, interceptions, third downs, close games, and when the home team has the ball.</li></ul></details><details><summary>HIT STICK BUILD 2.16 · Dec 29, 2026</summary><ul class="small"><li><b>Instant replay.</b> Touchdowns, interceptions, fumbles, sacks, big hits, spectacular catches, turnovers on downs and 20-yard gains are kept automatically. Each one replays in shots: a wide angle, then a close-up or an aerial view, in slow motion, with a dip to black and a camera glide between shots. The REPLAY button opens the Replay Center, which lists the last eight key moments and the last play, and sets the angle, the speed and whether big plays replay on their own.</li></ul></details><details><summary>HIT STICK BUILD 2.15 · Dec 29, 2026</summary><ul class="small"><li><b>Alive on the sideline.</b> Each bench now has real people: a head coach who paces the line, two assistants, three backups on the line who warm up between plays (arm circles, lunges, high knees), and three backups on the bench.</li><li><b>Reactions.</b> A hype play (a touchdown, a first down, a big gain, a turnover or sack for your side) makes your coaches fist-pump and clap, your backups jump, and your bench stand and cheer. The other side goes to its head. The coach stops pacing while he reacts and goes back to it afterwards.</li><li><b>Referees signal.</b> The sideline referee on the offence's side raises both arms for a touchdown, points toward the offence for a first down, and waves his arms out for an incomplete pass.</li><li><b>Camera operators and chain crew.</b> A camera operator on each sideline slides along the line to keep the ball in frame. The chain crew marks the line to gain and the spot of the ball.</li><li><b>Benches and equipment.</b> Each bench has a team-colour cushion, a water cooler, and a helmet bag.</li><li><b>Lighter build.</b> The old sideline drew 24 standing figures every frame. Those are gone, which cuts the sideline's drawn geometry sharply on phones.</li></ul></details>
+<details open><summary>HIT STICK BUILD 2.26 · Jan 1, 2027</summary><ul class="small"><li><b>Super Bowl halftime show.</b> In the championship game the halftime becomes a full show: the stage rises at midfield, three LED screens carry the graphics and the score, the stadium light changes colour with the beat, dancers perform in formation, the crowd waves and roars, five camera angles cut through the show, the trophy rises from the stage, the screens count the second half down, and a gold wipe leads into the championship second-half intro. Any key or click goes straight to the kickoff. Regular-season halftimes are unchanged.</li></ul></details><details><summary>HIT STICK BUILD 2.25 · Jan 1, 2027</summary><ul class="small"><li><b>Second-half introduction.</b> When the teams come back from halftime, they run back onto the field. The visitors come out first, then the home team, each from its own tunnel, lit in its own colours and with its own flourish. The stadium gets louder through the intro, and the score graphic shows both scores with the margin beside the team that trails.</li><li><b>Close-ups and kickoff.</b> The trailing team's quarterback is shown in close-up first, then the leader's. The camera then climbs from the close-up to a high view of the kickoff, and the game picks up from the kick.</li><li><b>Announcers.</b> The lines come from the score and the first-half stats, so a comeback is called a comeback and a blowout is not.</li><li><b>Comeback drama.</b> A team that trails by one to sixteen points is shown with more noise and more light, and a tie is dramatic too. The intro only reads the score: it never changes the score, the possession or who kicks.</li><li><b>Skip.</b> Press Enter, Space or Escape, or click the frame, to go straight to the kickoff. Skipping the halftime show goes straight to the kickoff too. Online games keep the halftime panel and have no intro.</li><li><b>Checked.</b> A new second-half test covers the handover from the halftime show, the phases in order, the runners, the score graphic, the crowd, the announcer lines, the drama, the camera move, both skips and a frame check with no geometry lost. The halftime, locker room and regression suites pass.</li></ul></details><details><summary>HIT STICK BUILD 2.24 · Jan 1, 2027</summary><ul class="small"><li><b>Halftime locker room.</b> Between the first-half plays and the third quarter, the show now visits the locker rooms for 36 seconds. The players file in through the doors, the head coach talks to the team, the players go over the first half, the visiting team's room gets its own scene with its coach, the home team tapes up and gets ready for the second half, and the show ends with a motivational speech.</li><li><b>Team designs.</b> Each team has its own locker room in its colours, in one of three layouts: stripe, panel or crest. The lockers have name plates and the room carries the team trim.</li><li><b>Reactions and lines.</b> The players lean in and listen, point and talk, tape their hands, stretch, and cheer when their team leads or fold their arms when it trails. The lines in each scene come from the first half's score and stats.</li><li><b>Skip.</b> The button reads BACK TO THE GAME › in the locker room. Press it, or Escape, Enter or Space, and the game goes straight back to the third quarter kickoff.</li><li><b>Checked.</b> A new locker room test covers the order and length of the scenes, the players of each team, the room colours and designs, the captions, the skip button, Escape, and a full show through to the third quarter, with no page or console errors. The halftime, commentary and regression suites pass.</li></ul></details><details><summary>HIT STICK BUILD 2.23 · Dec 31, 2026</summary><ul class="small"><li><b>Dynamic halftime commentary.</b> The announcer talks about the first half as it happened. The lines come from the real stats and plays: the quarterback's passing line, the defender with the most sacks and picks, the top rusher and receiver, the turnovers, the score margin, the time of possession, and an offence that has struggled.</li><li><b>Each play is called in its replay.</b> A touchdown, interception, fumble, sack or big gain gets its own line as it plays, with the surname and the yards from the play. Play recaps wait for the last segment, so a play is not called twice.</li><li><b>Nothing is repeated.</b> Each topic is said once in a show, and every line is chosen from the first half's numbers, so a different game sounds different.</li><li><b>Checked.</b> A new commentary test runs three first halves (a lopsided half with plays, a tied half with nothing to report, and a close half with different stats). It checks the facts, the play lines, the names and yards, and that no line is said twice. The halftime test and the regression suites pass.</li></ul></details><details><summary>HIT STICK BUILD 2.22 · Dec 31, 2026</summary><ul class="small"><li><b>The pregame follows the matchup.</b> A division rivalry (two teams from one division) gets DIVISION RIVALRY over the opening stadium shot, a matchup line from the commentary, and a louder crowd. Playoff games, the Super Bowl and Thursday and Sunday night games each have their own title and crowd level.</li><li><b>Night games in Franchise.</b> Each new league has two Thursday night weeks and four Sunday night weeks for your game. Those weeks use a primetime scorebug package, named THURSDAY NIGHT or SUNDAY NIGHT. Saves already in progress have no night weeks, so they keep their schedule.</li><li><b>Lineups card.</b> The card header names the matchup, and the broadcast line opens the card.</li><li><b>Checked.</b> A new matchup test covers rivalries, regular games, night weeks, playoffs, the Super Bowl, old saves, new league slots, the intro title and the lineups card. The regression suites pass.</li></ul></details><details><summary>HIT STICK BUILD 2.21 · Dec 31, 2026</summary><ul class="small"><li><b>The clock stops blinking.</b> The game clock no longer flickers in the two-minute warning, and the clutch clock holds steady in the final seconds. Both keep their colour.</li><li><b>Every key play at halftime.</b> The halftime show replays every touchdown, interception, fumble, sack and big gain from the first half, in the order they happened. A field goal gets a caption, since kicks are not recorded as replays. With five key plays the show runs about 90 seconds before the third quarter; SKIP ends it at once.</li><li><b>HALF on the scorebug.</b> While the show runs, the scorebug reads HALF instead of the quarter and clock.</li><li><b>Checked.</b> The halftime test covers the six first-half plays, their order, the HALF label and the phases. A new clock test checks that neither clock blinks. The regression suites pass.</li></ul></details><details><summary>HIT STICK BUILD 2.20 · Dec 31, 2026</summary><ul class="small"><li><b>A halftime show.</b> When the second quarter ends, the game goes into a televised-style halftime instead of the old panel. The show runs in order: a stadium shot, both teams walking toward the tunnels, the head coaches meeting at midfield, the scoreboard counting up quarter by quarter to the total, the first-half team comparison, and replays of the touchdown and the interception. THIRD QUARTER then takes over and the game resumes at the kickoff.</li><li><b>Commentary and crowd.</b> The announcer's lines are the same spoken commentary used in the game. The crowd roars as the show starts, for each replay, and as the third quarter begins.</li><li><b>Skip.</b> Press SKIP, or Enter, Space or Escape, to end the show early. Escape does not open the pause panel.</li><li><b>Stats.</b> The team comparison uses the stats the engine already tracks: passing and rushing yards, turnovers, sacks, touchdowns and time of possession. Possession is worked out from the clock on each play.</li><li><b>Online games.</b> Online games keep the old halftime panel for now.</li><li><b>Length.</b> With no skip, the show runs about a minute before the third quarter.</li><li><b>Checked.</b> A new halftime test covers the quarter end, the walk and huddle, the scoreboard count-up, the stats, the two replays, the hand-back to the third quarter, Escape and the skip button, with no page or console errors. The atmosphere, crowd, celebration, replay, animation, sideline, 3D, route, live, intro and redesign tests all pass.</li></ul></details><details><summary>HIT STICK BUILD 2.19 · Dec 31, 2026</summary><ul class="small"><li><b>Living weather and light.</b> Each stadium has its own climate and sky tint, so every venue has its own mix of weather and its own atmosphere. Clear, cloudy, rain, snow and fog now move during the game: the weather can change at a quarter, and its strength eases in and out. Rain is falling streaks near the camera, and snow is falling flakes; the ground goes wet and darker, with puddles, and the ball darkens when wet and whitens with snow. Fog thickens the distance into the sky. Games can start at day, at sunset (warm light, the sky goes orange), at dusk, or at night under the floodlights. Hard cuts on wet or snowy ground can make a player slip and lose speed. Domes never have weather.</li></ul></details><details><summary>HIT STICK BUILD 2.18 · Dec 30, 2026</summary><ul class="small"><li><b>Player celebrations.</b> Touchdowns, sacks, interceptions, turnovers on downs, first downs and 20-yard gains each get a routine on the players who made the play. The scorer, the sacker or the interceptor each have their own move, picked from their seed, so no two look the same. Teammates join in a beat later with jumps, bumps or pats. Players who lose the play react: the quarterback drops his head after a turnover, the line hangs its hands on its knees after a sack. The bigger the play (a close fourth-quarter touchdown is the biggest), the longer the routine, the more teammates join in, and the bolder the moves. The dead ball is held until the routine ends, so nobody is cut off at the snap.</li></ul></details><details><summary>HIT STICK BUILD 2.17 · Dec 30, 2026</summary><ul class="small"><li><b>A louder stadium.</b> The stands are full of people now: more than two thousand spectators in the home team's colours, with arms that wave, towels that flap, and caps and hair. The crowd cheers and waves, groans with heads down, claps on third downs and in close games, and jumps together when a team scores or makes a big stop. The visitors sit in one corner of the south end. The crowd is louder on touchdowns, interceptions, third downs, close games, and when the home team has the ball.</li></ul></details><details><summary>HIT STICK BUILD 2.16 · Dec 29, 2026</summary><ul class="small"><li><b>Instant replay.</b> Touchdowns, interceptions, fumbles, sacks, big hits, spectacular catches, turnovers on downs and 20-yard gains are kept automatically. Each one replays in shots: a wide angle, then a close-up or an aerial view, in slow motion, with a dip to black and a camera glide between shots. The REPLAY button opens the Replay Center, which lists the last eight key moments and the last play, and sets the angle, the speed and whether big plays replay on their own.</li></ul></details><details><summary>HIT STICK BUILD 2.15 · Dec 29, 2026</summary><ul class="small"><li><b>Alive on the sideline.</b> Each bench now has real people: a head coach who paces the line, two assistants, three backups on the line who warm up between plays (arm circles, lunges, high knees), and three backups on the bench.</li><li><b>Reactions.</b> A hype play (a touchdown, a first down, a big gain, a turnover or sack for your side) makes your coaches fist-pump and clap, your backups jump, and your bench stand and cheer. The other side goes to its head. The coach stops pacing while he reacts and goes back to it afterwards.</li><li><b>Referees signal.</b> The sideline referee on the offence's side raises both arms for a touchdown, points toward the offence for a first down, and waves his arms out for an incomplete pass.</li><li><b>Camera operators and chain crew.</b> A camera operator on each sideline slides along the line to keep the ball in frame. The chain crew marks the line to gain and the spot of the ball.</li><li><b>Benches and equipment.</b> Each bench has a team-colour cushion, a water cooler, and a helmet bag.</li><li><b>Lighter build.</b> The old sideline drew 24 standing figures every frame. Those are gone, which cuts the sideline's drawn geometry sharply on phones.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.14 · Dec 29, 2026</summary><ul class="small"><li><b>Planted feet.</b> While running, each foot locks to the turf where it lands and the legs bend to keep it there, so feet no longer slide. The swing foot lifts clear. Runners crouch a little more the faster they go.</li><li><b>Backpedal and shuffle.</b> Corners and linebackers keep their face on the ball while they backpedal or shuffle, and turn to run once they head at it. Backpedalling takes shorter steps with the hands up. Receivers face their direction of travel.</li><li><b>QB dropback.</b> The QB leans back on his dropback with the ball cradled.</li><li><b>Ball security.</b> A carrier with a tackler closing covers the ball tighter.</li><li><b>Hands to the ball.</b> On a pass, the receiver reaches with both arms as the ball arrives (one arm on a one-hand catch).</li><li><b>Players look like themselves.</b> Each player has a steady seed that varies stride length, cadence and arm carry, combined with his speed rating. A throw follows his arm rating, and each player keeps his celebration style.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.13 · Dec 29, 2026</summary><ul class="small"><li><b>Cinematic pregame intro.</b> Before the lineups, about 20 seconds in the 3D view. The visitors run out of their tunnel, then the home team, then the QB gets a close-up with his name on screen.</li><li><b>Every team has its own entrance.</b> Each team has a flourish (smoke, strobe, sparks, beams, ripples, confetti, bolt or pulse) and a camera style (push, sweep, crane or track). No two of the 32 teams share a pair.</li><li><b>Lights and crowd.</b> Two stadium light beams sweep the screen, and the crowd builds through the intro. The menu beat plays under it when music is on. The crowd follows the Crowd noise setting.</li><li><b>Skip any time.</b> Tap the screen, or press Enter, Space or Escape, to go straight to the lineups.</li><li><b>Checked.</b> Intro tests, the live quick game, model, route and menu tests all pass. Vertices drawn per frame are unchanged from 2.12.</li></ul></details>
 <details><summary>HIT STICK BUILD 2.12 · Dec 28, 2026</summary><ul class="small"><li><b>Bigger linemen.</b> Offensive and defensive linemen are about 40% wider through the chest than receivers, with bigger thighs. Skill players stay the slimmest group.</li><li><b>Thigh pads.</b> Linemen, linebackers, tight ends and running backs wear thigh pads under their pants.</li><li><b>Momentum.</b> A burst leans the body into it, and the first strides are longer. Braking rocks the body back.</li><li><b>Cuts.</b> A sharp cut plants the lead leg. Heavier players settle into new poses more slowly than receivers do.</li><li><b>Distance detail.</b> Players far from the camera drop the finest detail, such as the face, fingers, sleeves and socks. The number of vertices drawn per frame on a phone is the same as before.</li><li><b>Checked.</b> Model and animation tests, route test, a live quick game, and the menu tests all pass.</li></ul></details>
@@ -961,7 +968,7 @@ document.addEventListener("keydown",leaveTitle);$("title").addEventListener("poi
  }catch(e){showBanner("FULL SCREEN",addHome,"#ffc857")}};
 })();
 // ================= BUILD TAG + UPDATE DOT =================
-const BUILD_ID="2.25";
+const BUILD_ID="2.26";
 document.title="HIT STICK BUILD "+BUILD_ID;
 {const bt=$("buildTag");if(bt)bt.textContent="BUILD "+BUILD_ID}
 function seenBuild(){try{return localStorage.getItem("hitstick_seen_build")}catch(e){return null}}
@@ -1623,7 +1630,7 @@ function drawHud(){if(!G)return;drawDrive();bugState();const o=G.poss,sp=Math.ro
 // ---------- drawing + camera ----------
 let last=null,uiKey="";
 function loop(now){const dt=last===null?.016:Math.min(.05,(now-last)/1000);last=now;
- if(G&&$("quick").classList.contains("active")&&!document.hidden){if(CINE.on)introTick(dt);else if(HT.on)htTick(dt);else if(SHI.on)shiTick(dt);else tick(dt);const k=G.state+G.poss+(G.offSet?"o":"")+(G.defSet?"d":"")+(G.live?G.live.type+!!G.live.thrown+!!G.live.caught:"")+(ball.carrier===user);if(k!==uiKey){uiKey=k;ui()}drawHud();drawStamina();draw(dt);if(G.state==="kickmeter")drawKickMeter()}
+ if(G&&$("quick").classList.contains("active")&&!document.hidden){if(CINE.on)introTick(dt);else if(HT.on)htTick(dt);else if(SB.on)sbTick(dt);else if(SHI.on)shiTick(dt);else tick(dt);const k=G.state+G.poss+(G.offSet?"o":"")+(G.defSet?"d":"")+(G.live?G.live.type+!!G.live.thrown+!!G.live.caught:"")+(ball.carrier===user);if(k!==uiKey){uiKey=k;ui()}drawHud();drawStamina();draw(dt);if(G.state==="kickmeter")drawKickMeter()}
  requestAnimationFrame(loop)}
 // ---------- joystick ----------
 // Floating stick: touch anywhere in the joystick corner and the ring appears under your thumb.
@@ -2542,9 +2549,9 @@ function shiGraphicUpdate(){const g=shiGraphic();if(!g)return;const R=SHI;
  const q=["","1ST","2ND","3RD","4TH"][G.quarter]||"";
  g.innerHTML=team("home")+'<div class="siMid"><small>'+q+' QUARTER</small><em>SECOND HALF</em></div>'+team("cpu");
  g.classList.add("show");g.classList.remove("go");void g.offsetWidth;g.classList.add("go")}
-function shiStart(){if(!G||SHI.on||CINE.on)return;ensureAudio();
+function shiStart(champ){if(!G||SHI.on||CINE.on)return;ensureAudio();
  const R=shiRead(),I=SHI;
- Object.assign(I,{on:true,t:0,u:0,phase:"",label:null,prev:G.state,drama:R.drama,trail:R.trail,lead:R.lead,deficit:R.deficit,comeback:R.comeback,first:R.first,second:R.second});
+ Object.assign(I,{on:true,champ:!!champ,t:0,u:0,phase:"",label:null,prev:G.state,drama:R.drama,trail:R.trail,lead:R.lead,deficit:R.deficit,comeback:R.comeback,first:R.first,second:R.second});
  I.plan={home:cinePlan(G.home.name),cpu:cinePlan(G.cpu.name)};
  I.L=shiLines(R);I.qn=I.L.qn;I.runners=shiRunners();
  G.state="intro";PAUSED=true;
@@ -2562,7 +2569,7 @@ function shiLabel(){const I=SHI,tag=$("inTag"),name=$("inName"),bn=$("inBanner")
  const ph=I.phase,side=ph==="visitors"?"cpu":ph==="home"?"home":ph==="closeup"?(I.u<.5?I.first:I.second):null,key=ph+":"+(side||"");
  if(key===I.label)return;I.label=key;
  const pl=side&&(ph==="visitors"||ph==="home")?I.plan[side]:null;
- tag.textContent=(SHI_TAG[ph]||"")+(pl?" \u00b7 "+pl.flourish:"");
+ tag.textContent=(I.champ&&ph==="stadium"?"HIT STICK CHAMPIONSHIP \u00b7 ":"")+(SHI_TAG[ph]||"")+(pl?" \u00b7 "+pl.flourish:"");
  name.textContent=(ph==="visitors"||ph==="home")?cineNick(G[side].name).toUpperCase():ph==="closeup"?cineNick(I.qn[side]).toUpperCase():"";
  L.style.setProperty("--c",side?teamCol(side).jer:"#ffffff");
  bn.classList.remove("go");void bn.offsetWidth;bn.classList.add("go");
@@ -2622,6 +2629,195 @@ function shiEnd(natural){const I=SHI;if(!I.on)return;I.on=false;document.removeE
 function shiFadeIn(){const f=document.createElement("div");f.style.cssText="position:fixed;inset:0;background:#000;z-index:42;pointer-events:none;opacity:1;transition:opacity 1.2s ease";
  document.body.appendChild(f);requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.opacity="0"}));setTimeout(()=>f.remove(),1700)}
 function shiKey(e){if(!SHI.on)return;if(e.key==="Enter"||e.key===" "||e.key==="Escape"){e.preventDefault();e.htHandled=true;shiEnd(false)}}
+// ---------- Super Bowl halftime show (build 2.26): the championship game only ----------
+// The biggest show in the game, for the final. The stage rises at midfield, three LED screens hang over it and carry the show's graphics,
+// the stadium's light changes colour with the beat, performers move in formation, the crowd waves and roars, the camera cuts between five
+// angles, the trophy rises from the stage, the screens count the second half down, and a gold wipe hands over to the championship
+// second-half intro. Any key or a click skips straight to the kickoff, as the regular halftime show does.
+const SB_PHASES=[{name:"lights",a:0,b:6},{name:"rise",a:6,b:16},{name:"show",a:16,b:54},{name:"trophy",a:54,b:62},{name:"recap",a:62,b:70},{name:"count",a:70,b:78},{name:"wipe",a:78,b:82}];
+const SB_LEN=82,SB_ACTS=[{name:"OPENER",a:16,b:25},{name:"ANTHEM",a:25,b:35},{name:"VISITORS",a:35,b:44},{name:"FINALE",a:44,b:54}];
+const SB_TAG={lights:"SUPER BOWL \u00b7 HALFTIME SHOW",rise:"THE STAGE RISES",show:"HALFTIME SHOW",trophy:"THE TROPHY",recap:"FIRST HALF",count:"SECOND HALF",wipe:"HIT STICK CHAMPIONSHIP"};
+const SB_NAME={lights:"HIT STICK CHAMPIONSHIP",rise:"HIT STICK CHAMPIONSHIP",trophy:"CHAMPIONS",recap:"THE SCORE",count:"KICKOFF IS NEXT",wipe:""};
+const SB={on:false,t:0,u:0,phase:"",prev:null,shot:null,cutT:-9,label:null,stageY:-.96,screenY:34,pal:[],dancers:[],L:{},recapLine:"",yards:""};
+const SB_WALL={x:MID,z:41.2,w:36,h:13};   // the back LED wall: 36 yards wide, 13 tall, facing the stands
+function sbPhaseAt(t){for(const p of SB_PHASES)if(t>=p.a&&t<p.b)return{name:p.name,u:(t-p.a)/(p.b-p.a)};return{name:"wipe",u:1}}
+function sbActAt(t){for(let k=0;k<SB_ACTS.length;k++)if(t>=SB_ACTS[k].a&&t<SB_ACTS[k].b)return k;return t>=SB_ACTS[SB_ACTS.length-1].b?SB_ACTS.length-1:0}
+// how far the stage is up: it rises out of the turf, stays up for the show, and sinks back for the countdown
+function sbRise(t){if(t<6)return 0;if(t<16)return shiE((t-6)/10);if(t<70)return 1;if(t<78)return 1-shiE((t-70)/8);return 0}
+// the camera cut key: a change of key is a cut, and the cut flashes
+function sbShotKey(t){const ph=sbPhaseAt(t).name;return ph==="show"?"show"+Math.floor((t-16)/6):ph}
+// the palette for the screens and the stage: the show's own gold and navy, each act in a team's colours
+function sbPalette(){const I=SB,gold=[1,.79,.34],navy=[.1,.14,.26],white=[1,1,1],hj=rgb(teamCol("home").jer),cj=rgb(teamCol("cpu").jer);
+ if(I.phase==="show")return[[gold,navy],[hj,navy],[white,cj],[gold,hj]][sbActAt(I.t)];
+ if(I.phase==="recap")return[white,navy];
+ if(I.phase==="wipe")return[gold,gold];
+ return[gold,navy]}
+// the stadium's light: dark for the opening, warm gold as the stage rises, a cycle of colours through the show, gold for the trophy
+function sbSunTint(){const I=SB,t=I.t,gold=[1.12,.98,.74],pink=[1.1,.82,.98],blue=[.8,.92,1.15];
+ if(I.phase==="lights")return t<2?[.08,.09,.14]:[.25,.27,.4];
+ if(I.phase==="rise"){const s=shiE(I.u);return gold.map(v=>.25+(v-.25)*s)}
+ if(I.phase==="show"){const c=[gold,pink,blue,gold][sbActAt(t)];return c.map(v=>v*(.94+.06*Math.cos(Math.PI*4*t)))}
+ if(I.phase==="trophy")return[1.2,1.06,.7];
+ if(I.phase==="count")return[1,1,1].map(v=>v*(1+.2*I.u));
+ if(I.phase==="wipe")return[1.3,1.18,.8];
+ return[1,1,1]}
+function sbSkyTint(){const s=sbSunTint();return[.03+s[0]*.12,.05+s[1]*.12,.1+s[2]*.12]}
+// the announcer's lines and the recap, written from the score and the first-half stats
+function sbLines(){const F=htcFacts(),L={};
+ L.lights="Ladies and gentlemen, welcome to the HIT STICK Championship halftime show.";
+ L.rise="The stage is rising from the turf.";
+ L.show0="Opening with the full company on stage.";
+ L.show1="Now the anthem. Hands up, the whole stadium.";
+ L.show2="The stage lights up in the colours of both teams.";
+ L.show3="And the finale, every light in the building.";
+ L.trophy="The HIT STICK Championship trophy.";
+ L.recap="First half: "+scoreLine();
+ L.count="Second half coming up.";
+ L.wipe="Back to the game.";
+ const tot=F&&F.tot?F.tot:{home:{},cpu:{}};
+ return{L,recapLine:scoreLine().replace(/\.$/,""),yards:(tot.home.total||0)+" \u00b7 "+(tot.cpu.total||0)}}
+// the dancers: ten performers, a third in gold and navy, the rest in each team's colours
+function sbDancers(){const out=[];for(let i=0;i<10;i++){const k=i%3,side=k===1?"home":"cpu";
+ const kit=k===0?{jer:"#ffc857",trim:"#1b2a4a",hel:"#1b2a4a",pants:"#1b1f2a",lod:0}:{jer:teamCol(side).jer,trim:"#ffffff",hel:teamCol(side).hel,pants:"#1b1f2a",lod:0};
+ out.push({i,kit,ph0:i*.6})}return out}
+// where each dancer stands in each act: a block, a circle, a line, then a wider circle
+function sbForm(act,i,t){const n=10;
+ if(act===0)return[MID-8.8+Math.floor(i/2)*4.4,i%2?54:46];
+ if(act===1){const a=i/n*Math.PI*2+t*.5;return[MID+9.5*Math.cos(a),50+5*Math.sin(a)]}
+ if(act===2)return[MID-15+i*(30/(n-1)),50+Math.sin(t*3+i)*1.2];
+ const a=i/n*Math.PI*2-t*.35;return[MID+13*Math.cos(a),50+7*Math.sin(a)]}
+// the stage: a navy box at midfield, gold edges, and a 6 x 3 floor of tiles that pulse to the beat
+function sbBakeStage(t){const I=SB,top=I.stageY+.5,A=I.pal[0],B=I.pal[1],beat=I.phase==="show"?.6+.4*(.5+.5*Math.cos(Math.PI*4*t)):.75;
+ bake(DYNB,GCUBE,mtx(MID,I.stageY,50,0,0,34,.5,16),[.09,.12,.2]);
+ const gold=[1,.79,.34];
+ bake(DYNB,GCUBE,mtx(MID,top,58.1,0,0,34.3,.14,.2),gold);
+ bake(DYNB,GCUBE,mtx(MID,top,41.9,0,0,34.3,.14,.2),gold);
+ bake(DYNB,GCUBE,mtx(MID-17.1,top,50,0,0,.2,.14,16.2),gold);
+ bake(DYNB,GCUBE,mtx(MID+17.1,top,50,0,0,.2,.14,16.2),gold);
+ const tw=34/6,th=16/3;
+ for(let r=0;r<3;r++)for(let c=0;c<6;c++){const v=.5+.5*Math.sin(c*.9+r*1.7+t*3.1);
+  const col=A.map((a,j)=>Math.min(1,(a*v+B[j]*(1-v))*beat*1.4));
+  bake(DYNB,GCUBE,mtx(MID-17+(c+.5)*tw,top,42+(r+.5)*th,0,0,tw*.92,.06,th*.92),col)}}
+// the screens: the back wall (18 x 7 cells) and two side screens (4 x 7 cells each). Cells are lit from the palette with a travelling wave,
+// and the screens come on at the rise. The colour is brightened because these cells are not shaded like the players.
+function sbBakeScreens(t){const I=SB,lit=I.t<6?0:Math.min(1,(I.t-6)/1.5);if(lit<=.01)return;
+ const base=I.screenY,H=SB_WALL.h,ch=H/7,A=I.pal[0],B=I.pal[1];
+ const dim=I.phase==="show"?1:.55,beat=I.phase==="show"?.75+.25*(.5+.5*Math.cos(Math.PI*4*t)):1,k=lit*dim*beat*1.5;
+ const cell=v=>A.map((a,j)=>Math.min(1,(a*v+B[j]*(1-v))*k));
+ for(let r=0;r<7;r++)for(let c=0;c<18;c++){const v=.5+.5*Math.sin(c*.55+r*.9-t*2.2);
+  bake(DYNB,GCUBE,mtx(SB_WALL.x-18+(c+.5)*2,base+r*ch,SB_WALL.z,0,0,1.92,ch*.94,.1),cell(v))}
+ for(const s of[-1,1])for(let r=0;r<7;r++)for(let c=0;c<4;c++){const v=.5+.5*Math.sin(c*.8+r*.7+t*1.8+s);
+  bake(DYNB,GCUBE,mtx(MID+s*21.5,base+r*ch,44+(c+.5)*3,0,0,.1,ch*.94,2.88),cell(v))}}
+// the trophy: a gold cup on a plinth, rising out of the stage between 54 and 58, and gone when the screens count down
+function sbBakeTrophy(t){const I=SB;if(I.t<54||I.t>=70)return;
+ const up=I.t<58?shiE((I.t-54)/4):1,base=I.stageY+.5-2.4*(1-up),g=[1,.8,.36];
+ bake(DYNB,GCYL,mtx(MID,base,50,0,0,1.25,.35,1.25),[.7,.5,.18]);
+ bake(DYNB,GCYL,mtx(MID,base+.35,50,0,0,.32,2.2,.32),g);
+ bake(DYNB,GSPHERE,mtx(MID,base+3.3,50,0,0,1.05,1.25,1.05),g);
+ bake(DYNB,GSPHERE,mtx(MID-1.15,base+3.5,50,0,0,.3,.3,.3),g);
+ bake(DYNB,GSPHERE,mtx(MID+1.15,base+3.5,50,0,0,.3,.3,.3),g)}
+// the camera: a crane over the stage for the opening, an orbit as the stage rises, five angles in the show (cut every six seconds),
+// a push-in on the trophy, the screens from the stands for the recap, a crane up for the countdown, and a wide shot for the wipe
+function sbCam(eye,tgt){const I=SB,t=I.t,ph=I.phase,u=I.u;
+ const put=(e,g)=>{eye[0]=e[0];eye[1]=e[1];eye[2]=e[2];tgt[0]=g[0];tgt[1]=g[1];tgt[2]=g[2]};
+ if(ph==="lights"){put([MID+6,26-8*u,118-20*u],[MID,1,50]);return}
+ if(ph==="rise"){const a=-.5+u;put([MID+34*Math.sin(a),12-4*u,50+34*Math.cos(a)],[MID,3+2*u,48]);return}
+ if(ph==="show"){const k=Math.floor((t-16)/6)%5,s=((t-16)%6)/6;
+  if(k===0)put([MID+8,13,112],[MID,5,50]);
+  else if(k===1)put([MID+15,1.2,72],[MID,4,47]);
+  else if(k===2){const a=1.2*Math.sin((t-16)*.25);put([MID+28*Math.sin(a),10,50+28*Math.cos(a)],[MID,4,47])}
+  else if(k===3)put([MID+5,3,64],[MID-2,9,41]);
+  else put([MID-20,18-2*s,92],[MID,7,50]);
+  return}
+ if(ph==="trophy"){put([MID+2.6-.6*u,4.2,60-6*u],[MID,4,50]);return}
+ if(ph==="recap"){put([MID+4,10,86],[MID,11,41]);return}
+ if(ph==="count"){put([MID,4+18*u,95-20*u],[MID,4,50]);return}
+ put([MID+10,20,120],[MID,1,50])}
+// the dancers: each one sways to the beat, and moves to the act's formation
+function sbBuild(dt){const I=SB,t=I.t;sbBakeStage(t);sbBakeScreens(t);sbBakeTrophy(t);
+ if(t>=16&&t<70){const act=sbActAt(t);
+  for(const d of I.dancers){const f=sbForm(act,d.i,t),p=t*4+d.ph0;
+   figure(DYNB,f[0],f[1],0,sideT({lean:.05*Math.sin(p),armL:.7+.55*Math.sin(p),armR:.7+.55*Math.cos(p),legL:.12*Math.sin(p),legR:-.12*Math.sin(p)}),d.kit);
+   shadow(SHB,f[0],f[1],1.1)}}}
+// the text on the back wall: the show's act names and the brand, the trophy, the first-half recap, and the countdown
+function sbScreenText(c,t,ph){const I=SB;if(I.t<6||ph==="wipe"||ph==="lights")return;
+ const TL=proj(SB_WALL.x-18,I.screenY+SB_WALL.h,SB_WALL.z),TR=proj(SB_WALL.x+18,I.screenY+SB_WALL.h,SB_WALL.z),BL=proj(SB_WALL.x-18,I.screenY,SB_WALL.z);
+ if(!TL||!TR||!BL)return;
+ let l1="",l2="",l3="",big="";
+ if(ph==="rise"){l1="HIT STICK";l2="CHAMPIONSHIP"}
+ else if(ph==="show"){l1=SB_ACTS[sbActAt(t)].name;l2="HALFTIME SHOW"}
+ else if(ph==="trophy"){l1="CHAMPIONS";l2="HIT STICK CHAMPIONSHIP"}
+ else if(ph==="recap"){l1="FIRST HALF";l2=I.recapLine;l3="YARDS "+I.yards}
+ else if(ph==="count"){l1="SECOND HALF";big=String(Math.max(1,3-Math.floor((t-70)/2.67)))}
+ c.save();c.setTransform(dpr*(TR.x-TL.x)/360,dpr*(TR.y-TL.y)/360,dpr*(BL.x-TL.x)/130,dpr*(BL.y-TL.y)/130,dpr*TL.x,dpr*TL.y);
+ c.beginPath();c.rect(0,0,360,130);c.clip();
+ c.fillStyle="rgba(4,8,16,.55)";c.fillRect(0,0,360,130);
+ c.textAlign="center";c.textBaseline="middle";c.shadowColor="rgba(0,0,0,.9)";c.shadowBlur=8;
+ if(big){c.fillStyle="#ffffff";c.font="700 20px Oswald, system-ui, sans-serif";c.fillText(l1,180,22);c.fillStyle="#ffe7a0";c.font="900 110px Oswald, system-ui, sans-serif";c.fillText(big,180,74)}
+ else{c.fillStyle="#fff6d6";c.font="900 44px Oswald, system-ui, sans-serif";c.fillText(l1,180,44);
+  c.fillStyle="#ffc857";c.font="700 22px Oswald, system-ui, sans-serif";c.fillText(l2,180,88);
+  if(l3){c.fillStyle="#ffffff";c.font="600 18px system-ui, sans-serif";c.fillText(l3,180,116)}}
+ c.restore()}
+// the 2D picture: stadium light fans in the palette colours, the screens' text, the confetti, a flash on each shot cut, and the
+// fade-in from black at the opening
+function sbFx(dt){const I=SB,c=ctx,t=I.t,ph=I.phase;
+ const str=ph==="lights"?(t>4?.35:0):ph==="show"?.9:ph==="wipe"?0:.5;
+ if(str>0){c.save();c.globalCompositeOperation="lighter";
+  for(let k=0;k<4;k++){const x0=k%2?cw:0,y0=k<2?0:ch*.15,a=(k%2?-1:1)*(.55+.3*Math.sin(t*1.3+k)),tx=x0+Math.sin(a)*cw*.9,ty=ch*.85,col=I.pal[k%2]||[1,1,1];
+   const g=c.createLinearGradient(x0,y0,tx,ty);g.addColorStop(0,"rgba("+col.map(v=>Math.round(v*255)).join(",")+","+(.2*str).toFixed(3)+")");g.addColorStop(1,"rgba(0,0,0,0)");
+   c.fillStyle=g;c.beginPath();c.moveTo(x0,y0);c.lineTo(tx-cw*.06,ty);c.lineTo(tx+cw*.06,ty);c.closePath();c.fill()}
+  c.restore()}
+ sbScreenText(c,t,ph);
+ drawConfetti(dt);
+ const fl=Math.max(0,.28-(t-I.cutT)*2.4);
+ if(fl>0&&ph!=="wipe"){c.save();c.globalCompositeOperation="lighter";c.fillStyle="rgba(255,236,190,"+fl.toFixed(3)+")";c.fillRect(0,0,cw,ch);c.restore()}
+ if(ph==="lights"&&t<1.2){c.fillStyle="rgba(0,0,0,"+(1-t/1.2).toFixed(3)+")";c.fillRect(0,0,cw,ch)}}
+// the brand, on the page: the title card over the lights, and the gold wipe that carries the show into the second half
+function sbDom(){const L=$("introLayer");if(!L||document.getElementById("sbTitle"))return;
+ const t=document.createElement("div");t.id="sbTitle";t.className="sbTitle";t.innerHTML="<small>SUPER BOWL \u00b7 HALFTIME SHOW</small><b>HIT STICK CHAMPIONSHIP</b>";L.appendChild(t);
+ const w=document.createElement("div");w.id="sbWipe";w.className="sbWipe";L.appendChild(w)}
+// the banner and the announcer follow the phase. A change of phase, or of act in the show, speaks its line once.
+function sbLabel(){const I=SB,tag=$("inTag"),name=$("inName"),bn=$("inBanner"),L=$("introLayer");if(!tag||!name||!bn||!L)return;
+ const ph=I.phase,act=sbActAt(I.t),key=ph+":"+(ph==="show"?act:"");
+ const tt=document.getElementById("sbTitle");if(tt)tt.classList.toggle("show",ph==="lights"&&I.t>2.2&&I.t<5.9);
+ if(key===I.label)return;I.label=key;
+ tag.textContent=SB_TAG[ph]||"";name.textContent=ph==="show"?SB_ACTS[act].name:(SB_NAME[ph]||"");
+ L.style.setProperty("--c","#ffc857");bn.classList.remove("go");void bn.offsetWidth;bn.classList.add("go");
+ if(ph==="rise")crowdRoar(.9,3,"cheer");
+ if(ph==="show"){crowdFx(1.2,2.5,"cheer");if(act>0)spawnConfetti(50)}
+ if(ph==="trophy")crowdRoar(1.1,3,"cheer");
+ if(ph==="count"){crowdFx(1,3,"cheer");spawnConfetti(50)}
+ if(ph==="wipe"){const w=document.getElementById("sbWipe");if(w){w.classList.remove("go");void w.offsetWidth;w.classList.add("go")}}
+ const say=ph==="show"?I.L["show"+act]:I.L[ph];if(say)commentary("\ud83c\udf99\ufe0f "+say,true)}
+function sbTick(dt){const I=SB;if(!I.on)return;I.t=Math.min(SB_LEN,I.t+dt);
+ if(I.t>=SB_LEN){sbEnd(true);return}
+ cineLayout();const ph=sbPhaseAt(I.t);I.u=ph.u;I.phase=ph.name;
+ const key=sbShotKey(I.t);if(key!==I.shot){I.shot=key;I.cutT=I.t}
+ I.stageY=-.96+.5*sbRise(I.t);I.screenY=I.t<16?4+30*(1-shiE(Math.max(0,Math.min(1,(I.t-6)/10)))):4;
+ I.pal=sbPalette();
+ sbLabel();
+ setCrowdLevel(I.phase==="show"?.7:I.phase==="lights"?.25:.5)}
+// the end: a natural end hands over to the championship second-half intro; a skip goes straight to the kickoff
+function sbEnd(natural){const I=SB;if(!I.on)return;I.on=false;document.removeEventListener("keydown",sbKey);
+ const L=$("introLayer");if(L){L.classList.remove("show");L.onclick=null}
+ const tt=document.getElementById("sbTitle");if(tt)tt.classList.remove("show");
+ const w=document.getElementById("sbWipe");if(w)w.classList.remove("go");
+ cineHideHud(false);if(G&&I.prev)G.state=I.prev;PAUSED=false;
+ I.dancers=[];I.label=null;
+ setCrowdLevel(crowdLevel());try{ui()}catch(e){}
+ if(natural)shiStart(true)}
+function sbKey(e){if(!SB.on)return;if(e.key==="Enter"||e.key===" "||e.key==="Escape"){e.preventDefault();e.htHandled=true;sbEnd(false)}}
+function sbStart(){if(!G||SB.on||SHI.on||CINE.on)return;ensureAudio();
+ const I=SB,r=sbLines();
+ Object.assign(I,{on:true,t:0,u:0,phase:"",prev:G.state,shot:null,cutT:-9,label:null,stageY:-.96,screenY:34,dancers:sbDancers(),L:r.L,recapLine:r.recapLine,yards:r.yards});
+ I.pal=sbPalette();
+ G.state="intro";PAUSED=true;held.clear();
+ const L=$("introLayer");if(L){L.classList.add("show");L.onclick=()=>sbEnd(false)}
+ cineLayout();cineHideHud(true);sbDom();
+ document.addEventListener("keydown",sbKey);
+ setCrowdLevel(.3);crowdRoar(.7,3,"cheer")}
+// the championship show: started from the halftime dispatch when the game is the final
+function startSuperBowlShow(){if(!G||SB.on||HT.on)return;try{ensureAudio()}catch(e){}sbStart()}
 // ---------- pre-game introductions ----------
 function showPregame(next){ensureAudio();const m=$("pregameModal"),box=$("pregameBody");if(!m||!box)return;
  const side=t=>{const names=teamNames[t.team]||[],pos=(INFO[t.team]||{}).pos||[];
@@ -3131,7 +3327,7 @@ function htFinish(){const H=HT;if(!H.on)return;H.on=false;REP.onEnd=null;if(REP.
  try{setCrowdLevel(crowdLevel())}catch(e){}}
 // called when the second quarter ends: the show runs for local games; online guests keep the panel
 function startHalftime(){if(ONL&&ONL.room){showHalftime();return}
- try{startHalftimeShow()}catch(e){console.error(e);HT.on=false;showHalftime()}}
+ try{if(matchupOf().kind==="superbowl")startSuperBowlShow();else startHalftimeShow()}catch(e){console.error(e);HT.on=false;SB.on=false;document.removeEventListener("keydown",sbKey);showHalftime()}}
 
 // ================= 3D RENDERER (WebGL, no libraries) =================
 // The engine (game.js) works in yards: x across the field, y down the field (home attacks toward y=0).
@@ -3600,7 +3796,7 @@ function uploadDraw(b,vb,ib,t){if(!b.ni)return;gl.bindBuffer(gl.ARRAY_BUFFER,vb)
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER,0,b.i.subarray(0,b.ni));setPtr();bindTex(t);gl.drawElements(gl.TRIANGLES,b.ni,gl.UNSIGNED_INT,0)}
 
 // ---------- per-frame: people, ball, shadows ----------
-function buildDynamic(dt){DYNB.nv=0;DYNB.ni=0;SHB.nv=0;SHB.ni=0;bodyReset();if(CINE.on){introBuild(dt);return}if(HT.on&&!REP.on){htBuild(dt);return}if(SHI.on){shiBuild(dt);return}const face=dirOf(G.poss);
+function buildDynamic(dt){DYNB.nv=0;DYNB.ni=0;SHB.nv=0;SHB.ni=0;bodyReset();if(CINE.on){introBuild(dt);return}if(HT.on&&!REP.on){htBuild(dt);return}if(SB.on){sbBuild(dt);return}if(SHI.on){shiBuild(dt);return}const face=dirOf(G.poss);
  players.forEach(p=>{const q=poseOf(p,dt,face);figure(DYNB,p.x,p.y,q.ang,q.pose,figKit(p));shadow(SHB,p.x,p.y,1.1)});
  officials.forEach(r=>{const q=poseOf(r,dt,face);if(r.sig)refSignal(r,q.pose);figure(DYNB,r.x,r.y,q.ang,q.pose,REF);shadow(SHB,r.x,r.y,1)});
  sidelineFigures(dt);
@@ -3653,7 +3849,7 @@ function updateCamera(dt){
  if(cam.y===null){cam.x=fx;cam.y=fy}else{cam.x+=(fx-cam.x)*k;cam.y+=(fy-cam.y)*k}
  cam.dir=dir;
  const back=cam.back,eye=[cam.x,Math.max(8,back*.52),cam.y-dir*back],tgt=[cam.x,.6,cam.y+dir*(back*.12+4)];
- if(CINE.on)cineCam(eye,tgt);if(HT.on&&!REP.on)htCam(eye,tgt);if(SHI.on&&!HT.on)shiCam(eye,tgt);if(!REP.on&&typeof clutchCamOffset==="function")clutchCamOffset(eye,tgt,dir,dt);if(!REP.on&&typeof impactCamOffset==="function")impactCamOffset(eye,tgt,dir,dt);if(REP.on)replayCam(eye,tgt,dir);const V=lookAt(eye,tgt,[0,1,0]),P=persp(fovy,aspect,.5,1200);
+ if(CINE.on)cineCam(eye,tgt);if(HT.on&&!REP.on)htCam(eye,tgt);if(SHI.on&&!HT.on)shiCam(eye,tgt);if(SB.on)sbCam(eye,tgt);if(!REP.on&&typeof clutchCamOffset==="function")clutchCamOffset(eye,tgt,dir,dt);if(!REP.on&&typeof impactCamOffset==="function")impactCamOffset(eye,tgt,dir,dt);if(REP.on)replayCam(eye,tgt,dir);const V=lookAt(eye,tgt,[0,1,0]),P=persp(fovy,aspect,.5,1200);
  let fl=[tgt[0]-eye[0],tgt[1]-eye[1],tgt[2]-eye[2]];let l=Math.hypot(fl[0],fl[1],fl[2]);fl=fl.map(v=>v/l);
  // right = forward x up (= (-f.z, 0, f.x)), up = right x forward
  const rl=Math.hypot(fl[2],fl[0]),r=[-fl[2]/rl,0,fl[0]/rl];
@@ -3746,7 +3942,7 @@ function draw(dt){if(!G)return;updateCamera(dt);
  if(!GLOK){ctx.fillStyle="#12482d";ctx.fillRect(0,0,cw,ch);ctx.fillStyle="#fff";ctx.font="700 14px system-ui";ctx.textAlign="center";ctx.fillText("3D view needs WebGL",cw/2,ch/2);return}
  if(players.length)refreshRefs(dt);
  renderScene(dt);
- ctx.setTransform(dpr,0,0,dpr,0,0);if(CINE.on){drawIntroFx(dt)}else if(HT.on&&!REP.on){}else if(SHI.on){shiFx(dt)}else{overlay(dt);drawConfetti(dt);drawImpacts(dt);drawWeather(dt)}}
+ ctx.setTransform(dpr,0,0,dpr,0,0);if(CINE.on){drawIntroFx(dt)}else if(HT.on&&!REP.on){}else if(SB.on){sbFx(dt)}else if(SHI.on){shiFx(dt)}else{overlay(dt);drawConfetti(dt);drawImpacts(dt);drawWeather(dt)}}
 // taps: throw to a receiver, switch players on defense, or move the ball carrier toward a point
 function screenDist(p,sx,sy){const q=proj(p.x,1.1,p.y);return q?Math.hypot(q.x-sx,q.y-sy):1e9}
 canvas.addEventListener("pointerdown",e=>{if(!G||!players.length||!VIEW)return;const r=canvas.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top;
@@ -5013,10 +5209,10 @@ function pickGameTime(){if(!G)return;const st=curStadium();
 function lightLevel(){if(!G)return 1;const t=G.time||"day";const base={day:1.12,sunset:1.02,dusk:.92,night:.84,indoor:1.0}[t]||1;const I=G.wxI===undefined?1:G.wxI;
  const wx=G.weather==="Rain"?1-.1*I:G.weather==="Cloudy"?1-.05*I:G.weather==="Snow"?1-.03*I:G.weather==="Fog"?1-.18*I:1;return base*wx}
 // the sun's colour: warm at sunset, cool at dusk, and greyed by cloud, rain, snow or fog
-function atmoSun(){if(!G)return[1,1,1];const t=G.time||"day";const c={day:[1,1,1],sunset:[1.12,.78,.56],dusk:[.78,.84,1.08],night:[.62,.68,.86],indoor:[1,1,1]}[t]||[1,1,1];
+function atmoSun(){if(!G)return[1,1,1];if(SB.on)return sbSunTint();const t=G.time||"day";const c={day:[1,1,1],sunset:[1.12,.78,.56],dusk:[.78,.84,1.08],night:[.62,.68,.86],indoor:[1,1,1]}[t]||[1,1,1];
  const I=G.wxI||0,g=(G.weather==="Rain"||G.weather==="Fog"||G.weather==="Snow")?.12*I:G.weather==="Cloudy"?.06*I:0;return c.map(v=>v+(.9-v)*g)}
 // the sky: the time of day's colour, tinted by the stadium, greyed by weather; fog takes this colour, so distance fades into the sky
-function skyColor(){if(!G)return[.05,.08,.14];const t=G.time||"day";
+function skyColor(){if(!G)return[.05,.08,.14];if(SB.on)return sbSkyTint();const t=G.time||"day";
  const c={day:[.42,.67,.9],sunset:[.86,.5,.36],dusk:[.26,.27,.46],night:[.03,.05,.1],indoor:[.06,.07,.09]}[t]||[.42,.67,.9];
  const tint=(SKY_TINTS[curStadium().skyTint]||SKY_TINTS[2]).c,I=G.wxI||0;
  const dim=G.weather==="Rain"?1-.45*I:G.weather==="Cloudy"?1-.3*I:G.weather==="Snow"?1-.22*I:1;
